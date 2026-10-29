@@ -2,7 +2,7 @@ name: Aktualizuj aktualności OSP
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '59 21 * * *'
   workflow_dispatch:
 
 permissions:
