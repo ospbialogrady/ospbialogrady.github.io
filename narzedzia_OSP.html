@@ -1,0 +1,2417 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#14335f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314335f'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<title>Narzędzia OSP — mapa hydrantów, kalkulatory, quiz OTWP, konspekty MDP i plakaty | OSP Białogrady</title>
+<meta name="description" content="Darmowe narzędzia dla jednostek OSP działające w przeglądarce: mapa hydrantów z OpenStreetMap, kalkulator strat ciśnienia, kalkulator ekwiwalentu, quiz wiedzy pożarniczej OTWP, generator konspektów zbiórek MDP, fiszki sprzętowe i generator plakatów. Bez kont, dane zostają w przeglądarce użytkownika." />
+<link rel="canonical" href="https://ospbialogrady.github.io/narzedzia_OSP" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Narzędzia OSP | OSP Białogrady" />
+<meta property="og:url" content="https://ospbialogrady.github.io/narzedzia_OSP" />
+<meta property="og:description" content="Mapa hydrantów, kalkulatory, quiz OTWP, konspekty zbiórek MDP, fiszki sprzętowe i generator plakatów dla jednostek OSP. Za darmo, bez kont, dane zostają w Twojej przeglądarce." />
+<meta property="og:locale" content="pl_PL" />
+<meta name="twitter:title" content="Narzędzia OSP | OSP Białogrady" />
+<meta name="twitter:url" content="https://ospbialogrady.github.io/narzedzia_OSP" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#edf0f4; --panel:#ffffff; --panel-2:#f6f8fa; --ink:#17202b; --muted:#5b6b7c;
+    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#14335f; --navy-ink:#ffffff;
+    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --ok:#157347; --warn:#9a6700; --warn-bg:#fff6e0;
+    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1319; --panel:#171f29; --panel-2:#1d2733; --ink:#e9eff6; --muted:#9db0c3;
+      --border:#2b3948; --border-strong:#3d5066; --navy:#1d4476; --accent-soft:#3a1d24;
+      --warn:#e3b341; --warn-bg:#2c2410;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px;border-radius:6px}
+
+  .topbar{background:var(--navy);color:var(--navy-ink);border-bottom:4px solid var(--red)}
+  .topbar-inner{max-width:1200px;margin:0 auto;padding:24px 24px 20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .topbar h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .topbar p{margin:8px 0 0;max-width:760px;color:rgba(255,255,255,.86);font-size:15px}
+  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-top:2px}
+  .topbar .shield svg{width:30px;height:30px}
+  .topbar nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
+  .topbar .back-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82);text-decoration:none}
+  .topbar .back-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 56px}
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .tabs{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow);flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted);min-height:44px;transition:background .15s,color .15s}
+  .tabs button[aria-selected="true"]{background:var(--red);color:#fff}
+  .toolbar .spacer{flex:1}
+  .theme-switch{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .theme-switch span{font-size:13px;font-weight:600;color:var(--muted);padding-left:10px}
+  .theme-switch button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:40px}
+  .theme-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .card .lead{margin:0 0 18px;color:var(--muted);max-width:820px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:16px 14px 48px}.card{padding:16px}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+  .field .fhint{font-size:13px;color:var(--muted);margin-top:4px}
+  .field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);min-height:46px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.field-row{grid-template-columns:1fr}}
+  .check-field{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--panel-2);margin-bottom:14px;cursor:pointer}
+  .check-field input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+  .check-field span{font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--ink);font-weight:700;padding:11px 18px;min-height:46px;box-shadow:var(--shadow);text-decoration:none}
+  .btn:hover{border-color:var(--muted)}
+  .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+  .btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .result h3{margin:0 0 12px;font-size:16px;font-weight:800}
+  .result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+  .result dt{color:var(--muted);font-size:14px}
+  .result dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .result .big{font-size:26px;color:var(--red)}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:14.5px}
+  .verdict.ok{background:#e6f4ec;color:#0d5c36}
+  .verdict.bad{background:var(--accent-soft);color:var(--red-dark)}
+  .verdict.warn{background:var(--warn-bg);color:var(--warn)}
+  @media (prefers-color-scheme: dark){.verdict.ok{background:#123324;color:#7bd8a8}.verdict.bad{color:#ff9db0}}
+  .note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
+  .sources{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
+  .sources h3{font-size:14px;color:var(--ink);margin:0 0 8px}
+  .sources ul{margin:0;padding-left:18px}
+  .sources li{margin-bottom:5px}
+  .sources a{color:var(--navy);font-weight:600}
+  @media (prefers-color-scheme: dark){.sources a{color:#8db8ec}}
+  .formula{font-variant-numeric:tabular-nums;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0;font-weight:600;color:var(--ink)}
+
+  /* Mapa */
+  #map{height:460px;border-radius:var(--radius);border:1px solid var(--border-strong);z-index:0}
+  @media (max-width:640px){#map{height:360px}}
+  .map-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+  @media (max-width:920px){.map-layout{grid-template-columns:1fr}}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-row .grow{flex:1;min-width:200px}
+  .search-results{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .search-results li button{width:100%;text-align:left;background:var(--panel);border:0;border-bottom:1px solid var(--border);padding:12px 14px;min-height:46px;font-size:14px}
+  .search-results li:last-child button{border-bottom:0}
+  .search-results li button:hover{background:var(--panel-2)}
+  .radius-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .radius-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+  .radius-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .status{font-size:14px;color:var(--muted);margin:10px 0}
+  .status.error{color:var(--red-dark);font-weight:700}
+  .hydrant-list{list-style:none;margin:0;padding:0;max-height:460px;overflow:auto}
+  .hydrant-list li{border-bottom:1px solid var(--border)}
+  .hydrant-list button{width:100%;text-align:left;background:transparent;border:0;padding:11px 6px;min-height:46px;display:flex;gap:10px;align-items:baseline}
+  .hydrant-list button:hover{background:var(--panel-2)}
+  .hydrant-list .dist{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hydrant-list .what{font-size:14px}
+  .hydrant-list .what small{display:block;color:var(--muted)}
+  .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:12px}
+  .pin span{transform:rotate(45deg)}
+  .pin.water{background:#1d6fb8}
+  .pin.center{background:var(--navy)}
+  .leaflet-popup-content{font-family:"Archivo",system-ui,sans-serif;font-size:14px;line-height:1.45}
+  .leaflet-popup-content b{font-size:15px}
+
+  /* Ekwiwalent */
+  .table-scroll{overflow-x:auto}
+  table.ekw{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.ekw th,table.ekw td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:middle}
+  table.ekw th{font-size:13px;color:var(--muted)}
+  table.ekw input{width:100%;padding:9px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--panel);min-height:44px}
+  table.ekw input.num{width:84px;text-align:right}
+  table.ekw td.sum{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  table.ekw tfoot td{font-weight:800;border-top:2px solid var(--border-strong);border-bottom:0}
+  .row-del{border:1px solid var(--border-strong);background:var(--panel);border-radius:8px;width:44px;height:44px;font-size:17px;line-height:1}
+  @media (max-width:640px){
+    table.ekw thead{display:none}
+    table.ekw tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--border)}
+    table.ekw td{border-bottom:0;padding:2px 0}
+    table.ekw td.c-name{grid-column:1/-1}
+    table.ekw td.c-del{grid-row:1;grid-column:2}
+    table.ekw input.num{width:100%}
+    table.ekw td.sum{text-align:left;align-self:center}
+    table.ekw tfoot tr{display:flex;justify-content:space-between}
+  }
+  .print-only{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  footer{max-width:1200px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13.5px}
+  footer a{color:inherit;font-weight:600}
+
+  /* Motyw prosty — duże litery, wysoki kontrast (jak w generatorze dokumentów) */
+  body.theme-simple{font-size:18px;background:#ffffff;color:#000}
+  body.theme-simple .topbar{background:#000;border-bottom:6px solid #b00020}
+  body.theme-simple .topbar p{color:#fff;font-size:18px}
+  body.theme-simple .topbar .shield{display:none}
+  body.theme-simple .topbar .back-link{color:#fff;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+  body.theme-simple .tabs,body.theme-simple .card,body.theme-simple .theme-switch,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
+  body.theme-simple .tabs button{font-size:18px;min-height:56px;padding:12px 18px;color:#000}
+  body.theme-simple .tabs button[aria-selected="true"]{background:#b00020;color:#fff}
+  body.theme-simple .theme-switch span{font-size:17px;color:#000}
+  body.theme-simple .theme-switch button{font-size:17px;min-height:52px;color:#000;border:2px solid #000}
+  body.theme-simple .theme-switch button[aria-pressed="true"]{background:#000;color:#fff}
+  body.theme-simple .btn{font-size:18px;min-height:58px;padding:14px 22px;border:2px solid #000;box-shadow:none;border-radius:6px;background:#fff;color:#000}
+  body.theme-simple .btn-primary{background:#b00020;border-color:#b00020;color:#fff}
+  body.theme-simple .btn-navy{background:#000;border-color:#000;color:#fff}
+  body.theme-simple .card h2{font-size:25px}
+  body.theme-simple .card .lead,body.theme-simple .status,body.theme-simple .sources{font-size:17px;color:#1a1a1a}
+  body.theme-simple .field label{font-size:18px}
+  body.theme-simple .field .fhint{font-size:16px;color:#1a1a1a}
+  body.theme-simple .field input,body.theme-simple .field select,body.theme-simple table.ekw input{font-size:18px;min-height:56px;border:2px solid #000;border-radius:6px;background:#fff;color:#000}
+  body.theme-simple .check-field{border:2px solid #000;background:#fff;border-radius:6px;padding:16px}
+  body.theme-simple .check-field input{width:28px;height:28px}
+  body.theme-simple .check-field span{font-size:18px}
+  body.theme-simple .result dt{color:#1a1a1a;font-size:17px}
+  body.theme-simple .result dd{font-size:19px}
+  body.theme-simple .radius-row button{font-size:18px;min-height:56px;border:2px solid #000;background:#fff;color:#000}
+  body.theme-simple .radius-row button[aria-pressed="true"]{background:#000;color:#fff}
+  body.theme-simple .hydrant-list .what{font-size:17px}
+  body.theme-simple .hydrant-list .what small{color:#1a1a1a}
+  body.theme-simple table.ekw{font-size:17px}
+  body.theme-simple .note{background:#fff;border:2px solid #000;color:#000}
+
+
+  /* Quiz OTWP */
+  .quiz-progress{height:10px;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:14px 0}
+  .quiz-progress i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+  .quiz-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+  .quiz-meta .tag{border:1px solid var(--border-strong);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;color:var(--ink);background:var(--panel-2)}
+  .quiz-q{font-size:19px;font-weight:800;line-height:1.35;margin:6px 0 16px}
+  .quiz-answers{display:grid;gap:10px}
+  .quiz-answers button{text-align:left;border:1px solid var(--border-strong);background:var(--panel);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15.5px;min-height:52px;display:flex;gap:12px;align-items:flex-start}
+  .quiz-answers button .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--panel-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .quiz-answers button:hover{border-color:var(--muted)}
+  .quiz-answers button.correct{background:#e6f4ec;border-color:#157347;color:#0d5c36}
+  .quiz-answers button.correct .letter{background:#157347;color:#fff;border-color:#157347}
+  .quiz-answers button.wrong{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
+  .quiz-answers button.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+  .quiz-answers button[disabled]{cursor:default;opacity:.92}
+  @media (prefers-color-scheme: dark){.quiz-answers button.correct{background:#123324;color:#7bd8a8}.quiz-answers button.wrong{color:#ff9db0}}
+  .quiz-explain{margin-top:14px;border:1px solid var(--border);background:var(--panel-2);border-radius:12px;padding:14px 16px;font-size:15px}
+  .quiz-explain b{display:block;margin-bottom:4px}
+  .quiz-score{font-size:40px;font-weight:800;color:var(--red);line-height:1}
+  .quiz-errors{margin:14px 0 0;padding-left:20px}
+  .quiz-errors li{margin-bottom:10px}
+  .quiz-errors .right{color:#0d5c36;font-weight:700}
+  @media (prefers-color-scheme: dark){.quiz-errors .right{color:#7bd8a8}}
+  .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .mode-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+  .mode-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* Konspekt MDP */
+  .konspekt-doc{background:#fff;color:#17202b;border:1px solid var(--border-strong);border-radius:10px;padding:26px 28px;font-size:15px;line-height:1.55}
+  @media (prefers-color-scheme: dark){.konspekt-doc{background:#f7f9fb}}
+  .konspekt-doc h3{margin:0 0 4px;font-size:20px}
+  .konspekt-doc h4{margin:18px 0 6px;font-size:15.5px;border-bottom:2px solid #c8102e;padding-bottom:3px}
+  .konspekt-doc p{margin:6px 0}
+  .konspekt-doc ul,.konspekt-doc ol{margin:6px 0;padding-left:22px}
+  .konspekt-doc table{width:100%;border-collapse:collapse;margin:8px 0}
+  .konspekt-doc th,.konspekt-doc td{border:1px solid #b9c5d3;padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
+  .konspekt-doc th{background:#eef2f7}
+  .konspekt-doc .kmeta{color:#41505f;font-size:14px}
+  .konspekt-doc .sign{margin-top:26px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .konspekt-doc .sign div{border-top:1px solid #17202b;padding-top:4px;min-width:200px;font-size:13px;color:#41505f}
+
+  /* Fiszki */
+  .flash-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+  @media (max-width:860px){.flash-wrap{grid-template-columns:1fr}}
+  .flash-card{perspective:1200px;min-height:340px}
+  .flash-inner{position:relative;width:100%;min-height:340px;transition:transform .5s;transform-style:preserve-3d}
+  .flash-inner.flipped{transform:rotateY(180deg)}
+  .flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border-strong);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+  .flash-face.back{transform:rotateY(180deg);background:var(--panel-2);justify-content:flex-start;text-align:left;align-items:stretch;overflow:auto}
+  .flash-face .ficon{width:110px;height:110px;color:var(--red)}
+  .flash-face .ficon svg{width:100%;height:100%}
+  .flash-face .fname{font-size:24px;font-weight:800}
+  .flash-face .fcat{color:var(--muted);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+  .flash-face h4{margin:8px 0 4px;font-size:15px}
+  .flash-face p{margin:0 0 6px;font-size:15px}
+  .guess-answers{display:grid;gap:10px;margin-top:14px}
+  .guess-answers button{text-align:left;border:1px solid var(--border-strong);background:var(--panel);border-radius:12px;padding:13px 15px;font-weight:600;min-height:50px}
+  .guess-answers button.correct{background:#e6f4ec;border-color:#157347;color:#0d5c36}
+  .guess-answers button.wrong{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
+  @media (prefers-color-scheme: dark){.guess-answers button.correct{background:#123324;color:#7bd8a8}.guess-answers button.wrong{color:#ff9db0}}
+  .flash-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .flash-count{font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* Plakaty */
+  .poster-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+  @media (max-width:920px){.poster-layout{grid-template-columns:1fr}}
+  .poster-preview{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:grid;place-items:center}
+  .poster-preview canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:var(--shadow);background:#fff}
+  .swatch-row{display:flex;gap:8px;flex-wrap:wrap}
+  .swatch-row button{border:2px solid var(--border-strong);border-radius:10px;padding:8px 12px;font-weight:700;background:var(--panel);display:inline-flex;gap:8px;align-items:center;min-height:44px}
+  .swatch-row button[aria-pressed="true"]{border-color:var(--red)}
+  .swatch-row .dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+
+  body.theme-simple .quiz-q{font-size:23px}
+  body.theme-simple .quiz-answers button{font-size:19px;min-height:64px;border:2px solid #000;background:#fff;color:#000}
+  body.theme-simple .quiz-answers button.correct{background:#dff3e6;color:#000}
+  body.theme-simple .quiz-answers button.wrong{background:#fde3e8;color:#000}
+  body.theme-simple .mode-row button{font-size:18px;min-height:56px;border:2px solid #000;background:#fff;color:#000}
+  body.theme-simple .mode-row button[aria-pressed="true"]{background:#000;color:#fff}
+  body.theme-simple .flash-face{border:2px solid #000;background:#fff;color:#000}
+  body.theme-simple .flash-face.back{background:#fff}
+  body.theme-simple .guess-answers button{font-size:19px;min-height:62px;border:2px solid #000;background:#fff;color:#000}
+  body.theme-simple .konspekt-doc{border:2px solid #000}
+  body.theme-simple .swatch-row button{font-size:17px;border:2px solid #000;background:#fff;color:#000;min-height:54px}
+  body.theme-simple textarea{font-size:18px;border:2px solid #000;border-radius:6px;background:#fff;color:#000}
+  .field textarea{width:100%;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);min-height:70px;resize:vertical}
+
+  [hidden]{display:none !important}
+
+  @media print{
+    .topbar,.toolbar,footer,.btn-row,.no-print{display:none !important}
+    .poster-preview{display:none !important}
+    #p-print-img{width:100%;height:auto}
+    body{background:#fff;color:#000;font-size:13px;padding-bottom:0}
+    .wrap{padding:0;max-width:none}
+    .card{border:0;box-shadow:none;padding:0}
+    .result{border:1px solid #999;background:#fff}
+    #map{height:380px}
+    .hydrant-list{max-height:none;overflow:visible}
+    .print-only{display:block}
+    table.ekw input{border:0;padding:2px;min-height:0}
+    .row-del{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="shield" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
+    </div>
+    <div>
+      <nav>
+        <a class="back-link" href="https://ospbialogrady.github.io/">← Strona OSP Białogrady</a>
+        <a class="back-link" href="https://ospbialogrady.github.io/generator_dokumentow_OSP">Generator dokumentów OSP →</a>
+      </nav>
+      <h1>Narzędzia OSP</h1>
+      <p>Darmowe narzędzia dla jednostek OSP do pracy w remizie, na zbiórkach i przy planowaniu: mapa hydrantów, kalkulatory, quiz OTWP, konspekty zbiórek MDP, fiszki sprzętowe i generator plakatów. Bez kont i bez zapisywania danych przez tę stronę — narzędzia działają w całości w przeglądarce, a mapa wysyła zapytanie o wybrany punkt do OpenStreetMap, żeby pobrać hydranty.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Wybór narzędzia">
+      <button role="tab" id="tab-mapa" aria-selected="true" aria-controls="panel-mapa">Mapa hydrantów</button>
+      <button role="tab" id="tab-cisnienie" aria-selected="false" aria-controls="panel-cisnienie" tabindex="-1">Straty ciśnienia</button>
+      <button role="tab" id="tab-ekwiwalent" aria-selected="false" aria-controls="panel-ekwiwalent" tabindex="-1">Ekwiwalent</button>
+      <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">Quiz OTWP</button>
+      <button role="tab" id="tab-konspekt" aria-selected="false" aria-controls="panel-konspekt" tabindex="-1">Konspekty MDP</button>
+      <button role="tab" id="tab-fiszki" aria-selected="false" aria-controls="panel-fiszki" tabindex="-1">Fiszki MDP</button>
+      <button role="tab" id="tab-plakaty" aria-selected="false" aria-controls="panel-plakaty" tabindex="-1">Plakaty</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="theme-switch" aria-label="Wygląd panelu">
+      <span>Wygląd:</span>
+      <button id="theme-modern" aria-pressed="true">Nowoczesny</button>
+      <button id="theme-simple" aria-pressed="false">Prosty, duże litery</button>
+    </div>
+  </div>
+
+  <!-- ============ MAPA HYDRANTÓW ============ -->
+  <section class="card" id="panel-mapa" role="tabpanel" aria-labelledby="tab-mapa">
+    <h2>Mapa hydrantów i punktów czerpania wody</h2>
+    <p class="lead">Wyszukaj miejscowość lub adres, użyj swojej lokalizacji albo kliknij punkt na mapie. Narzędzie pobierze z OpenStreetMap hydranty, punkty ssawne, zbiorniki ppoż. i stawy przeciwpożarowe w wybranym promieniu i ułoży je od najbliższego.</p>
+
+    <div class="field no-print">
+      <label for="map-search">Miejscowość lub adres</label>
+      <div class="search-row">
+        <input class="grow" id="map-search" type="text" placeholder="np. Białogrady, Grajewo albo ul. Kolejowa 1, Grajewo" autocomplete="off" />
+        <button class="btn btn-primary" id="map-search-btn" type="button">Szukaj</button>
+        <button class="btn btn-navy" id="map-geo-btn" type="button">Moja lokalizacja</button>
+      </div>
+      <ul class="search-results" id="map-search-results" hidden></ul>
+      <div class="fhint">Możesz też kliknąć dowolne miejsce na mapie — stanie się środkiem poszukiwań.</div>
+    </div>
+
+    <div class="field no-print">
+      <label>Promień poszukiwań</label>
+      <div class="radius-row" id="map-radius" role="group" aria-label="Promień poszukiwań">
+        <button type="button" data-radius="500" aria-pressed="false">0,5 km</button>
+        <button type="button" data-radius="1000" aria-pressed="true">1 km</button>
+        <button type="button" data-radius="2000" aria-pressed="false">2 km</button>
+        <button type="button" data-radius="5000" aria-pressed="false">5 km</button>
+      </div>
+      <label class="check-field" for="map-potential">
+        <input type="checkbox" id="map-potential" checked />
+        <span>Pokaż też <strong>potencjalne źródła wody</strong> — zbiorniki wodne i wieże ciśnień z mapy, które <em>nie</em> są oznaczone jako przeciwpożarowe (niebieskie znaczniki). Mogą się przydać, ale wymagają sprawdzenia dojazdu i możliwości poboru.</span>
+      </label>
+    </div>
+
+    <p class="status" id="map-status" role="status">Wybierz punkt, aby pobrać hydranty z OpenStreetMap.</p>
+
+    <div class="map-layout">
+      <div>
+        <div id="map" aria-label="Mapa hydrantów"></div>
+        <div class="btn-row">
+          <button class="btn" id="map-print" type="button">Drukuj mapę i listę (PDF)</button>
+          <button class="btn" id="map-csv" type="button">Pobierz listę CSV</button>
+          <a class="btn" id="map-edit-link" href="https://www.openstreetmap.org/edit?editor=id" target="_blank" rel="noopener">Dopisz hydrant w OpenStreetMap</a>
+        </div>
+      </div>
+      <div>
+        <h3 id="map-count" style="margin:0 0 10px;font-size:16px">Znalezione punkty</h3>
+        <ul class="hydrant-list" id="map-list"></ul>
+      </div>
+    </div>
+
+    <div class="note"><strong>Uwaga:</strong> dane OpenStreetMap tworzą wolontariusze i mogą być niekompletne lub nieaktualne. Brak hydranta na tej mapie <strong>nie oznacza</strong>, że nie ma go w terenie. Mapa jest narzędziem pomocniczym — nie zastępuje ewidencji sieci wodociągowej, rozpoznania ani weryfikacji w terenie przed akcją.</div>
+
+    <div class="sources">
+      <h3>Źródła danych i zasady</h3>
+      <ul>
+        <li>Dane: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (licencja ODbL), pobierane na żywo przez Overpass API; wyszukiwanie adresów: Nominatim.</li>
+        <li>Znaczniki wg wiki OSM: <span class="formula">emergency=fire_hydrant / suction_point / water_tank / fire_water_pond</span>, a warstwa potencjalnych źródeł: <span class="formula">natural=water</span> i <span class="formula">man_made=water_tower</span>.</li>
+        <li>Znasz hydrant, którego tu nie ma? <a href="https://www.openstreetmap.org/edit?editor=id" target="_blank" rel="noopener">Dopisz go w edytorze OpenStreetMap (iD)</a> — pojawi się na tej mapie dla wszystkich jednostek.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STRATY CIŚNIENIA ============ -->
+  <section class="card" id="panel-cisnienie" role="tabpanel" aria-labelledby="tab-cisnienie" hidden>
+    <h2>Kalkulator strat ciśnienia w linii wężowej</h2>
+    <p class="lead">Sprawdź, czy linia „dociągnie”: ile ciśnienia zje tarcie w wężach i różnica wysokości oraz jakie ciśnienie zostanie na prądownicy albo jakie trzeba ustawić na pompie. Do tego czas pracy na zapasie wody i ilość środka pianotwórczego.</p>
+
+    <div class="grid">
+      <form id="pressure-form" autocomplete="off">
+        <div class="field-row">
+          <div class="field">
+            <label for="p-q">Wydajność Q [l/min]</label>
+            <input id="p-q" type="number" inputmode="decimal" min="10" max="4000" step="10" value="400" />
+            <div class="fhint">Np. prądownica 52: ok. 200–400 l/min, działko: 800 l/min i więcej.</div>
+          </div>
+          <div class="field">
+            <label for="p-hose">Typ węża</label>
+            <select id="p-hose">
+              <option value="W52">W-52 (Ø 52 mm)</option>
+              <option value="W75" selected>W-75 (Ø 75 mm)</option>
+              <option value="W110">W-110 (Ø 110 mm)</option>
+            </select>
+            <div class="fhint">Przepływy nominalne wg normy: W-52 200, W-75 800, W-110 1600 l/min.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-length">Długość linii [m]</label>
+            <input id="p-length" type="number" inputmode="decimal" min="0" max="5000" step="5" value="200" />
+          </div>
+          <div class="field">
+            <label for="p-segments">…albo liczba odcinków 20 m</label>
+            <input id="p-segments" type="number" inputmode="numeric" min="0" max="250" step="1" value="10" />
+            <div class="fhint">Oba pola są ze sobą powiązane.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-height">Różnica wysokości [m]</label>
+            <input id="p-height" type="number" inputmode="decimal" min="-200" max="500" step="1" value="0" />
+            <div class="fhint">Dodatnia = prądownica wyżej niż pompa (pod górę), ujemna = w dół.</div>
+          </div>
+          <div class="field">
+            <label for="p-extra">Inne straty armatury [bar]</label>
+            <input id="p-extra" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0" />
+            <div class="fhint">Rozdzielacz to ok. 0,1 bar. Dolicz przełączniki i zwężki wg własnej oceny.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-pump">Ciśnienie na pompie [bar]</label>
+            <input id="p-pump" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="8" />
+          </div>
+          <div class="field">
+            <label for="p-nozzle">Wymagane na prądownicy [bar]</label>
+            <input id="p-nozzle" type="number" inputmode="decimal" min="0" max="16" step="0.5" value="5" />
+            <div class="fhint">Prądownice nominalnie pracują przy 4,5–5,5 bar (współcześnie parametry podaje się często dla 6 bar).</div>
+          </div>
+        </div>
+        <label class="check-field" for="p-inductor">
+          <input type="checkbox" id="p-inductor" />
+          <span>Zasysacz liniowy na końcu linii (piana) — strata ok. <strong>30% ciśnienia wejściowego</strong> zasysacza.</span>
+        </label>
+        <h3 style="margin:20px 0 10px;font-size:16px">Zapas wody i piana</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-tank">Pojemność zbiornika [l]</label>
+            <input id="p-tank" type="number" inputmode="numeric" min="0" max="30000" step="100" value="2500" />
+          </div>
+          <div class="field">
+            <label for="p-foam-conc">Stężenie środka pianotwórczego</label>
+            <select id="p-foam-conc">
+              <option value="3" selected>3%</option>
+              <option value="6">6%</option>
+              <option value="1">1%</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-foam-time">Czas podawania piany [min]</label>
+          <input id="p-foam-time" type="number" inputmode="decimal" min="0" max="240" step="1" value="10" />
+          <div class="fhint">Ilość środka liczona dla wydajności Q podanej powyżej.</div>
+        </div>
+      </form>
+
+      <div>
+        <div class="result" id="pressure-result" aria-live="polite">
+          <h3>Wynik</h3>
+          <dl>
+            <dt>Strata na tarcie w wężach</dt><dd id="r-friction">–</dd>
+            <dt>Strata na różnicę wysokości</dt><dd id="r-height">–</dd>
+            <dt>Straty armatury</dt><dd id="r-extra">–</dd>
+            <dt id="r-inductor-label" hidden>Strata zasysacza liniowego (30%)</dt><dd id="r-inductor" hidden>–</dd>
+            <dt>Razem straty linii</dt><dd id="r-total">–</dd>
+            <dt>Ciśnienie na końcu linii</dt><dd class="big" id="r-end">–</dd>
+            <dt>Wymagane ciśnienie na pompie</dt><dd id="r-required">–</dd>
+            <dt>Czas pracy na zbiorniku</dt><dd id="r-tanktime">–</dd>
+            <dt>Środek pianotwórczy</dt><dd id="r-foam">–</dd>
+          </dl>
+          <div class="verdict ok" id="r-verdict"></div>
+          <p class="status" id="r-warnings"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="pressure-print" type="button">Drukuj wynik (PDF)</button>
+          <button class="btn" id="pressure-csv" type="button">Pobierz wynik CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>Wzory i źródła</h3>
+      <ul>
+        <li>Strata tarcia z empirycznej tabeli strat na 100 m linii (at ≈ bar), interpolowana w przestrzeni Q² (zależność kwadratowa): <span class="formula">Δp<sub>tarcia</sub> = r<sub>100</sub>(Q) · L / 100</span>. Przykładowe wartości: W-75 przy 800 l/min traci 1,4 bar/100 m, W-52 przy 800 l/min aż 6,6 bar/100 m.</li>
+        <li>Różnica wysokości: <span class="formula">Δp<sub>h</sub> = 0,0981 · Δh [bar]</span> (10 m słupa wody ≈ 0,98 bar ≈ 1 at; pod górę strata, w dół zysk).</li>
+        <li>Ciśnienie na końcu linii: <span class="formula">p<sub>koniec</sub> = p<sub>pompa</sub> − Δp<sub>tarcia</sub> − Δp<sub>h</sub> − Δp<sub>armatury</sub></span>; wymagane na pompie liczone odwrotnie od wymaganego na prądownicy.</li>
+        <li>Czas na zbiorniku: <span class="formula">t = V / Q</span>; środek pianotwórczy: <span class="formula">V<sub>środka</sub> = Q · t · stężenie</span>.</li>
+        <li>Tabela strat i zasady przetłaczania: materiały szkoleniowe KW PSP Toruń, <a href="https://fs.siteor.com/ospsp-torun/article_attachments/attachments/171708/original/dostarczanie_wody_na_du%C5%BCe_odleglo%C5%9Bci_-_prezentacja_3.pdf?1524575026" target="_blank" rel="noopener">„Dostarczanie wody na duże odległości” (PDF)</a> oraz zgodne zestawienie praktyczne: <a href="https://asystentstrazaka.pl/blog/przetlaczanie-wody-straty-cisnienia-motopompy" target="_blank" rel="noopener">Asystent Strażaka — przetłaczanie wody, straty ciśnienia</a>.</li>
+        <li>Orientacyjnie ten sam rachunek zapisuje się wzorem <span class="formula">Δp = S · Q² · L</span>, gdzie mediana współczynnika oporu S wynosi: W-52 ≈ 1,56×10⁻⁷, W-75 ≈ 2,22×10⁻⁸, W-110 ≈ 3,00×10⁻⁹ bar/((l/min)²·m). Jedno stałe S bywa jednak niedokładne (wykładnik przy Q to 1,87–2,28), dlatego kalkulator interpoluje tabelę PSP zamiast liczyć z jednego S.</li>
+        <li>Podstawy teoretyczne: SGSP, Laboratorium Hydromechaniki, <a href="https://zanotowane.pl/33/8170/charaktprzewodu,elastycz,sgsp.php" target="_blank" rel="noopener">ćwiczenie 12 — charakterystyka przewodu elastycznego</a>. Zasysacz liniowy traci ok. 30% ciśnienia wejściowego; rozdzielacz ok. 0,1 bar.</li>
+        <li>Wynik jest orientacyjny: rzeczywiste straty zależą od stanu węży, zagięć linii i armatury. Ciśnienie robocze węży tłocznych to ok. 1,2 MPa (12 bar) — nie przekraczaj parametrów sprzętu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EKWIWALENT ============ -->
+  <section class="card" id="panel-ekwiwalent" role="tabpanel" aria-labelledby="tab-ekwiwalent" hidden>
+    <h2>Kalkulator ekwiwalentu pieniężnego</h2>
+    <p class="lead">Wpisz stawkę z uchwały rady gminy i listę druhów z godzinami działań oraz szkoleń. Ekwiwalent przysługuje też kandydatowi na strażaka ratownika (za szkolenie) oraz za zabezpieczenie obszaru chronionego — stosownie do środków gminy. Kalkulator policzy kwoty na osobę i razem, a gotową listę do wypłaty pobierzesz jako CSV albo wydrukujesz z miejscem na podpisy. Dane zostają tylko w tej karcie przeglądarki.</p>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="field-row">
+          <div class="field">
+            <label for="e-rate-action">Stawka za godzinę działań [zł]</label>
+            <input id="e-rate-action" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="25" />
+          </div>
+          <div class="field">
+            <label for="e-rate-training">Stawka za godzinę szkolenia [zł]</label>
+            <input id="e-rate-training" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="25" />
+            <div class="fhint">Jeśli uchwała gminy ma jedną stawkę, wpisz ją w obu polach.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="e-gus">Przeciętne wynagrodzenie miesięczne brutto wg GUS [zł]</label>
+          <input id="e-gus" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="9317.01" />
+          <div class="fhint">Domyślnie komunikat Prezesa GUS z 9.11.2026 (III kw. 2026, M.P. 2026 poz. 1122). Limit stawki = kwota ÷ 175. Limit dotyczy uchwał podejmowanych po ogłoszeniu komunikatu — starsze uchwały zachowują swoje stawki do czasu nowej uchwały. Przykładowe stawki gminne z 2026 r. (działania/szkolenia): 30/12, 40/6, 52/26 zł/h.</div>
+        </div>
+        <p class="status" id="e-limit" role="status"></p>
+      </div>
+    </div>
+
+    <div class="field-row" style="max-width:640px">
+      <div class="field">
+        <label for="e-unit">Jednostka OSP (do wydruku)</label>
+        <input id="e-unit" type="text" placeholder="np. OSP Białogrady" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="e-period">Okres rozliczeniowy (do wydruku)</label>
+        <input id="e-period" type="text" placeholder="np. grudzień 2026" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="ekw" id="e-table">
+        <thead>
+          <tr>
+            <th style="min-width:190px">Imię i nazwisko</th>
+            <th>Godziny działań</th>
+            <th>Godziny szkoleń</th>
+            <th style="text-align:right">Kwota [zł]</th>
+            <th class="print-only">Podpis</th>
+            <th class="no-print"><span class="sr-only">Usuń</span></th>
+          </tr>
+        </thead>
+        <tbody id="e-body"></tbody>
+        <tfoot>
+          <tr>
+            <td>Razem</td>
+            <td id="e-sum-action">0</td>
+            <td id="e-sum-training">0</td>
+            <td class="sum" id="e-sum-total">0,00 zł</td>
+            <td class="print-only"></td>
+            <td class="no-print"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="status">Godziny wpisuj jako <strong>rozpoczęte godziny</strong> (liczby całkowite, zaokrąglane w górę) — tak nalicza się ekwiwalent: za każdą rozpoczętą godzinę od zgłoszenia wyjazdu jednostki.</p>
+
+    <div class="btn-row">
+      <button class="btn btn-navy" id="e-add" type="button">+ Dodaj druha</button>
+      <button class="btn btn-primary" id="e-csv" type="button">Pobierz listę CSV</button>
+      <button class="btn" id="e-print" type="button">Drukuj listę do wypłaty (PDF)</button>
+      <button class="btn" id="e-clear" type="button">Wyczyść listę</button>
+    </div>
+
+    <div class="sources">
+      <h3>Podstawa prawna</h3>
+      <ul>
+        <li>Art. 15 ust. 1–2 ustawy z 17.12.2021 r. o ochotniczych strażach pożarnych (t.j. Dz.U. 2025 poz. 244 ze zm.): strażak ratownik OSP uczestniczący w działaniu ratowniczym, akcji ratowniczej, szkoleniu lub ćwiczeniu otrzymuje ekwiwalent pieniężny niezależnie od wynagrodzenia. Wysokość ustala rada gminy w drodze uchwały, nie rzadziej niż raz na 2 lata; nie może przekraczać <strong>1/175 przeciętnego wynagrodzenia miesięcznego brutto</strong> ogłoszonego przez Prezesa GUS w Monitorze Polskim przed dniem ustalenia. Ekwiwalent nalicza się za każdą rozpoczętą godzinę od zgłoszenia wyjazdu jednostki i wypłaca z budżetu gminy. Zestawienie: <a href="https://www.gov.pl/web/mswia/ekwiwalent-pieniezny-za-udzial-w-akcji-ratowniczej-szkoleniu-cwiczeniu-mswia" target="_blank" rel="noopener">MSWiA — ekwiwalent pieniężny</a>.</li>
+        <li>Aktualny limit: komunikat Prezesa GUS z 9.11.2026 r. — przeciętne wynagrodzenie w III kwartale 2026 r. wyniosło 9 317,01 zł (M.P. 2026 poz. 1122, ogłoszony 10.11.2026), więc dla uchwał podejmowanych od 10.11.2026 r. stawka nie może przekroczyć <strong>53,24 zł/h</strong> (9 317,01 ÷ 175), do ogłoszenia komunikatu za kolejny kwartał.</li>
+        <li>Podatek: przychody członków OSP z tytułu uczestnictwa w szkoleniach, ćwiczeniach, działaniach i akcjach ratowniczych są wolne od podatku dochodowego (art. 21 ust. 1 pkt 44 ustawy o PIT) — potwierdziło to Ministerstwo Finansów. Ekwiwalent przyznany przez gminę za inne zadania (art. 15a ustawy o OSP) tym zwolnieniem objęty nie jest. Katalog zwolnienia jest zamknięty i przepis nie przewiduje limitu kwotowego. Informacja ma charakter pomocniczy i nie jest poradą podatkową; wiążące są uchwała rady gminy i przepisy podatkowe.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ OTWP ============ -->
+  <section class="card" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <h2>Quiz wiedzy pożarniczej OTWP</h2>
+    <p class="lead">Pytania z konkursu „Młodzież zapobiega pożarom” (OTWP) — do nauki przed eliminacjami i na zbiórki MDP. Tryb nauki pokazuje wyjaśnienie po każdej odpowiedzi, tryb testu losuje 20 pytań i ocenia wynik, a tryb na czas dodaje limit 10 minut. Pytania pochodzą z zestawów publikowanych przez oddziały ZOSP RP i PSP (źródła pod quizem).</p>
+
+    <div class="grid">
+      <div class="no-print">
+        <div class="field">
+          <label>Tryb</label>
+          <div class="mode-row" id="quiz-mode" role="group" aria-label="Tryb quizu">
+            <button type="button" data-mode="nauka" aria-pressed="true">Nauka</button>
+            <button type="button" data-mode="test" aria-pressed="false">Test (20 pytań)</button>
+            <button type="button" data-mode="czas" aria-pressed="false">Test na czas (10 min)</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="quiz-age">Kategoria wiekowa OTWP</label>
+            <select id="quiz-age">
+              <option value="wszystkie">Wszystkie poziomy</option>
+              <option value="I">I — szkoły podstawowe, klasy I–IV</option>
+              <option value="II">II — szkoły podstawowe, klasy V–VIII</option>
+              <option value="III">III — szkoły ponadpodstawowe</option>
+            </select>
+            <div class="fhint">Kategoria I: pytania łatwe. II: łatwe i średnie. III: wszystkie.</div>
+          </div>
+          <div class="field">
+            <label for="quiz-cat">Kategoria tematyczna</label>
+            <select id="quiz-cat">
+              <option value="wszystkie">Wszystkie tematy</option>
+              <option value="sprzet">Sprzęt i wyposażenie</option>
+              <option value="pomoc">Pierwsza pomoc</option>
+              <option value="bezpieczenstwo">Bezpieczeństwo pożarowe</option>
+              <option value="historia">Historia pożarnictwa</option>
+              <option value="przepisy">Przepisy i organizacja</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="quiz-start" type="button">Rozpocznij quiz</button>
+          <button class="btn" id="quiz-print" type="button">Drukuj wynik</button>
+        </div>
+        <p class="status" id="quiz-pool-info" aria-live="polite"></p>
+      </div>
+
+      <div>
+        <div id="quiz-play" hidden>
+          <div class="quiz-meta">
+            <span class="tag" id="quiz-counter">Pytanie 1</span>
+            <span class="tag" id="quiz-tag-cat"></span>
+            <span class="tag" id="quiz-tag-diff"></span>
+            <span class="tag" id="quiz-timer" hidden></span>
+            <span id="quiz-points"></span>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><i id="quiz-bar"></i></div>
+          <p class="quiz-q" id="quiz-question"></p>
+          <div class="quiz-answers" id="quiz-answers" role="group" aria-label="Odpowiedzi"></div>
+          <div class="quiz-explain" id="quiz-explain" hidden></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="quiz-next" type="button" hidden>Następne pytanie</button>
+            <button class="btn" id="quiz-finish" type="button">Zakończ quiz</button>
+          </div>
+        </div>
+        <div id="quiz-result" class="result" hidden>
+          <h3>Wynik quizu</h3>
+          <p class="quiz-score" id="quiz-score"></p>
+          <p id="quiz-grade" style="font-weight:700"></p>
+          <div id="quiz-errors-wrap"></div>
+          <div class="btn-row no-print">
+            <button class="btn btn-primary" id="quiz-again" type="button">Jeszcze raz</button>
+            <button class="btn" id="quiz-repeat-errors" type="button">Powtórz tylko błędy</button>
+          </div>
+        </div>
+        <p class="status" id="quiz-idle">Wybierz tryb i rozpocznij quiz. W trybie nauki możesz przejść wszystkie pytania z wybranej kategorii.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>Źródła pytań i regulamin</h3>
+      <ul id="quiz-sources"></ul>
+    </div>
+  </section>
+
+  <!-- ============ KONSPEKTY MDP ============ -->
+  <section class="card" id="panel-konspekt" role="tabpanel" aria-labelledby="tab-konspekt" hidden>
+    <h2>Generator konspektu zbiórki MDP</h2>
+    <p class="lead">Dla opiekunów Młodzieżowych Drużyn Pożarniczych: wybierz temat zbiórki, grupę wiekową i czas, a generator ułoży gotowy konspekt — cele, materiały, przebieg minuta po minucie, wskazówki bezpieczeństwa i pytania kontrolne. Tematy i przebiegi oparto na programie szkolenia MDP ZOSP RP. Konspekt wydrukujesz albo zapiszesz jako PDF z okna drukowania.</p>
+
+    <div class="grid">
+      <div class="no-print">
+        <div class="field">
+          <label for="k-topic">Temat zbiórki</label>
+          <select id="k-topic"></select>
+        </div>
+        <div class="field" id="k-custom-wrap" hidden>
+          <label for="k-custom">Własny temat</label>
+          <input id="k-custom" type="text" placeholder="np. Przygotowanie do konkursu OTWP" />
+          <div class="fhint">Dla własnego tematu generator użyje ogólnego układu zbiórki — cele i przebieg dopiszesz w polach poniżej.</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-age">Grupa wiekowa</label>
+            <select id="k-age">
+              <option value="ddp">DDP — 6–10 lat</option>
+              <option value="mlodsza">MDP młodsza — 10–13 lat</option>
+              <option value="srednia">MDP średnia — 13–16 lat</option>
+              <option value="starsza" selected>MDP starsza — 16–18 lat</option>
+              <option value="mieszana">Grupa mieszana</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="k-minutes">Czas zbiórki</label>
+            <select id="k-minutes">
+              <option value="45">45 minut</option>
+              <option value="60" selected>60 minut</option>
+              <option value="90">90 minut</option>
+              <option value="120">120 minut</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-count">Liczba uczestników</label>
+            <input id="k-count" type="number" min="1" max="100" value="12" />
+          </div>
+          <div class="field">
+            <label for="k-place">Miejsce zbiórki</label>
+            <input id="k-place" type="text" value="Remiza OSP" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-osp">Nazwa jednostki</label>
+            <input id="k-osp" type="text" placeholder="np. OSP Białogrady" />
+          </div>
+          <div class="field">
+            <label for="k-leader">Prowadzący (opiekun MDP)</label>
+            <input id="k-leader" type="text" placeholder="imię i nazwisko" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="k-date">Data zbiórki</label>
+          <input id="k-date" type="date" />
+        </div>
+        <div class="field">
+          <label for="k-notes">Dodatkowe uwagi do konspektu (opcjonalnie)</label>
+          <textarea id="k-notes" placeholder="np. gość specjalny, konkurs na koniec, przygotować dyplomy…"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="k-print" type="button">Drukuj konspekt / PDF</button>
+        </div>
+        <div class="note">Konspekt ma charakter pomocniczy. Dostosuj ćwiczenia do wieku uczestników, sprawności sprzętu i regulaminu MDP swojej jednostki; przy zajęciach praktycznych zapewnij nadzór dorosłych opiekunów.</div>
+      </div>
+
+      <div>
+        <div class="konspekt-doc" id="k-doc" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>Podstawa programowa</h3>
+      <ul id="k-sources"></ul>
+    </div>
+  </section>
+
+  <!-- ============ FISZKI MDP ============ -->
+  <section class="card" id="panel-fiszki" role="tabpanel" aria-labelledby="tab-fiszki" hidden>
+    <h2>Fiszki sprzętowe MDP</h2>
+    <p class="lead">Poznaj sprzęt strażacki: w trybie nauki odwracaj karty i czytaj, do czego służy sprzęt i jak się go używa. W trybie zgadywania wybierz poprawną odpowiedź z czterech — jak na konkursie OTWP.</p>
+
+    <div class="field no-print">
+      <label>Tryb</label>
+      <div class="mode-row" id="flash-mode" role="group" aria-label="Tryb fiszek">
+        <button type="button" data-mode="nauka" aria-pressed="true">Nauka (odwracanie kart)</button>
+        <button type="button" data-mode="zgadywanie" aria-pressed="false">Zgadywanie (4 odpowiedzi)</button>
+      </div>
+    </div>
+
+    <div class="flash-wrap">
+      <div>
+        <div class="flash-card">
+          <div class="flash-inner" id="flash-inner">
+            <div class="flash-face front">
+              <div class="fcat" id="flash-cat"></div>
+              <div class="ficon" id="flash-icon" aria-hidden="true"></div>
+              <div class="fname" id="flash-name"></div>
+              <p class="status" id="flash-front-hint">Kliknij „Pokaż odpowiedź”, aby odwrócić kartę.</p>
+            </div>
+            <div class="flash-face back">
+              <h4>Do czego służy</h4>
+              <p id="flash-use"></p>
+              <h4>Jak używać / na co uważać</h4>
+              <p id="flash-how"></p>
+            </div>
+          </div>
+        </div>
+        <div class="flash-nav no-print">
+          <button class="btn" id="flash-prev" type="button">← Poprzednia</button>
+          <button class="btn btn-primary" id="flash-flip" type="button">Pokaż odpowiedź</button>
+          <button class="btn" id="flash-next" type="button">Następna →</button>
+          <button class="btn btn-navy" id="flash-shuffle" type="button">Pomieszaj karty</button>
+          <span class="flash-count" id="flash-count"></span>
+        </div>
+      </div>
+
+      <div id="guess-box" hidden>
+        <h3 style="margin-top:0">Do czego służy ten sprzęt?</h3>
+        <div class="guess-answers" id="guess-answers" role="group" aria-label="Odpowiedzi do zgadywania"></div>
+        <p class="status" id="guess-status" aria-live="polite"></p>
+        <div class="result" style="margin-top:14px">
+          <h3>Twój wynik</h3>
+          <dl>
+            <dt>Poprawne odpowiedzi</dt><dd id="guess-ok">0</dd>
+            <dt>Błędne odpowiedzi</dt><dd id="guess-bad">0</dd>
+            <dt>Skuteczność</dt><dd id="guess-pct">—</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>Uwagi</h3>
+      <ul>
+        <li>Opisy sprzętu mają charakter edukacyjny dla MDP. Sprzęt ratowniczy (aparaty ODO, narzędzia hydrauliczne, drabiny) mogą obsługiwać wyłącznie przeszkoleni dorośli strażacy — młodzież poznaje zasady działania pod nadzorem opiekunów.</li>
+        <li>Ikony są uproszczonymi rysunkami poglądowymi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PLAKATY ============ -->
+  <section class="card" id="panel-plakaty" role="tabpanel" aria-labelledby="tab-plakaty" hidden>
+    <h2>Generator plakatów i grafik OSP</h2>
+    <p class="lead">Szablony rysowane w przeglądarce — bez AI i bez zewnętrznych grafik. Wybierz szablon, wpisz tekst, a podgląd zmieni się na żywo. Pobierz PNG na Facebooka albo wydrukuj plakat A4 do gabloty.</p>
+
+    <div class="poster-layout">
+      <div class="no-print">
+        <div class="field">
+          <label for="p-template">Szablon</label>
+          <select id="p-template">
+            <option value="nabor-mdp">Nabór do MDP / DDP</option>
+            <option value="nabor-osp">Nabór do OSP (dorośli)</option>
+            <option value="wydarzenie">Ogłoszenie o wydarzeniu / zbiórce</option>
+            <option value="zyczenia">Życzenia świąteczne</option>
+            <option value="podziekowanie">Podziękowanie dla sponsorów i mieszkańców</option>
+            <option value="bezpieczenstwo">Bezpieczeństwo: czad i wypalanie traw</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-headline">Nagłówek</label>
+          <input id="p-headline" type="text" />
+        </div>
+        <div class="field">
+          <label for="p-body">Treść</label>
+          <textarea id="p-body"></textarea>
+          <div class="fhint">Krótkie zdania działają najlepiej. Enter = nowa linia.</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-when">Data i miejsce</label>
+            <input id="p-when" type="text" placeholder="np. Sobota, 10:00, remiza OSP" />
+          </div>
+          <div class="field">
+            <label for="p-contact">Kontakt</label>
+            <input id="p-contact" type="text" placeholder="np. tel. 600 000 000" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-osp">Nazwa jednostki</label>
+          <input id="p-osp" type="text" placeholder="np. OSP Białogrady" />
+        </div>
+        <div class="field">
+          <label>Format</label>
+          <div class="mode-row" id="p-format" role="group" aria-label="Format grafiki">
+            <button type="button" data-format="fb" aria-pressed="true">Post FB 1200×630</button>
+            <button type="button" data-format="kwadrat" aria-pressed="false">Kwadrat 1080×1080</button>
+            <button type="button" data-format="a4" aria-pressed="false">Plakat A4</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Kolorystyka</label>
+          <div class="swatch-row" id="p-colors" role="group" aria-label="Kolorystyka plakatu">
+            <button type="button" data-colors="strazacka" aria-pressed="true"><span class="dot" style="background:#c8102e"></span>Strażacka czerwień</button>
+            <button type="button" data-colors="granat" aria-pressed="false"><span class="dot" style="background:#14335f"></span>Granat</button>
+            <button type="button" data-colors="jasna" aria-pressed="false"><span class="dot" style="background:#f4f6f9"></span>Jasna</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="p-download" type="button">Pobierz PNG</button>
+          <button class="btn" id="p-print" type="button">Drukuj plakat</button>
+        </div>
+        <p class="status" id="p-status" aria-live="polite"></p>
+      </div>
+
+      <div class="poster-preview">
+        <canvas id="p-canvas" width="1200" height="630" role="img" aria-label="Podgląd plakatu"></canvas>
+      </div>
+    </div>
+    <img id="p-print-img" class="print-only" alt="Plakat do druku" style="width:100%" />
+  </section>
+
+</main>
+
+<footer>
+  <p>Narzędzia OSP — darmowa strona dla jednostek ochotniczych straży pożarnych, przygotowana przez <a href="https://ospbialogrady.github.io/">OSP Białogrady</a>. Zobacz też <a href="https://ospbialogrady.github.io/generator_dokumentow_OSP">generator dokumentów OSP</a>. Dane z mapy: © OpenStreetMap contributors. Wyniki kalkulatorów mają charakter pomocniczy.</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* ================= Funkcje czyste (testowalne) ================= */
+var HOSE_TABLE = {
+  W52:  [[100,0.2],[150,0.4],[200,0.7],[250,1.0],[300,1.5],[350,1.9],[400,2.5],[500,3.8],[600,5.4],[700,6.0],[800,6.6]],
+  W75:  [[200,0.1],[250,0.2],[300,0.2],[350,0.3],[400,0.4],[500,0.6],[600,0.8],[700,1.1],[800,1.4],[1000,2.2],[1200,3.0],[1500,4.3],[1600,4.5]],
+  W110: [[800,0.2],[1000,0.3],[1200,0.4],[1500,0.7],[1600,0.8],[1800,1.0],[2000,1.2],[2400,1.6]]
+};
+var HOSE_NOMINAL = { W52: 200, W75: 800, W110: 1600 };
+
+function r100(hose, q) {
+  var t = HOSE_TABLE[hose];
+  if (!t || !(q > 0)) return { value: 0, extrapolated: false };
+  var x = q * q, i, a, b;
+  function interp(p1, p2) {
+    var x1 = p1[0] * p1[0], x2 = p2[0] * p2[0];
+    return p1[1] + (p2[1] - p1[1]) * (x - x1) / (x2 - x1);
+  }
+  if (q < t[0][0]) return { value: Math.max(0, interp(t[0], t[1])), extrapolated: true };
+  if (q > t[t.length - 1][0]) return { value: interp(t[t.length - 2], t[t.length - 1]), extrapolated: true };
+  for (i = 0; i < t.length - 1; i++) {
+    a = t[i]; b = t[i + 1];
+    if (q >= a[0] && q <= b[0]) return { value: interp(a, b), extrapolated: false };
+  }
+  return { value: 0, extrapolated: false };
+}
+
+function pressureCalc(o) {
+  var r = r100(o.hose, o.q);
+  var friction = r.value * o.length / 100;
+  var height = 0.0981 * o.heightDiff;
+  var extra = o.extra || 0;
+  var total = friction + height + extra;
+  var inlet = o.pump - total;
+  var inductorLoss = o.inductor ? Math.max(0, inlet) * 0.3 : 0;
+  return {
+    r100: r.value, extrapolated: r.extrapolated,
+    friction: friction, height: height, extra: extra, total: total,
+    inductorLoss: inductorLoss,
+    endPressure: inlet - inductorLoss,
+    requiredPump: (o.inductor ? o.nozzle / 0.7 : o.nozzle) + total,
+    tankMinutes: o.q > 0 ? o.tank / o.q : 0,
+    foamLitres: o.q * o.foamTime * o.foamConc / 100
+  };
+}
+
+function ekwiwalentCalc(rows, rateAction, rateTraining) {
+  var out = rows.map(function (r) {
+    var a = Math.max(0, Math.round(r.hoursAction || 0));
+    var t = Math.max(0, Math.round(r.hoursTraining || 0));
+    return { name: r.name || "", hoursAction: a, hoursTraining: t,
+             amount: Math.round((a * rateAction + t * rateTraining) * 100) / 100 };
+  });
+  var total = out.reduce(function (s, r) { return s + r.amount; }, 0);
+  return { rows: out, total: Math.round(total * 100) / 100,
+           sumAction: out.reduce(function (s, r) { return s + r.hoursAction; }, 0),
+           sumTraining: out.reduce(function (s, r) { return s + r.hoursTraining; }, 0) };
+}
+
+function csvCell(v) {
+  var s = String(v == null ? "" : v);
+  return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function buildCsv(headers, rows) {
+  var lines = [headers.map(csvCell).join(";")];
+  rows.forEach(function (r) { lines.push(r.map(csvCell).join(";")); });
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
+}
+function plNum(n, digits) {
+  return Number(n).toFixed(digits == null ? 2 : digits).replace(".", ",");
+}
+
+function overpassQuery(lat, lon, radius, includePotential) {
+  var around = "(around:" + Math.round(radius) + "," + lat.toFixed(6) + "," + lon.toFixed(6) + ")";
+  var q = "[out:json][timeout:25];(" +
+    'nwr["emergency"~"^(fire_hydrant|suction_point|water_tank|fire_water_pond)$"]' + around + ";";
+  if (includePotential) {
+    q += 'nwr["natural"="water"]' + around + ";" +
+         'nwr["man_made"="water_tower"]' + around + ";";
+  }
+  return q + ");out center tags;";
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+var HYDRANT_TYPES = { pillar: "nadziemny (słupkowy)", underground: "podziemny", wall: "ścienny", pipe: "rurowy" };
+function classifyPoint(tags) {
+  if (tags.emergency === "fire_hydrant") {
+    return tags["fire_hydrant:pressure"] === "suction"
+      ? { kind: "hydrant-ssawny", label: "Hydrant ssawny", potential: false }
+      : { kind: "hydrant", label: "Hydrant", potential: false };
+  }
+  if (tags.emergency === "suction_point") return { kind: "punkt-ssawny", label: "Punkt czerpania wody (ssawny)", potential: false };
+  if (tags.emergency === "water_tank") return { kind: "zbiornik", label: "Zbiornik wody ppoż.", potential: false };
+  if (tags.emergency === "fire_water_pond") return { kind: "staw", label: "Staw przeciwpożarowy", potential: false };
+  if (tags.man_made === "water_tower") return { kind: "wieza", label: "Wieża ciśnień (potencjalne źródło)", potential: true };
+  return { kind: "zbiornik-wodny", label: "Zbiornik wodny (potencjalne źródło)", potential: true };
+}
+
+function parseOverpass(json, centerLat, centerLon) {
+  if (!json || !Array.isArray(json.elements)) return [];
+  var seen = {}, out = [];
+  json.elements.forEach(function (el) {
+    var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+    var lon = el.lon != null ? el.lon : (el.center && el.center.lon);
+    if (lat == null || lon == null) return;
+    var key = el.type + "/" + el.id;
+    if (seen[key]) return;
+    seen[key] = true;
+    var tags = el.tags || {};
+    var cls = classifyPoint(tags);
+    out.push({
+      id: el.id, type: el.type, lat: lat, lon: lon, tags: tags,
+      kind: cls.kind, label: cls.label, potential: cls.potential,
+      distance: haversine(centerLat, centerLon, lat, lon)
+    });
+  });
+  out.sort(function (a, b) { return a.distance - b.distance; });
+  return out;
+}
+
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function fmtDist(m) {
+  return m < 1000 ? Math.round(m) + " m" : plNum(m / 1000, 2) + " km";
+}
+function pointDetails(p) {
+  var t = p.tags, d = [];
+  if (t["fire_hydrant:type"]) d.push("typ: " + (HYDRANT_TYPES[t["fire_hydrant:type"]] || t["fire_hydrant:type"]));
+  if (t["fire_hydrant:diameter"]) d.push("średnica przyłącza: " + t["fire_hydrant:diameter"] + " mm");
+  if (t["fire_hydrant:pressure"]) {
+    d.push(t["fire_hydrant:pressure"] === "yes" ? "pod ciśnieniem (wartość nieznana)"
+      : t["fire_hydrant:pressure"] === "suction" ? "ssawny (potrzebna pompa)"
+      : "ciśnienie: " + t["fire_hydrant:pressure"] + " bar");
+  }
+  if (t.flow_rate) d.push("wydajność: " + t.flow_rate);
+  if (t["fire_hydrant:position"]) d.push("położenie: " + t["fire_hydrant:position"]);
+  if (t.water_source) d.push("źródło wody: " + t.water_source);
+  if (t["water_tank:volume"]) d.push("pojemność: " + t["water_tank:volume"]);
+  if (t.ref) d.push("oznaczenie: " + t.ref);
+  if (t.operator) d.push("operator: " + t.operator);
+  if (t.name) d.push("nazwa: " + t.name);
+  if (t["survey:date"]) d.push("zweryfikowano: " + t["survey:date"]);
+  return d;
+}
+
+var QUIZ_QUESTIONS = [{"q": "Komendanta Głównego PSP powołuje i odwołuje:", "answers": ["Prezydent RP na wniosek Prezesa Rady Ministrów", "Sejm RP", "Prezes Rady Ministrów na wniosek Ministra Spraw Wewnętrznych i Administracji", "Minister Spraw Wewnętrznych i Administracji"], "correct": 2, "explain": "Komendanta Głównego PSP powołuje i odwołuje Prezes Rady Ministrów na wniosek ministra właściwego do spraw wewnętrznych.", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Pożary butli z acetylenem (gazy palne) zalicza się do klasy pożarów:", "answers": ["D", "C", "B", "A"], "correct": 1, "explain": "Klasa C obejmuje pożary gazów palnych, w tym acetylenu.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Zdolność cieczy palnej do wytworzenia par w ilości wystarczającej do zapalenia określa temperatura:", "answers": ["topnienia", "wrzenia", "zapłonu", "zapalenia"], "correct": 2, "explain": "Temperatura zapłonu to najniższa temperatura, w której pary cieczy zapalają się od źródła zapłonu.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Nomex to potoczna nazwa:", "answers": ["środka ogniochronnego do drewna", "ubrania strażackiego (specjalnego)", "węża pożarniczego", "środka gaśniczego"], "correct": 1, "explain": "Nomexem potocznie nazywa się ubranie specjalne strażaka z tkaniny trudnopalnej.", "category": "sprzet", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Osobę odpowiedzialną za organizację i prowadzenie działań ratowniczych nazywamy:", "answers": ["prezesem OSP", "dowódcą akcji ratowniczo-gaśniczej", "kierującym działaniem ratowniczym", "dyżurnym operacyjnym"], "correct": 2, "explain": "Kierujący działaniem ratowniczym (KDR) organizuje i prowadzi działania ratownicze.", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Centralnym organem administracji rządowej w sprawach ochrony przeciwpożarowej jest:", "answers": ["Prezes Rady Ministrów", "Minister Obrony Narodowej", "Prezydent RP", "Minister Spraw Wewnętrznych i Administracji"], "correct": 3, "explain": "Za sprawy ochrony przeciwpożarowej w administracji rządowej odpowiada Minister Spraw Wewnętrznych i Administracji, któremu podlega Komendant Główny PSP.", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Podstawowym dokumentem regulującym organizację i działalność Młodzieżowej Drużyny Pożarniczej jest:", "answers": ["ustawa o ochronie przeciwpożarowej", "statut jednostki OSP", "regulamin MDP", "statut Związku OSP RP"], "correct": 2, "explain": "Organizację i działalność MDP określa regulamin MDP.", "category": "przepisy", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Pod pojęciem gotowości bojowej rozumie się:", "answers": ["zdolność podziału straży pożarnej do podjęcia akcji ratowniczej w określonym czasie", "czas dojazdu do miejsca zdarzenia", "pośpieszne osiągnięcie stanu gotowości podziału", "czynności zmierzające do zlikwidowania pożaru"], "correct": 0, "explain": "Gotowość bojowa to zdolność do podjęcia akcji ratowniczej w określonym czasie.", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Pożary metali lekkich zaliczają się do klasy pożarów:", "answers": ["D", "A", "F", "B"], "correct": 0, "explain": "Klasa D obejmuje pożary metali palnych, w tym metali lekkich.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Zawór z zamknięciem grzybkowym z zamkiem rozpadającym się pod działaniem ciepła oraz rozpryskiwacz rozbijający strumień wody na krople to:", "answers": ["tryskacz", "zraszacz", "zawór alarmowo-gaśniczy", "hydrant wewnętrzny"], "correct": 0, "explain": "Tryskacz samoczynnie otwiera się pod wpływem ciepła i rozprasza wodę na krople.", "category": "sprzet", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Zwyczajowe oznaczenie operacyjne samochodu ratowniczo-gaśniczego średniego to:", "answers": ["GLBA", "GBA", "GCBM", "GCBA"], "correct": 1, "explain": "GBA oznacza samochód gaśniczy średni z beczką (zbiornikiem) i autopompą.", "category": "sprzet", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Do wytwarzania i podawania piany średniej służy:", "answers": ["prądownica pianowa", "zasysacz liniowy", "agregat pianowy", "wytwornica pianowa"], "correct": 3, "explain": "Pianę średnią wytwarza wytwornica pianowa (WP).", "category": "sprzet", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Ile jest stopni zagrożenia pożarowego lasu?", "answers": ["3", "2", "5", "4"], "correct": 3, "explain": "Stosuje się cztery stopnie zagrożenia pożarowego lasu: 0, 1, 2 i 3.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Pasy przeciwpożarowe w lasach należy utrzymywać w stanie zapewniającym ich użyteczność:", "answers": ["tylko wiosną i latem", "tylko w okresie suszy", "przez cały rok", "tylko wiosną i jesienią"], "correct": 2, "explain": "Pasy przeciwpożarowe muszą być użyteczne przez cały rok.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Jednolity ogólnoeuropejski numer alarmowy to:", "answers": ["112", "998", "997", "999"], "correct": 0, "explain": "Numer 112 działa w całej Unii Europejskiej i służy do zgłaszania zagrożeń życia i zdrowia.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Odległość hydrantu zewnętrznego od ścian budynku powinna wynosić:", "answers": ["nie mniej niż 5 m", "nie mniej niż 15 m", "2–10 m", "do 5 m"], "correct": 0, "explain": "Hydrant zewnętrzny umieszcza się co najmniej 5 m od ściany chronionego budynku.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Czy w obiektach kultu religijnego (kościoły, cerkwie) wymagane jest stosowanie znaków ewakuacyjnych?", "answers": ["tylko w obiektach zabytkowych", "tak, jeżeli powierzchnia użytkowa przekracza 500 m²", "nie", "tak"], "correct": 3, "explain": "Znaki ewakuacyjne są wymagane także w obiektach kultu religijnego.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Czy samochód GBAM 2/8+8 posiada motopompę?", "answers": ["może posiadać", "tylko w wersji terenowej", "nie", "tak"], "correct": 3, "explain": "Litera M w oznaczeniu GBAM oznacza wyposażenie w motopompę.", "category": "sprzet", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Z przewodów dymowych i spalinowych w budynkach opalanych paliwem stałym należy usuwać zanieczyszczenia:", "answers": ["co najmniej raz w miesiącu", "co najmniej 4 razy w roku", "co najmniej 2 razy w roku", "co najmniej raz w roku"], "correct": 1, "explain": "Przewody dymowe od palenisk na paliwo stałe czyści się co najmniej 4 razy w roku.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Wokół placów składowych należy zachować pas ochronny o szerokości minimum:", "answers": ["1 m", "4 m", "2 m", "5 m"], "correct": 2, "explain": "Minimalna szerokość pasa ochronnego wokół placów składowych wynosi 2 m.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "W którym wieku i w jakim mieście w Polsce powstały pierwsze przepisy przeciwpożarowe („porządki ogniowe”)?", "answers": ["XV wiek, Gdańsk", "XIII wiek, Kraków", "XIV wiek, Warszawa", "XIV wiek, Kraków"], "correct": 3, "explain": "Pierwsze polskie porządki ogniowe wydano w XIV wieku w Krakowie (1374 r.).", "category": "historia", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Jednym z najwybitniejszych członków Korpusu Technicznego Pożarnictwa, pionierem polskiego pożarnictwa, był:", "answers": ["inż. Józef Tuliszkowski", "płk Józef Lewandowski", "mgr Aleksander Piotrowski", "gen. Felicjan Sławoj Składkowski"], "correct": 0, "explain": "Inż. Józef Tuliszkowski był twórcą polskiego pożarnictwa zawodowego i Korpusu Technicznego.", "category": "historia", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420"}, {"q": "Czy ciecze palne zalicza się do materiałów niebezpiecznych pożarowo?", "answers": ["tak, jeżeli ich temperatura zapłonu jest niższa niż 328,15 K (55 °C)", "nie", "tylko ciecze łatwopalne", "tak, zawsze"], "correct": 0, "explain": "Ciecze palne o temperaturze zapłonu poniżej 55 °C są materiałami niebezpiecznymi pożarowo.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Do gazów gaśniczych nie zalicza się:", "answers": ["CO₂ (dwutlenku węgla)", "argonu", "etanu", "azotu"], "correct": 2, "explain": "Etan jest gazem palnym, a nie gaśniczym; CO₂ i azot stosuje się do gaszenia.", "category": "sprzet", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Czy gaśnica, w rozumieniu przepisów przeciwpożarowych, jest urządzeniem przeciwpożarowym?", "answers": ["nie — jest podręcznym sprzętem gaśniczym", "tak", "tak, ale tylko gdy zawiera co najmniej 12 kg środka gaśniczego", "tak, jeśli jest gaśnicą przewoźną"], "correct": 0, "explain": "Gaśnica należy do podręcznego sprzętu gaśniczego, a nie do urządzeń przeciwpożarowych.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Sekcja wysokiego ciśnienia w autopompie samochodu gaśniczego podaje wodę pod ciśnieniem rzędu:", "answers": ["100 bar", "140 bar", "40 bar", "10 bar"], "correct": 2, "explain": "Autopompa dwustopniowa podaje wodę wysokociśnieniowo pod ciśnieniem ok. 40 bar.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Energia cieplna (MJ) ze spalenia materiałów palnych w pomieszczeniu przypadająca na jednostkę powierzchni to:", "answers": ["wielkość pożaru", "ciepło spalania", "gęstość obciążenia ogniowego", "obciążenie ogniowe"], "correct": 2, "explain": "Gęstość obciążenia ogniowego wyraża energię spalenia na 1 m² powierzchni.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Ile butli z gazem płynnym o zawartości do 11 kg może być stosowanych jednocześnie w mieszkaniu?", "answers": ["3", "bez ograniczeń", "1", "2"], "correct": 3, "explain": "W mieszkaniu mogą znajdować się co najwyżej 2 butle gazowe o masie gazu do 11 kg.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Czy każde stałe urządzenie gaśnicze zalicza się do urządzeń przeciwpożarowych?", "answers": ["tak", "tak, tylko w obiektach z tryskaczami", "tak, tylko urządzenia gazowe", "nie"], "correct": 0, "explain": "Stałe urządzenia gaśnicze są urządzeniami przeciwpożarowymi.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Elementem trójkąta spalania (pożaru) jest:", "answers": ["utleniacz (tlen)", "katalizator", "NRO (nierozprzestrzeniający ognia)", "wolne rodniki"], "correct": 0, "explain": "Trójkąt spalania tworzą: materiał palny, utleniacz (tlen) i źródło ciepła.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Szerokość poziomych dróg ewakuacyjnych w budynku nie może być mniejsza niż (zasada ogólna):", "answers": ["1,5 m", "0,9 m", "1,4 m", "0,6 m"], "correct": 2, "explain": "Szerokość poziomej drogi ewakuacyjnej wynosi co najmniej 1,4 m (1,2 m przy ewakuacji do 20 osób).", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Mostek przejazdowy służy do:", "answers": ["sprawiania drabiny pożarniczej", "łączenia węży ssawnych", "zabezpieczenia węży przed uszkodzeniem na ulicach i drogach", "umożliwienia przejazdu samochodu przez rzekę"], "correct": 2, "explain": "Mostek przejazdowy chroni węże tłoczne przed zgnieceniem przez koła pojazdów.", "category": "sprzet", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Wskaż czynność priorytetową u osoby nieprzytomnej:", "answers": ["unieruchomienie kończyny", "okrycie kocem termoizolacyjnym", "opatrzenie rany oparzeniowej", "udrożnienie dróg oddechowych"], "correct": 3, "explain": "U osoby nieprzytomnej najpierw udrażnia się drogi oddechowe i ocenia oddech.", "category": "pomoc", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Odporność ogniowa elementu budowlanego mierzona jest:", "answers": ["w megadżulach", "w minutach", "w kg/m³", "w stopniach Celsjusza"], "correct": 1, "explain": "Odporność ogniową wyraża się czasem w minutach (np. EI 30, REI 60).", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Generatory aerozolu gaszącego przeznaczone są do lokalizacji i gaszenia pożarów klas:", "answers": ["B i C", "A, B, C i E w pomieszczeniu zamkniętym", "tylko D", "A i B"], "correct": 1, "explain": "Aerozol gaśniczy stosuje się m.in. do pożarów klas A, B, C i urządzeń elektrycznych w pomieszczeniach zamkniętych.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Szkoła kształcąca kadry oficerskie Państwowej Straży Pożarnej w Warszawie nosi nazwę:", "answers": ["Wyższa Oficerska Szkoła Pożarnicza", "Szkoła Główna Służby Pożarniczej w Krakowie", "Centralna Szkoła Pożarnicza", "Akademia Pożarnicza"], "correct": 3, "explain": "Od 2023 r. warszawska uczelnia PSP nosi nazwę Akademia Pożarnicza (dawniej SGSP).", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Co oznacza skrót KCKR?", "answers": ["Krajowa Komenda Centralna Ratownictwa", "Krajowe Centrum Koordynacji Ratownictwa", "Komisja Centralna Koordynacji Ratownictwa", "Krajowe Centrum Komend Ratowniczych"], "correct": 1, "explain": "KCKR to Krajowe Centrum Koordynacji Ratownictwa w Komendzie Głównej PSP.", "category": "przepisy", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Biblioteki zalicza się do kategorii zagrożenia ludzi:", "answers": ["ZL V", "ZL I", "ZL III", "ZL IV"], "correct": 2, "explain": "Biblioteki jako obiekty użyteczności publicznej zalicza się do kategorii ZL III.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Czy w lesie o szerokości mniejszej niż 200 m istnieje obowiązek utrzymywania pasów przeciwpożarowych?", "answers": ["tak", "tak, jeżeli przebiega droga publiczna lub linia kolejowa", "nie", "tylko w lasach państwowych"], "correct": 2, "explain": "W lasach o szerokości poniżej 200 m pasów przeciwpożarowych się nie utrzymuje.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "W którym roku w miejsce zlikwidowanego „Strażaka” utworzono polski periodyk „Przegląd Pożarniczy”?", "answers": ["1912", "1920", "1934", "1905"], "correct": 0, "explain": "„Przegląd Pożarniczy” powstał w 1912 roku.", "category": "historia", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0"}, {"q": "Którego dnia obchodzony jest Międzynarodowy Dzień Strażaka?", "answers": ["8 marca", "4 maja", "15 sierpnia", "11 listopada"], "correct": 1, "explain": "Dzień Strażaka obchodzony jest 4 maja, w dzień św. Floriana.", "category": "historia", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Gaz propan-butan jest szczególnie niebezpieczny, ponieważ:", "answers": ["jest lżejszy od powietrza", "jest bezwonny", "rozchodzi się we wszystkich kierunkach", "jest cięższy od powietrza"], "correct": 3, "explain": "Propan-butan jest cięższy od powietrza i gromadzi się przy podłodze oraz w zagłębieniach.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Które z wymienionych substancji można gasić wodą?", "answers": ["słomę", "benzynę", "magnez", "sód"], "correct": 0, "explain": "Wodą gasi się materiały klasy A, np. słomę; sodu i magnezu wodą gasić nie wolno.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Czy pomiędzy drogą pożarową a budynkiem mogą znajdować się drzewa?", "answers": ["tylko drzewa iglaste", "tak, pod warunkiem że ich wysokość nie przekracza 3 m", "tak, bez ograniczeń", "nie"], "correct": 1, "explain": "Między drogą pożarową a budynkiem nie mogą rosnąć drzewa wyższe niż 3 m.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Chlor jest gazem o barwie:", "answers": ["żółto-zielonej", "niebiesko-fioletowej", "bezbarwnej", "niebiesko-żółtej"], "correct": 0, "explain": "Chlor ma charakterystyczną żółto-zieloną barwę.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Dojście ewakuacyjne to:", "answers": ["szerokość korytarza ewakuacyjnego", "odległość od najdalszego miejsca w pomieszczeniu do wyjścia na drogę ewakuacyjną", "odległość od najdalszego miejsca w pomieszczeniu do wyjścia na zewnątrz budynku", "długość drogi ewakuacyjnej od wyjścia z pomieszczenia na tę drogę do wyjścia do innej strefy pożarowej lub na zewnątrz budynku"], "correct": 3, "explain": "Dojście ewakuacyjne mierzy się od wyjścia z pomieszczenia do innej strefy pożarowej lub na zewnątrz.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Środki zwilżające (zwilżacze) to środki, które:", "answers": ["zmniejszają opory tłoczenia wody", "obniżają napięcie powierzchniowe wody", "zwiększają napięcie powierzchniowe wody", "zwiększają lepkość wody"], "correct": 1, "explain": "Zwilżacze obniżają napięcie powierzchniowe wody, ułatwiając jej wnikanie w materiał palny.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Obowiązujące rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie, wydał:", "answers": ["Minister Gospodarki Przestrzennej i Budownictwa", "Minister Spraw Wewnętrznych i Administracji", "Minister Infrastruktury", "Minister Zdrowia"], "correct": 2, "explain": "Rozporządzenie o warunkach technicznych budynków wydał Minister Infrastruktury.", "category": "przepisy", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Wstrząs jest to:", "answers": ["utrata przytomności po uderzeniu w głowę", "odruch człowieka na działanie prądu elektrycznego", "zespół drgawek", "stan niedotlenienia mózgu wskutek zaburzenia krążenia"], "correct": 3, "explain": "Wstrząs to zaburzenie krążenia prowadzące do niedotlenienia tkanek, w tym mózgu.", "category": "pomoc", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Dopuszczalna długość dojść ewakuacyjnych przy jednym dojściu w strefie pożarowej zagrożonej wybuchem wynosi:", "answers": ["30 m", "10 m", "25 m", "15 m"], "correct": 1, "explain": "W strefie zagrożonej wybuchem długość dojścia ewakuacyjnego nie może przekraczać 10 m.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Nudności i wymioty u poszkodowanego mogą być objawem:", "answers": ["reakcji występującej zawsze przy urazie brzucha", "udaru cieplnego", "zatrucia tlenkiem węgla", "normalnej reakcji na wypadek"], "correct": 2, "explain": "Nudności i wymioty należą do objawów zatrucia tlenkiem węgla (czadem).", "category": "pomoc", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Środkiem uodparniającym drewno na działanie ognia (impregnatem ogniochronnym) jest:", "answers": ["pokost", "Fobos", "farba olejna", "Pyran"], "correct": 1, "explain": "Fobos to środek ogniochronny do zabezpieczania drewna przed ogniem.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Jaki stosunek uciśnięć klatki piersiowej do oddechów ratowniczych stosuje się u osoby dorosłej?", "answers": ["30 uciśnięć – 2 wdechy", "15 uciśnięć – 4 wdechy", "5 uciśnięć – 1 wdech", "10 uciśnięć – 2 wdechy"], "correct": 0, "explain": "Resuscytacja dorosłego to 30 uciśnięć klatki piersiowej i 2 oddechy ratownicze.", "category": "pomoc", "difficulty": "latwe", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Dym biało-żółty wydziela się podczas palenia:", "answers": ["siana", "celuloidu", "tworzyw sztucznych", "gumy"], "correct": 0, "explain": "Biało-żółty dym powstaje przy spalaniu siana.", "category": "bezpieczenstwo", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Opracowanie i realizację wojewódzkiego planu ratowniczego koordynuje:", "answers": ["wojewoda", "komendant główny PSP", "komendant wojewódzki PSP", "marszałek województwa"], "correct": 2, "explain": "Wojewódzki plan ratowniczy koordynuje komendant wojewódzki PSP.", "category": "przepisy", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Linia zasilająca to linia wężowa:", "answers": ["od punktu czerpania wody do nasady ssawnej pompy", "od nasady tłocznej pompy do rozdzielacza", "od nasady hydrantu do nasady ssawnej pompy lub bezpośrednio do zbiornika samochodu gaśniczego", "od rozdzielacza do prądownicy"], "correct": 2, "explain": "Linia zasilająca doprowadza wodę z hydrantu do pompy lub zbiornika samochodu.", "category": "sprzet", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Pismem (miesięcznikiem) Związku OSP RP jest czasopismo:", "answers": ["Przegląd Pożarniczy", "Strażak", "W Akcji", "Bezpieczeństwo i Technika Pożarnicza"], "correct": 1, "explain": "Organem prasowym Związku OSP RP jest miesięcznik „Strażak”.", "category": "historia", "difficulty": "srednie", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Jakie wyzwanie wskazuje strategia Florian 2050 jako największe w najbliższej przyszłości?", "answers": ["brak ludzi gotowych do działań ratowniczych", "budowę nowych remiz", "zmniejszenie liczby interwencji", "zwiększenie liczby sprzętu gaśniczego"], "correct": 0, "explain": "Strategia Florian 2050 za kluczowe wyzwanie uznaje niedobór ludzi gotowych do działań ratowniczych.", "category": "przepisy", "difficulty": "trudne", "source": "https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c"}, {"q": "Władzami OSP są:", "answers": ["Walne Zebranie, Zarząd i Sąd Koleżeński", "Walne Zebranie, Zarząd i Komisja Rewizyjna", "Zarząd, Komisja Rewizyjna i Sąd Koleżeński", "Prezes, Naczelnik i Skarbnik"], "correct": 1, "explain": "Władzami OSP są Walne Zebranie, Zarząd i Komisja Rewizyjna.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Ochotnicza Straż Pożarna działa na podstawie:", "answers": ["uchwały rady gminy", "regulaminu MDP", "okólnika Komendanta Głównego PSP", "statutu"], "correct": 3, "explain": "OSP działa jako stowarzyszenie na podstawie własnego statutu.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Członkiem Młodzieżowej Drużyny Pożarniczej może zostać osoba, która ukończyła:", "answers": ["14 lat", "18 lat", "16 lat", "12 lat"], "correct": 3, "explain": "Członkiem MDP może zostać osoba, która ukończyła 12 lat i uzyskała zgodę opiekunów.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Stopień „0” zagrożenia pożarowego lasu oznacza:", "answers": ["zagrożenie małe", "zagrożenie duże", "brak zagrożenia", "zagrożenie średnie"], "correct": 2, "explain": "Stopień 0 oznacza brak zagrożenia pożarowego lasu.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jak często powinny być prowadzone przeglądy techniczne gaśnic?", "answers": ["nie rzadziej niż raz w roku", "nie rzadziej niż raz na dwa lata", "tylko po użyciu", "według wskazań producenta, nie rzadziej niż raz na 5 lat"], "correct": 0, "explain": "Przeglądy gaśnic wykonuje się co najmniej raz w roku.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Pozycja przeciwwstrząsowa polega na ułożeniu poszkodowanego:", "answers": ["w pozycji bocznej ustalonej", "na wznak z uniesioną głową", "w pozycji siedzącej", "na wznak z uniesionymi kończynami dolnymi ok. 30 cm"], "correct": 3, "explain": "W pozycji przeciwwstrząsowej poszkodowanego układa się na wznak z uniesionymi nogami.", "category": "pomoc", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Niepokój, szybki oddech, słabo wyczuwalne tętno, bladość i zimny pot to objawy:", "answers": ["udaru cieplnego", "śmierci klinicznej", "zawału serca", "wstrząsu"], "correct": 3, "explain": "Opisane objawy wskazują na wstrząs.", "category": "pomoc", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Obowiązująca ustawa o ochronie przeciwpożarowej została uchwalona:", "answers": ["6 kwietnia 1990 r.", "3 lipca 1980 r.", "12 czerwca 1975 r.", "24 sierpnia 1991 r."], "correct": 3, "explain": "Ustawa o ochronie przeciwpożarowej pochodzi z 24 sierpnia 1991 r.", "category": "przepisy", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Gaz metan jest:", "answers": ["gazem gaśniczym", "lżejszy od powietrza", "o ciężarze równym powietrzu", "cięższy od powietrza"], "correct": 1, "explain": "Metan jest lżejszy od powietrza i gromadzi się pod stropem.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jaki gaz o właściwościach wybuchowych wydziela się podczas ładowania akumulatorów kwasowych?", "answers": ["wodór", "tlenek węgla", "metan", "etan"], "correct": 0, "explain": "Podczas ładowania akumulatorów kwasowych wydziela się wybuchowy wodór.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jaki czynnik decyduje o stopniu zagrożenia pożarowego lasu?", "answers": ["wilgotność mchów oraz poszycia gleby", "temperatura powyżej 25 °C przez 7 dni", "wilgotność ściółki i powietrza", "prędkość wiatru"], "correct": 2, "explain": "O stopniu zagrożenia pożarowego lasu decyduje wilgotność ściółki i powietrza.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Co oznacza skrót GBARt?", "answers": ["samochód gaśniczy z beczką, autopompą i sprzętem ratownictwa technicznego", "gaśnica ciężka bojowa", "samochód gaśniczy lekki", "samochód gaśniczy z beczką i autopompą do ratowania tonących"], "correct": 0, "explain": "GBARt to średni samochód gaśniczy z modułem ratownictwa technicznego.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Minimum ile osób potrzebne jest do założenia Ochotniczej Straży Pożarnej (wg wzorcowego statutu OSP)?", "answers": ["15", "16", "10", "7"], "correct": 0, "explain": "Do założenia OSP potrzeba co najmniej 15 członków założycieli.", "category": "przepisy", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jaki rodzaj drzewostanu jest najbardziej podatny na rozwój pożaru?", "answers": ["mieszany", "iglasty", "liściasty", "brzozowy"], "correct": 1, "explain": "Drzewostan iglasty jest najbardziej podatny na rozwój pożaru.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Co oznacza skrót ZOSP RP?", "answers": ["Zawody Ochotniczych Straży Pożarnych RP", "Związek Oddziałów Straży Pożarnej RP", "Zarząd Ochotniczej Służby Ratowniczej RP", "Związek Ochotniczych Straży Pożarnych Rzeczypospolitej Polskiej"], "correct": 3, "explain": "ZOSP RP to Związek Ochotniczych Straży Pożarnych Rzeczypospolitej Polskiej.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Do wytwarzania piany ciężkiej służy:", "answers": ["prądownica pianowa", "wytwornica pianowa", "generator piany", "zbieracz"], "correct": 0, "explain": "Pianę ciężką wytwarza prądownica pianowa.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Do gaśnic powinien być zapewniony dostęp o szerokości co najmniej:", "answers": ["1,5 m", "2,0 m", "0,5 m", "1,0 m"], "correct": 3, "explain": "Dostęp do gaśnic musi mieć szerokość co najmniej 1 m.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Hydranty wewnętrzne służą przede wszystkim do:", "answers": ["zasilania stałych urządzeń gaśniczych", "gaszenia pożaru w obiekcie przez użytkowników obiektu", "gaszenia pożaru w budynku przez straż pożarną", "poboru wody przez samochody gaśnicze"], "correct": 1, "explain": "Hydranty wewnętrzne służą użytkownikom obiektu do gaszenia pożaru w zarodku.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Niezbędnym czynnikiem palenia się jest obecność:", "answers": ["tlenu", "dwutlenku węgla", "azotu", "tlenku węgla"], "correct": 0, "explain": "Do palenia niezbędny jest tlen jako utleniacz.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Litera „C” w symbolu samochodu gaśniczego GCBA oznacza, że jest to samochód:", "answers": ["gaśniczy ciężki", "do gaszenia pożarów grupy C", "cysterna", "zapewniający komfort jazdy"], "correct": 0, "explain": "GCBA to ciężki samochód gaśniczy z beczką i autopompą.", "category": "sprzet", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Ochotnicze Straże Pożarne są:", "answers": ["jednostkami organizacyjnymi PSP", "stowarzyszeniami", "jednostkami samorządu", "organami administracji rządowej"], "correct": 1, "explain": "OSP działają jako stowarzyszenia posiadające osobowość prawną.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Co ile lat w OSP odbywają się zebrania sprawozdawczo-wyborcze?", "answers": ["4 lata", "2 lata", "5 lat", "3 lata"], "correct": 2, "explain": "Kadencja władz OSP trwa 5 lat, więc zebrania sprawozdawczo-wyborcze odbywają się co 5 lat.", "category": "przepisy", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Szerokość wyjścia ewakuacyjnego nie może być mniejsza niż:", "answers": ["0,7 m", "1,2 m", "1,0 m", "0,9 m"], "correct": 3, "explain": "Minimalna szerokość wyjścia ewakuacyjnego wynosi 0,9 m.", "category": "bezpieczenstwo", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Wycofanym środkiem gaśniczym ze względu na ochronę środowiska (warstwę ozonową) jest:", "answers": ["proszek gaśniczy", "halon", "CO₂", "azot"], "correct": 1, "explain": "Halony wycofano ze względu na niszczenie warstwy ozonowej.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Zaczadzenie następuje wskutek działania:", "answers": ["CO (tlenku węgla)", "CO₂ (dwutlenku węgla)", "metanu", "N₂ (azotu)"], "correct": 0, "explain": "Zaczadzenie powoduje tlenek węgla (czad).", "category": "pomoc", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Do gazów gaśniczych można zaliczyć:", "answers": ["propan", "etan", "azot", "metan"], "correct": 2, "explain": "Azot jest gazem obojętnym stosowanym do gaszenia pożarów.", "category": "sprzet", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Pianą można gasić pożary klasy:", "answers": ["A i B", "tylko D", "tylko C", "C i D"], "correct": 0, "explain": "Piana gaśnicza nadaje się do pożarów klas A i B.", "category": "sprzet", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Co oznacza skrót KSRG?", "answers": ["Krajowy Sztab Ratowniczo-Gaśniczy", "Krajowa Sekcja Ratowniczo-Gaśnicza", "Krajowy System Ratowniczo-Gaśniczy", "Krajowe Stowarzyszenie Ratowników Górskich"], "correct": 2, "explain": "KSRG to Krajowy System Ratowniczo-Gaśniczy.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Symbol W-75 oznacza:", "answers": ["wąż pożarniczy o średnicy 75 mm", "wąż ssawny 75 cm", "wąż pożarniczy o długości 75 m", "wąż pożarniczy o grubości 75 cm"], "correct": 0, "explain": "W-75 to wąż tłoczny o średnicy nominalnej 75 mm.", "category": "sprzet", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "W jakim mieście znajduje się Centralne Muzeum Pożarnictwa?", "answers": ["Poznań", "Warszawa", "Mysłowice", "Gdynia"], "correct": 2, "explain": "Centralne Muzeum Pożarnictwa mieści się w Mysłowicach.", "category": "historia", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jakie czynności należy wykonać, jeżeli w ranie brzucha tkwią przedmioty?", "answers": ["przemieścić przedmioty w głąb rany", "nie usuwać przedmiotów — unieruchomić je i opatrzyć jałowymi gazikami", "usunąć przedmioty po ułożeniu w pozycji bocznej", "bezwzględnie usunąć przedmioty i założyć opatrunek jałowy"], "correct": 1, "explain": "Ciał obcych tkwiących w ranie nie usuwa się — stabilizuje się je opatrunkiem.", "category": "pomoc", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "W jakim mieście siedzibę ma Centralna Szkoła Państwowej Straży Pożarnej?", "answers": ["Poznań", "Kraków", "Kielce", "Częstochowa"], "correct": 3, "explain": "Centralna Szkoła PSP znajduje się w Częstochowie.", "category": "przepisy", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Co zaliczysz do podręcznego sprzętu gaśniczego?", "answers": ["prądownicę pistoletową", "rozdzielacz", "hydrant wewnętrzny", "koc gaśniczy"], "correct": 3, "explain": "Koc gaśniczy należy do podręcznego sprzętu gaśniczego.", "category": "sprzet", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Krwotok tętniczy tamujemy opatrunkiem:", "answers": ["osłaniającym", "hydrożelowym", "uciskowym", "foliowym"], "correct": 2, "explain": "Krwotok tętniczy tamuje się opatrunkiem uciskowym.", "category": "pomoc", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Pożary tłuszczów i olejów kuchennych należą do klasy pożarów oznaczonej symbolem:", "answers": ["F", "C", "A", "B"], "correct": 0, "explain": "Klasa F obejmuje pożary tłuszczów i olejów kuchennych.", "category": "bezpieczenstwo", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Jaki narząd jest najbardziej wrażliwy na niedotlenienie?", "answers": ["serce", "nerki", "płuca", "mózg"], "correct": 3, "explain": "Mózg jest najbardziej wrażliwy na niedotlenienie.", "category": "pomoc", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Rozdzielacz służy do:", "answers": ["rozproszenia zwartego prądu wody", "łączenia linii ssawnych", "rozdzielenia strumienia wody z linii gaśniczej do linii głównych", "rozdzielenia strumienia wody z linii głównej do linii gaśniczych"], "correct": 3, "explain": "Rozdzielacz dzieli strumień wody z linii głównej na linie gaśnicze.", "category": "sprzet", "difficulty": "latwe", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}, {"q": "Koszty utrzymania i wyposażenia w sprzęt jednostki Ochotniczej Straży Pożarnej ponosi:", "answers": ["gmina", "Komenda Wojewódzka PSP", "Związek OSP RP", "starostwo powiatowe"], "correct": 0, "explain": "Koszty funkcjonowania OSP ponosi gmina.", "category": "przepisy", "difficulty": "srednie", "source": "http://zgszebowice.pl/images/MZP2024.pdf"}];
+var QUIZ_SOURCES = ["Pytania pochodzą z opublikowanych zestawów OTWP „Młodzież zapobiega pożarom” z kluczami odpowiedzi; oryginalne testy mają 3 odpowiedzi — czwartą, fałszywą, dodano do quizu, zachowując treść pytania i poprawną odpowiedź z klucza.", "XLVII OTWP 2025, eliminacje powiatowe, I grupa (klasy I–IV) — <a href=\"https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420\" target=\"_blank\" rel=\"noopener\">zestaw z kluczem (gov.pl / PSP)</a>.", "XLVII OTWP 2025, eliminacje powiatowe, II grupa (klasy V–VIII) — <a href=\"https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0\" target=\"_blank\" rel=\"noopener\">zestaw z kluczem (gov.pl / PSP)</a>.", "XLVII OTWP 2025, eliminacje powiatowe, III grupa (szkoły ponadpodstawowe) — <a href=\"https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c\" target=\"_blank\" rel=\"noopener\">zestaw z kluczem (gov.pl / PSP)</a>.", "Przykładowe pytania na turniej OTWP (zestaw szkolny z kluczem, 164 pytania) — <a href=\"http://zgszebowice.pl/images/MZP2024.pdf\" target=\"_blank\" rel=\"noopener\">Zespół Szkół w Zebowicach (PDF)</a>.", "Regulamin OTWP (Uchwała nr 241/58/2022 Prezydium ZG ZOSP RP): kategorie wiekowe I (klasy I–IV), II (V–VIII), III (szkoły ponadpodstawowe); eliminacje: środowiskowe, gminne, powiatowe, wojewódzkie i finał krajowy — <a href=\"https://zosp.ostrow-wlkp.pl/wp-content/uploads/2026/08/Regulamin-OTWP_2022.pdf\" target=\"_blank\" rel=\"noopener\">regulamin (PDF)</a>.", "Quiz służy celom edukacyjnym MDP, zgodnie z celem turnieju; materiały źródłowe przygotowują komitety organizacyjne OTWP (ZOSP RP / PSP)."];
+
+var KONSPEKT_TOPICS = [
+  {
+    id: "wezly", title: "Węzły i wiązania pożarnicze",
+    goals: ["Rozróżnić i zawiązać węzły zawodów MDP: wantowy (wyblinka), całą pętlę na prądownicy z półwęzłem, ósemkę podwójną i węzeł płaski (tkacki)", "Wyjaśnić zastosowanie węzłów: zabezpieczenie linii wężowej i sprzętu", "Wykonać węzeł na czas bez błędów sędziowskich (końce z tej samej strony w płaskim, zapętlenia pętli poza łącznikiem i zaworem prądownicy)"],
+    materials: ["Linki 2 m, średnica ok. 8 mm (3 szt. + 1 linka ratownicza)", "Belka lub stojak węzłów na wysokości 1 m", "Wąż W-52 z prądownicą PW-52 z zaworem kulowym", "Rysunki węzłów (wymienne), stoper, karty z nazwami węzłów"],
+    theory: ["Do czego służą węzły w straży pożarnej: zabezpieczanie linii, mocowanie sprzętu, praca w rocie", "Pokaz instruktora krok po kroku: wantowy, pętla na prądownicy, ósemka podwójna, płaski", "Najczęstsze błędy sędziowskie i jak ich unikać"],
+    practice: ["Rotacja stanowisk: najpierw wolno pod kontrolą instruktora, potem na czas w parach", "Losowanie węzłów jak na zawodach (rysunek węzła losowany przed startem)", "Węzeł na prądownicy wykonywany w rocie: jedna osoba trzyma prądownicę, druga wiąże"],
+    safety: ["Linki bez ostrych końcówek; nie owijać linek wokół szyi i kończyn", "Praca tylko na ziemi — bez wchodzenia na belkę", "Porządek na stanowisku; hełm MDP przy ćwiczeniach z wężem"],
+    questions: ["Wymień 4 węzły stanowiska węzłów w rozwinięciu bojowym.", "Gdzie nie mogą znajdować się zapętlenia pętli na prądownicy?", "Po czym poznasz poprawny węzeł płaski?", "Do czego służy ósemka podwójna?", "Ile oplotów co najmniej ma węzeł ciesielski w zawodach halowych?"],
+    source: "Regulamin zawodów MDP (stanowisko węzłów) i wzorcowy program szkolenia MDP ZOSP RP (Uchwała 160/28/2006)."
+  },
+  {
+    id: "sprzet-gasniczy", title: "Sprzęt gaśniczy i jego obsługa — środki gaśnicze, gaśnice, węże i armatura",
+    goals: ["Omówić sposoby przerwania spalania: usunięcie materiału palnego, odcięcie tlenu, odbieranie ciepła", "Podzielić środki gaśnicze (woda, piana, proszki, gazy) i przyporządkować gaśnice do grup pożarów", "Rozróżnić armaturę wodną: smok ssawny, łączniki, prądownice, rozdzielacz, zbieracz, stojak i klucz hydrantowy", "Rozwijać, łączyć i zwijać węże tłoczne oraz przeprowadzić ich bieżącą konserwację"],
+    materials: ["Gaśnice treningowe do pokazu (płynowa, śniegowa, proszkowa), hydronetka, koc gaśniczy", "Węże W-52 i W-75, rozdzielacz, zbieracz, prądownice PW-52, łączniki, klucze", "Bandaże, podpinki, mostki przejazdowe, siodełka", "Stojak hydrantowy, plansze grup pożarów A–F"],
+    theory: ["Trójkąt spalania: materiał palny, tlen, ciepło — jak przerywamy pożar", "Grupy pożarów i dobór gaśnicy; budowa gaśnicy i zasady jej uruchamiania", "Armatura wodna: nazwy, zastosowanie i układanie sprzętu wg rysunku"],
+    practice: ["Stanowisko armatur: układanie sprzętu w kolejności jak na zawodach", "Rozwijanie, łączenie i zwijanie węży w rotach", "Budowa linii ssawnej poziomej (starsza grupa)", "Gaszenie pozorowane — tylko pod bezpośrednim nadzorem dorosłych strażaków, na bezpiecznym terenie"],
+    safety: ["Gaszenie prawdziwym ogniem wyłącznie pod nadzorem dorosłych strażaków, na otwartym terenie, z wodą w zapasie", "Nie kierować strumienia gaśnicy na ludzi; sprawdzać stan i ciśnienie gaśnic treningowych", "Rękawice i hełm MDP przy pracy z armaturą; nie stawać nad łącznikami linii pod ciśnieniem"],
+    questions: ["Wymień 3 sposoby przerwania procesu spalania.", "Którą gaśnicę wybierzesz do pożaru cieczy palnej, a której nie użyjesz do urządzeń pod napięciem?", "Nazwij 5 elementów armatury wodnej.", "Jak łączysz i rozłączasz węże z prądownicą?", "Co robisz z wężami po ćwiczeniu (odwadnianie, zwijanie, konserwacja)?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Technika pożarnicza (środki gaśnicze, węże i armatura wodna)."
+  },
+  {
+    id: "pierwsza-pomoc", title: "Pierwsza pomoc",
+    goals: ["Ocenić stan poszkodowanego: przytomny czy nieprzytomny, czy oddycha", "Wezwać pomoc pod numer 112 i przekazać dyspozytorowi najważniejsze informacje", "Zatamować krwawienie zewnętrzne i unieruchomić kończynę prostymi środkami", "Ułożyć poszkodowanego w pozycji bocznej ustalonej i udzielić pomocy przy oparzeniu"],
+    materials: ["Fantom do RKO (jeśli jednostka posiada)", "Apteczka, bandaże, chusta trójkątna, szyny improwizowane, koc termiczny", "Rękawiczki jednorazowe, karty scenariuszy", "Telefon treningowy do symulacji zgłoszenia na 112"],
+    theory: ["Kolejność działań: bezpieczeństwo własne, ocena stanu, wezwanie pomocy, pierwsza pomoc", "Zgłoszenie na 112: kto dzwoni, co się stało, gdzie, ile osób poszkodowanych", "Krwawienia, oparzenia, porażenie prądem, podejrzenie urazu kręgosłupa — zasady postępowania"],
+    practice: ["Stacje praktyczne w małych grupach: tamowanie krwawienia, pozycja boczna ustalona, unieruchomienie kończyny", "Scenariusze zespołowe: oparzenie, omdlenie, podejrzenie urazu kręgosłupa", "Symulacja zgłoszenia na 112 z kartą scenariusza"],
+    safety: ["Ćwiczenia RKO tylko na fantomie — nigdy uciski na prawdziwej osobie", "Rękawiczki i higiena rąk; ćwiczenia na kolegach tylko za ich zgodą", "Opiekun przerywa scenkę przy dyskomforcie uczestnika", "Podkreślić: MDP nie zastępuje ratowników — zawsze wzywamy dorosłych i służby"],
+    questions: ["Co mówisz dyspozytorowi numeru 112?", "Jak sprawdzisz przytomność i oddech poszkodowanego?", "Jak tamujesz silne krwawienie z kończyny?", "Kiedy układasz poszkodowanego w pozycji bocznej ustalonej?", "Czego nie robisz przy podejrzeniu urazu kręgosłupa?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Ratownictwo: pierwsza pomoc medyczna (4 h praktyki)."
+  },
+  {
+    id: "lacznosc", title: "Łączność radiowa i alarmowanie",
+    goals: ["Zawiadomić służby ratownicze o zdarzeniu i przekazać kompletny meldunek", "Omówić zasady ogłaszania alarmu w OSP i zachowanie członka MDP po alarmie", "Nawiązać łączność w symulacji: wywoływanie, meldunek, potwierdzenie odbioru", "Pełnić funkcję łącznika: przekazywać meldunki i polecenia bez zniekształceń"],
+    materials: ["Radiotelefony nasobne lub krótkofalówki ćwiczebne (kanały dopuszczone przez jednostkę)", "Karty meldunków i scenariuszy", "Mapa miejscowości / obszaru operacyjnego OSP", "Lista numerów alarmowych, gwizdek dowódcy"],
+    theory: ["System alarmowania w OSP: syrena, powiadomienia, zachowanie po alarmie", "Łączność na miejscu akcji: kto z kim się łączy, rola łącznika", "Budowa meldunku: kto, gdzie, co się dzieje, ile osób, czego potrzeba"],
+    practice: ["„Głuchy telefon ratowniczy”: przekazanie meldunku przez łańcuch osób bez zniekształceń", "Symulacje wywołań radiowych w parach z kartami scenariuszy", "Gra terenowa: meldunki radiowe z odnajdywaniem ukrytego przedmiotu na mapie"],
+    safety: ["Używać wyłącznie kanałów ćwiczebnych dopuszczonych przez jednostkę; nie zajmować kanałów operacyjnych PSP", "Nie nadawać fałszywych alarmów; symulacje 112 bez wybierania prawdziwego numeru", "Ruch w terenie pod nadzorem opiekunów, kamizelki odblaskowe poza remizą"],
+    questions: ["Jakie informacje zawiera meldunek o zdarzeniu?", "Jak zachowuje się członek MDP po ogłoszeniu alarmu w OSP?", "Kim jest łącznik i co przekazuje?", "Dlaczego komunikat radiowy ma być krótki i czytelny?", "Podaj przykład poprawnego wywołania w symulacji."],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Ratownictwo: środki łączności i alarmowania."
+  },
+  {
+    id: "musztra", title: "Musztra i ceremoniał — służba wewnętrzna",
+    goals: ["Przyjąć postawę zasadniczą i swobodną, wykonać zwroty w miejscu i w marszu", "Wykonać zbiórkę w szeregu i dwuszeregu, równanie, krycie i odliczanie", "Oddać honory i zameldować się dowódcy", "Rozpoznać stopnie funkcyjne OSP i MDP oraz omówić zasady występowania w mundurze i ceremoniał jednostki"],
+    materials: ["Umundurowanie MDP (jeśli drużyna posiada)", "Plansze stopni i oznak funkcyjnych", "Plac lub boisko o równej nawierzchni", "Gwizdek, fragmenty regulaminu umundurowania"],
+    theory: ["Służba wewnętrzna: zależności służbowe, droga służbowa, meldowanie", "Stopnie i oznaki funkcyjne OSP, MDP i PSP", "Ceremoniał: ślubowanie, Dzień Strażaka, sztandar i poczet sztandarowy"],
+    practice: ["Elementy musztry: postawy, zwroty, marsz, zatrzymanie, honory", "Zbiórka uroczysta: meldunek dowódcy, odliczanie, przemaszerowanie", "Próbne ślubowanie nowych członków MDP"],
+    safety: ["Równa nawierzchnia placu i obuwie sportowe", "Przerwy przy upale; bez długiego stania w słońcu", "Honory z toporkiem tylko pod nadzorem, bez machania; tempo dostosowane do najmłodszych"],
+    questions: ["Jak brzmi meldunek członka MDP składany dowódcy?", "Rozpoznaj 3 oznaki funkcyjne.", "Czym różni się postawa zasadnicza od swobodnej?", "Kto może wydawać rozkazy i jak je wykonujemy?", "Kiedy występujemy w mundurze uroczystym?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Zagadnienia ogólne: służba wewnętrzna i musztra."
+  },
+  {
+    id: "bezpieczenstwo-dom", title: "Bezpieczeństwo pożarowe w domu — zapobieganie pożarom",
+    goals: ["Wskazać czynniki spalania i zjawiska towarzyszące pożarowi", "Wymienić przyczyny pożarów w domu: ogień otwarty, instalacje ogrzewcze, elektryczne i gazowe, dzieci bez opieki", "Omówić zagrożenie tlenkiem węgla (czadem) i rolę czujek dymu i czadu", "Przygotować plan ewakuacji domu i materiał informacyjny (plakat) dla mieszkańców"],
+    materials: ["Plansze „znajdź zagrożenia” (kuchnia, garaż, pokój)", "Czujka dymu i czujka czadu do pokazu, gaśnica domowa", "Materiały plastyczne do plakatu", "Szablon planu ewakuacji domu, znaki ewakuacyjne"],
+    theory: ["Proces palenia i przyczyny powstawania oraz rozprzestrzeniania się pożarów", "Czad: dlaczego jest groźny i co przed nim chroni", "Bezpieczeństwo w domu, szkole i obiektach użyteczności publicznej; bezpieczne ognisko"],
+    practice: ["Inspekcja pozorowana: znajdź zagrożenia na planszy i w sali remizy", "Mapa zagrożeń domu i rodzinny plan ewakuacji (rysunek)", "Projekt plakatu o bezpieczeństwie pożarowym dla mieszkańców"],
+    safety: ["Czujki tylko do pokazu — nie demonstrować czadu ani gazów", "Ognisko wyłącznie pod nadzorem dorosłych, w dozwolonym miejscu, z wodą i gaśnicą w zapasie", "Nie używać prawdziwych instalacji elektrycznych do „testów”"],
+    questions: ["Co jest potrzebne, żeby powstał ogień?", "Wymień 5 przyczyn pożarów w domu.", "Dlaczego czad jest groźny i co nas przed nim chroni?", "Jak przygotujesz bezpieczne ognisko?", "Co robisz, gdy w domu zadziała czujka dymu?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Zapobieganie pożarom i miejscowym zagrożeniom."
+  },
+  {
+    id: "zawody-mdp", title: "Przygotowanie do zawodów MDP — rozwinięcie bojowe i sztafeta 400 m",
+    goals: ["Omówić konkurencje zawodów MDP i zasady ich oceny", "Wykonać czynności na stanowiskach: przeszkody, węzły, armatura", "Współpracować w drużynie z podziałem ról (zawodnicy 1–9 i dowódca)", "Doskonalić sprawność i dokładność pod presją czasu"],
+    materials: ["Tor lub jego elementy: płotek, ściana drabiniasta, tunel, kładka, rów wodny", "Węże W-52 z noszakami, rozdzielacz, prądownice, stojak", "Stanowisko węzłów i armatur z rysunkami, hydronetki", "Stoper, karty ocen sędziowskich"],
+    theory: ["Przebieg konkurencji: rozwinięcie bojowe i bieg sztafetowy 400 m z przeszkodami", "Ocena sędziowska: punkty karne i najczęstsze błędy", "Podział ról w drużynie i zadania rot"],
+    practice: ["Trening stanowiskowy: węzły, armatura, przeszkody", "Przejście fragmentów toru na czas w rotach", "Pełne rozwinięcie bojowe z analizą błędów"],
+    safety: ["Rozgrzewka i rozciąganie obowiązkowe; obuwie sportowe, hełm MDP i pas na torze", "Kontrola przeszkód przed startem (stabilność ściany i kładki), asekuracja przy ścianie", "Woda w rowie tylko przy odpowiedniej temperaturze i zgodzie opiekunów", "Przerwy i nawodnienie; zakaz startu przy kontuzji"],
+    questions: ["Wymień konkurencje zawodów MDP.", "Co robią zawodnicy na stanowisku węzłów?", "Za co sędzia przyznaje punkty karne?", "Jak wygląda stanowisko przyrządów i armatur?", "Dlaczego drużyna startuje na gwizdek dowódcy?"],
+    source: "Regulamin Młodzieżowych Zawodów Sportowo-Pożarniczych ZOSP RP (wyd. 2/2026) i wzorcowy program szkolenia MDP."
+  },
+  {
+    id: "historia", title: "Historia OSP i tradycje — organizacja ochrony przeciwpożarowej",
+    goals: ["Przedstawić organizację ochrony przeciwpożarowej: PSP, OSP, ZOSP RP i KSRG", "Omówić władze statutowe OSP i ich zadania oraz cele i zadania MDP", "Poznać tradycje strażackie: św. Florian, Dzień Strażaka, sztandar, kronika jednostki", "Przygotować kartę do kroniki drużyny lub fragment akademii"],
+    materials: ["Kronika OSP/MDP, zdjęcia i stary sprzęt do pokazu", "Sztandar jednostki (pokaz)", "Plansze stopni i odznak MDP", "Materiały do kroniki: zdjęcia, kartki, kredki"],
+    theory: ["Od wiader i sikawki ręcznej do współczesnych samochodów: krótka historia pożarnictwa", "Związek OSP RP (1921) i organizacja ochrony przeciwpożarowej dziś", "Odznaki MDP I–III stopnia i specjalności pożarnicze"],
+    practice: ["Praca z kroniką i starym sprzętem: opowieść o historii jednostki", "Spotkanie z weteranem OSP lub zwiedzanie izby pamięci", "Przygotowanie karty do kroniki drużyny albo fragmentu akademii na Dzień Strażaka"],
+    safety: ["Stary sprzęt tylko do oglądania pod nadzorem (ostre krawędzie, ciężar); nie uruchamiać zabytkowych urządzeń", "Przy spotkaniu z gościem obecność opiekuna MDP (Standardy Ochrony Małoletnich)"],
+    questions: ["Kto jest patronem strażaków i kiedy obchodzimy Dzień Strażaka?", "Wymień władze OSP i ich zadania.", "Czym różni się PSP od OSP?", "Jakie są cele i zadania MDP?", "Wymień stopnie odznaki MDP."],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Zagadnienia ogólne; zakres tematyczny OTWP."
+  },
+  {
+    id: "ewakuacja", title: "Ochrona przeciwpożarowa w praktyce — ewakuacja i zachowanie w zadymieniu",
+    goals: ["Omówić zasady poruszania się w zadymieniu i otwierania drzwi do pomieszczenia zagrożonego", "Odczytać znaki ewakuacyjne i przejść trasę ewakuacyjną budynku", "Przeprowadzić pozoranta przez strefę zagrożenia (symulacja bez dymu) i otoczyć go opieką", "Poznać podstawy taktyki: rozpoznanie, natarcie, obrona bliższa i dalsza, stanowisko gaśnicze"],
+    materials: ["Znaki ewakuacyjne i plan ewakuacji budynku", "Latarki, taśma do wyznaczenia strefy zagrożenia", "Manekin lub pozorant, koc", "Schemat stanowiska gaśniczego"],
+    theory: ["Dym i ciepło w pożarze: dlaczego poruszamy się nisko i zamykamy drzwi", "Drogi ewakuacji i znaki ewakuacyjne", "Podstawy taktyki działań ratowniczych na poziomie poglądowym"],
+    practice: ["Przejście trasy ewakuacyjnej remizy/szkoły na sygnał", "Poruszanie się nisko i pomoc pozorantowi w strefie wyznaczonej taśmą", "Budowa stanowiska gaśniczego (bez wody lub z wodą pod nadzorem dorosłych)"],
+    safety: ["Bez prawdziwego dymu i ognia — symulacja tylko taśmą i przy możliwości natychmiastowego wyjścia", "Nie zamykać drzwi na klucz podczas ćwiczenia; nie wchodzić do prawdziwie zadymionych pomieszczeń", "Drabiny tylko z asekuracją dorosłych; hełmy przy budowie stanowiska gaśniczego"],
+    questions: ["Dlaczego w zadymieniu poruszamy się nisko?", "Jak otwierasz drzwi do pomieszczenia zagrożonego pożarem?", "Co oznaczają znaki ewakuacyjne na trasie?", "Czym różni się obrona bliższa od dalszej?", "Jak opiekujesz się osobą wyprowadzoną ze strefy zagrożenia?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Ratownictwo: zasady zachowania w przestrzeniach zagrożonych pożarem, podstawy taktyki."
+  },
+  {
+    id: "uzbrojenie-woda", title: "Uzbrojenie osobiste, środki ochrony i zaopatrzenie wodne — hydranty i samochód pożarniczy",
+    goals: ["Wymienić i założyć elementy uzbrojenia osobistego MDP oraz przeprowadzić ich konserwację", "Omówić przeznaczenie aparatów powietrznych (poglądowo — MDP nie pracuje w aparatach)", "Wskazać wyposażenie samochodu macierzystej OSP i rozmieszczenie sprzętu", "Sklasyfikować źródła zaopatrzenia wodnego i zlokalizować hydranty po oznakowaniu"],
+    materials: ["Uzbrojenie osobiste MDP: hełm, pas, toporek, rękawice", "Aparat powietrzny do pokazu (bez użycia w zadymieniu)", "Samochód OSP (pokaz z kierowcą), motopompa", "Mapa hydrantów miejscowości, stojak i klucz hydrantowy, zdjęcia oznakowania hydrantów"],
+    theory: ["Środki ochrony osobistej strażaka i aparaty powietrzne: kiedy są konieczne", "Zaopatrzenie wodne: sieć hydrantowa, zbiorniki, punkty czerpania wody", "Motopompy i autopompy: warunki zassania wody"],
+    practice: ["„Ubierz strażaka na czas” w parach + przegląd i konserwacja uzbrojenia", "Przegląd samochodu: gdzie znajduje się sprzęt i jak jest rozmieszczony", "Spacer hydrantowy: odnajdywanie hydrantów po znakach i przygotowanie punktu czerpania wody (teoria w terenie)"],
+    safety: ["Samochód tylko przy wyłączonym silniku i pod nadzorem kierowcy; nie wchodzić pod pojazd", "Motopompę uruchamia wyłącznie dorosły operator; aparaty powietrzne tylko pokazowo", "W terenie kamizelki odblaskowe; nie otwierać hydrantów bez zgody i nadzoru dorosłych strażaków"],
+    questions: ["Wymień elementy uzbrojenia osobistego MDP.", "Kiedy strażak używa aparatu powietrznego?", "Gdzie w samochodzie znajduje się rozdzielacz i prądownice?", "Jak rozpoznasz hydrant podziemny po oznakowaniu?", "Co jest potrzebne, żeby pompa zassała wodę?"],
+    source: "Wzorcowy program szkolenia członków MDP ZOSP RP — Technika pożarnicza: uzbrojenie osobiste, sprzęt transportowy i motopompy, zaopatrzenie wodne."
+  }
+];
+var KONSPEKT_SOURCES = [
+  'Wzorcowe programy szkolenia MDP — Uchwała Nr 160/28/2006 Prezydium ZG ZOSP RP z 11.04.2006 r.: <a href="https://www.zanotowane.pl/1018/6567/" target="_blank" rel="noopener">pełny tekst programów (kandydaci, członkowie 40 h, dowódcy 40 h)</a>.',
+  '„Pomysły na ciekawe zbiórki” — materiały metodyczne ZOSP RP: <a href="https://zosprp.pl/wp-content/uploads/2023/05/Pomysly-na-ciekawe-zbiorki.pdf" target="_blank" rel="noopener">zosprp.pl (PDF)</a>.',
+  'Regulamin Młodzieżowych Zawodów Sportowo-Pożarniczych ZOSP RP, wyd. 2/2026: <a href="http://osp.zachowice.eu/mdp_regulamin_zawodow_2026.pdf" target="_blank" rel="noopener">regulamin zawodów (PDF)</a>.',
+  'Grupy wiekowe DDP/MDP ustala statut i regulamin jednostki (ustawa o OSP określa tylko górną granicę 18 lat i wymóg zgody rodziców). Konspekt jest pomocą dla opiekuna — wiążący jest regulamin MDP Twojej jednostki oraz Standardy Ochrony Małoletnich.'
+];
+
+var FISZKI_ICONS = {
+  nozzle: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 L26 18 L34 10 L40 16 L32 24 L16 36 Z"/><path d="M38 8 l3-3 M41 13 l4-1 M35 5 l1-4"/></svg>',
+  hose: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="26" r="13"/><circle cx="20" cy="26" r="6"/><path d="M30 18 L42 10"/><path d="M38 8 h6 v6"/></svg>',
+  hydrant: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 42 V20 a6 6 0 0 1 12 0 v22"/><path d="M12 42 h24"/><circle cx="24" cy="26" r="4"/><path d="M10 22 h8 M30 22 h8"/><path d="M24 8 v4"/></svg>',
+  extinguisher: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="18" width="14" height="24" rx="4"/><path d="M24 18 v-4 M18 10 h12 M24 14 l10-4"/><path d="M34 10 l4 8"/></svg>',
+  ladder: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M16 44 L22 6 M32 44 L38 6"/><path d="M19 34 h13 M21 25 h13 M23 16 h13"/></svg>',
+  rope: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 40 C6 30 14 18 24 18 C34 18 42 26 34 34 C28 40 20 38 18 32"/><path d="M34 34 l6 8"/></svg>',
+  axe: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42 L30 14"/><path d="M26 6 c8 0 14 4 16 10 l-12 4 c-4-4-5-9-4-14z"/></svg>',
+  radio: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="16" height="26" rx="3"/><path d="M28 16 L36 4"/><circle cx="24" cy="26" r="3"/><path d="M20 36 h8"/></svg>',
+  helmet: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 a14 14 0 0 1 28 0"/><path d="M5 30 h38"/><path d="M21 16 v-4 h6 v4"/><circle cx="24" cy="24" r="3"/></svg>',
+  pump: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="22" width="24" height="14" rx="3"/><path d="M14 22 v-6 h12 v6"/><circle cx="14" cy="40" r="3"/><circle cx="28" cy="40" r="3"/><path d="M32 28 h8 l3-5"/></svg>',
+  foam: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="32" r="7"/><circle cx="28" cy="26" r="9"/><circle cx="38" cy="34" r="5"/><circle cx="24" cy="12" r="4"/></svg>',
+  lamp: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 42 h12 l-2-14 h-8z"/><path d="M20 28 L14 10 h20 l-6 18"/><path d="M24 4 v2 M10 8 l2 2 M38 8 l-2 2"/></svg>',
+  stretcher: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 30 h40"/><path d="M10 30 v6 M38 30 v6"/><circle cx="14" cy="22" r="4"/><path d="M18 26 h18"/></svg>',
+  aed: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40 C10 30 8 18 16 13 C21 10 24 14 24 17 C24 14 27 10 32 13 C40 18 38 30 24 40z"/><path d="M14 24 h7 l3-6 4 10 3-4 h5"/></svg>',
+  detector: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="10" width="18" height="30" rx="4"/><rect x="20" y="16" width="8" height="7"/><circle cx="24" cy="31" r="3"/><path d="M38 14 a8 8 0 0 1 0 10 M10 14 a8 8 0 0 0 0 10"/></svg>',
+  scissors: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="36" r="5"/><circle cx="13" cy="14" r="5"/><path d="M17 33 L40 12 M17 17 L40 38"/></svg>',
+  blanket: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="32" height="22" rx="3"/><path d="M8 22 h32 M8 29 h32"/></svg>',
+  divider: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 42 V24"/><path d="M24 24 L10 10 M24 24 V8 M24 24 L38 10"/><circle cx="24" cy="26" r="4"/></svg>',
+  tank: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 h32 v20 a4 4 0 0 1-4 4 H12 a4 4 0 0 1-4-4z"/><path d="M8 24 c5-3 10 3 16 0 c6-3 11 3 16 0"/></svg>',
+  kit: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="16" width="34" height="24" rx="4"/><path d="M18 16 v-4 h12 v4"/><path d="M24 23 v10 M19 28 h10"/></svg>'
+};
+
+var FISZKI_CARDS = [
+  { name: "Prądownica", icon: "nozzle", category: "Armatura wodna", use: "Podawanie wody lub piany na pożar strumieniem zwartym albo rozproszonym.", how: "Podłącz do węża, otwórz zawór i reguluj strumień obracając głowicę. Strumień rozproszony chłodzi i chroni strażaka, zwarty sięga dalej. Trzymaj prądownicę oburącz — odrzut potrafi wyrwać ją z rąk." },
+  { name: "Wąż tłoczny W-75", icon: "hose", category: "Węże", use: "Doprowadzanie wody z hydrantu lub pompy do rozdzielacza i prądownic.", how: "Rozwijaj bez skręceń i załamań, łącz łącznikami do oporu. Po akcji odwodnij, zwinij w krąg i odłóż do suszenia — mokry wąż zwinięty na długo pleśnieje i niszczeje." },
+  { name: "Wąż ssawny", icon: "hose", category: "Węże", use: "Pobieranie wody ze zbiornika, stawu lub rzeki do pompy.", how: "Połącz odcinki ze smokiem ssawnym i zanurz smok pod lustro wody, tak aby nie zasysał powietrza ani mułu. Połączenia muszą być szczelne — nieszczelność to brak zassania." },
+  { name: "Rozdzielacz", icon: "divider", category: "Armatura wodna", use: "Dzieli jedną linię główną na dwie lub trzy linie gaśnicze.", how: "Podłącz linię główną do wlotu, a linie gaśnicze do wylotów. Zawory otwieraj powoli, na polecenie dowódcy — gwałtowne otwarcie powoduje uderzenie hydrauliczne." },
+  { name: "Hydrant nadziemny", icon: "hydrant", category: "Zaopatrzenie wodne", use: "Pobór wody z sieci wodociągowej do gaszenia pożarów.", how: "Otwórz kluczem hydrantowym i najpierw przepłucz hydrant krótkim wypływem wody. Dopiero potem podłącz wąż — zanieczyszczenia mogą uszkodzić pompę i prądownicę." },
+  { name: "Stojak hydrantowy", icon: "hydrant", category: "Zaopatrzenie wodne", use: "Umożliwia pobór wody z hydrantu podziemnego.", how: "Zdejmij pokrywę hydrantu, osadź stojak na króćcu i dokręć, a potem otwórz zawór hydrantu kluczem. Po akcji zamknij zawór, zdejmij stojak i załóż pokrywę." },
+  { name: "Gaśnica proszkowa GP-6", icon: "extinguisher", category: "Podręczny sprzęt gaśniczy", use: "Gaszenie pożarów ciał stałych, cieczy i gazów (grupy A, B, C) oraz urządzeń elektrycznych do 1000 V.", how: "Zerwij plombę, wyciągnij zawleczkę, skieruj wąż na podstawę płomienia i naciśnij dźwignię. Gaś z wiatrem, ruchem wachlarzowym, od brzegu pożaru do środka." },
+  { name: "Gaśnica śniegowa (CO₂)", icon: "extinguisher", category: "Podręczny sprzęt gaśniczy", use: "Gaszenie urządzeń elektrycznych i cennego sprzętu — nie zostawia śladów po użyciu.", how: "Nie dotykaj dyszy gołą ręką — gaz ma ok. −78 °C i grozi odmrożeniem. Nie używaj w małych, zamkniętych pomieszczeniach bez wentylacji: CO₂ wypiera tlen." },
+  { name: "Koc gaśniczy", icon: "blanket", category: "Podręczny sprzęt gaśniczy", use: "Gaszenie małych pożarów, np. garnka na kuchence, oraz palącej się odzieży na człowieku.", how: "Trzymaj koc za brzegi, osłaniając dłonie, i narzuć go na ogień od siebie, dociskając brzegi do podłoża. Odcięcie tlenu gasi płomień — nie podnoś koca od razu po ugaszeniu." },
+  { name: "Aparat ochrony dróg oddechowych (ODO)", icon: "helmet", category: "Środki ochrony", use: "Praca strażaka w zadymieniu i atmosferze niebezpiecznej dla zdrowia — dostarcza czyste powietrze z butli.", how: "MDP poznaje tylko budowę aparatu. W aparacie pracują wyłącznie przeszkoleni dorośli strażacy, zawsze w rocie, z kontrolą ciśnienia i sygnalizatorem bezruchu." },
+  { name: "Drabina przystawna", icon: "ladder", category: "Sprzęt ratowniczy", use: "Dostęp do okien i dachów oraz ewakuacja ludzi z wysokości.", how: "Ustaw pod kątem ok. 75°, zabezpiecz podstawę przed poślizgiem i asekuruj z dołu. Wchodź utrzymując trzy punkty podparcia i nie przekraczaj dopuszczalnego obciążenia." },
+  { name: "Linka ratownicza i węzły", icon: "rope", category: "Sprzęt ratowniczy", use: "Zabezpieczanie linii wężowych, mocowanie sprzętu i prace ratownicze.", how: "Ćwicz węzły zawodów MDP: wantowy, ósemkę podwójną, węzeł płaski i pętlę na prądownicy. Linka ma być czysta i sucha — mokra i brudna traci wytrzymałość." },
+  { name: "Topór strażacki", icon: "axe", category: "Sprzęt burzący", use: "Burzenie, otwieranie drzwi i dachów oraz prace przy pożarach budynków.", how: "Pracuj w rękawicach i hełmie, z dala od innych osób. Topór jest elementem uzbrojenia osobistego — po użyciu oczyść i sprawdź ostrze oraz trzonek." },
+  { name: "Motopompa", icon: "pump", category: "Sprzęt gaśniczy", use: "Pobieranie wody ze zbiorników i hydrantów oraz podawanie jej pod ciśnieniem do linii wężowych.", how: "Przed startem zalej pompę wodą (zalewanie) i sprawdź paliwo oraz olej. Obsługuje ją przeszkolony operator — MDP obserwuje i pomaga przy liniach wężowych." },
+  { name: "Pompa pływająca", icon: "pump", category: "Zaopatrzenie wodne", use: "Pobieranie wody z płytkich zbiorników, stawów i zalanych pomieszczeń.", how: "Połóż pompę na wodzie, podłącz wąż tłoczny i uruchom silnik. Pływak utrzymuje ją na powierzchni — pilnuj, aby nie zasysała mułu i roślin." },
+  { name: "Zbiornik wodny składany", icon: "tank", category: "Zaopatrzenie wodne", use: "Magazynowanie wody przy przetłaczaniu na duże odległości — pompy czerpią z niego wodę bez przerw.", how: "Rozłóż na równym terenie, napełnij z hydrantu lub dowożąc wodę cysterną. Smok ssawny zanurz pod lustro wody i zabezpiecz przed zasysaniem powietrza." },
+  { name: "Wytwornica piany", icon: "foam", category: "Sprzęt gaśniczy", use: "Wytwarzanie piany gaśniczej z roztworu środka pianotwórczego i wody.", how: "Podłącz do linii z zasysaczem dozującym środek pianotwórczy (zwykle 3% lub 6%). Pianę podawaj łagodnie na powierzchnię cieczy palnej — nie wbijaj strumienia w ciecz." },
+  { name: "Zasysacz liniowy", icon: "foam", category: "Sprzęt gaśniczy", use: "Dozowanie środka pianotwórczego do wody płynącej w linii wężowej.", how: "Wepnij w linię przed wytwornicą piany i zanurz wężyk ssawny w pojemniku ze środkiem. Pamiętaj: zasysacz obniża ciśnienie w linii o ok. 30%." },
+  { name: "Radiotelefon", icon: "radio", category: "Łączność", use: "Łączność głosowa między strażakami, dowódcą i stanowiskiem kierowania.", how: "Mów krótko i wyraźnie: wywołaj adresata, przedstaw się kryptonimem, przekaż meldunek i potwierdź odbiór. Nie zajmuj kanału niepotrzebnymi rozmowami." },
+  { name: "Reflektor i latarka", icon: "lamp", category: "Sprzęt oświetleniowy", use: "Oświetlenie miejsca działań nocą i w zadymionych pomieszczeniach.", how: "Ustaw reflektor tak, aby nie oślepiał ratowników i kierowców. Latarkę przy hełmie włącz przed wejściem do ciemnej strefy i sprawdzaj baterie po każdej akcji." },
+  { name: "Deska ortopedyczna", icon: "stretcher", category: "Ratownictwo medyczne", use: "Transport poszkodowanych z podejrzeniem urazu kręgosłupa.", how: "Poszkodowanego przenosi zespół, stabilizując głowę i tułów w jednej osi. Pasami mocuj ciało do deski — głowę stabilizuj jako ostatnią przy zdejmowaniu." },
+  { name: "AED — defibrylator", icon: "aed", category: "Ratownictwo medyczne", use: "Ratowanie osoby z nagłym zatrzymaniem krążenia — urządzenie analizuje rytm serca i podpowiada wyładowanie.", how: "Włącz AED, przyklej elektrody na odsłoniętą klatkę piersiową i słuchaj poleceń głosowych. Podczas wyładowania nikt nie może dotykać poszkodowanego." },
+  { name: "Torba medyczna (apteczka)", icon: "kit", category: "Ratownictwo medyczne", use: "Pierwsza pomoc: opatrunki, rękawiczki, chusta trójkątna, koc termiczny i podstawowy sprzęt ratowniczy.", how: "Zawsze zakładaj rękawiczki przed kontaktem z poszkodowanym. Po akcji uzupełnij zużyte materiały i sprawdź daty ważności." },
+  { name: "Sygnalizator bezruchu", icon: "detector", category: "Środki ochrony", use: "Alarmuje, gdy strażak w aparacie ODO przez dłuższy czas się nie rusza — pomaga go odnaleźć.", how: "Włączany przy wejściu do strefy zagrożenia. Gdy usłyszysz alarm sygnalizatora kolegi, natychmiast zgłoś to dowódcy — to może oznaczać, że strażak potrzebuje pomocy." },
+  { name: "Detektor wielogazowy", icon: "detector", category: "Sprzęt pomiarowy", use: "Pomiar stężenia niebezpiecznych gazów, m.in. tlenku węgla (czadu), i alarmowanie o zagrożeniu.", how: "Przed użyciem sprawdź kalibrację i baterię. Alarm detektora oznacza wycofanie się ze strefy i zgłoszenie dowódcy — czadu nie widać i nie czuć." },
+  { name: "Nożyce hydrauliczne", icon: "scissors", category: "Ratownictwo techniczne", use: "Cięcie karoserii pojazdów podczas uwalniania poszkodowanych z wypadków drogowych.", how: "Obsługują je wyłącznie przeszkoleni strażacy po zabezpieczeniu pojazdu podporami i odłączeniu akumulatora. MDP poznaje zasady działania z bezpiecznej odległości." },
+  { name: "Ubranie specjalne (nomex)", icon: "helmet", category: "Środki ochrony", use: "Ochrona strażaka przed ciepłem i płomieniem podczas działań gaśniczych.", how: "Zakładaj komplet: ubranie, hełm z przyłbicą, rękawice i buty strażackie. Po akcji ubranie trzeba wyczyścić — sadza i środki chemiczne niszczą tkaninę i szkodzą zdrowiu." }
+];
+
+
+/* ================= Quiz OTWP: funkcje czyste ================= */
+var QUIZ_CATEGORIES = {
+  sprzet: "Sprzęt i wyposażenie",
+  pomoc: "Pierwsza pomoc",
+  bezpieczenstwo: "Bezpieczeństwo pożarowe",
+  historia: "Historia pożarnictwa",
+  przepisy: "Przepisy i organizacja"
+};
+var QUIZ_DIFF_LABEL = { latwe: "łatwe", srednie: "średnie", trudne: "trudne" };
+var QUIZ_AGE_DIFF = {
+  I: ["latwe"],
+  II: ["latwe", "srednie"],
+  III: ["latwe", "srednie", "trudne"],
+  wszystkie: ["latwe", "srednie", "trudne"]
+};
+
+function shuffleArr(arr, rng) {
+  var a = arr.slice(), r = rng || Math.random, i, j, tmp;
+  for (i = a.length - 1; i > 0; i--) {
+    j = Math.floor(r() * (i + 1));
+    tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function quizPool(questions, age, category) {
+  var diffs = QUIZ_AGE_DIFF[age] || QUIZ_AGE_DIFF.wszystkie;
+  return questions.filter(function (q) {
+    if (diffs.indexOf(q.difficulty) < 0) return false;
+    if (category && category !== "wszystkie" && q.category !== category) return false;
+    return true;
+  });
+}
+
+function pickQuestions(questions, opts) {
+  opts = opts || {};
+  var pool = quizPool(questions, opts.age || "wszystkie", opts.category || "wszystkie");
+  var picked = shuffleArr(pool, opts.rng);
+  if (opts.count && opts.count > 0) picked = picked.slice(0, Math.min(opts.count, picked.length));
+  return picked.map(function (q) {
+    var order = shuffleArr(q.answers.map(function (_, i) { return i; }), opts.rng);
+    return {
+      q: q.q,
+      answers: order.map(function (i) { return q.answers[i]; }),
+      correct: order.indexOf(q.correct),
+      explain: q.explain, category: q.category, difficulty: q.difficulty, source: q.source
+    };
+  });
+}
+
+function scoreQuiz(picked, chosen) {
+  var correct = 0, errors = [];
+  picked.forEach(function (q, i) {
+    if (chosen[i] === q.correct) correct++;
+    else errors.push({ index: i, question: q, chosen: chosen[i] == null ? null : chosen[i] });
+  });
+  var total = picked.length;
+  var pct = total ? Math.round(correct / total * 100) : 0;
+  return { correct: correct, total: total, pct: pct, errors: errors, grade: gradeFor(pct) };
+}
+
+function gradeFor(pct) {
+  if (pct >= 90) return "Znakomity wynik — poziom finału konkursu!";
+  if (pct >= 75) return "Bardzo dobrze — solidna wiedza pożarnicza.";
+  if (pct >= 60) return "Dobry wynik — jeszcze trochę powtórki i będzie świetnie.";
+  if (pct >= 40) return "Połowa drogi za Tobą — powtórz błędy poniżej.";
+  return "Początek nauki — tryb nauki pomoże Ci opanować podstawy.";
+}
+
+/* ================= Konspekt MDP: funkcje czyste ================= */
+var KONSPEKT_AGE = {
+  ddp: { label: "DDP (6–10 lat)", warmup: "Zabawa ruchowa o tematyce strażackiej (np. „strażak gasi pożar” — bieg z przeszkodami)", practice: "Zabawa praktyczna w małych grupach pod opieką dorosłych" },
+  mlodsza: { label: "MDP młodsza (10–13 lat)", warmup: "Krótka rozgrzewka i przypomnienie zasad bezpieczeństwa na zbiórce", practice: "Ćwiczenie praktyczne w parach lub małych zespołach" },
+  srednia: { label: "MDP średnia (13–16 lat)", warmup: "Rozgrzewka i omówienie celu zbiórki oraz zasad BHP", practice: "Ćwiczenie praktyczne w zespołach z podziałem ról" },
+  starsza: { label: "MDP starsza (16–18 lat)", warmup: "Rozgrzewka i omówienie celu zbiórki oraz zasad BHP", practice: "Ćwiczenie praktyczne w zespołach z podziałem ról" },
+  mieszana: { label: "Grupa mieszana (DDP i MDP)", warmup: "Rozgrzewka i podział na grupy wiekowe do zadań praktycznych", practice: "Ćwiczenie praktyczne: młodsi obserwują i pomagają, starsi wykonują" }
+};
+
+function scalePhases(phases, totalMinutes) {
+  var base = phases.reduce(function (s, p) { return s + p.minutes; }, 0);
+  if (!base || !totalMinutes) return phases.map(function (p) { return { name: p.name, minutes: p.minutes, items: p.items.slice() }; });
+  var scaled = phases.map(function (p) {
+    return { name: p.name, minutes: Math.max(3, Math.round(p.minutes * totalMinutes / base)), items: p.items.slice() };
+  });
+  var sum = scaled.reduce(function (s, p) { return s + p.minutes; }, 0);
+  var diff = totalMinutes - sum;
+  var main = scaled.reduce(function (best, p, i) { return p.minutes > scaled[best].minutes ? i : best; }, 0);
+  scaled[main].minutes = Math.max(3, scaled[main].minutes + diff);
+  return scaled;
+}
+
+function buildKonspekt(topic, opts) {
+  opts = opts || {};
+  var age = KONSPEKT_AGE[opts.age] || KONSPEKT_AGE.starsza;
+  var minutes = opts.minutes || 60;
+  var phases = scalePhases([
+    { name: "Rozpoczęcie i rozgrzewka", minutes: 8, items: [age.warmup, "Sprawdzenie obecności i omówienie tematu zbiórki: " + topic.title] },
+    { name: "Część główna — teoria", minutes: 18, items: topic.theory.slice() },
+    { name: "Ćwiczenie praktyczne", minutes: 24, items: [age.practice].concat(topic.practice.slice()) },
+    { name: "Podsumowanie", minutes: 10, items: ["Pytania kontrolne do uczestników", "Omówienie błędów i pochwała za zaangażowanie", "Zapowiedź tematu następnej zbiórki"] }
+  ], minutes);
+  return {
+    title: topic.title,
+    ageLabel: age.label,
+    minutes: minutes,
+    count: opts.count || "",
+    place: opts.place || "Remiza OSP",
+    osp: opts.osp || "",
+    leader: opts.leader || "",
+    date: opts.date || "",
+    goals: topic.goals.slice(),
+    materials: topic.materials.slice(),
+    phases: phases,
+    safety: topic.safety.slice(),
+    questions: topic.questions.slice(),
+    notes: opts.notes || "",
+    source: topic.source || ""
+  };
+}
+
+function konspektHtml(k) {
+  var h = "";
+  h += "<h3>Konspekt zbiórki MDP: " + escHtml(k.title) + "</h3>";
+  h += '<p class="kmeta">' +
+    (k.osp ? escHtml(k.osp) + " · " : "") +
+    "Grupa: " + escHtml(k.ageLabel) + " · Czas: " + k.minutes + " min" +
+    (k.count ? " · Uczestników: " + escHtml(String(k.count)) : "") +
+    " · Miejsce: " + escHtml(k.place) +
+    (k.date ? " · Data: " + escHtml(k.date) : "") +
+    (k.leader ? " · Prowadzący: " + escHtml(k.leader) : "") + "</p>";
+  h += "<h4>Cele zbiórki</h4><ul>" + k.goals.map(function (g) { return "<li>" + escHtml(g) + "</li>"; }).join("") + "</ul>";
+  h += "<h4>Potrzebne materiały i sprzęt</h4><ul>" + k.materials.map(function (m) { return "<li>" + escHtml(m) + "</li>"; }).join("") + "</ul>";
+  h += "<h4>Przebieg zbiórki</h4><table><thead><tr><th style=\"width:110px\">Czas</th><th>Etap</th><th>Przebieg</th></tr></thead><tbody>";
+  var clock = 0;
+  k.phases.forEach(function (p) {
+    var from = clock; clock += p.minutes;
+    h += "<tr><td>" + from + "–" + clock + " min</td><td><b>" + escHtml(p.name) + "</b></td><td>" +
+      p.items.map(escHtml).join("<br>") + "</td></tr>";
+  });
+  h += "</tbody></table>";
+  h += "<h4>Wskazówki bezpieczeństwa</h4><ul>" + k.safety.map(function (s) { return "<li>" + escHtml(s) + "</li>"; }).join("") + "</ul>";
+  h += "<h4>Pytania kontrolne na koniec</h4><ol>" + k.questions.map(function (q) { return "<li>" + escHtml(q) + "</li>"; }).join("") + "</ol>";
+  if (k.notes) h += "<h4>Uwagi prowadzącego</h4><p>" + escHtml(k.notes).replace(/\n/g, "<br>") + "</p>";
+  if (k.source) h += '<p class="kmeta">Podstawa programowa: ' + escHtml(k.source) + "</p>";
+  h += '<div class="sign"><div>Podpis opiekuna MDP</div><div>Podpis prezesa / naczelnika OSP</div></div>';
+  return h;
+}
+
+/* ================= Fiszki: funkcje czyste ================= */
+function buildGuessOptions(cards, idx, rng) {
+  var correct = cards[idx];
+  var others = shuffleArr(cards.filter(function (_, i) { return i !== idx; }), rng).slice(0, 3);
+  var options = shuffleArr([correct].concat(others), rng);
+  return { options: options, correctIndex: options.indexOf(correct) };
+}
+
+/* ================= Plakaty: funkcje czyste ================= */
+var POSTER_FORMATS = {
+  fb: { w: 1200, h: 630, label: "Post FB 1200×630" },
+  kwadrat: { w: 1080, h: 1080, label: "Kwadrat 1080×1080" },
+  a4: { w: 1240, h: 1754, label: "Plakat A4" }
+};
+var POSTER_COLORS = {
+  strazacka: { bg: "#ffffff", band: "#c8102e", bandInk: "#ffffff", ink: "#17202b", muted: "#41505f", accent: "#c8102e", foot: "#14335f", footInk: "#ffffff" },
+  granat: { bg: "#14335f", band: "#c8102e", bandInk: "#ffffff", ink: "#ffffff", muted: "#c9d8ec", accent: "#ffb3c0", foot: "#0d2242", footInk: "#ffffff" },
+  jasna: { bg: "#f4f6f9", band: "#14335f", bandInk: "#ffffff", ink: "#17202b", muted: "#41505f", accent: "#c8102e", foot: "#ffffff", footInk: "#14335f" }
+};
+var POSTER_TEMPLATES = {
+  "nabor-mdp": {
+    label: "Nabór do MDP / DDP", motif: "helmet",
+    headline: "Dołącz do Młodzieżowej Drużyny Pożarniczej!",
+    body: "Masz 6–18 lat i chcesz zostać strażakiem?\nNa zbiórkach MDP nauczysz się pierwszej pomocy, obsługi sprzętu i pracy w zespole.\nCzekają na Ciebie zawody, wycieczki i świetna ekipa!",
+    when: "Zbiórki w soboty o 10:00, remiza OSP", contact: "Zapisy: tel. 600 000 000"
+  },
+  "nabor-osp": {
+    label: "Nabór do OSP (dorośli)", motif: "truck",
+    headline: "Zostań strażakiem ochotnikiem!",
+    body: "Szukamy druhów i druhen do naszej jednostki.\nZapewniamy szkolenia, umundurowanie i sprzęt.\nPomagaj sąsiadom i rozwijaj się z nami!",
+    when: "Spotkanie informacyjne: sobota, 18:00, remiza OSP", contact: "Kontakt: tel. 600 000 000"
+  },
+  "wydarzenie": {
+    label: "Ogłoszenie o wydarzeniu / zbiórce", motif: "flame",
+    headline: "Zapraszamy na wydarzenie!",
+    body: "Serdecznie zapraszamy mieszkańców na spotkanie organizowane przez naszą jednostkę.\nW programie pokazy sprzętu i atrakcje dla dzieci.",
+    when: "Sobota, godz. 15:00, plac przy remizie", contact: "Więcej informacji: tel. 600 000 000"
+  },
+  "zyczenia": {
+    label: "Życzenia świąteczne", motif: "flame",
+    headline: "Wesołych Świąt!",
+    body: "Życzymy spokojnych, bezpiecznych Świąt Bożego Narodzenia\noraz szczęśliwego Nowego Roku.\nNiech ten czas upłynie w zdrowiu i rodzinnej atmosferze.",
+    when: "", contact: ""
+  },
+  "podziekowanie": {
+    label: "Podziękowanie dla sponsorów i mieszkańców", motif: "helmet",
+    headline: "Dziękujemy za wsparcie!",
+    body: "Składamy serdeczne podziękowania wszystkim sponsorom i mieszkańcom,\nktórzy wspierają naszą jednostkę.\nDzięki Wam możemy skuteczniej pomagać innym.",
+    when: "", contact: ""
+  },
+  "bezpieczenstwo": {
+    label: "Bezpieczeństwo: czad i wypalanie traw", motif: "flame",
+    headline: "Czad zabija po cichu — zadbaj o czujnik!",
+    body: "Tlenek węgla jest bezwonny i niewidoczny.\nZainstaluj czujnik czadu, wietrz łazienkę i regularnie sprawdzaj piec.\nPamiętaj też: wypalanie traw jest zabronione i grozi pożarem!",
+    when: "W razie zagrożenia dzwoń: 112", contact: ""
+  }
+};
+
+function wrapTextLines(ctx, text, maxWidth) {
+  var lines = [];
+  String(text == null ? "" : text).split("\n").forEach(function (para) {
+    var words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) { lines.push(""); return; }
+    var line = words[0];
+    for (var i = 1; i < words.length; i++) {
+      var test = line + " " + words[i];
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    lines.push(line);
+  });
+  return lines;
+}
+
+function drawFlame(ctx, x, y, s, color, inner) {
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -30);
+  ctx.bezierCurveTo(14, -12, 22, -4, 22, 8);
+  ctx.bezierCurveTo(22, 24, 12, 32, 0, 32);
+  ctx.bezierCurveTo(-12, 32, -22, 24, -22, 8);
+  ctx.bezierCurveTo(-22, -4, -14, -12, 0, -30);
+  ctx.fill();
+  ctx.fillStyle = inner;
+  ctx.beginPath();
+  ctx.moveTo(0, 2);
+  ctx.bezierCurveTo(7, 10, 10, 14, 10, 20);
+  ctx.bezierCurveTo(10, 28, 5, 32, 0, 32);
+  ctx.bezierCurveTo(-5, 32, -10, 28, -10, 20);
+  ctx.bezierCurveTo(-10, 14, -7, 10, 0, 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawHelmet(ctx, x, y, s, color, ink) {
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(0, 6, 30, Math.PI, 0);
+  ctx.fill();
+  ctx.fillRect(-40, 4, 80, 7);
+  ctx.fillRect(-7, -30, 14, 12);
+  ctx.fillStyle = ink;
+  ctx.beginPath(); ctx.arc(0, -2, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawTruck(ctx, x, y, s, color, ink) {
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = color;
+  ctx.fillRect(-52, -16, 66, 30);
+  ctx.beginPath();
+  ctx.moveTo(14, -16); ctx.lineTo(34, -16); ctx.lineTo(48, -2); ctx.lineTo(48, 14); ctx.lineTo(14, 14); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.fillRect(20, -11, 13, 10);
+  ctx.fillRect(-46, -10, 26, 12);
+  ctx.beginPath(); ctx.arc(-32, 16, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(32, 16, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(-32, 16, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(32, 16, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(-52, -22, 30, 6);
+  ctx.restore();
+}
+
+function drawPoster(ctx, spec) {
+  var fmt = POSTER_FORMATS[spec.format] || POSTER_FORMATS.fb;
+  var c = POSTER_COLORS[spec.colors] || POSTER_COLORS.strazacka;
+  var W = fmt.w, H = fmt.h, vertical = H > W;
+  var pad = Math.round(W * 0.07);
+  ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
+
+  var bandH = Math.round(H * (vertical ? 0.13 : 0.17));
+  ctx.fillStyle = c.band; ctx.fillRect(0, 0, W, bandH);
+  ctx.fillStyle = c.bandInk;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.font = "800 " + Math.round(bandH * 0.34) + "px Archivo, Arial, sans-serif";
+  var ospName = (spec.osp || "OSP").toUpperCase();
+  ctx.fillText(ospName, pad, bandH / 2);
+  var motifX = W - pad - bandH * 0.35, motifY = bandH / 2;
+  var motifS = bandH / 90;
+  if (spec.motif === "truck") drawTruck(ctx, motifX, motifY, motifS, "#ffffff", c.band);
+  else if (spec.motif === "helmet") drawHelmet(ctx, motifX, motifY, motifS, "#ffffff", c.band);
+  else drawFlame(ctx, motifX, motifY, motifS, "#ffffff", c.band);
+
+  var y = bandH + Math.round(H * 0.07);
+  ctx.fillStyle = c.accent;
+  ctx.fillRect(pad, y, Math.round(W * 0.09), Math.max(6, Math.round(H * 0.008)));
+  y += Math.round(H * 0.035);
+
+  var footH = Math.round(H * (vertical ? 0.11 : 0.16));
+  var footY = H - footH;
+  var availH = footY - y - Math.round(H * 0.04);
+  var headSize = Math.round((vertical ? W : H) * (vertical ? 0.085 : 0.115));
+  var bodySize = Math.round((vertical ? W : H) * (vertical ? 0.046 : 0.052));
+  var headLines, bodyLines, guard = 0;
+  do {
+    ctx.font = "800 " + headSize + "px Archivo, Arial, sans-serif";
+    headLines = wrapTextLines(ctx, spec.headline || "", W - pad * 2);
+    ctx.font = "500 " + bodySize + "px Archivo, Arial, sans-serif";
+    bodyLines = wrapTextLines(ctx, spec.body || "", W - pad * 2);
+    var needH = headLines.length * headSize * 1.12 + H * 0.03 + bodyLines.length * bodySize * 1.35;
+    if (needH <= availH) break;
+    headSize = Math.round(headSize * 0.92);
+    bodySize = Math.round(bodySize * 0.92);
+    guard++;
+  } while (guard < 12);
+
+  ctx.fillStyle = c.ink;
+  ctx.font = "800 " + headSize + "px Archivo, Arial, sans-serif";
+  ctx.textBaseline = "top";
+  headLines.forEach(function (line) { ctx.fillText(line, pad, y); y += Math.round(headSize * 1.12); });
+  y += Math.round(H * 0.03);
+  ctx.font = "500 " + bodySize + "px Archivo, Arial, sans-serif";
+  ctx.fillStyle = c.muted;
+  bodyLines.forEach(function (line) { ctx.fillText(line, pad, y); y += Math.round(bodySize * 1.35); });
+
+  if (vertical && footY - y > H * 0.22) {
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    var bigY = y + (footY - y) / 2;
+    if (spec.motif === "truck") drawTruck(ctx, W / 2, bigY, W / 260, c.accent, c.bg);
+    else if (spec.motif === "helmet") drawHelmet(ctx, W / 2, bigY, W / 240, c.accent, c.bg);
+    else drawFlame(ctx, W / 2, bigY, W / 200, c.accent, c.bg);
+    ctx.restore();
+  }
+  if (spec.when || spec.contact) {
+    ctx.fillStyle = c.foot; ctx.fillRect(0, footY, W, footH);
+    ctx.fillStyle = c.footInk;
+    var footSize = Math.round(footH * 0.3);
+    var footLines = [], fGuard = 0;
+    do {
+      ctx.font = "700 " + footSize + "px Archivo, Arial, sans-serif";
+      footLines = [];
+      if (spec.when) footLines = footLines.concat(wrapTextLines(ctx, spec.when, W - pad * 2));
+      if (spec.contact) footLines = footLines.concat(wrapTextLines(ctx, spec.contact, W - pad * 2));
+      if (footLines.length * footSize * 1.25 <= footH * 0.9) break;
+      footSize = Math.round(footSize * 0.9);
+      fGuard++;
+    } while (fGuard < 14);
+    ctx.textBaseline = "middle";
+    var lineH = footSize * 1.25;
+    var fy = footY + footH / 2 - (footLines.length - 1) * lineH / 2;
+    footLines.forEach(function (line) { ctx.fillText(line, pad, fy); fy += lineH; });
+  } else {
+    ctx.fillStyle = c.accent; ctx.fillRect(0, H - Math.max(8, Math.round(H * 0.012)), W, Math.max(8, Math.round(H * 0.012)));
+  }
+  return { w: W, h: H };
+}
+
+window.OSPTools = {
+  HOSE_TABLE: HOSE_TABLE, r100: r100, pressureCalc: pressureCalc,
+  ekwiwalentCalc: ekwiwalentCalc, buildCsv: buildCsv, overpassQuery: overpassQuery,
+  haversine: haversine, parseOverpass: parseOverpass, classifyPoint: classifyPoint,
+  escHtml: escHtml, fmtDist: fmtDist, pointDetails: pointDetails,
+  QUIZ_QUESTIONS: QUIZ_QUESTIONS, quizPool: quizPool, pickQuestions: pickQuestions, scoreQuiz: scoreQuiz, gradeFor: gradeFor,
+  KONSPEKT_TOPICS: KONSPEKT_TOPICS, buildKonspekt: buildKonspekt, konspektHtml: konspektHtml, scalePhases: scalePhases,
+  FISZKI_CARDS: FISZKI_CARDS, buildGuessOptions: buildGuessOptions,
+  POSTER_FORMATS: POSTER_FORMATS, POSTER_TEMPLATES: POSTER_TEMPLATES, wrapTextLines: wrapTextLines, drawPoster: drawPoster
+};
+
+/* ================= UI: zakładki i motyw ================= */
+function $(id) { return document.getElementById(id); }
+var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+function selectTab(tab, focus) {
+  tabs.forEach(function (t) {
+    var on = t === tab;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) tab.focus();
+  if (tab.id === "tab-mapa" && window.__map) setTimeout(function () { window.__map.invalidateSize(); }, 50);
+}
+tabs.forEach(function (tab, i) {
+  tab.addEventListener("click", function () { selectTab(tab, false); });
+  tab.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+    selectTab(tabs[n], true);
+  });
+});
+function setTheme(simple) {
+  document.body.classList.toggle("theme-simple", simple);
+  $("theme-simple").setAttribute("aria-pressed", simple ? "true" : "false");
+  $("theme-modern").setAttribute("aria-pressed", simple ? "false" : "true");
+  if (window.__map) setTimeout(function () { window.__map.invalidateSize(); }, 50);
+}
+$("theme-simple").addEventListener("click", function () { setTheme(true); });
+$("theme-modern").addEventListener("click", function () { setTheme(false); });
+
+function downloadCsv(filename, text) {
+  var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function printPanel() { window.print(); }
+
+/* ================= Mapa hydrantów ================= */
+var OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.openstreetmap.fr/api/interpreter"
+];
+var mapState = { lat: 53.6472, lon: 22.4553, radius: 1000, points: [], centerMarker: null, layer: null, loading: false };
+var map = null;
+
+function pinIcon(cls, text) {
+  return L.divIcon({ className: "", html: '<div class="pin ' + cls + '"><span>' + text + "</span></div>",
+                     iconSize: [26, 26], iconAnchor: [13, 24], popupAnchor: [0, -22] });
+}
+function popupHtml(p) {
+  var details = pointDetails(p).map(escHtml).join("<br>");
+  var osmUrl = "https://www.openstreetmap.org/" + p.type + "/" + p.id;
+  var editUrl = "https://www.openstreetmap.org/edit?editor=id&" + p.type + "=" + p.id;
+  return "<b>" + escHtml(p.label) + "</b><br>Odległość od wybranego punktu: <b>" + fmtDist(p.distance) + "</b>" +
+    (details ? "<br>" + details : "") +
+    '<br><a href="' + osmUrl + '" target="_blank" rel="noopener">Zobacz w OpenStreetMap</a>' +
+    ' · <a href="' + editUrl + '" target="_blank" rel="noopener">Edytuj (iD)</a>';
+}
+function renderPoints() {
+  if (mapState.layer) {
+    mapState.layer.clearLayers();
+    L.circle([mapState.lat, mapState.lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
+      .addTo(mapState.layer);
+  }
+  var list = $("map-list");
+  list.innerHTML = "";
+  var fire = mapState.points.filter(function (p) { return !p.potential; }).length;
+  var pot = mapState.points.length - fire;
+  $("map-count").textContent = "Znalezione punkty: " + mapState.points.length +
+    " (ppoż.: " + fire + (pot ? ", potencjalne źródła: " + pot : "") + ")";
+  mapState.points.forEach(function (p, i) {
+    var marker = L.marker([p.lat, p.lon], { icon: pinIcon(p.potential ? "water" : "", p.potential ? "~" : "H") })
+      .bindPopup(popupHtml(p));
+    marker.addTo(mapState.layer);
+    p._marker = marker;
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    var details = pointDetails(p).join(" · ");
+    btn.innerHTML = '<span class="dist">' + fmtDist(p.distance) + '</span><span class="what">' +
+      escHtml(p.label) + (details ? "<small>" + escHtml(details) + "</small>" : "") + "</span>";
+    btn.addEventListener("click", function () {
+      map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16));
+      marker.openPopup();
+      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  if (!mapState.points.length) {
+    list.innerHTML = '<li style="padding:12px 6px">Brak punktów w tym promieniu. Spróbuj większego promienia — pamiętaj, że brak na mapie nie oznacza braku w terenie.</li>';
+  }
+}
+function setStatus(msg, isError) {
+  var s = $("map-status");
+  s.textContent = msg;
+  s.className = "status" + (isError ? " error" : "");
+}
+function fetchOverpass(query, idx) {
+  idx = idx || 0;
+  return fetch(OVERPASS_ENDPOINTS[idx], {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "data=" + encodeURIComponent(query)
+  }).then(function (resp) {
+    if (!resp.ok) {
+      var err = new Error("HTTP " + resp.status);
+      err.status = resp.status;
+      throw err;
+    }
+    return resp.json();
+  }).then(function (json) {
+    if (json && json.remark && /error/i.test(json.remark)) {
+      var err = new Error(json.remark);
+      err.remark = true;
+      throw err;
+    }
+    return json;
+  }).catch(function (err) {
+    if (idx + 1 < OVERPASS_ENDPOINTS.length) return fetchOverpass(query, idx + 1);
+    throw err;
+  });
+}
+function loadHydrants() {
+  if (mapState.loading) return;
+  mapState.loading = true;
+  setStatus("Pobieram hydranty z OpenStreetMap…");
+  var query = overpassQuery(mapState.lat, mapState.lon, mapState.radius, $("map-potential").checked);
+  fetchOverpass(query).then(function (json) {
+    mapState.points = parseOverpass(json, mapState.lat, mapState.lon);
+    renderPoints();
+    setStatus("Pobrano " + mapState.points.length + " punktów w promieniu " +
+      fmtDist(mapState.radius) + " od wybranego miejsca. Lista jest ułożona od najbliższego.");
+  }).catch(function (err) {
+    mapState.points = [];
+    renderPoints();
+    if (err.status === 429) {
+      setStatus("Serwer OpenStreetMap chwilowo ogranicza zapytania (limit). Odczekaj ok. 30 sekund i spróbuj ponownie.", true);
+    } else if (err.status === 504) {
+      setStatus("Serwer OpenStreetMap nie zdążył odpowiedzieć. Spróbuj mniejszego promienia albo ponów za chwilę.", true);
+    } else {
+      setStatus("Nie udało się pobrać danych z OpenStreetMap (wszystkie serwery zapasowe też nie odpowiedziały). Sprawdź połączenie z internetem i spróbuj ponownie.", true);
+    }
+  }).then(function () { mapState.loading = false; });
+}
+function setCenter(lat, lon, label) {
+  mapState.lat = lat; mapState.lon = lon;
+  if (mapState.centerMarker) mapState.centerMarker.setLatLng([lat, lon]);
+  else mapState.centerMarker = L.marker([lat, lon], { icon: pinIcon("center", "●") }).addTo(map);
+  mapState.centerMarker.bindPopup("<b>Wybrany punkt</b>" + (label ? "<br>" + escHtml(label) : ""));
+  $("map-edit-link").href = "https://www.openstreetmap.org/edit?editor=id&lat=" +
+    lat.toFixed(6) + "&lon=" + lon.toFixed(6) + "&zoom=18";
+  loadHydrants();
+}
+function initMap() {
+  if (typeof L === "undefined") {
+    setStatus("Nie udało się wczytać biblioteki mapy (Leaflet). Sprawdź połączenie z internetem i odśwież stronę.", true);
+    return;
+  }
+  map = L.map("map").setView([mapState.lat, mapState.lon], 14);
+  window.__map = map;
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  mapState.layer = L.layerGroup().addTo(map);
+  L.circle([mapState.lat, mapState.lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
+    .addTo(mapState.layer);
+  map.on("click", function (e) {
+    mapState.layer.clearLayers();
+    L.circle([e.latlng.lat, e.latlng.lng], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
+      .addTo(mapState.layer);
+    setCenter(e.latlng.lat, e.latlng.lng, "");
+  });
+  setCenter(mapState.lat, mapState.lon, "okolice Grajewa (punkt startowy)");
+}
+$("map-radius").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-radius]");
+  if (!btn) return;
+  Array.prototype.forEach.call(this.querySelectorAll("button"), function (b) {
+    b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  });
+  mapState.radius = Number(btn.getAttribute("data-radius"));
+  if (map) {
+    mapState.layer.clearLayers();
+    L.circle([mapState.lat, mapState.lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
+      .addTo(mapState.layer);
+    map.fitBounds(L.latLng(mapState.lat, mapState.lon).toBounds(mapState.radius * 2.2));
+  }
+  loadHydrants();
+});
+$("map-potential").addEventListener("change", loadHydrants);
+function searchPlace() {
+  var q = $("map-search").value.trim();
+  if (!q) { setStatus("Wpisz miejscowość lub adres do wyszukania.", true); return; }
+  setStatus("Szukam: " + q + "…");
+  var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=pl&accept-language=pl&q=" +
+    encodeURIComponent(q);
+  fetch(url).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (results) {
+    var ul = $("map-search-results");
+    ul.innerHTML = "";
+    if (!results.length) {
+      ul.hidden = true;
+      setStatus("Nie znaleziono takiego miejsca. Spróbuj innej pisowni albo kliknij punkt na mapie.", true);
+      return;
+    }
+    results.forEach(function (res) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = res.display_name;
+      btn.addEventListener("click", function () {
+        ul.hidden = true;
+        var lat = parseFloat(res.lat), lon = parseFloat(res.lon);
+        map.setView([lat, lon], 15);
+        mapState.layer.clearLayers();
+        L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+        setCenter(lat, lon, res.display_name);
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    ul.hidden = false;
+    setStatus("Wybierz miejsce z listy:");
+  }).catch(function () {
+    setStatus("Wyszukiwarka adresów (Nominatim) nie odpowiada. Spróbuj ponownie albo kliknij punkt na mapie.", true);
+  });
+}
+$("map-search-btn").addEventListener("click", searchPlace);
+$("map-search").addEventListener("keydown", function (e) { if (e.key === "Enter") searchPlace(); });
+$("map-geo-btn").addEventListener("click", function () {
+  if (!navigator.geolocation) { setStatus("Ta przeglądarka nie udostępnia geolokalizacji.", true); return; }
+  setStatus("Ustalam Twoją lokalizację…");
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    map.setView([lat, lon], 15);
+    mapState.layer.clearLayers();
+    L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+    setCenter(lat, lon, "Twoja lokalizacja");
+  }, function () {
+    setStatus("Nie udało się ustalić lokalizacji (brak zgody albo sygnału GPS). Wyszukaj miejscowość albo kliknij mapę.", true);
+  }, { timeout: 10000 });
+});
+$("map-print").addEventListener("click", printPanel);
+$("map-csv").addEventListener("click", function () {
+  var rows = mapState.points.map(function (p) {
+    return [p.label, Math.round(p.distance), p.lat.toFixed(6), p.lon.toFixed(6),
+            pointDetails(p).join("; "), "https://www.openstreetmap.org/" + p.type + "/" + p.id];
+  });
+  downloadCsv("hydranty.csv", buildCsv(
+    ["Rodzaj punktu", "Odległość [m]", "Szerokość", "Długość", "Szczegóły z OSM", "Link OSM"], rows));
+});
+
+/* ================= Kalkulator strat ciśnienia ================= */
+var P = { q: $("p-q"), hose: $("p-hose"), length: $("p-length"), segments: $("p-segments"),
+          height: $("p-height"), extra: $("p-extra"), pump: $("p-pump"), nozzle: $("p-nozzle"),
+          tank: $("p-tank"), foamConc: $("p-foam-conc"), foamTime: $("p-foam-time"), inductor: $("p-inductor") };
+var lastPressure = null;
+function num(el, fallback) {
+  var v = parseFloat(String(el.value).replace(",", "."));
+  return isFinite(v) ? v : fallback;
+}
+function updatePressure() {
+  var o = {
+    q: Math.min(4000, Math.max(0, num(P.q, 0))),
+    hose: P.hose.value,
+    length: Math.min(5000, Math.max(0, num(P.length, 0))),
+    heightDiff: Math.min(500, Math.max(-200, num(P.height, 0))),
+    extra: Math.min(5, Math.max(0, num(P.extra, 0))),
+    pump: Math.min(25, Math.max(0, num(P.pump, 0))),
+    nozzle: Math.min(16, Math.max(0, num(P.nozzle, 0))),
+    tank: Math.min(30000, Math.max(0, num(P.tank, 0))),
+    foamConc: num(P.foamConc, 3),
+    foamTime: Math.min(240, Math.max(0, num(P.foamTime, 0))),
+    inductor: !!P.inductor.checked
+  };
+  var r = pressureCalc(o);
+  lastPressure = { input: o, result: r };
+  $("r-friction").textContent = plNum(r.friction) + " bar  (" + plNum(r.r100) + " bar/100 m)";
+  $("r-height").textContent = (r.height < 0 ? "+" : "") + plNum(-r.height) + " bar" +
+    (o.heightDiff !== 0 ? "  (" + (o.heightDiff > 0 ? "+" : "") + o.heightDiff + " m)" : "");
+  $("r-extra").textContent = plNum(r.extra) + " bar";
+  $("r-inductor-label").hidden = !o.inductor;
+  $("r-inductor").hidden = !o.inductor;
+  $("r-inductor").textContent = plNum(r.inductorLoss) + " bar";
+  $("r-total").textContent = plNum(r.total) + " bar";
+  $("r-end").textContent = plNum(r.endPressure) + " bar";
+  $("r-required").textContent = plNum(r.requiredPump) + " bar";
+  var mins = r.tankMinutes;
+  $("r-tanktime").textContent = o.tank > 0 && o.q > 0
+    ? (mins >= 60 ? Math.floor(mins / 60) + " h " + Math.round(mins % 60) + " min" : plNum(mins, 1) + " min")
+    : "–";
+  $("r-foam").textContent = plNum(r.foamLitres, 0) + " l  (" + o.foamConc + "% przez " + o.foamTime + " min)";
+  var v = $("r-verdict");
+  if (r.endPressure >= o.nozzle) {
+    v.className = "verdict ok";
+    v.textContent = "Linia dociągnie: na końcu zostanie " + plNum(r.endPressure) +
+      " bar, czyli co najmniej tyle, ile wymaga prądownica (" + plNum(o.nozzle) + " bar).";
+  } else if (r.endPressure > 0) {
+    v.className = "verdict warn";
+    v.textContent = "Linia dociągnie słabo: na końcu zostanie tylko " + plNum(r.endPressure) +
+      " bar, mniej niż wymagane " + plNum(o.nozzle) + " bar. Podnieś ciśnienie na pompie do " +
+      plNum(r.requiredPump) + " bar, skróć linię albo użyj szerszego węża.";
+  } else {
+    v.className = "verdict bad";
+    v.textContent = "Linia nie dociągnie: straty (" + plNum(r.total) + " bar) przekraczają ciśnienie pompy (" +
+      plNum(o.pump) + " bar). Potrzebne byłoby " + plNum(r.requiredPump) +
+      " bar na pompie — rozważ szerszy wąż, mniejszą wydajność albo pompę pośrednią (przetłaczanie).";
+  }
+  var warnings = [];
+  if (r.extrapolated) warnings.push("UWAGA: przepływ jest poza zakresem tabeli źródłowej dla tego węża — wynik jest tylko przybliżony (ekstrapolacja).");
+  if (r.requiredPump > 16) warnings.push("Wymagane ciśnienie na pompie (" + plNum(r.requiredPump) + " bar) przekracza możliwości typowej autopompy (16 bar) — potrzebna pompa pośrednia albo zmiana układu linii.");
+  else if (r.requiredPump > 8) warnings.push("Wymagane ciśnienie na pompie (" + plNum(r.requiredPump) + " bar) przekracza typową motopompę M8/8 (8 bar) — sprawdzi się autopompa albo pompa pośrednia.");
+  if (o.q > HOSE_NOMINAL[o.hose] * 2) warnings.push("Wydajność ponad dwukrotnie przekracza nominalną dla " + o.hose.replace("W", "W-") + " (" + HOSE_NOMINAL[o.hose] + " l/min).");
+  if (o.pump > 12) warnings.push("Ciśnienie na pompie powyżej 12 bar przekracza typowe ciśnienie robocze węży tłocznych (ok. 1,2 MPa).");
+  $("r-warnings").textContent = warnings.join(" ");
+}
+Object.keys(P).forEach(function (k) {
+  P[k].addEventListener("input", function () {
+    if (k === "length") P.segments.value = Math.round(num(P.length, 0) / 20);
+    if (k === "segments") P.length.value = Math.round(num(P.segments, 0)) * 20;
+    updatePressure();
+  });
+  P[k].addEventListener("change", updatePressure);
+});
+$("pressure-print").addEventListener("click", printPanel);
+$("pressure-csv").addEventListener("click", function () {
+  if (!lastPressure) return;
+  var o = lastPressure.input, r = lastPressure.result;
+  var rows = [
+    ["Wydajność Q [l/min]", o.q], ["Typ węża", o.hose.replace("W", "W-")],
+    ["Długość linii [m]", o.length], ["Różnica wysokości [m]", o.heightDiff],
+    ["Strata tarcia [bar]", plNum(r.friction)], ["Strata wysokości [bar]", plNum(r.height)],
+    ["Straty armatury [bar]", plNum(r.extra)], ["Strata zasysacza [bar]", plNum(r.inductorLoss)], ["Razem straty linii [bar]", plNum(r.total)],
+    ["Ciśnienie na pompie [bar]", plNum(o.pump)],
+    ["Ciśnienie na końcu linii [bar]", plNum(r.endPressure)],
+    ["Wymagane na prądownicy [bar]", plNum(o.nozzle)],
+    ["Wymagane na pompie [bar]", plNum(r.requiredPump)],
+    ["Pojemność zbiornika [l]", o.tank], ["Czas pracy na zbiorniku [min]", plNum(r.tankMinutes, 1)],
+    ["Środek pianotwórczy [l]", plNum(r.foamLitres, 0)]
+  ];
+  downloadCsv("straty-cisnienia.csv", buildCsv(["Pozycja", "Wartość"], rows));
+});
+
+/* ================= Kalkulator ekwiwalentu ================= */
+var eBody = $("e-body");
+function addRow(name, hoursAction, hoursTraining) {
+  var tr = document.createElement("tr");
+  tr.innerHTML =
+    '<td class="c-name"><input type="text" class="e-name" placeholder="Imię i nazwisko" autocomplete="off" /></td>' +
+    '<td><input type="number" class="e-ha num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny działań" /></td>' +
+    '<td><input type="number" class="e-ht num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny szkoleń" /></td>' +
+    '<td class="sum e-amount">0,00 zł</td>' +
+    '<td class="print-only" style="min-width:130px"></td>' +
+    '<td class="c-del no-print"><button type="button" class="row-del" aria-label="Usuń wiersz">×</button></td>';
+  tr.querySelector(".e-name").value = name || "";
+  tr.querySelector(".e-ha").value = hoursAction || 0;
+  tr.querySelector(".e-ht").value = hoursTraining || 0;
+  tr.querySelector(".row-del").addEventListener("click", function () {
+    tr.remove();
+    if (!eBody.children.length) addRow("", 0, 0);
+    updateEkwiwalent();
+  });
+  tr.addEventListener("input", updateEkwiwalent);
+  eBody.appendChild(tr);
+  return tr;
+}
+function readRows() {
+  return Array.prototype.map.call(eBody.querySelectorAll("tr"), function (tr) {
+    return {
+      name: tr.querySelector(".e-name").value.trim(),
+      hoursAction: Math.min(744, Math.max(0, Math.round(num(tr.querySelector(".e-ha"), 0)))),
+      hoursTraining: Math.min(744, Math.max(0, Math.round(num(tr.querySelector(".e-ht"), 0))))
+    };
+  });
+}
+var lastEkwiwalent = null;
+function updateEkwiwalent() {
+  var rateA = Math.max(0, num($("e-rate-action"), 0));
+  var rateT = Math.max(0, num($("e-rate-training"), 0));
+  var gus = Math.max(0, num($("e-gus"), 0));
+  var limit = gus / 175;
+  var calc = ekwiwalentCalc(readRows(), rateA, rateT);
+  lastEkwiwalent = { calc: calc, rateA: rateA, rateT: rateT, limit: limit };
+  Array.prototype.forEach.call(eBody.querySelectorAll("tr"), function (tr, i) {
+    tr.querySelector(".e-amount").textContent = plNum(calc.rows[i].amount) + " zł";
+  });
+  $("e-sum-action").textContent = calc.sumAction;
+  $("e-sum-training").textContent = calc.sumTraining;
+  $("e-sum-total").textContent = plNum(calc.total) + " zł";
+  var msg = "Limit ustawowy przy tej kwocie GUS: " + plNum(limit) + " zł/h (1/175 z " + plNum(gus) + " zł).";
+  var over = [];
+  if (rateA > limit) over.push("stawka za działania (" + plNum(rateA) + " zł/h)");
+  if (rateT > limit) over.push("stawka za szkolenia (" + plNum(rateT) + " zł/h)");
+  if (over.length) msg += " UWAGA: " + over.join(" i ") + " przekracza limit — uchwała rady gminy nie może ustalić wyższej stawki.";
+  $("e-limit").textContent = msg;
+  $("e-limit").className = "status" + (over.length ? " error" : "");
+}
+["e-rate-action", "e-rate-training", "e-gus"].forEach(function (id) {
+  $(id).addEventListener("input", updateEkwiwalent);
+});
+$("e-add").addEventListener("click", function () {
+  var tr = addRow("", 0, 0);
+  tr.querySelector(".e-name").focus();
+  updateEkwiwalent();
+});
+$("e-clear").addEventListener("click", function () {
+  eBody.innerHTML = "";
+  addRow("", 0, 0); addRow("", 0, 0); addRow("", 0, 0);
+  updateEkwiwalent();
+});
+$("e-csv").addEventListener("click", function () {
+  if (!lastEkwiwalent) return;
+  var c = lastEkwiwalent.calc;
+  var rows = c.rows
+    .filter(function (r) { return r.name || r.hoursAction || r.hoursTraining; })
+    .map(function (r) {
+      return [r.name, r.hoursAction, r.hoursTraining, plNum(r.amount)];
+    });
+  rows.push(["RAZEM", c.sumAction, c.sumTraining, plNum(c.total)]);
+  downloadCsv("ekwiwalent.csv", buildCsv(
+    ["Imię i nazwisko", "Godziny działań", "Godziny szkoleń", "Kwota [zł]"], rows));
+});
+$("e-print").addEventListener("click", function () {
+  var unit = $("e-unit").value.trim(), period = $("e-period").value.trim();
+  var head = document.querySelector("#panel-ekwiwalent .print-head");
+  if (!head) {
+    head = document.createElement("div");
+    head.className = "print-only print-head";
+    var panel = $("panel-ekwiwalent");
+    panel.insertBefore(head, panel.children[2]);
+  }
+  head.innerHTML = "<h2>Lista wypłaty ekwiwalentu pieniężnego" +
+    (unit ? " — " + escHtml(unit) : "") + (period ? " (" + escHtml(period) + ")" : "") + "</h2>" +
+    "<p>Stawki: działania " + plNum(lastEkwiwalent.rateA) + " zł/h, szkolenia " +
+    plNum(lastEkwiwalent.rateT) + " zł/h. Podstawa: art. 15 ustawy o OSP i uchwała rady gminy.</p>";
+  window.print();
+});
+
+/* ================= Start ================= */
+addRow("", 0, 0); addRow("", 0, 0); addRow("", 0, 0);
+updatePressure();
+updateEkwiwalent();
+initMap();
+
+/* ================= Quiz OTWP: UI ================= */
+var quizState = { mode: "nauka", picked: [], idx: 0, chosen: [], timer: null, secondsLeft: 0, finished: false };
+
+function quizModeButtons() {
+  Array.prototype.forEach.call($("quiz-mode").querySelectorAll("button"), function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-mode") === quizState.mode ? "true" : "false");
+  });
+}
+$("quiz-mode").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-mode]");
+  if (!b) return;
+  quizState.mode = b.getAttribute("data-mode");
+  quizModeButtons();
+  quizPoolInfo();
+});
+function quizPoolInfo() {
+  var pool = quizPool(QUIZ_QUESTIONS, $("quiz-age").value, $("quiz-cat").value);
+  $("quiz-pool-info").textContent = "Dostępnych pytań dla wybranych filtrów: " + pool.length + " (cała pula: " + QUIZ_QUESTIONS.length + ").";
+}
+$("quiz-age").addEventListener("change", quizPoolInfo);
+$("quiz-cat").addEventListener("change", quizPoolInfo);
+
+function quizStopTimer() {
+  if (quizState.timer) { clearInterval(quizState.timer); quizState.timer = null; }
+}
+function quizRenderQuestion() {
+  var q = quizState.picked[quizState.idx];
+  if (!q) { quizFinish(); return; }
+  $("quiz-counter").textContent = "Pytanie " + (quizState.idx + 1) + " z " + quizState.picked.length;
+  $("quiz-tag-cat").textContent = QUIZ_CATEGORIES[q.category] || q.category;
+  $("quiz-tag-diff").textContent = QUIZ_DIFF_LABEL[q.difficulty] || q.difficulty;
+  $("quiz-bar").style.width = Math.round(quizState.idx / quizState.picked.length * 100) + "%";
+  var answered = quizState.chosen.filter(function (c) { return c != null; }).length;
+  $("quiz-points").textContent = quizState.mode === "nauka" ? "Odpowiedziano: " + answered : "";
+  $("quiz-question").textContent = q.q;
+  $("quiz-explain").hidden = true;
+  $("quiz-next").hidden = true;
+  var box = $("quiz-answers");
+  box.innerHTML = "";
+  var letters = ["A", "B", "C", "D"];
+  q.answers.forEach(function (ans, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="letter">' + letters[i] + "</span><span>" + escHtml(ans) + "</span>";
+    b.addEventListener("click", function () { quizAnswer(i, b); });
+    box.appendChild(b);
+  });
+}
+function quizAnswer(i, btn) {
+  if (quizState.finished) return;
+  var q = quizState.picked[quizState.idx];
+  quizState.chosen[quizState.idx] = i;
+  var buttons = Array.prototype.slice.call($("quiz-answers").querySelectorAll("button"));
+  buttons.forEach(function (b) { b.disabled = true; });
+  if (quizState.mode === "nauka") {
+    buttons[q.correct].classList.add("correct");
+    if (i !== q.correct) btn.classList.add("wrong");
+    var ex = $("quiz-explain");
+    ex.innerHTML = "<b>" + (i === q.correct ? "Dobrze!" : "Niestety, poprawna odpowiedź to " + ["A", "B", "C", "D"][q.correct] + ".") + "</b>" + escHtml(q.explain || "");
+    ex.hidden = false;
+    $("quiz-next").hidden = false;
+    $("quiz-next").textContent = quizState.idx + 1 < quizState.picked.length ? "Następne pytanie" : "Zobacz wynik";
+  } else {
+    btn.classList.add(i === q.correct ? "correct" : "wrong");
+    setTimeout(function () { quizState.idx++; quizRenderQuestion(); }, 350);
+  }
+}
+$("quiz-next").addEventListener("click", function () { quizState.idx++; quizRenderQuestion(); });
+
+function quizStart(pickedOverride) {
+  quizStopTimer();
+  var count = quizState.mode === "nauka" ? 0 : 20;
+  quizState.picked = pickedOverride || pickQuestions(QUIZ_QUESTIONS, {
+    age: $("quiz-age").value, category: $("quiz-cat").value, count: count
+  });
+  quizState.idx = 0;
+  quizState.chosen = quizState.picked.map(function () { return null; });
+  quizState.finished = false;
+  $("quiz-result").hidden = true;
+  $("quiz-idle").hidden = true;
+  if (!quizState.picked.length) {
+    $("quiz-idle").hidden = false;
+    $("quiz-idle").textContent = "Brak pytań dla wybranych filtrów — zmień kategorię wiekową lub tematyczną.";
+    return;
+  }
+  $("quiz-play").hidden = false;
+  var timerEl = $("quiz-timer");
+  if (quizState.mode === "czas") {
+    quizState.secondsLeft = 600;
+    timerEl.hidden = false;
+    timerEl.textContent = "Czas: 10:00";
+    quizState.timer = setInterval(function () {
+      quizState.secondsLeft--;
+      var m = Math.floor(quizState.secondsLeft / 60), s = quizState.secondsLeft % 60;
+      timerEl.textContent = "Czas: " + m + ":" + (s < 10 ? "0" : "") + s;
+      if (quizState.secondsLeft <= 0) quizFinish();
+    }, 1000);
+  } else timerEl.hidden = true;
+  quizRenderQuestion();
+}
+function quizFinish() {
+  quizStopTimer();
+  quizState.finished = true;
+  $("quiz-play").hidden = true;
+  var res = scoreQuiz(quizState.picked, quizState.chosen);
+  $("quiz-score").textContent = res.correct + " / " + res.total + " (" + res.pct + "%)";
+  $("quiz-grade").textContent = res.grade;
+  var wrap = $("quiz-errors-wrap");
+  if (res.errors.length) {
+    var letters = ["A", "B", "C", "D"];
+    wrap.innerHTML = "<h4 style=\"margin:14px 0 6px\">Pytania do powtórki</h4><ol class=\"quiz-errors\">" +
+      res.errors.map(function (e) {
+        return "<li><b>" + escHtml(e.question.q) + "</b><br>" +
+          (e.chosen == null ? "Brak odpowiedzi. " : "Twoja odpowiedź: " + letters[e.chosen] + ". " + escHtml(e.question.answers[e.chosen]) + ". ") +
+          '<span class="right">Poprawna: ' + letters[e.question.correct] + ". " + escHtml(e.question.answers[e.question.correct]) + "</span>" +
+          (e.question.explain ? "<br>" + escHtml(e.question.explain) : "") + "</li>";
+      }).join("") + "</ol>";
+  } else wrap.innerHTML = "<p><b>Bez błędów — gratulacje!</b></p>";
+  $("quiz-repeat-errors").hidden = !res.errors.length;
+  $("quiz-result").hidden = false;
+}
+$("quiz-start").addEventListener("click", function () { quizStart(); });
+$("quiz-finish").addEventListener("click", quizFinish);
+$("quiz-again").addEventListener("click", function () { quizStart(); });
+$("quiz-repeat-errors").addEventListener("click", function () {
+  var res = scoreQuiz(quizState.picked, quizState.chosen);
+  var errs = res.errors.map(function (e) { return e.question; });
+  if (errs.length) quizStart(shuffleArr(errs));
+});
+$("quiz-print").addEventListener("click", printPanel);
+
+/* ================= Konspekt MDP: UI ================= */
+function konspektTopicById(id) {
+  for (var i = 0; i < KONSPEKT_TOPICS.length; i++) if (KONSPEKT_TOPICS[i].id === id) return KONSPEKT_TOPICS[i];
+  return KONSPEKT_TOPICS[0];
+}
+function konspektRender() {
+  var sel = $("k-topic");
+  var topic;
+  if (sel.value === "wlasny") {
+    topic = {
+      title: $("k-custom").value.trim() || "Temat własny",
+      goals: ["Uczestnicy poznają podstawowe zagadnienia tematu zbiórki", "Uczestnicy przećwiczą umiejętności praktyczne związane z tematem", "Uczestnicy poznają zasady bezpieczeństwa przy omawianym zagadnieniu"],
+      materials: ["Materiały i sprzęt dobrane przez prowadzącego do tematu zbiórki", "Apteczka i środki ochrony osobistej stosownie do ćwiczeń"],
+      theory: ["Wprowadzenie do tematu: omówienie zagadnienia i jego znaczenia w służbie strażaka", "Prezentacja sprzętu lub materiałów związanych z tematem", "Omówienie zasad bezpieczeństwa"],
+      practice: ["Ćwiczenie praktyczne dostosowane do tematu i wieku uczestników", "Powtórzenie ćwiczenia z korektą błędów"],
+      safety: ["Zajęcia praktyczne tylko pod nadzorem dorosłych opiekunów", "Sprawdzenie sprawności sprzętu przed ćwiczeniem", "Dostosowanie trudności ćwiczeń do wieku i sprawności uczestników"],
+      questions: ["Co było najważniejsze na dzisiejszej zbiórce?", "Jakie zasady bezpieczeństwa obowiązują przy tym temacie?", "Co chcielibyście przećwiczyć jeszcze raz?"],
+      source: "Układ ogólny na podstawie programu szkolenia MDP ZOSP RP — treść tematu własnego uzupełnia prowadzący."
+    };
+  } else topic = konspektTopicById(sel.value);
+  var k = buildKonspekt(topic, {
+    age: $("k-age").value,
+    minutes: parseInt($("k-minutes").value, 10) || 60,
+    count: $("k-count").value,
+    place: $("k-place").value,
+    osp: $("k-osp").value,
+    leader: $("k-leader").value,
+    date: $("k-date").value,
+    notes: $("k-notes").value
+  });
+  $("k-doc").innerHTML = konspektHtml(k);
+}
+function konspektInit() {
+  var sel = $("k-topic");
+  sel.innerHTML = KONSPEKT_TOPICS.map(function (t) {
+    return '<option value="' + escHtml(t.id) + '">' + escHtml(t.title) + "</option>";
+  }).join("") + '<option value="wlasny">Temat własny…</option>';
+  ["k-topic", "k-age", "k-minutes", "k-count", "k-place", "k-osp", "k-leader", "k-date", "k-notes", "k-custom"].forEach(function (id) {
+    $(id).addEventListener("input", konspektRender);
+    $(id).addEventListener("change", konspektRender);
+  });
+  sel.addEventListener("change", function () { $("k-custom-wrap").hidden = sel.value !== "wlasny"; });
+  $("k-print").addEventListener("click", printPanel);
+  konspektRender();
+}
+
+/* ================= Fiszki MDP: UI ================= */
+var flashState = { mode: "nauka", order: [], idx: 0, ok: 0, bad: 0, guess: null, answered: false };
+
+function flashCurrent() { return FISZKI_CARDS[flashState.order[flashState.idx]]; }
+function flashRender() {
+  var card = flashCurrent();
+  if (!card) return;
+  $("flash-inner").classList.remove("flipped");
+  flashState.answered = false;
+  $("flash-cat").textContent = card.category;
+  $("flash-icon").innerHTML = FISZKI_ICONS[card.icon] || FISZKI_ICONS.helmet;
+  $("flash-name").textContent = card.name;
+  $("flash-use").textContent = card.use;
+  $("flash-how").textContent = card.how;
+  $("flash-count").textContent = "Karta " + (flashState.idx + 1) + " z " + flashState.order.length;
+  $("flash-flip").hidden = flashState.mode !== "nauka";
+  $("flash-front-hint").hidden = flashState.mode !== "nauka";
+  $("guess-box").hidden = flashState.mode !== "zgadywanie";
+  if (flashState.mode === "zgadywanie") {
+    flashState.guess = buildGuessOptions(FISZKI_CARDS, flashState.order[flashState.idx]);
+    var box = $("guess-answers");
+    box.innerHTML = "";
+    flashState.guess.options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt.use;
+      b.addEventListener("click", function () { flashGuess(i, b); });
+      box.appendChild(b);
+    });
+    $("guess-status").textContent = "Wybierz poprawny opis zastosowania sprzętu ze zdjęcia powyżej.";
+  }
+}
+function flashGuess(i, btn) {
+  if (flashState.answered) return;
+  flashState.answered = true;
+  var buttons = Array.prototype.slice.call($("guess-answers").querySelectorAll("button"));
+  buttons.forEach(function (b) { b.disabled = true; });
+  buttons[flashState.guess.correctIndex].classList.add("correct");
+  if (i === flashState.guess.correctIndex) {
+    flashState.ok++;
+    $("guess-status").textContent = "Dobrze! " + flashCurrent().how;
+  } else {
+    btn.classList.add("wrong");
+    flashState.bad++;
+    $("guess-status").textContent = "Nie tym razem. " + flashCurrent().how;
+  }
+  $("guess-ok").textContent = flashState.ok;
+  $("guess-bad").textContent = flashState.bad;
+  var total = flashState.ok + flashState.bad;
+  $("guess-pct").textContent = total ? Math.round(flashState.ok / total * 100) + "%" : "—";
+}
+function flashInit() {
+  flashState.order = FISZKI_CARDS.map(function (_, i) { return i; });
+  $("flash-mode").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mode]");
+    if (!b) return;
+    flashState.mode = b.getAttribute("data-mode");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    flashRender();
+  });
+  $("flash-flip").addEventListener("click", function () {
+    var inner = $("flash-inner");
+    inner.classList.toggle("flipped");
+    this.textContent = inner.classList.contains("flipped") ? "Pokaż przód karty" : "Pokaż odpowiedź";
+  });
+  $("flash-next").addEventListener("click", function () {
+    flashState.idx = (flashState.idx + 1) % flashState.order.length;
+    $("flash-flip").textContent = "Pokaż odpowiedź";
+    flashRender();
+  });
+  $("flash-prev").addEventListener("click", function () {
+    flashState.idx = (flashState.idx + flashState.order.length - 1) % flashState.order.length;
+    $("flash-flip").textContent = "Pokaż odpowiedź";
+    flashRender();
+  });
+  $("flash-shuffle").addEventListener("click", function () {
+    flashState.order = shuffleArr(flashState.order);
+    flashState.idx = 0;
+    flashRender();
+  });
+  flashRender();
+}
+
+/* ================= Plakaty: UI ================= */
+var posterState = { format: "fb", colors: "strazacka" };
+
+function posterSpec() {
+  var tpl = POSTER_TEMPLATES[$("p-template").value] || POSTER_TEMPLATES["nabor-mdp"];
+  return {
+    format: posterState.format,
+    colors: posterState.colors,
+    motif: tpl.motif,
+    headline: $("p-headline").value,
+    body: $("p-body").value,
+    when: $("p-when").value,
+    contact: $("p-contact").value,
+    osp: $("p-osp").value || "OSP"
+  };
+}
+function posterRender() {
+  var canvas = $("p-canvas");
+  var fmt = POSTER_FORMATS[posterState.format];
+  canvas.width = fmt.w; canvas.height = fmt.h;
+  var ctx = canvas.getContext("2d");
+  drawPoster(ctx, posterSpec());
+  $("p-status").textContent = "Format: " + fmt.label + " (" + fmt.w + "×" + fmt.h + " px).";
+}
+function posterApplyTemplate() {
+  var tpl = POSTER_TEMPLATES[$("p-template").value];
+  if (!tpl) return;
+  $("p-headline").value = tpl.headline;
+  $("p-body").value = tpl.body;
+  $("p-when").value = tpl.when;
+  $("p-contact").value = tpl.contact;
+  posterRender();
+}
+function posterInit() {
+  $("p-template").addEventListener("change", posterApplyTemplate);
+  ["p-headline", "p-body", "p-when", "p-contact", "p-osp"].forEach(function (id) {
+    $(id).addEventListener("input", posterRender);
+  });
+  $("p-format").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-format]");
+    if (!b) return;
+    posterState.format = b.getAttribute("data-format");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    posterRender();
+  });
+  $("p-colors").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-colors]");
+    if (!b) return;
+    posterState.colors = b.getAttribute("data-colors");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    posterRender();
+  });
+  $("p-download").addEventListener("click", function () {
+    var canvas = $("p-canvas");
+    var name = "plakat-osp-" + $("p-template").value + "-" + posterState.format + ".png";
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { $("p-status").textContent = "Nie udało się utworzyć pliku PNG — spróbuj wydrukować plakat."; return; }
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        $("p-status").textContent = "Pobrano plik " + name + ".";
+      }, "image/png");
+    }
+  });
+  $("p-print").addEventListener("click", function () {
+    var img = $("p-print-img");
+    img.src = $("p-canvas").toDataURL("image/png");
+    setTimeout(function () { window.print(); }, 60);
+  });
+  posterApplyTemplate();
+}
+
+
+/* ================= Inicjalizacja nowych narzędzi ================= */
+(function () {
+  var qs = $("quiz-sources");
+  if (qs) qs.innerHTML = QUIZ_SOURCES.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+  var ks = $("k-sources");
+  if (ks) ks.innerHTML = KONSPEKT_SOURCES.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+  quizPoolInfo();
+  konspektInit();
+  flashInit();
+  posterInit();
+})();
+</script>
+</body>
+</html>
