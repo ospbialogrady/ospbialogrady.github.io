@@ -353,6 +353,146 @@
     .drawer,.drawer-backdrop,.drawer-toggle{display:none !important}
     .page{margin-left:0 !important}
   }
+
+  /* ===== Elementy wyłącznie mobilne (desktop: ukryte, układ bez zmian) ===== */
+  .sheet-handle{display:none}
+  .sticky-bar{display:none}
+  #sheet-actions{display:none}
+
+  /* ================= Telefon / wąski ekran (≤920 px) ================= */
+  @media (max-width:920px){
+    html,body{overflow-x:clip}
+    .topbar-inner{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+    .topbar h1{font-size:21px}
+    .active-tool{margin-top:3px}
+    .wrap{padding:12px 10px 44px}
+    .card{padding:16px 14px;border-radius:12px;scroll-margin-top:92px}
+    .card h2{font-size:20px}
+    .card .lead{font-size:14.5px;margin-bottom:12px}
+    .field label{font-size:15px}
+    .field input,.field select,table.ekw input{font-size:16px;min-height:52px;padding:12px 14px}
+    .check-field{padding:12px}
+    .check-field input{width:24px;height:24px}
+    .check-field span{font-size:14px}
+    .status{font-size:13.5px}
+    .btn-row .btn{flex:1 1 150px;min-height:50px}
+    .formula{max-width:100%;overflow-wrap:anywhere}
+    .sources li,.osp-credits p,.note{overflow-wrap:break-word}
+    footer{padding:0 14px 36px}
+
+    /* Szuflada na telefonie: blokada scrolla tła, większe cele */
+    body.drawer-locked{overflow:hidden}
+    .drawer{overscroll-behavior:contain}
+    .drawer-item{min-height:48px}
+    .drawer-choice{min-height:44px}
+
+    /* --- Mapa: kolejność wizualna (mapa wyżej), kontrole pod kciukiem --- */
+    #panel-mapa{display:flex;flex-direction:column}
+    #panel-mapa>h2{order:1}
+    #map-search-field{order:2}
+    #map-radius-field{order:3}
+    #map-status{order:4}
+    #map-layout{order:5}
+    #panel-mapa>.lead{order:6;margin-top:14px}
+    #panel-mapa>.note{order:7}
+    #panel-mapa>.osp-credits{order:8}
+    .search-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .search-row .grow{grid-column:1/-1;min-width:0}
+    .search-row .btn{min-height:52px;font-size:16px}
+    .radius-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+    .radius-row button{min-height:48px;padding:8px 4px;font-size:15.5px}
+
+    /* --- Mapa: większość ekranu + dolny panel (bottom sheet) --- */
+    .map-layout{position:relative;display:block;height:calc(100vh - 170px);height:calc(100dvh - 170px);
+      min-height:420px;max-height:780px;--sheet-h:178px;scroll-margin-top:96px}
+    .map-main{height:100%}
+    #map{height:100%}
+    .hydrant-sheet{position:absolute;left:0;right:0;bottom:0;height:auto;z-index:600;
+      display:flex;flex-direction:column;background:var(--panel);color:var(--ink);
+      border:1px solid var(--border-strong);border-radius:16px 16px var(--radius) var(--radius);
+      box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
+      overflow:hidden;transition:height .28s ease;interpolate-size:allow-keywords}
+    .map-layout.sheet-open .hydrant-sheet{height:min(62vh,560px);height:min(62dvh,560px)}
+    .map-layout:not(.sheet-open) .hydrant-list{display:none}
+    .sheet-handle{display:flex;flex-direction:column;width:100%;background:transparent;border:0;
+      padding:8px 2px 6px;min-height:56px;text-align:left;color:var(--ink)}
+    .sheet-grip{width:44px;height:5px;border-radius:3px;background:var(--border-strong);margin:0 auto 7px;flex:0 0 auto}
+    .sheet-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+    .sheet-summary{font-weight:800;font-size:15.5px;line-height:1.3}
+    .sheet-action{font-size:13px;font-weight:800;color:var(--red);white-space:nowrap}
+    #sheet-actions{display:block}
+    #sheet-actions .btn-row{margin:4px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #sheet-actions .btn{min-height:48px;padding:9px 10px;font-size:14.5px}
+    #sheet-actions #map-csv{order:1}
+    #sheet-actions #map-edit-link{order:2}
+    #sheet-actions #map-print{order:3;grid-column:1/-1;min-height:44px}
+    #sheet-actions .osp-note{font-size:12.5px;margin:2px 0 8px}
+    .map-layout:not(.sheet-open) #sheet-actions .osp-note{display:none}
+    .hydrant-sheet h3{display:none}
+    .hydrant-list{max-height:none;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;padding-bottom:6px}
+    .hydrant-list button{min-height:52px;padding:12px 6px}
+
+    /* --- Leaflet: większe cele, atrybucja czytelna i nad panelem --- */
+    #map .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px}
+    #map .leaflet-top.leaflet-left{top:auto;bottom:calc(var(--sheet-h) + 10px);left:8px;transition:bottom .28s ease}
+    .leaflet-bottom{bottom:calc(var(--sheet-h) + 8px);transition:bottom .28s ease}
+    .leaflet-control-attribution{font-size:11.5px;padding:3px 6px;background:rgba(255,255,255,.92)}
+    #map .leaflet-popup-content-wrapper{max-width:84vw}
+    #map .leaflet-popup-content{max-width:min(76vw,260px);margin:10px 12px}
+
+    /* --- Kalkulatory: jedna kolumna, wynik zawsze widoczny --- */
+    .grid{grid-template-columns:1fr;gap:16px}
+    .result{padding:16px}
+    .result dl{gap:10px 12px}
+    .result dd{overflow-wrap:anywhere}
+    .result .big{font-size:24px}
+    .sticky-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;
+      bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;margin-top:14px;
+      background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:12px 14px;
+      box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14.5px}
+    .sticky-bar strong{font-size:17px;font-variant-numeric:tabular-nums}
+    body[data-palette="jasna"] .sticky-bar{border:1px solid var(--border-strong)}
+    body.theme-simple .sticky-bar{background:#000;color:#fff;border:2px solid #000}
+    body.theme-simple .hydrant-sheet{border:2px solid #000}
+    body.theme-simple .sheet-action{color:#b00020}
+  }
+  @media (max-width:640px){
+    table.ekw td.c-name{grid-column:1;grid-row:1}
+    table.ekw td.c-del{grid-column:2;grid-row:1;align-self:center}
+    table.ekw td.c-ha{grid-column:1;grid-row:2}
+    table.ekw td.c-ht{grid-column:2;grid-row:2}
+    table.ekw td.sum{grid-column:1/-1;grid-row:3}
+    table.ekw td.c-ha::before{content:"Godziny działań";display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+    table.ekw td.c-ht::before{content:"Godziny szkoleń";display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+    table.ekw td.sum::before{content:"Kwota";display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+    body.theme-simple table.ekw td.c-ha::before,body.theme-simple table.ekw td.c-ht::before,
+    body.theme-simple table.ekw td.sum::before{color:#1a1a1a;font-size:14px}
+  }
+  @media (max-width:380px){
+    .card{padding:14px 12px}
+    .radius-row button{font-size:14.5px}
+    .sheet-summary{font-size:14.5px}
+    .sticky-bar{font-size:14px;padding:11px 12px}
+    .sticky-bar strong{font-size:17px}
+    .btn-row .btn{flex-basis:130px}
+    #sheet-actions .btn{font-size:13.5px;padding:8px 6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hydrant-sheet,.leaflet-bottom{transition:none}
+  }
+  @media print{
+    #panel-mapa{display:block}
+    .sheet-handle,.sticky-bar{display:none !important}
+    .map-layout{height:auto !important}
+    .map-main{height:auto}
+    #map{height:380px !important}
+    .hydrant-sheet{position:static !important;height:auto !important;box-shadow:none;border:0;padding:0;overflow:visible}
+    .hydrant-sheet h3{display:block !important}
+    #sheet-actions{display:none !important}
+    .leaflet-bottom{bottom:0 !important}
+    #map .leaflet-top.leaflet-left{top:0 !important;bottom:auto !important}
+  }
 </style>
 </head>
 <body data-palette="strazacka">
@@ -435,10 +575,10 @@
     <h2 id="heading-mapa" tabindex="-1">Mapa hydrantów i punktów czerpania wody</h2>
     <p class="lead">Wyszukaj miejscowość lub adres, użyj swojej lokalizacji albo kliknij punkt na mapie. Narzędzie pobierze z OpenStreetMap hydranty, punkty ssawne, zbiorniki ppoż. i stawy przeciwpożarowe w wybranym promieniu i ułoży je od najbliższego.</p>
 
-    <div class="field no-print">
+    <div class="field no-print" id="map-search-field">
       <label for="map-search">Miejscowość lub adres</label>
       <div class="search-row">
-        <input class="grow" id="map-search" type="text" placeholder="np. Białogrady, Grajewo albo ul. Kolejowa 1, Grajewo" autocomplete="off" />
+        <input class="grow" id="map-search" type="text" inputmode="search" enterkeyhint="search" placeholder="np. Białogrady, Grajewo albo ul. Kolejowa 1, Grajewo" autocomplete="off" />
         <button class="btn btn-primary" id="map-search-btn" type="button">Szukaj</button>
         <button class="btn btn-navy" id="map-geo-btn" type="button">Moja lokalizacja</button>
       </div>
@@ -446,9 +586,9 @@
       <div class="fhint">Możesz też kliknąć dowolne miejsce na mapie — stanie się środkiem poszukiwań.</div>
     </div>
 
-    <div class="field no-print">
-      <label>Promień poszukiwań</label>
-      <div class="radius-row" id="map-radius" role="group" aria-label="Promień poszukiwań">
+    <div class="field no-print" id="map-radius-field">
+      <label id="map-radius-label">Promień poszukiwań</label>
+      <div class="radius-row" id="map-radius" role="group" aria-labelledby="map-radius-label">
         <button type="button" data-radius="500" aria-pressed="false">0,5 km</button>
         <button type="button" data-radius="1000" aria-pressed="true">1 km</button>
         <button type="button" data-radius="2000" aria-pressed="false">2 km</button>
@@ -462,19 +602,24 @@
 
     <p class="status" id="map-status" role="status">Wybierz punkt, aby pobrać hydranty z OpenStreetMap.</p>
 
-    <div class="map-layout">
-      <div>
+    <div class="map-layout" id="map-layout">
+      <div class="map-main">
         <div id="map" aria-label="Mapa hydrantów"></div>
-        <div class="btn-row">
+        <div class="btn-row" id="map-actions">
           <button class="btn" id="map-print" type="button">Drukuj mapę i listę (PDF)</button>
           <button class="btn" id="map-csv" type="button">Pobierz listę CSV</button>
           <a class="btn" id="map-edit-link" href="https://www.openstreetmap.org/edit?editor=id" target="_blank" rel="noopener">Dopisz hydrant w OpenStreetMap</a>
         </div>
-        <p class="osp-note">Pobrane dane pochodzą z OpenStreetMap (&copy; OpenStreetMap contributors)
+        <p class="osp-note" id="map-odbl-note">Pobrane dane pochodzą z OpenStreetMap (&copy; OpenStreetMap contributors)
         i są udostępniane na licencji <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> —
         przy dalszym wykorzystaniu zachowaj atrybucję i warunki licencji.</p>
       </div>
-      <div>
+      <div class="hydrant-sheet" id="hydrant-sheet">
+        <button type="button" class="sheet-handle" id="sheet-toggle" aria-expanded="false" aria-controls="map-list">
+          <span class="sheet-grip" aria-hidden="true"></span>
+          <span class="sheet-row"><span class="sheet-summary" id="sheet-summary">Znalezione punkty: 0</span><span class="sheet-action" id="sheet-action">Pokaż listę</span></span>
+        </button>
+        <div id="sheet-actions"></div>
         <h3 id="map-count" style="margin:0 0 10px;font-size:16px">Znalezione punkty</h3>
         <ul class="hydrant-list" id="map-list"></ul>
       </div>
@@ -582,6 +727,7 @@
           <input id="p-foam-time" type="number" inputmode="decimal" min="0" max="240" step="1" value="10" />
           <div class="fhint">Ilość środka liczona dla wydajności Q podanej powyżej.</div>
         </div>
+        <div class="sticky-bar" id="sticky-pressure" aria-hidden="true"><span>Na końcu linii</span><strong id="sticky-end">–</strong><span class="sticky-sep" aria-hidden="true">·</span><span>pompa min.</span><strong id="sticky-required">–</strong></div>
       </form>
 
       <div>
@@ -639,7 +785,7 @@
     <h2 id="heading-ekwiwalent" tabindex="-1">Kalkulator ekwiwalentu pieniężnego</h2>
     <p class="lead">Wpisz stawkę z uchwały rady gminy i listę druhów z godzinami działań oraz szkoleń. Ekwiwalent przysługuje też kandydatowi na strażaka ratownika (za szkolenie) oraz za zabezpieczenie obszaru chronionego — stosownie do środków gminy. Kalkulator policzy kwoty na osobę i razem, a gotową listę do wypłaty pobierzesz jako CSV albo wydrukujesz z miejscem na podpisy. Dane zostają tylko w tej karcie przeglądarki.</p>
 
-    <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="grid">
       <div>
         <div class="field-row">
           <div class="field">
@@ -674,6 +820,7 @@
       </div>
     </div>
 
+    <div class="ekw-work">
     <div class="table-scroll">
       <table class="ekw" id="e-table">
         <thead>
@@ -701,11 +848,13 @@
     </div>
     <p class="status">Godziny wpisuj jako <strong>rozpoczęte godziny</strong> (liczby całkowite, zaokrąglane w górę) — tak nalicza się ekwiwalent: za każdą rozpoczętą godzinę od zgłoszenia wyjazdu jednostki.</p>
 
+    <div class="sticky-bar" id="sticky-ekwiwalent" aria-hidden="true"><span>Razem</span><strong id="sticky-ekw-total">0,00 zł</strong><span class="sticky-sep" aria-hidden="true">·</span><span>limit</span><strong id="sticky-ekw-limit">53,24 zł/h</strong></div>
     <div class="btn-row">
       <button class="btn btn-navy" id="e-add" type="button">+ Dodaj druha</button>
       <button class="btn btn-primary" id="e-csv" type="button">Pobierz listę CSV</button>
       <button class="btn" id="e-print" type="button">Drukuj listę do wypłaty (PDF)</button>
       <button class="btn" id="e-clear" type="button">Wyczyść listę</button>
+    </div>
     </div>
 
     <div class="sources">
@@ -739,8 +888,8 @@
   strona nie zbiera danych osobowych i nie wymaga zakładania konta.
   Zobacz też <a href="generator_dokumentow_OSP">generator dokumentów OSP</a>
   oraz <a href="testy_OSP">testy OSP: OTWP i KPP</a>.</p>
-  <p>Źródła danych i licencje: OpenStreetMap (ODbL 1.0), Leaflet (BSD-2-Clause), materiały PSP i ZOSP RP,
-  dane GUS, baza pytań CEM — szczegóły przy poszczególnych narzędziach.
+  <p>Źródła danych i licencje: OpenStreetMap (ODbL 1.0), Leaflet (BSD-2-Clause), materiały szkoleniowe PSP i SGSP,
+  dane GUS — szczegóły przy poszczególnych narzędziach.
   Wyniki obliczeń i testów mają charakter orientacyjny i szkoleniowy.</p>
   <p>Zgłoszenia dotyczące treści i praw autorskich: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>
   · Ostatnia aktualizacja źródeł: 21.12.2026 r.</p>
@@ -921,6 +1070,73 @@ function refreshMap(delay) {
     setTimeout(function () { try { m.invalidateSize(); } catch (e) {} }, delay == null ? 260 : delay);
   }
 }
+/* Dolny panel listy hydrantów (telefon ≤920 px): uchwyt, przenoszenie akcji, invalidateSize */
+var mobileMq = window.matchMedia("(max-width: 920px)");
+var sheetOpen = false;
+function syncSheetVar() {
+  var ml = $("map-layout"), sh = $("hydrant-sheet");
+  if (!ml || !sh || !mobileMq.matches) return;
+  requestAnimationFrame(function () {
+    ml.style.setProperty("--sheet-h", sh.offsetHeight + "px");
+  });
+}
+function setSheetOpen(open) {
+  sheetOpen = open;
+  var ml = $("map-layout");
+  if (ml) ml.classList.toggle("sheet-open", open);
+  var t = $("sheet-toggle");
+  if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
+  var a = $("sheet-action");
+  if (a) a.textContent = open ? "Ukryj listę" : "Pokaż listę";
+  syncSheetVar();
+  setTimeout(syncSheetVar, 320);
+  refreshMap(300);
+}
+function placeMapActions() {
+  var actions = $("map-actions"), note = $("map-odbl-note"),
+      sheetActions = $("sheet-actions"), mapMain = document.querySelector(".map-main");
+  if (!actions || !sheetActions || !mapMain) return;
+  if (mobileMq.matches) {
+    if (actions.parentNode !== sheetActions) {
+      sheetActions.appendChild(actions);
+      if (note) sheetActions.appendChild(note);
+    }
+  } else if (actions.parentNode !== mapMain) {
+    mapMain.appendChild(actions);
+    if (note) mapMain.appendChild(note);
+  }
+  syncSheetVar();
+  refreshMap(300);
+}
+(function () {
+  var handle = $("sheet-toggle");
+  if (!handle) return;
+  var swipeHandledAt = 0;
+  handle.addEventListener("click", function () {
+    if (Date.now() - swipeHandledAt < 350) return;
+    setSheetOpen(!sheetOpen);
+  });
+  var startY = null;
+  handle.addEventListener("touchstart", function (e) {
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  handle.addEventListener("touchend", function (e) {
+    if (startY == null) return;
+    var dy = e.changedTouches[0].clientY - startY;
+    startY = null;
+    if (dy < -30) { swipeHandledAt = Date.now(); setSheetOpen(true); }
+    else if (dy > 30) { swipeHandledAt = Date.now(); setSheetOpen(false); }
+  }, { passive: true });
+})();
+function onMobileMqChange() {
+  if (!mobileMq.matches) setSheetOpen(false);
+  placeMapActions();
+}
+if (mobileMq.addEventListener) mobileMq.addEventListener("change", onMobileMqChange);
+else if (mobileMq.addListener) mobileMq.addListener(onMobileMqChange);
+window.addEventListener("orientationchange", function () {
+  setTimeout(function () { refreshMap(0); }, 300);
+});
 var TOOLS = {
   mapa: { panel: "panel-mapa", label: "Mapa hydrantów" },
   cisnienie: { panel: "panel-cisnienie", label: "Straty ciśnienia" },
@@ -960,6 +1176,7 @@ function applyDrawerState() {
   document.body.classList.toggle("drawer-rail", desktop && drawerRail);
   document.body.classList.toggle("drawer-open", !desktop && drawerMobileOpen);
   backdropEl.hidden = desktop || !drawerMobileOpen;
+  document.body.classList.toggle("drawer-locked", !desktop && drawerMobileOpen);
   var expanded = desktop ? !drawerRail : drawerMobileOpen;
   toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
   toggleBtn.setAttribute("aria-label", desktop
@@ -1034,7 +1251,7 @@ else if (desktopMq.addListener) desktopMq.addListener(onBreakpointChange);
 var resizeTimer = null;
 window.addEventListener("resize", function () {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function () { refreshMap(0); }, 260);
+  resizeTimer = setTimeout(function () { syncSheetVar(); refreshMap(0); }, 260);
 });
 applyDrawerState();
 selectTool("mapa");
@@ -1117,6 +1334,14 @@ function renderPoints() {
   var pot = mapState.points.length - fire;
   $("map-count").textContent = "Znalezione punkty: " + mapState.points.length +
     " (ppoż.: " + fire + (pot ? ", potencjalne źródła: " + pot : "") + ")";
+  var sheetSummary = $("sheet-summary");
+  if (sheetSummary) {
+    sheetSummary.textContent = mapState.points.length
+      ? "Znalezione punkty: " + mapState.points.length + " · najbliższy: " +
+        fmtDist(mapState.points[0].distance) + " — " + mapState.points[0].label
+      : "Znalezione punkty: 0";
+  }
+  syncSheetVar();
   mapState.points.forEach(function (p, i) {
     var marker = L.marker([p.lat, p.lon], { icon: pinIcon(p.potential ? "water" : "", p.potential ? "~" : "H") })
       .bindPopup(popupHtml(p));
@@ -1131,7 +1356,8 @@ function renderPoints() {
     btn.addEventListener("click", function () {
       map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16));
       marker.openPopup();
-      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (mobileMq.matches) setSheetOpen(false);
+      else document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
     });
     li.appendChild(btn);
     list.appendChild(li);
@@ -1178,7 +1404,7 @@ function loadHydrants() {
   fetchOverpass(query).then(function (json) {
     mapState.points = parseOverpass(json, mapState.lat, mapState.lon);
     renderPoints();
-    setStatus("Pobrano " + mapState.points.length + " punktów w promieniu " +
+    setStatus("Pobrano punktów: " + mapState.points.length + " w promieniu " +
       fmtDist(mapState.radius) + " od wybranego miejsca. Lista jest ułożona od najbliższego.");
   }).catch(function (err) {
     mapState.points = [];
@@ -1334,8 +1560,9 @@ function updatePressure() {
   var r = pressureCalc(o);
   lastPressure = { input: o, result: r };
   $("r-friction").textContent = plNum(r.friction) + " bar  (" + plNum(r.r100) + " bar/100 m)";
-  $("r-height").textContent = (r.height < 0 ? "+" : "") + plNum(-r.height) + " bar" +
-    (o.heightDiff !== 0 ? "  (" + (o.heightDiff > 0 ? "+" : "") + o.heightDiff + " m)" : "");
+  $("r-height").textContent = plNum(r.height) + " bar" +
+    (o.heightDiff !== 0 ? "  (" + (o.heightDiff > 0 ? "+" : "") + o.heightDiff + " m" +
+      (o.heightDiff < 0 ? ", zysk" : "") + ")" : "");
   $("r-extra").textContent = plNum(r.extra) + " bar";
   $("r-inductor-label").hidden = !o.inductor;
   $("r-inductor").hidden = !o.inductor;
@@ -1371,6 +1598,9 @@ function updatePressure() {
   if (o.q > HOSE_NOMINAL[o.hose] * 2) warnings.push("Wydajność ponad dwukrotnie przekracza nominalną dla " + o.hose.replace("W", "W-") + " (" + HOSE_NOMINAL[o.hose] + " l/min).");
   if (o.pump > 12) warnings.push("Ciśnienie na pompie powyżej 12 bar przekracza typowe ciśnienie robocze węży tłocznych (ok. 1,2 MPa).");
   $("r-warnings").textContent = warnings.join(" ");
+  var stickyEnd = $("sticky-end"), stickyReq = $("sticky-required");
+  if (stickyEnd) stickyEnd.textContent = plNum(r.endPressure) + " bar";
+  if (stickyReq) stickyReq.textContent = plNum(r.requiredPump) + " bar";
 }
 Object.keys(P).forEach(function (k) {
   P[k].addEventListener("input", function () {
@@ -1405,8 +1635,8 @@ function addRow(name, hoursAction, hoursTraining) {
   var tr = document.createElement("tr");
   tr.innerHTML =
     '<td class="c-name"><input type="text" class="e-name" placeholder="Imię i nazwisko" autocomplete="off" /></td>' +
-    '<td><input type="number" class="e-ha num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny działań" /></td>' +
-    '<td><input type="number" class="e-ht num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny szkoleń" /></td>' +
+    '<td class="c-ha"><input type="number" class="e-ha num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny działań" /></td>' +
+    '<td class="c-ht"><input type="number" class="e-ht num" inputmode="numeric" min="0" max="744" step="1" value="0" aria-label="Godziny szkoleń" /></td>' +
     '<td class="sum e-amount">0,00 zł</td>' +
     '<td class="print-only" style="min-width:130px"></td>' +
     '<td class="c-del no-print"><button type="button" class="row-del" aria-label="Usuń wiersz">×</button></td>';
@@ -1452,6 +1682,9 @@ function updateEkwiwalent() {
   if (over.length) msg += " UWAGA: " + over.join(" i ") + " przekracza limit — uchwała rady gminy nie może ustalić wyższej stawki.";
   $("e-limit").textContent = msg;
   $("e-limit").className = "status" + (over.length ? " error" : "");
+  var stickyTotal = $("sticky-ekw-total"), stickyLimit = $("sticky-ekw-limit");
+  if (stickyTotal) stickyTotal.textContent = plNum(calc.total) + " zł";
+  if (stickyLimit) stickyLimit.textContent = plNum(limit) + " zł/h";
 }
 ["e-rate-action", "e-rate-training", "e-gus"].forEach(function (id) {
   $(id).addEventListener("input", updateEkwiwalent);
@@ -1496,6 +1729,7 @@ $("e-print").addEventListener("click", function () {
 
 /* ================= Start ================= */
 addRow("", 0, 0); addRow("", 0, 0); addRow("", 0, 0);
+placeMapActions();
 updatePressure();
 updateEkwiwalent();
 initMap();
