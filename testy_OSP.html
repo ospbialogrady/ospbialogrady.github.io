@@ -4,8 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#14335f" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314335f'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#262b33" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262b33'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
 <title>Testy OSP — test OTWP „Młodzież zapobiega pożarom” i test KPP | OSP Białogrady</title>
 <meta name="description" content="Darmowe, nieoficjalne testy edukacyjne OSP Białogrady: test wiedzy pożarniczej OTWP „Młodzież zapobiega pożarom” (102 pytania, tryby nauki, testu i na czas) oraz test kwalifikowanej pierwszej pomocy KPP na bazie pytań Centrum Egzaminów Medycznych (276 pytań, egzamin 30 pytań, próg 90%). Bez kont — wszystko działa w przeglądarce." />
 <link rel="canonical" href="https://ospbialogrady.github.io/testy_OSP" />
@@ -16,23 +19,49 @@
 <meta property="og:locale" content="pl_PL" />
 <meta name="twitter:title" content="Testy OSP — OTWP i KPP | OSP Białogrady" />
 <meta name="twitter:url" content="https://ospbialogrady.github.io/testy_OSP" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light dark;
-    --bg:#edf0f4; --panel:#ffffff; --panel-2:#f6f8fa; --ink:#17202b; --muted:#5b6b7c;
-    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#14335f; --navy-ink:#ffffff;
-    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --ok:#157347; --warn:#9a6700; --warn-bg:#fff6e0;
-    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    /* Paleta domyślna „Strażacka”: grafit + strażacka czerwień + ciepłe jasne tła
+       (te same tokeny co w generatorze dokumentów i narzędziach OSP) */
+    --bg:#faf7f2; --panel:#ffffff; --panel-2:#f5efe5; --ink:#1d2126; --muted:#5f646c;
+    --border:#e0d9cc; --border-strong:#c2b8a3; --navy:#262b33; --navy-ink:#ffffff;
+    --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
+    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26;
+    --danger:#c8102e; --danger-soft:#fdeef0; --danger-ink:#a30d26;
+    --ok:#157347; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --warn:#9a6700; --warn-bg:#fff6e0;
+    --shadow:0 1px 2px rgba(38,34,24,.06),0 8px 28px rgba(38,34,24,.09);
     --radius:14px;
   }
+  body[data-palette="granatowa"]{
+    --bg:#edf0f4; --panel:#ffffff; --panel-2:#f2f5f9; --ink:#17202b; --muted:#5b6b7c;
+    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#173a6b; --navy-ink:#ffffff;
+    --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
+    --red:#2563eb; --red-dark:#1d4ed8; --accent-soft:#e8effc; --link:#173a6b;
+    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+  }
+  body[data-palette="jasna"]{
+    color-scheme: light;
+    --bg:#fafafa; --panel:#ffffff; --panel-2:#f5f5f4; --ink:#1c1c1e; --muted:#5f6368;
+    --border:#e4e4e2; --border-strong:#c9c9c6; --navy:#f1f1ef; --navy-ink:#1c1c1e;
+    --topbar-ink:#1c1c1e; --topbar-ink-soft:#4b4f55; --shield-bg:rgba(28,28,30,.06);
+    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26;
+    --shadow:0 1px 2px rgba(28,28,30,.05),0 8px 28px rgba(28,28,30,.07);
+  }
   @media (prefers-color-scheme: dark){
-    :root{
+    body[data-palette="strazacka"]{
+      --bg:#17181c; --panel:#212329; --panel-2:#262931; --ink:#eceae4; --muted:#a7a49b;
+      --border:#383c45; --border-strong:#4c515c; --navy:#101216; --accent-soft:#3a1d24;
+      --link:#ff9db0; --danger-soft:#3a1d24; --danger-ink:#ff9db0;
+      --ok-bg:#123324; --ok-ink:#7bd8a8; --warn:#e3b341; --warn-bg:#2c2410;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+    body[data-palette="granatowa"]{
       --bg:#0e1319; --panel:#171f29; --panel-2:#1d2733; --ink:#e9eff6; --muted:#9db0c3;
-      --border:#2b3948; --border-strong:#3d5066; --navy:#1d4476; --accent-soft:#3a1d24;
-      --warn:#e3b341; --warn-bg:#2c2410;
+      --border:#2b3948; --border-strong:#3d5066; --navy:#12283f;
+      --red:#3b82f6; --red-dark:#2563eb; --accent-soft:#1d2c47; --link:#8db8ec;
+      --danger-soft:#3a1d24; --danger-ink:#ff9db0;
+      --ok-bg:#123324; --ok-ink:#7bd8a8; --warn:#e3b341; --warn-bg:#2c2410;
       --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -40,32 +69,105 @@
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     font-size:15px; line-height:1.5;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
-  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px;border-radius:6px}
-  .topbar{background:var(--navy);color:var(--navy-ink);border-bottom:4px solid var(--red)}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px;border-radius:6px}
+  .topbar{background:var(--navy);color:var(--topbar-ink);border-bottom:4px solid var(--red)}
   .topbar-inner{max-width:1200px;margin:0 auto;padding:24px 24px 20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
   .topbar h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-  .topbar p{margin:8px 0 0;max-width:760px;color:rgba(255,255,255,.86);font-size:15px}
-  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-top:2px}
+  .topbar p{margin:8px 0 0;max-width:760px;color:var(--topbar-ink-soft);font-size:15px}
+  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:var(--shield-bg);color:var(--topbar-ink);display:grid;place-items:center;margin-top:2px}
   .topbar .shield svg{width:30px;height:30px}
-  .topbar nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
-  .topbar .back-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82);text-decoration:none}
-  .topbar .back-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .topbar .hamburger{flex:0 0 auto;width:50px;height:50px;border-radius:12px;border:1px solid color-mix(in srgb,var(--topbar-ink) 35%,transparent);background:transparent;color:var(--topbar-ink);display:grid;place-items:center;margin-top:2px}
+  .topbar .hamburger:hover{border-color:var(--topbar-ink-soft)}
+  .topbar .hamburger svg{width:25px;height:25px}
+  .topbar .active-test{margin:10px 0 0;font-size:14px;color:var(--topbar-ink-soft)}
+  .topbar .active-test strong{color:var(--topbar-ink)}
+  .topbar .active-test .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:0}
   .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 56px}
   .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-  .tabs{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow);flex-wrap:wrap}
-  .tabs button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted);min-height:44px;transition:background .15s,color .15s}
-  .tabs button[aria-selected="true"]{background:var(--red);color:#fff}
+  /* ---------- szuflada (lewy panel nawigacji, wspólny wzorzec stron OSP) ---------- */
+  :root{--drawer-w:280px;--rail-w:72px}
+  body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(13,15,19,.56);z-index:65}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:var(--drawer-w);background:var(--navy);color:var(--topbar-ink);z-index:70;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;box-shadow:2px 0 18px rgba(13,15,19,.18);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:transform .28s ease,width .28s ease,visibility 0s}
+  .drawer-head{display:flex;align-items:center;gap:12px;padding:18px 16px 14px;border-bottom:1px solid color-mix(in srgb,var(--topbar-ink) 16%,transparent)}
+  .drawer-brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .drawer-brand .drawer-shield{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--shield-bg);display:grid;place-items:center;color:var(--topbar-ink)}
+  .drawer-brand .drawer-shield svg{width:25px;height:25px}
+  .drawer-brand .drawer-title{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.15;color:var(--topbar-ink)}
+  .drawer-brand .drawer-subtitle{font-size:13px;color:var(--topbar-ink-soft);line-height:1.3}
+  .drawer-close{flex:0 0 auto;width:44px;height:44px;border-radius:11px;border:1px solid color-mix(in srgb,var(--topbar-ink) 30%,transparent);background:transparent;color:var(--topbar-ink);display:grid;place-items:center}
+  .drawer-close:hover{border-color:var(--topbar-ink-soft)}
+  .drawer-close svg{width:20px;height:20px}
+  .drawer-lock-note{margin:14px 16px 0;padding:11px 13px;border-radius:11px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--topbar-ink);font-size:13.5px;font-weight:700;line-height:1.4}
+  .drawer-nav{padding:8px 12px 4px;display:flex;flex-direction:column;gap:6px}
+  .drawer-section{margin-top:14px}
+  .drawer-section:first-child{margin-top:6px}
+  .drawer-section-title{margin:0 4px 8px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--topbar-ink-soft)}
+  .drawer-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .drawer-link{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:11px 12px;border-radius:11px;border:0;background:transparent;color:var(--topbar-ink-soft);text-decoration:none;font-weight:600;font-size:15px;text-align:left}
+  .drawer-link svg{flex:0 0 auto;width:22px;height:22px}
+  .drawer-link:hover{background:color-mix(in srgb,var(--topbar-ink) 9%,transparent);color:var(--topbar-ink)}
+  .drawer-link.is-active,.drawer-link[aria-current="page"]{background:color-mix(in srgb,var(--topbar-ink) 12%,transparent);color:var(--topbar-ink)}
+  .drawer-link.is-active::before,.drawer-link[aria-current="page"]::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+  .drawer-link.is-disabled,.drawer-link[disabled]{opacity:.42;cursor:not-allowed}
+  .drawer-link.is-disabled:hover,.drawer-link[disabled]:hover{background:transparent;color:var(--topbar-ink-soft)}
+  .drawer .theme-switch{background:color-mix(in srgb,var(--topbar-ink) 8%,transparent);border-color:color-mix(in srgb,var(--topbar-ink) 24%,transparent);box-shadow:none;border-radius:13px;width:100%;margin-bottom:9px}
+  .drawer .theme-switch>.switch-label{color:var(--topbar-ink-soft);width:100%}
+  .drawer .theme-switch button{color:var(--topbar-ink-soft);flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+  .drawer .theme-switch button svg{width:18px;height:18px;flex:0 0 auto}
+  .drawer .theme-switch button[aria-pressed="true"]{background:var(--topbar-ink);color:var(--navy)}
+  .drawer-foot{margin-top:auto;padding:16px;border-top:1px solid color-mix(in srgb,var(--topbar-ink) 16%,transparent);font-size:13px;color:var(--topbar-ink-soft)}
+  .drawer-foot a{color:var(--topbar-ink);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:40px}
+  .drawer-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+  .drawer-foot a svg{width:19px;height:19px;flex:0 0 auto}
+  .drawer-foot p{margin:6px 0 0;line-height:1.45}
+  @media (min-width:1024px){
+    body{padding-left:var(--drawer-w);transition:padding-left .28s ease}
+    body.drawer-rail{padding-left:var(--rail-w)}
+    body.drawer-rail .drawer{width:var(--rail-w)}
+    .drawer-backdrop{display:none !important}
+    body.drawer-rail .drawer-brand .drawer-brand-text,body.drawer-rail .drawer-section-title,body.drawer-rail .drawer-link .drawer-label,body.drawer-rail .drawer-lock-note,body.drawer-rail .drawer-foot p,body.drawer-rail .drawer-foot .drawer-label,body.drawer-rail .drawer .theme-switch>.switch-label,body.drawer-rail .drawer .theme-switch button .drawer-label{display:none}
+    body.drawer-rail .drawer-head{justify-content:center;padding:16px 8px 12px}
+    body.drawer-rail .drawer-brand{flex:0 0 auto}
+    body.drawer-rail .drawer-close{display:none}
+    body.drawer-rail .drawer-nav{padding:8px 10px 4px}
+    body.drawer-rail .drawer-link{justify-content:center;padding:11px 6px}
+    body.drawer-rail .drawer .theme-switch{flex-direction:column;padding:8px 6px;gap:6px}
+    body.drawer-rail .drawer .theme-switch button{width:100%;padding:9px 4px}
+    body.drawer-rail .drawer .theme-switch .swatch{margin-right:0}
+    body.drawer-rail .drawer-foot{display:flex;justify-content:center;padding:14px 8px}
+    body.drawer-rail .drawer-foot a{justify-content:center}
+  }
+  @media (max-width:1023.98px){
+    .drawer{width:min(var(--drawer-w),88vw);transform:translateX(-106%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;box-shadow:6px 0 34px rgba(13,15,19,.32)}
+    body.drawer-open .drawer{transform:none;visibility:visible;transition:transform .28s ease,visibility 0s}
+    body.drawer-open{overflow:hidden}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .drawer,.drawer-backdrop,body{transition:none !important}
+    html{scroll-behavior:auto}
+  }
   .toolbar .spacer{flex:1}
-  .theme-switch{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
-  .theme-switch span{font-size:13px;font-weight:600;color:var(--muted);padding-left:10px}
-  .theme-switch button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:40px}
-  .theme-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .theme-switch{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 6px 4px 16px;box-shadow:var(--shadow);flex-wrap:wrap}
+  .theme-switch>.switch-label{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .theme-switch button{border:0;background:transparent;padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);min-height:42px}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-strong);margin-right:7px;vertical-align:-2px}
+  .sw-strazacka{background:linear-gradient(135deg,#262b33 55%,#c8102e 55%)}
+  .sw-granatowa{background:linear-gradient(135deg,#173a6b 55%,#3b82f6 55%)}
+  .sw-jasna{background:linear-gradient(135deg,#ffffff 55%,#c8102e 55%)}
+  @media (max-width:920px){
+    .theme-switch{width:100%;border-radius:16px;padding:8px 10px}
+    .theme-switch>.switch-label{width:100%}
+    .theme-switch button{flex:1 1 40%;padding:9px 8px}
+    .palette-switch button{flex:1 1 29%}
+  }
   .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
   .card h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
   .card .lead{margin:0 0 18px;color:var(--muted);max-width:820px}
@@ -75,34 +177,34 @@
   .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
   .field .fhint{font-size:13px;color:var(--muted);margin-top:4px}
   .field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);min-height:46px}
+  .field input:focus,.field select:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:520px){.field-row{grid-template-columns:1fr}}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--ink);font-weight:700;padding:11px 18px;min-height:46px;box-shadow:var(--shadow);text-decoration:none}
   .btn:hover{border-color:var(--muted)}
   .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
   .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
-  .btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+  body[data-palette="jasna"] .btn-navy{border-color:var(--border-strong)}
   .btn[disabled]{opacity:.55;cursor:wait}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
   .result h3{margin:0 0 12px;font-size:16px;font-weight:800}
   .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:14.5px}
-  .verdict.ok{background:#e6f4ec;color:#0d5c36}
-  .verdict.bad{background:var(--accent-soft);color:var(--red-dark)}
+  .verdict.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .verdict.bad{background:var(--danger-soft);color:var(--danger-ink)}
   .verdict.warn{background:var(--warn-bg);color:var(--warn)}
-  @media (prefers-color-scheme: dark){.verdict.ok{background:#123324;color:#7bd8a8}.verdict.bad{color:#ff9db0}}
   .note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
   .sources{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
   .sources h3{font-size:14px;color:var(--ink);margin:0 0 8px}
   .sources ul{margin:0;padding-left:18px}
   .sources li{margin-bottom:5px}
-  .sources a{color:var(--navy);font-weight:600}
-  @media (prefers-color-scheme: dark){.sources a{color:#8db8ec}}
+  .sources a{color:var(--link);font-weight:600}
   .osp-credits{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
-  .osp-credits a{color:var(--navy);font-weight:600}
-  @media (prefers-color-scheme: dark){.osp-credits a{color:#8db8ec}}
+  .osp-credits a{color:var(--link);font-weight:600}
   .osp-note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 16px}
   .osp-note p{margin:0}
+  .osp-note a{color:var(--link);font-weight:600}
   .osp-credits .osp-note{margin:12px 0 0}
   .status{font-size:14px;color:var(--muted);margin:10px 0}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -111,43 +213,67 @@
   .quiz-progress i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
   .quiz-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
   .quiz-meta .tag{border:1px solid var(--border-strong);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;color:var(--ink);background:var(--panel-2)}
-  .quiz-meta .tag.timer-low{border-color:var(--red);color:var(--red-dark);background:var(--accent-soft)}
+  .quiz-meta .tag.timer-low{border-color:var(--danger);color:var(--danger-ink);background:var(--danger-soft)}
   .quiz-q{font-size:19px;font-weight:800;line-height:1.35;margin:6px 0 16px}
   .quiz-img{max-width:300px;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:0 0 14px;background:#fff}
   .quiz-answers{display:grid;gap:10px}
   .quiz-answers button{text-align:left;border:1px solid var(--border-strong);background:var(--panel);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15.5px;min-height:52px;display:flex;gap:12px;align-items:flex-start}
   .quiz-answers button .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--panel-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-weight:800;font-size:14px}
   .quiz-answers button:hover{border-color:var(--muted)}
-  .quiz-answers button.correct{background:#e6f4ec;border-color:#157347;color:#0d5c36}
-  .quiz-answers button.correct .letter{background:#157347;color:#fff;border-color:#157347}
-  .quiz-answers button.wrong{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
-  .quiz-answers button.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
-  .quiz-answers button.selected{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-  .quiz-answers button.selected .letter{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .quiz-answers button.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink)}
+  .quiz-answers button.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .quiz-answers button.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger-ink)}
+  .quiz-answers button.wrong .letter{background:var(--danger);color:#fff;border-color:var(--danger)}
+  .quiz-answers button.selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .quiz-answers button.selected .letter{background:var(--ink);color:var(--panel);border-color:var(--ink)}
   .quiz-answers button[disabled]{cursor:default;opacity:.92}
-  @media (prefers-color-scheme: dark){.quiz-answers button.correct{background:#123324;color:#7bd8a8}.quiz-answers button.wrong{color:#ff9db0}}
   .quiz-explain{margin-top:14px;border:1px solid var(--border);background:var(--panel-2);border-radius:12px;padding:14px 16px;font-size:15px}
   .quiz-explain b{display:block;margin-bottom:4px}
   .quiz-explain .qsource{margin:10px 0 0;font-size:13px;color:var(--muted)}
-  .quiz-explain .qsource a{color:var(--navy);font-weight:600}
-  @media (prefers-color-scheme: dark){.quiz-explain .qsource a{color:#8db8ec}}
+  .quiz-explain .qsource a{color:var(--link);font-weight:600}
   .quiz-score{font-size:40px;font-weight:800;color:var(--red);line-height:1}
   .quiz-errors{margin:14px 0 0;padding-left:20px}
   .quiz-errors li{margin-bottom:10px}
-  .quiz-errors .right{color:#0d5c36;font-weight:700}
-  @media (prefers-color-scheme: dark){.quiz-errors .right{color:#7bd8a8}}
+  .quiz-errors .right{color:var(--ok-ink);font-weight:700}
   .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
   .mode-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
-  .mode-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-  body.theme-simple{font-size:18px;background:#ffffff;color:#000}
+  .mode-row button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+  body.theme-simple{
+    --bg:#ffffff; --panel:#ffffff; --panel-2:#ffffff; --ink:#000000; --muted:#1a1a1a;
+    --border:#000000; --border-strong:#000000; --navy:#000000; --navy-ink:#ffffff;
+    --topbar-ink:#ffffff; --topbar-ink-soft:#ffffff; --shield-bg:transparent;
+    --red:#b00020; --red-dark:#8f001a; --accent-soft:#ffffff; --link:#000000;
+    --danger:#b00020; --danger-soft:#fde3e8; --danger-ink:#000000;
+    --ok-bg:#dff3e6; --ok-ink:#000000; --warn:#000000; --warn-bg:#ffffff;
+    --shadow:none; --radius:6px;
+    font-size:18px;background:#ffffff;color:#000;
+  }
   body.theme-simple .topbar{background:#000;border-bottom:6px solid #b00020}
   body.theme-simple .topbar p{color:#fff;font-size:18px}
   body.theme-simple .topbar .shield{display:none}
-  body.theme-simple .topbar .back-link{color:#fff;font-size:17px;text-decoration:underline;text-underline-offset:3px}
-  body.theme-simple .tabs,body.theme-simple .card,body.theme-simple .theme-switch,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
-  body.theme-simple .tabs button{font-size:18px;min-height:56px;padding:12px 18px;color:#000}
-  body.theme-simple .tabs button[aria-selected="true"]{background:#b00020;color:#fff}
-  body.theme-simple .theme-switch span{font-size:17px;color:#000}
+  body.theme-simple .card,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
+  body.theme-simple .topbar .hamburger{border:2px solid #fff;color:#fff;width:56px;height:56px}
+  body.theme-simple .topbar .active-test{color:#fff;font-size:17px}
+  body.theme-simple .topbar .active-test strong{color:#fff}
+  body.theme-simple .drawer{background:#000;color:#fff;box-shadow:none}
+  body.theme-simple .drawer-head{border-bottom:2px solid #fff}
+  body.theme-simple .drawer-brand .drawer-title{color:#fff;font-size:22px}
+  body.theme-simple .drawer-brand .drawer-subtitle{color:#fff;font-size:16px}
+  body.theme-simple .drawer-close{border:2px solid #fff;color:#fff;width:52px;height:52px}
+  body.theme-simple .drawer-section-title{color:#fff;font-size:15px}
+  body.theme-simple .drawer-link{color:#fff;font-size:18px;min-height:58px;border:2px solid transparent}
+  body.theme-simple .drawer-link:hover{background:#1a1a1a;color:#fff}
+  body.theme-simple .drawer-link.is-active,body.theme-simple .drawer-link[aria-current="page"]{background:#fff;color:#000}
+  body.theme-simple .drawer-link.is-active::before,body.theme-simple .drawer-link[aria-current="page"]::before{background:#b00020}
+  body.theme-simple .drawer-lock-note{background:#fff;color:#000;border:2px solid #fff;font-size:16px}
+  body.theme-simple .drawer .theme-switch{background:#fff;border:2px solid #fff}
+  body.theme-simple .drawer .theme-switch>.switch-label{color:#000}
+  body.theme-simple .drawer .theme-switch button{color:#000}
+  body.theme-simple .drawer .theme-switch button[aria-pressed="true"]{background:#000;color:#fff}
+  body.theme-simple .drawer-foot{border-top:2px solid #fff;color:#fff;font-size:16px}
+  body.theme-simple .drawer-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  body.theme-simple .theme-switch>.switch-label{font-size:17px;color:#000}
+  body.theme-simple .swatch{border:2px solid #000;width:16px;height:16px}
   body.theme-simple .theme-switch button{font-size:17px;min-height:52px;color:#000;border:2px solid #000}
   body.theme-simple .theme-switch button[aria-pressed="true"]{background:#000;color:#fff}
   body.theme-simple .btn{font-size:18px;min-height:58px;padding:14px 22px;border:2px solid #000;box-shadow:none;border-radius:6px;background:#fff;color:#000}
@@ -169,27 +295,88 @@
   body.theme-simple .note{background:#fff;border:2px solid #000;color:#000}
   [hidden]{display:none !important}
   @media print{
-    .topbar,.toolbar,footer,.btn-row,.no-print{display:none !important}
-    body{background:#fff;color:#000;font-size:13px;padding-bottom:0}
+    .topbar,.toolbar,footer,.btn-row,.no-print,.drawer,.drawer-backdrop,.hamburger{display:none !important}
+    body{background:#fff;color:#000;font-size:13px;padding-bottom:0;padding-left:0 !important;transition:none !important}
     .wrap{padding:0;max-width:none}
     .card{border:0;box-shadow:none;padding:0}
     .result{border:1px solid #999;background:#fff}
   }
 </style>
 </head>
-<body>
+<body data-palette="strazacka">
+<script>
+/* Wspólne ustawienia wyglądu trzech stron OSP (generator / narzędzia / testy):
+   paleta w localStorage „osp-kolory”, duże litery w „osp-duze-litery”. */
+(function(){
+  try{
+    var pal=(localStorage.getItem("osp-kolory")||localStorage.getItem("generator-osp-kolory")||"")
+      .toLowerCase().replace(/ż/g,"z").replace(/ł/g,"l");
+    if(pal==="granatowa"||pal==="jasna"||pal==="strazacka")document.body.setAttribute("data-palette",pal);
+    var dl=localStorage.getItem("osp-duze-litery");
+    var simple=dl!==null?/^(1|true|tak|duze|simple|on|yes)$/i.test(dl)
+                         :localStorage.getItem("testy-osp-theme")==="simple";
+    if(simple)document.body.classList.add("theme-simple");
+  }catch(e){}
+})();
+</script>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="osp-drawer" aria-label="Nawigacja Testów OSP">
+  <div class="drawer-head">
+    <div class="drawer-brand">
+      <span class="drawer-shield" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg></span>
+      <span class="drawer-brand-text">
+        <span class="drawer-title">Testy OSP</span><br />
+        <span class="drawer-subtitle">OSP Białogrady</span>
+      </span>
+    </div>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Zamknij menu nawigacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="drawer-lock-note" id="drawer-lock-note" role="status" hidden>Test w toku — zakończ bieżący test, aby zmienić widok</p>
+  <nav class="drawer-nav" aria-label="Nawigacja OSP Białogrady">
+    <div class="drawer-section">
+      <h2 class="drawer-section-title">Strony OSP</h2>
+      <ul class="drawer-list">
+        <li><a class="drawer-link drawer-page-link" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="drawer-label">Generator dokumentów</span></a></li>
+        <li><a class="drawer-link drawer-page-link" href="narzedzia_OSP" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span class="drawer-label">Narzędzia OSP</span></a></li>
+        <li><a class="drawer-link drawer-page-link" href="testy_OSP" aria-current="page" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 13l2 2 4-4"/></svg><span class="drawer-label">Testy OSP</span></a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h2 class="drawer-section-title">Testy</h2>
+      <ul class="drawer-list">
+        <li><button class="drawer-link drawer-test-btn is-active" id="drawer-test-otwp" type="button" data-test="otwp" aria-pressed="true" aria-current="true" title="Test OTWP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3.4 5.5 5.6 5.5 9.3a5.5 5.5 0 1 1-11 0C6.5 8.6 10 6.4 12 3z"/><path d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.8 1.3-2.8 2.8-4.7 1.5 1.9 2.8 2.9 2.8 4.7A2.8 2.8 0 0 1 12 21z"/></svg><span class="drawer-label">Test OTWP</span></button></li>
+        <li><button class="drawer-link drawer-test-btn" id="drawer-test-kpp" type="button" data-test="kpp" aria-pressed="false" title="Test KPP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M4.5 12h4l1.6-2.6 2.3 4.6 1.5-2h5.6"/></svg><span class="drawer-label">Test KPP</span></button></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h2 class="drawer-section-title">Ustawienia</h2>
+      <div class="theme-switch palette-switch" role="group" aria-label="Kolory panelu">
+        <span class="switch-label">Kolory:</span>
+        <button type="button" data-palette="strazacka" aria-pressed="true" title="Kolory: Strażacka"><span class="swatch sw-strazacka" aria-hidden="true"></span><span class="drawer-label">Strażacka</span></button>
+        <button type="button" data-palette="granatowa" aria-pressed="false" title="Kolory: Granatowa"><span class="swatch sw-granatowa" aria-hidden="true"></span><span class="drawer-label">Granatowa</span></button>
+        <button type="button" data-palette="jasna" aria-pressed="false" title="Kolory: Jasna"><span class="swatch sw-jasna" aria-hidden="true"></span><span class="drawer-label">Jasna</span></button>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Duże litery">
+        <span class="switch-label">Duże litery:</span>
+        <button type="button" id="theme-modern" aria-pressed="true" title="Nowoczesny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><span class="drawer-label">Nowoczesny</span></button>
+        <button type="button" id="theme-simple" aria-pressed="false" title="Prosty, duże litery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="drawer-label">Prosty</span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="drawer-foot">
+    <a href="#stopka" id="drawer-sources-link" title="Źródła i licencje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 6l-4 0M12 6l4 0M8 6l-2.2 5a3.4 3.4 0 0 0 4.4 0L8 6zM16 6l-2.2 5a3.4 3.4 0 0 0 4.4 0L16 6z"/></svg><span class="drawer-label">Źródła i licencje</span></a>
+    <p>Pytania OTWP: gov.pl (CC BY-SA 4.0). Pytania KPP: baza Centrum Egzaminów Medycznych (CEM) 2026.</p>
+  </div>
+</aside>
 <header class="topbar">
   <div class="topbar-inner">
+    <button class="hamburger" id="drawer-toggle" type="button" aria-expanded="false" aria-controls="osp-drawer" aria-label="Otwórz menu nawigacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="shield" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
     </div>
-    <div>
-      <nav>
-        <a class="back-link" href="https://ospbialogrady.github.io/">← Strona OSP Białogrady</a>
-        <a class="back-link" href="https://ospbialogrady.github.io/generator_dokumentow_OSP">Generator dokumentów OSP</a>
-        <a class="back-link" href="https://ospbialogrady.github.io/narzedzia_OSP">Narzędzia OSP →</a>
-      </nav>
+    <div class="topbar-text">
       <h1>Testy OSP</h1>
+      <p class="active-test"><span class="dot" aria-hidden="true"></span>Aktywny test: <strong id="active-test-label">Test OTWP</strong></p>
       <p>Nieoficjalne testy edukacyjne OSP Białogrady do nauki w remizie i na zbiórkach: test wiedzy pożarniczej OTWP „Młodzież zapobiega pożarom” oraz test kwalifikowanej pierwszej pomocy (KPP) oparty na bazie pytań Centrum Egzaminów Medycznych. Bez kont i bez zapisywania danych — testy działają w całości w przeglądarce.</p>
     </div>
   </div>
@@ -207,22 +394,9 @@
     skontaktuj się z nami — materiał usuniemy lub poprawimy. Kontakt: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>.</p>
   </div>
 
-  <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="Wybór testu">
-      <button role="tab" id="tab-otwp" aria-selected="true" aria-controls="panel-otwp">Test OTWP</button>
-      <button role="tab" id="tab-kpp" aria-selected="false" aria-controls="panel-kpp" tabindex="-1">Test KPP</button>
-    </div>
-    <div class="spacer"></div>
-    <div class="theme-switch" aria-label="Wygląd panelu">
-      <span>Wygląd:</span>
-      <button id="theme-modern" aria-pressed="true">Nowoczesny</button>
-      <button id="theme-simple" aria-pressed="false">Prosty, duże litery</button>
-    </div>
-  </div>
-
   <!-- ============ TEST OTWP ============ -->
-  <section class="card" id="panel-otwp" role="tabpanel" aria-labelledby="tab-otwp">
-    <h2>Test OTWP „Młodzież zapobiega pożarom”</h2>
+  <section class="card" id="panel-otwp" role="region" aria-labelledby="panel-otwp-title">
+    <h2 id="panel-otwp-title">Test OTWP „Młodzież zapobiega pożarom”</h2>
     <p class="lead">Pytania z Ogólnopolskiego Turnieju Wiedzy Pożarniczej — do nauki przed eliminacjami i na zbiórki MDP. Tryb nauki pokazuje wyjaśnienie po każdej odpowiedzi, tryb testu losuje 20 pytań i ocenia wynik, a tryb na czas dodaje limit 10 minut. Pula liczy 102 pytania wyłącznie z oficjalnych zestawów gov.pl na licencji CC BY-SA 4.0 (źródła pod testem).</p>
 
     <div class="grid">
@@ -324,8 +498,8 @@
   </section>
 
   <!-- ============ TEST KPP ============ -->
-  <section class="card" id="panel-kpp" role="tabpanel" aria-labelledby="tab-kpp" hidden>
-    <h2>Test KPP — kwalifikowana pierwsza pomoc</h2>
+  <section class="card" id="panel-kpp" role="region" aria-labelledby="panel-kpp-title" hidden>
+    <h2 id="panel-kpp-title">Test KPP — kwalifikowana pierwsza pomoc</h2>
     <p class="lead">Pytania z bazy Centrum Egzaminów Medycznych (wydanie 2026) — tej samej puli, z której komisje egzaminacyjne wybierają pytania na egzamin po kursie KPP. Tryb nauki pokazuje poprawną odpowiedź z krótkim wyjaśnieniem, a tryb egzaminu losuje 30 pytań i zalicza od 90% (27 poprawnych), tak jak prawdziwy egzamin teoretyczny. Pula testu liczy 276 pytań (dwa pytania z bazy wyłączono jako wadliwe — szczegóły w źródłach).</p>
 
     <div class="grid">
@@ -409,7 +583,7 @@
   </section>
 </main>
 
-<footer class="osp-credits">
+<footer class="osp-credits" id="stopka">
   <p>Narzędzia OSP Białogrady — bezpłatne, niekomercyjne narzędzia edukacyjne i pomocnicze
   Ochotniczej Straży Pożarnej w Białogradach. Narzędzia działają w przeglądarce użytkownika;
   strona nie zbiera danych osobowych i nie wymaga zakładania konta.</p>
@@ -428,33 +602,208 @@ function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function fmtTime(s){const m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
 
-/* ---------- motyw ---------- */
+/* ---------- wygląd: paleta kolorów + tryb prosty (wspólne dla stron OSP) ---------- */
 (function(){
+  /* Kolory: wybór zapisywany pod wspólnym kluczem „osp-kolory”, żeby przenosił się
+     między generatorem dokumentów, narzędziami i testami na tej samej domenie. */
+  const PALETTES=["strazacka","granatowa","jasna"];
+  const PALETTE_META={strazacka:"#262b33",granatowa:"#173a6b",jasna:"#f1f1ef"};
+  const palBtns=[...document.querySelectorAll(".palette-switch button[data-palette]")];
+  function normPalette(v){
+    v=String(v||"").toLowerCase().replace(/ż/g,"z").replace(/ł/g,"l");
+    return PALETTES.includes(v)?v:"strazacka";
+  }
+  function applyPalette(palette,save){
+    palette=normPalette(palette);
+    document.body.setAttribute("data-palette",palette);
+    palBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.palette===palette)));
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",PALETTE_META[palette]);
+    if(save){try{localStorage.setItem("osp-kolory",palette);}catch(e){}}
+  }
+  palBtns.forEach(b=>b.addEventListener("click",()=>applyPalette(b.dataset.palette,true)));
+  let storedPalette=null,migratePalette=false;
+  try{
+    storedPalette=localStorage.getItem("osp-kolory");
+    if(storedPalette===null){storedPalette=localStorage.getItem("generator-osp-kolory");migratePalette=storedPalette!==null;}
+  }catch(e){}
+  applyPalette(storedPalette||document.body.getAttribute("data-palette"),migratePalette);
+
+  /* Tryb „Prosty, duże litery”: wysoki kontrast; stan współdzielony przez
+     „osp-duze-litery” (starszy klucz tej strony nadal jest odczytywany). */
   const bM=document.getElementById("theme-modern"), bS=document.getElementById("theme-simple");
-  function set(simple){
+  function set(simple,save){
     document.body.classList.toggle("theme-simple",simple);
     bM.setAttribute("aria-pressed",String(!simple));
     bS.setAttribute("aria-pressed",String(simple));
-    try{localStorage.setItem("testy-osp-theme",simple?"simple":"modern");}catch(e){}
+    if(save){
+      try{
+        localStorage.setItem("osp-duze-litery",simple?"1":"0");
+        localStorage.setItem("testy-osp-theme",simple?"simple":"modern");
+      }catch(e){}
+    }
   }
-  bM.addEventListener("click",()=>set(false));
-  bS.addEventListener("click",()=>set(true));
-  try{if(localStorage.getItem("testy-osp-theme")==="simple")set(true);}catch(e){}
+  bM.addEventListener("click",()=>set(false,true));
+  bS.addEventListener("click",()=>set(true,true));
+  let simple=document.body.classList.contains("theme-simple");
+  try{
+    const dl=localStorage.getItem("osp-duze-litery");
+    if(dl!==null)simple=/^(1|true|tak|duze|simple|on|yes)$/i.test(dl);
+    else if(localStorage.getItem("testy-osp-theme")!==null)
+      simple=localStorage.getItem("testy-osp-theme")==="simple";
+  }catch(e){}
+  set(simple,false);
 })();
 
-/* ---------- zakładki ---------- */
+/* ---------- szuflada: nawigacja, przełączanie testów i ochrona trwającego testu ---------- */
 (function(){
-  const tabs=[document.getElementById("tab-otwp"),document.getElementById("tab-kpp")];
-  const panels=[document.getElementById("panel-otwp"),document.getElementById("panel-kpp")];
-  function select(i){
-    tabs.forEach((t,j)=>{t.setAttribute("aria-selected",String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;});
+  const drawer=document.getElementById("osp-drawer");
+  const toggle=document.getElementById("drawer-toggle");
+  const closeBtn=document.getElementById("drawer-close");
+  const backdrop=document.getElementById("drawer-backdrop");
+  const note=document.getElementById("drawer-lock-note");
+  const activeLabel=document.getElementById("active-test-label");
+  const sourcesLink=document.getElementById("drawer-sources-link");
+  const panels={otwp:document.getElementById("panel-otwp"),kpp:document.getElementById("panel-kpp")};
+  const testBtns=[...document.querySelectorAll(".drawer-test-btn")];
+  const pageLinks=[...document.querySelectorAll(".drawer-page-link")];
+  const mq=window.matchMedia?window.matchMedia("(min-width: 1024px)"):{matches:false,addEventListener:function(){},addListener:function(){}};
+  let activeTest="otwp";
+
+  function isDesktop(){return !!mq.matches;}
+  function isOpen(){
+    return isDesktop()? !document.body.classList.contains("drawer-rail")
+                      : document.body.classList.contains("drawer-open");
   }
-  tabs.forEach((t,i)=>{
-    t.addEventListener("click",()=>select(i));
-    t.addEventListener("keydown",e=>{
-      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+1)%tabs.length;select(n);tabs[n].focus();}
+  /* Test trwa, gdy obszar gry jest widoczny, a wynik jeszcze nie został pokazany. */
+  function isTestInProgress(){
+    const op=document.getElementById("otwp-play"),orr=document.getElementById("otwp-result");
+    const kp=document.getElementById("kpp-play"),kr=document.getElementById("kpp-result");
+    return !!((op&&!op.hidden&&orr&&orr.hidden)||(kp&&!kp.hidden&&kr&&kr.hidden));
+  }
+  /* Bezpieczniejsze rozwiązanie: w trakcie testu pozycje zmiany widoku są wyłączone
+     (przyciski disabled, linki aria-disabled + poza kolejnością Tab) i pokazana jest
+     notka. Palety, duże litery oraz otwieranie/zamykanie szuflady działają dalej
+     i nie ruszają stanu testu. */
+  function refreshGuard(){
+    const locked=isTestInProgress();
+    document.body.classList.toggle("test-in-progress",locked);
+    if(note)note.hidden=!locked;
+    testBtns.forEach(b=>{
+      b.disabled=locked;
+      b.setAttribute("aria-disabled",String(locked));
     });
+    pageLinks.forEach(a=>{
+      a.classList.toggle("is-disabled",locked);
+      a.setAttribute("aria-disabled",String(locked));
+      if(locked)a.setAttribute("tabindex","-1");else a.removeAttribute("tabindex");
+    });
+    return locked;
+  }
+  window.__ospRefreshGuard=refreshGuard;
+  if(window.MutationObserver){
+    const mo=new MutationObserver(refreshGuard);
+    ["otwp-play","otwp-result","kpp-play","kpp-result"].forEach(id=>{
+      const e=document.getElementById(id);
+      if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden"]});
+    });
+  }
+
+  function syncToggle(){
+    const open=isOpen();
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?(isDesktop()?"Zwiń menu nawigacji":"Zamknij menu nawigacji"):"Otwórz menu nawigacji");
+    const overlayHidden=!isDesktop()&&!open;
+    drawer.setAttribute("aria-hidden",String(overlayHidden));
+    if("inert" in drawer)drawer.inert=overlayHidden;
+  }
+  function openDrawer(){
+    if(isDesktop())document.body.classList.remove("drawer-rail");
+    else{document.body.classList.add("drawer-open");backdrop.hidden=false;}
+    syncToggle();
+    closeBtn.focus();
+  }
+  function closeDrawer(opts){
+    const returnFocus=!opts||opts.returnFocus!==false;
+    if(isDesktop())document.body.classList.add("drawer-rail");
+    else{document.body.classList.remove("drawer-open");backdrop.hidden=true;}
+    syncToggle();
+    if(returnFocus)toggle.focus();
+  }
+  toggle.addEventListener("click",()=>{isOpen()?closeDrawer():openDrawer();});
+  closeBtn.addEventListener("click",()=>closeDrawer());
+  backdrop.addEventListener("click",()=>closeDrawer());
+  if(sourcesLink)sourcesLink.addEventListener("click",()=>{
+    if(!isDesktop()&&document.body.classList.contains("drawer-open"))closeDrawer({returnFocus:false});
   });
+
+  function focusableInDrawer(){
+    return [...drawer.querySelectorAll('a[href],button,[tabindex]')].filter(el=>{
+      if(el.disabled)return false;
+      if(el.getAttribute("aria-disabled")==="true")return false;
+      if(el.getAttribute("tabindex")==="-1")return false;
+      if(el.closest("[hidden]"))return false;
+      return true;
+    });
+  }
+  document.addEventListener("keydown",e=>{
+    const overlayOpen=!isDesktop()&&document.body.classList.contains("drawer-open");
+    if(e.key==="Escape"){
+      if(overlayOpen){e.preventDefault();closeDrawer();}
+      else if(isDesktop()&&isOpen()){e.preventDefault();closeDrawer();}
+      return;
+    }
+    if(e.key==="Tab"&&overlayOpen){
+      const f=focusableInDrawer();
+      if(!f.length)return;
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      else if(!drawer.contains(document.activeElement)){e.preventDefault();first.focus();}
+    }
+  });
+
+  function onBreakpointChange(){
+    document.body.classList.remove("drawer-open","drawer-rail");
+    backdrop.hidden=true;
+    syncToggle();
+  }
+  if(mq.addEventListener)mq.addEventListener("change",onBreakpointChange);
+  else if(mq.addListener)mq.addListener(onBreakpointChange);
+
+  function selectTest(name,fromDrawer){
+    if(isTestInProgress()){refreshGuard();return false;}
+    if(!panels[name])return false;
+    activeTest=name;
+    Object.keys(panels).forEach(k=>{panels[k].hidden=k!==name;});
+    testBtns.forEach(b=>{
+      const on=b.dataset.test===name;
+      b.classList.toggle("is-active",on);
+      b.setAttribute("aria-pressed",String(on));
+      if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+    });
+    if(activeLabel)activeLabel.textContent=name==="kpp"?"Test KPP":"Test OTWP";
+    if(fromDrawer&&!isDesktop())closeDrawer();
+    return true;
+  }
+  testBtns.forEach(b=>b.addEventListener("click",()=>{
+    if(b.disabled||isTestInProgress()){refreshGuard();return;}
+    selectTest(b.dataset.test,true);
+  }));
+  pageLinks.forEach(a=>a.addEventListener("click",e=>{
+    if(isTestInProgress()){e.preventDefault();refreshGuard();}
+  }));
+
+  window.OSPTestyDrawer={
+    selectTest:selectTest,
+    isTestInProgress:isTestInProgress,
+    refreshGuard:refreshGuard,
+    openDrawer:openDrawer,
+    closeDrawer:closeDrawer,
+    getActiveTest:function(){return activeTest;}
+  };
+  refreshGuard();
+  syncToggle();
 })();
 
 /* ---------- silnik testu ---------- */
@@ -489,6 +838,7 @@ function makeQuiz(cfg){
     }
     state.queue=qs;state.idx=0;state.answers=[];state.locked=false;
     el("result").hidden=true;el("idle").hidden=true;el("play").hidden=false;
+    if(window.__ospRefreshGuard)window.__ospRefreshGuard();
     if(cfg.timed&&cfg.timed(state.mode)){
       state.timeLeft=cfg.timeLimit;
       const t=el("timer");t.hidden=false;t.classList.remove("timer-low");t.textContent="Czas: "+fmtTime(state.timeLeft);
@@ -581,6 +931,7 @@ function makeQuiz(cfg){
     }
     el("repeat-errors").hidden=!errors.length;
     el("result").hidden=false;
+    if(window.__ospRefreshGuard)window.__ospRefreshGuard();
     if(el("result").scrollIntoView)el("result").scrollIntoView({behavior:"smooth",block:"start"});
   }
   el("start").addEventListener("click",()=>start(false));
