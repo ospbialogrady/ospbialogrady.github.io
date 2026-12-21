@@ -129,17 +129,17 @@
   .styles-panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:18px}
   .styles-panel h2,.card h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.01em}
   .styles-panel .hint,.card .hint{margin:0 0 12px;color:var(--muted);font-size:13.5px}
-  .styles-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+  .styles-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
   .style-btn{
     border:2px solid var(--border);background:var(--panel-2);border-radius:12px;padding:8px 6px 9px;
-    display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;text-align:center;min-width:0;
     transition:border-color .15s,background .15s;
   }
   .style-btn:hover{border-color:var(--border-strong)}
   .style-btn[aria-pressed="true"]{border-color:var(--red);background:var(--accent-soft)}
-  .style-btn .sname{font-size:12px;font-weight:700;line-height:1.25}
+  .style-btn .sname{font-size:12px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:break-word;hyphens:manual}
   .thumb{
-    width:56px;height:74px;background:#fff;border:1px solid #cfd6df;border-radius:3px;position:relative;
+    width:min(56px,100%);height:auto;aspect-ratio:56/74;background:#fff;border:1px solid #cfd6df;border-radius:3px;position:relative;
     overflow:hidden;flex:0 0 auto;box-shadow:0 2px 6px rgba(20,35,55,.12);padding:7px 6px;
   }
   .thumb .tbar{position:absolute;left:0;right:0;top:0;height:7px}
@@ -159,6 +159,7 @@
   .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
   .field .fhint{font-size:12px;color:var(--muted);margin-top:4px}
   .field input[type="text"],.field input[type="number"],.field input[type="date"],.field input[type="time"],
+  .field input[type="email"],.field input[type="tel"],.field input[type="url"],.field input[type="file"],
   .field select,.field textarea,.list-item input,.list-item textarea{
     width:100%;border:1.5px solid var(--border);border-radius:9px;background:var(--panel);
     padding:10px 12px;min-height:44px;transition:border-color .15s;
@@ -582,7 +583,8 @@
 
 
   /* ---------- Zakładki: grupy dokumentów ---------- */
-  .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-strong);margin-right:7px;vertical-align:-2px}
+  .swatch{display:inline-block;flex:0 0 auto;width:16px;height:16px;aspect-ratio:1;border-radius:50%;border:1px solid var(--border-strong);vertical-align:-3px}
+  .palette-switch button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
   .sw-strazacka{background:linear-gradient(135deg,#262b33 55%,#c8102e 55%)}
   .sw-granatowa{background:linear-gradient(135deg,#173a6b 55%,#3b82f6 55%)}
   .sw-jasna{background:linear-gradient(135deg,#ffffff 55%,#c8102e 55%)}
@@ -767,7 +769,7 @@
   input,select,textarea{min-width:0;max-width:100%}
   @media (max-width:920px){
     .theme-switch{width:100%;border-radius:16px;padding:8px 10px}
-    .theme-switch span{width:100%}
+    .theme-switch>span{width:100%}
     .theme-switch button{flex:1 1 40%}
     body.theme-simple .mobile-export .btn{font-size:16.5px;padding:12px 6px}
   }
@@ -807,7 +809,7 @@
 
   /* ---------- Responsywność ---------- */
   @media (max-width:1180px){
-    .styles-grid{grid-template-columns:repeat(5,1fr)}
+    .styles-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
     .layout{grid-template-columns:minmax(330px,430px) 1fr}
   }
   @media (max-width:920px){
@@ -816,9 +818,9 @@
     .preview-col{position:static}
     .wrap{padding:16px 14px 110px}
     .topbar-inner{padding:20px 16px 18px}
-    .styles-grid{grid-template-columns:repeat(5,1fr);gap:8px}
+    .styles-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
     .style-btn .sname{font-size:11px}
-    .thumb{width:46px;height:62px}
+    .thumb{width:min(46px,100%);height:auto;aspect-ratio:46/62}
     .export{display:none}
     .mobile-export{
       display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -830,7 +832,7 @@
     .toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
   @media (max-width:560px){
-    .styles-grid{grid-template-columns:repeat(3,1fr)}
+    .styles-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .grid2,.grid3{grid-template-columns:1fr}
     .grid3{grid-template-columns:1fr 1fr 1fr}
     .list-item .grow.cols,.list-item .grow.cols-nr{grid-template-columns:1fr}
@@ -867,7 +869,7 @@
   .intro-note{margin:0 0 16px;max-width:980px;color:var(--muted);font-size:14.5px}
   .drawer{
     position:sticky;top:var(--bar-h,64px);height:calc(100dvh - var(--bar-h,64px));
-    flex:0 0 348px;width:348px;overflow-y:auto;overscroll-behavior:contain;
+    flex:0 0 348px;width:348px;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;
     background:var(--panel);border-right:1px solid var(--border);z-index:44;
     transition:width .22s ease,flex-basis .22s ease;
   }
@@ -887,13 +889,13 @@
     display:flex;flex-direction:column;gap:10px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;
   }
   .drawer .theme-switch{width:100%;margin:0 0 10px;border-radius:14px;padding:10px}
-  .drawer .theme-switch span{width:100%}
+  .drawer .theme-switch>span{width:100%}
   .drawer .theme-switch button{flex:1 1 40%}
   .drawer .styles-panel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:16px 0 0}
-  .drawer .styles-grid{grid-template-columns:repeat(5,1fr);gap:7px}
+  .drawer .styles-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
   .drawer .style-btn{padding:7px 3px 8px}
   .drawer .style-btn .sname{font-size:10.5px}
-  .drawer .thumb{width:44px;height:58px}
+  .drawer .thumb{width:min(44px,100%);height:auto;aspect-ratio:44/58}
   .drawer .export{display:flex;flex-direction:column;align-items:stretch;gap:9px}
   .drawer .export .btn{width:100%;justify-content:center}
   .rail-bar{display:none}
@@ -1130,11 +1132,134 @@
   body.theme-simple .pv-follow{font-size:17px;color:#000;min-height:50px}
   body.theme-simple .pv-follow input{width:26px;height:26px;accent-color:#b00020}
 
+  /* ---------- Zoom podglądu, opis kreatora, przyciemnienie szuflady ---------- */
+  .pv-zoom{display:none;align-items:center;gap:6px}
+  .pv-zoom-val{min-width:64px;justify-content:center;font-variant-numeric:tabular-nums}
+  .intro-toggle{display:none}
+  .drawer-scrim{opacity:0;transition:opacity .25s ease;overscroll-behavior:contain}
+  .drawer-scrim.show{opacity:1}
+  @starting-style{.drawer-scrim.show{opacity:0}}
+  .mobile-view-toggle .icon-form{display:none}
+  body[data-mobile-view="preview"] .mobile-view-toggle .icon-form{display:block}
+  body[data-mobile-view="preview"] .mobile-view-toggle .icon-preview{display:none}
+
+  /* ---------- Telefon i wąskie ekrany (≤920 px): doświadczenie mobilne ---------- */
+  @media (max-width:920px){
+    :root{--mobile-bar-h:72px}
+    body{height:100svh;height:100dvh}
+    .app-shell{height:calc(100svh - var(--bar-h,64px));height:calc(100dvh - var(--bar-h,64px))}
+    .drawer{height:100svh;height:100dvh;max-width:100vw}
+    .topbar-inner{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+    .topbar .back-link{min-height:44px;padding:8px 4px}
+    .current-doc{overflow-wrap:anywhere}
+    .app-main .wrap{padding-bottom:calc(var(--mobile-bar-h) + env(safe-area-inset-bottom,0px) + 16px)}
+    .drawer-inner{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+    .drawer-item{min-height:48px}
+    .drawer .tabs button[role="tab"]{min-height:48px}
+    .drawer .tab-group-head{min-height:48px}
+    .drawer-foot a{min-height:44px}
+    /* Ustawienia: palety jako pełnowierszowe przyciski z próbką i nazwą */
+    .drawer .palette-switch{display:grid;grid-template-columns:1fr;gap:8px;border-radius:14px}
+    .drawer .palette-switch>span{grid-column:1/-1}
+    .drawer .palette-switch button{
+      display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;
+      min-height:48px;padding:10px 14px;border-radius:12px;font-size:15px;text-align:left;
+    }
+    .drawer .palette-switch .swatch{width:22px;height:22px}
+    .drawer .theme-switch:not(.palette-switch) button{min-height:48px;font-size:14.5px}
+    /* Siatka stylów: pełne etykiety, bez wychodzenia poza szufladę */
+    .drawer .styles-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .drawer .style-btn{padding:8px 2px 9px;gap:6px}
+    .drawer .style-btn .sname{font-size:11.5px}
+    .drawer .thumb{width:min(52px,100%)}
+    /* Przełącznik widoku: duży i wyraźny */
+    .mobile-view-switch{padding:6px;border-radius:14px}
+    .mobile-view-switch button{min-height:52px;font-size:16px;padding:12px 8px;border-radius:10px}
+    /* Dolny pasek akcji: PDF / Word / Podgląd-Formularz pod kciukiem */
+    .mobile-export{gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+    .mobile-export .btn{flex:1 1 0;min-height:52px;padding:10px 6px;font-size:15px;justify-content:center;white-space:nowrap}
+    .mobile-export .btn svg{width:19px;height:19px}
+    .toast{bottom:calc(var(--mobile-bar-h) + 16px + env(safe-area-inset-bottom,0px))}
+    /* Opis kreatora: zwinięty, rozwijany przyciskiem (formularz od razu pod ręką) */
+    .form-col .intro-note{
+      max-height:5.6em;overflow:hidden;margin-bottom:8px;
+      -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);
+      mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);
+    }
+    .form-col.intro-open .intro-note{max-height:none;-webkit-mask-image:none;mask-image:none}
+    .intro-toggle{
+      display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;padding:10px 14px;
+      border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);
+      font-weight:700;font-size:14px;color:var(--ink);
+    }
+    /* Formularz: pola ≥16 px (bez auto-zoomu iOS) i cele dotykowe ≥44 px */
+    .field label{font-size:14px}
+    .field .fhint{font-size:13px}
+    .field input,.field select,.field textarea,.list-item input,.list-item textarea,
+    .para-item textarea,.sub-row input,.mini input,.mini select{
+      font-size:16px;min-height:48px;
+    }
+    .field textarea,.list-item textarea,.para-item textarea{min-height:52px}
+    .sub-style select{font-size:16px;min-height:44px}
+    .icon-btn{width:44px;height:44px}
+    .item-tools .icon-btn{width:44px;height:44px}
+    .icon-btn svg{width:20px;height:20px}
+    .add-sub-btn{min-height:44px;font-size:14px}
+    .add-btn{min-height:48px}
+    .btn{min-height:48px}
+    .check-field{min-height:44px;align-items:center}
+    .check-field input{width:24px;height:24px}
+    .druk-toggle label{min-height:44px}
+    .druk-toggle input{width:24px;height:24px;flex:0 0 auto}
+    .toast button{min-height:44px;padding:8px 6px}
+    .card{padding:16px}
+    .list-item{padding:10px}
+    /* Podgląd: zoom, narzędzia i cele dotykowe */
+    .pv-zoom{display:inline-flex}
+    .pv-btn{min-height:44px;padding:10px 12px;font-size:14px}
+    .pv-zoom-btn{width:44px;padding:10px 0;justify-content:center;font-size:19px;line-height:1}
+    .pv-zoom-btn[disabled]{opacity:.4;cursor:default}
+    .pv-follow{min-height:44px;font-size:14px}
+    .pv-follow input{width:24px;height:24px}
+    .preview-head{gap:8px}
+    .preview-tools{flex:1 1 100%;margin-left:0}
+    .preview-scroll{padding:16px 10px}
+    .modal{max-height:calc(100svh - 36px);max-height:calc(100dvh - 36px);overflow:auto}
+    body.theme-simple .field input,body.theme-simple .field select,body.theme-simple .field textarea,
+    body.theme-simple .list-item input,body.theme-simple .list-item textarea,
+    body.theme-simple .para-item textarea,body.theme-simple .sub-row input,
+    body.theme-simple .mini input,body.theme-simple .mini select{font-size:18px}
+    body.theme-simple .icon-btn{border:2px solid #000;border-radius:6px}
+    body.theme-simple .intro-toggle{border:2px solid #000;border-radius:6px;font-size:17px;min-height:52px;color:#000}
+    body.theme-simple .drawer .palette-switch button{border-radius:6px}
+    body.theme-simple .pv-zoom-btn{font-size:22px}
+  }
+  @media (max-width:560px){
+    .card{padding:14px}
+    .grid3{gap:8px}
+    .form-footer .btn{flex:1 1 100%;justify-content:center}
+    .start-actions .btn{flex:1 1 auto;justify-content:center}
+    .preview-scroll{padding:14px 8px}
+  }
+  @media (max-width:380px){
+    .drawer .styles-grid{gap:5px}
+    .drawer .style-btn .sname{font-size:11px}
+  }
+  @media (max-width:920px) and (max-height:480px){
+    .topbar-inner{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:8px}
+    .topbar h1{font-size:19px}
+    .current-doc{display:none}
+    .topbar .back-link{min-height:38px;padding:4px}
+    .mobile-view-switch{margin-bottom:10px}
+    .mobile-view-switch button{min-height:46px}
+    .app-main .wrap{padding-top:8px}
+  }
+
   /* ---------- Druk: tylko dokument ---------- */
   @media print{
     @page{size:A4;margin:18mm 20mm}
     body{background:#fff;padding:0;height:auto!important;overflow:visible!important}
-    .topbar,.toolbar,.styles-panel,.form-col,.preview-head,.page-note,.osp-credits,.mobile-export,.toast,.modal-backdrop,.drawer,.drawer-scrim,.mobile-view-switch,.intro-note{display:none!important}
+    .topbar,.toolbar,.styles-panel,.form-col,.preview-head,.page-note,.osp-credits,.mobile-export,.toast,.modal-backdrop,.drawer,.drawer-scrim,.mobile-view-switch,.intro-note,.intro-toggle{display:none!important}
     .app-shell,.app-main{display:block;height:auto!important}
     .wrap{max-width:none;padding:0;height:auto!important;display:block}
     .layout{display:block;height:auto!important}
@@ -1370,7 +1495,8 @@
 
   <div class="layout">
     <div class="form-col" id="form-col" tabindex="0" role="region" aria-label="Formularz dokumentu (przewijany niezależnie od podglądu)">
-      <p class="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Po lewej wpisujesz dane, a po prawej na żywo widzisz dokument na kartce A4. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce. Pakiet walnego zebrania obejmuje też uchwałę nr 2 w sprawie wyborów, uchwałę o zmianie statutu z wykazem zmian, karty do głosowania tajnego, karty ewidencyjne delegatów i przedstawicieli, uchwały finansowe, ukonstytuowanie władz, pełnomocnictwo i uchwałę o zwołaniu zebrania, a poza pakietem — inwentaryzację, dowody kasowe, umowę użyczenia/darowizny i wniosek o dofinansowanie.</p>
+      <p class="intro-note" id="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Wpisujesz dane w formularzu, a podgląd na żywo pokazuje dokument na kartce A4 — na komputerze obok formularza, na telefonie po przełączeniu widoku przyciskiem „Podgląd”. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce. Pakiet walnego zebrania obejmuje też uchwałę nr 2 w sprawie wyborów, uchwałę o zmianie statutu z wykazem zmian, karty do głosowania tajnego, karty ewidencyjne delegatów i przedstawicieli, uchwały finansowe, ukonstytuowanie władz, pełnomocnictwo i uchwałę o zwołaniu zebrania, a poza pakietem — inwentaryzację, dowody kasowe, umowę użyczenia/darowizny i wniosek o dofinansowanie.</p>
+      <button type="button" class="intro-toggle" id="intro-toggle" aria-expanded="false" aria-controls="intro-note">Pokaż opis kreatora</button>
       <div id="form-fields"></div>
       <p class="page-note">Układy dokumentów oparto na prawdziwych polskich wzorach: ZOSP RP (wzorcowy statut OSP, wzorcowe regulaminy MDP i DDP), oddziałów ZOSP, BIP gmin i powiatów, gov.pl/PSP oraz jednostek OSP, a treść zweryfikowano z ustawą z 17.12.2021 r. o ochotniczych strażach pożarnych (Dz.U. z 2025 r. poz. 244 ze zm.), Standardami Ochrony Małoletnich i RODO. Generator składa dokument wyłącznie z wpisanych przez Ciebie danych — przed podpisaniem sprawdź zgodność treści ze statutem swojej jednostki; za zgodność z przepisami odpowiada zarząd jednostki. Wersja próbna z 21 grudnia 2026 r.</p>
       <div class="osp-credits" id="stopka">
@@ -1390,6 +1516,11 @@
         <span class="badge">Format A4</span>
         <span class="badge" id="preview-style-badge"></span>
         <div class="preview-tools">
+          <span class="pv-zoom" role="group" aria-label="Powiększenie podglądu">
+            <button type="button" class="pv-btn pv-zoom-btn" id="pv-zoom-out" aria-label="Pomniejsz podgląd" title="Pomniejsz podgląd">−</button>
+            <button type="button" class="pv-btn pv-zoom-val" id="pv-zoom-val" aria-label="Dopasuj podgląd do szerokości ekranu" title="Dopasuj do szerokości">100%</button>
+            <button type="button" class="pv-btn pv-zoom-btn" id="pv-zoom-in" aria-label="Powiększ podgląd" title="Powiększ podgląd">+</button>
+          </span>
           <button type="button" class="pv-btn" id="pv-top" title="Przewiń podgląd do góry kartki">↑ Góra kartki</button>
           <button type="button" class="pv-btn" id="pv-bottom" title="Przewiń podgląd do dołu kartki">↓ Dół kartki</button>
           <label class="pv-follow" id="pv-follow-label" title="Podgląd sam przewija się do miejsca dokumentu, które właśnie edytujesz">
@@ -1410,8 +1541,12 @@
 
 <div class="mobile-export">
   <button type="button" class="btn btn-primary" data-export="pdf">Pobierz PDF</button>
-  <button type="button" class="btn btn-navy" data-export="docx">Word (.docx)</button>
-  <button type="button" class="btn" data-export="print">Drukuj</button>
+  <button type="button" class="btn btn-navy" data-export="docx">Word</button>
+  <button type="button" class="btn mobile-view-toggle" data-mobile-view-toggle aria-pressed="false" aria-label="Pokaż podgląd dokumentu">
+    <svg class="icon-preview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S5.5 5.5 12 5.5 21.5 12 21.5 12 18.5 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+    <svg class="icon-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span data-mobile-view-toggle-label>Podgląd</span>
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3648,11 +3783,49 @@ function zdawczyForm(d){
    Rerender zachowuje pozycję; reset tylko przy zmianie/wyczyszczeniu dokumentu. */
 var formScrollReset = false;
 var previewScrollReset = false;
+/* Atrybuty pól pod telefon i autouzupełnianie: właściwy typ pola (e-mail,
+   telefon, adres WWW), autocomplete i inputmode dobrane do znaczenia pola
+   (nazwa powiązania + etykieta). Nie zmienia wartości ani wyglądu na komputerze. */
+function enhanceFieldAttrs(col){
+  if (!col) return;
+  col.querySelectorAll("input").forEach(function(el){
+    var type0 = el.getAttribute("type") || "text";
+    if (type0==="checkbox" || type0==="file" || type0==="hidden") return;
+    var name = el.getAttribute("data-bind") || el.getAttribute("data-prop") || "";
+    var wrap = el.closest ? el.closest(".field, .mini") : null;
+    var label = wrap ? ((wrap.querySelector("label") || {}).textContent || "") : "";
+    var key = normTxt(name + " " + label);
+    function setType(t){ if (el.getAttribute("type")==="text") el.setAttribute("type", t); }
+    function setAc(v){ if (!el.getAttribute("autocomplete")) el.setAttribute("autocomplete", v); }
+    function setIm(v){ if (!el.getAttribute("inputmode")) el.setAttribute("inputmode", v); }
+    function noCap(){ el.setAttribute("autocapitalize", "off"); el.setAttribute("spellcheck", "false"); }
+    if (/email/.test(key)){ setType("email"); setAc("email"); setIm("email"); noCap(); }
+    else if (/telefon|kontakttel/.test(key)){ setType("tel"); setAc("tel"); setIm("tel"); }
+    else if (/pesel/.test(key)){ setIm("numeric"); setAc("off"); noCap(); }
+    else if (/www/.test(key)){ setType("url"); setAc("url"); setIm("url"); noCap(); }
+    else if (/dataurodzenia/.test(key)){ setAc("bday"); }
+    else if (/kodpocztowy/.test(key)){ setAc("postal-code"); }
+    else if (/nazwaosp/.test(key)){ setAc("organization"); }
+    else if (/miejscowosc/.test(key)){ setAc("address-level2"); }
+    else if (/adres/.test(key)){ setAc("street-address"); }
+    else if (/imienazwisko|nazwiskoimie/.test(key)){ setAc("name"); }
+    else if (/nazwisko/.test(key)){ setAc("family-name"); }
+    else if (/imiona|^imie|imie-i/.test(key)){ setAc("given-name"); }
+    else if (/dziecko|rodzic|przewodniczacy|protokolant|skarbnik|prezes|osoba|kandydat|opiekun/.test(key)){ setAc("name"); }
+    /* Klawiatura liczbowa na telefonie dla pól liczbowych i kwot */
+    if (el.getAttribute("type")==="number"){
+      if (/kwota|cena|wartosc|suma|przychod|rozchod|saldo|budzet|koszt|oplata|stawka|wartjedn/.test(key)) setIm("decimal");
+      else setIm("numeric");
+    } else if (/kwota|wartjedn/.test(key)){ setIm("decimal"); }
+    else if (/^(ilosc|liczba|rok)$/.test(name)){ setIm("numeric"); }
+  });
+}
 function renderForm(){
   var col = document.getElementById("form-fields");
   var scroller = document.getElementById("form-col");
   var keepTop = scroller ? scroller.scrollTop : 0;
   col.innerHTML = DOCS[state.tab].form(state[state.tab]);
+  enhanceFieldAttrs(col);
   if (scroller) scroller.scrollTop = formScrollReset ? 0 : keepTop;
   formScrollReset = false;
   /* Powiąż etykiety z polami (czytniki ekranu, klik w etykietę ustawia kursor). */
@@ -3710,7 +3883,7 @@ function renderStyles(){
       + '<span class="tt" style="font-family:'+t.font+';color:'+(t.titleColor||"#222")+'">§ Aa</span>'
       + lines
       + '</span>'
-      + '<span class="sname">'+esc(s.name)+'</span>'
+      + '<span class="sname">'+esc(s.name).replace(/Klasyczny/g,"Kla\u00ADsyczny").replace(/urzędowy/g,"urzę\u00ADdowy").replace(/Nowoczesny/g,"Nowo\u00ADczesny").replace(/Strażacki/g,"Stra\u00ADżacki").replace(/czerwony/g,"czer\u00ADwony").replace(/Elegancki/g,"Ele\u00ADgancki").replace(/Minimalistyczny/g,"Minima\u00ADli\u00ADstyczny").replace(/nagłówkiem/g,"nagłów\u00ADkiem").replace(/Kompaktowy/g,"Kom\u00ADpaktowy").replace(/Premium/g,"Pre\u00ADmium")+'</span>'
       + '</button>';
   }).join("");
   document.getElementById("preview-style-badge").textContent = "Styl: " + styleById(current).name;
@@ -9783,6 +9956,10 @@ function renderPreview(){
     applyFollowScroll();
   });
 }
+/* Zoom podglądu (telefon): 100% = dopasowanie kartki do szerokości widoku,
+   maks. 200%. Natywny zoom przeglądarki (uszczypnięcie) działa niezależnie. */
+var previewZoom = 1;
+var ZOOM_STEPS = [1, 1.25, 1.5, 1.75, 2];
 function scalePreview(){
   var scroll = document.getElementById("preview-scroll");
   if (!scroll || scroll.clientWidth===0) return;
@@ -9791,21 +9968,66 @@ function scalePreview(){
   var a4 = document.getElementById("a4");
   var avail = scroll.clientWidth - 36;
   if (avail < 200) avail = scroll.clientWidth - 16;
-  var scale = Math.min(1, avail / 794);
+  var fit = Math.min(1, avail / 794);
+  var scale = Math.min(2, fit * previewZoom);
   a4.style.transform = "scale(" + scale + ")";
   scaler.style.width = (794 * scale) + "px";
   scaler.style.height = (a4.offsetHeight * scale) + "px";
+  /* Wyśrodkowanie tylko, gdy kartka mieści się w widoku. Przy powiększeniu
+     kartka zaczyna się od lewej krawędzi, żeby cała była osiągalna
+     przewijaniem w poziomie (wyśrodkowana kartka gubi lewą stronę). */
+  var padX = 36;
+  try{
+    var cs = getComputedStyle(scroll);
+    padX = (parseFloat(cs.paddingLeft)||0) + (parseFloat(cs.paddingRight)||0);
+  }catch(e){}
+  var centered = (794 * scale <= scroll.clientWidth - padX);
+  scaler.style.marginLeft = centered ? "auto" : "0";
+  scaler.style.marginRight = centered ? "auto" : "0";
   /* Wpisywanie i przeskalowanie nie resetują pozycji podglądu;
      reset tylko przy zmianie/wyczyszczeniu dokumentu. Przypisanie scrollTop
      tylko, gdy treść skurczyła się poniżej bieżącej pozycji — zbędne
      przypisanie kasowałoby trwającą płynną animację przewijania. */
-  if (previewScrollReset){ scroll.scrollTop = 0; previewScrollReset = false; }
+  if (previewScrollReset){ scroll.scrollTop = 0; scroll.scrollLeft = 0; previewScrollReset = false; }
   else {
     var maxTop = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
     if (keepTop > maxTop) scroll.scrollTop = maxTop;
+    var maxLeft = Math.max(0, scroll.scrollWidth - scroll.clientWidth);
+    if (scroll.scrollLeft > maxLeft) scroll.scrollLeft = maxLeft;
   }
 }
+function updateZoomUI(){
+  var val = document.getElementById("pv-zoom-val");
+  if (val) val.textContent = Math.round(previewZoom * 100) + "%";
+  var out = document.getElementById("pv-zoom-out"), inn = document.getElementById("pv-zoom-in");
+  if (out) out.disabled = previewZoom <= ZOOM_STEPS[0];
+  if (inn) inn.disabled = previewZoom >= ZOOM_STEPS[ZOOM_STEPS.length-1];
+}
+function setPreviewZoom(z){
+  var sc = previewScroller();
+  var rx = 0.5, ry = 0;
+  if (sc && sc.scrollWidth > 0) rx = (sc.scrollLeft + sc.clientWidth/2) / sc.scrollWidth;
+  if (sc && sc.scrollHeight > 0) ry = (sc.scrollTop + sc.clientHeight/2) / sc.scrollHeight;
+  previewZoom = z;
+  scalePreview();
+  if (sc){
+    sc.scrollLeft = Math.max(0, rx * sc.scrollWidth - sc.clientWidth/2);
+    sc.scrollTop = Math.max(0, ry * sc.scrollHeight - sc.clientHeight/2);
+    lastProgrammaticScroll = Date.now();
+  }
+  updateZoomUI();
+}
+function stepPreviewZoom(dir){
+  var i = ZOOM_STEPS.indexOf(previewZoom);
+  if (i < 0) i = 0;
+  i = Math.max(0, Math.min(ZOOM_STEPS.length-1, i + dir));
+  setPreviewZoom(ZOOM_STEPS[i]);
+}
 window.addEventListener("resize", scalePreview);
+window.addEventListener("resize", function(){
+  /* Przyciski zoomu są tylko na telefonie — na szerokim ekranie wracamy do dopasowania. */
+  if (window.innerWidth > 920 && previewZoom !== 1){ previewZoom = 1; updateZoomUI(); scalePreview(); }
+});
 
 /* ---------------- Podgląd: przyciski i „Podążaj za edycją” ---------------- */
 var FOLLOW_KEY = "generator-osp-podazaj";
@@ -9949,6 +10171,13 @@ function initPreviewTools(){
     try{ localStorage.setItem(FOLLOW_KEY, followOn ? "1" : "0"); }catch(e){}
     if (followOn) applyFollowScroll();
   });
+  var zoomIn = document.getElementById("pv-zoom-in");
+  var zoomOut = document.getElementById("pv-zoom-out");
+  var zoomVal = document.getElementById("pv-zoom-val");
+  if (zoomIn) zoomIn.addEventListener("click", function(){ pauseFollow(); stepPreviewZoom(1); });
+  if (zoomOut) zoomOut.addEventListener("click", function(){ pauseFollow(); stepPreviewZoom(-1); });
+  if (zoomVal) zoomVal.addEventListener("click", function(){ pauseFollow(); setPreviewZoom(1); });
+  updateZoomUI();
   if (sc){
     /* Ręczne przewinięcie podglądu pauzuje podążanie na 3 s, żeby nie walczyło z użytkownikiem. */
     sc.addEventListener("wheel", pauseFollow, {passive:true});
@@ -11799,7 +12028,11 @@ function updateDrawerUI(){
   document.body.classList.toggle("drawer-open", drawerMobileOpen && mobile);
   document.body.classList.toggle("drawer-lock", drawerMobileOpen && mobile);
   var scrim = document.getElementById("drawer-scrim");
-  if (scrim) scrim.hidden = !(drawerMobileOpen && mobile);
+  if (scrim){
+    var showScrim = drawerMobileOpen && mobile;
+    scrim.hidden = !showScrim;
+    scrim.classList.toggle("show", showScrim);
+  }
   var toggle = document.getElementById("drawer-toggle");
   if (toggle) toggle.setAttribute("aria-expanded", (mobile ? drawerMobileOpen : !drawerRail) ? "true" : "false");
 }
@@ -11838,6 +12071,14 @@ function setMobileView(view){
   document.querySelectorAll("[data-mobile-view-btn]").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-mobile-view-btn")===view ? "true" : "false");
   });
+  /* Dolny pasek: przycisk przełącznika pokazuje widok, do którego prowadzi. */
+  var toggle = document.querySelector("[data-mobile-view-toggle]");
+  if (toggle){
+    var lbl = toggle.querySelector("[data-mobile-view-toggle-label]");
+    if (lbl) lbl.textContent = view==="preview" ? "Formularz" : "Podgląd";
+    toggle.setAttribute("aria-pressed", view==="preview" ? "true" : "false");
+    toggle.setAttribute("aria-label", view==="preview" ? "Pokaż formularz" : "Pokaż podgląd dokumentu");
+  }
   if (view==="preview") requestAnimationFrame(function(){ scalePreview(); applyFollowScroll(); });
 }
 function drawerFocusables(){
@@ -11916,6 +12157,18 @@ function initDrawer(){
   if (drawerClear) drawerClear.addEventListener("click", function(){ openClearModal(); });
   document.querySelectorAll("[data-mobile-view-btn]").forEach(function(b){
     b.addEventListener("click", function(){ setMobileView(b.getAttribute("data-mobile-view-btn")); });
+  });
+  document.querySelectorAll("[data-mobile-view-toggle]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setMobileView(document.body.getAttribute("data-mobile-view")==="preview" ? "form" : "preview");
+    });
+  });
+  var introToggle = document.getElementById("intro-toggle");
+  if (introToggle) introToggle.addEventListener("click", function(){
+    var fc = document.getElementById("form-col");
+    var open = fc ? fc.classList.toggle("intro-open") : false;
+    introToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    introToggle.textContent = open ? "Zwiń opis kreatora" : "Pokaż opis kreatora";
   });
   document.addEventListener("keydown", function(e){
     if (e.key!=="Tab" || !isMobileDrawer() || !drawerMobileOpen) return;
