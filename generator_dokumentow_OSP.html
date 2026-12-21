@@ -350,6 +350,91 @@
   .doc-separator.thick{border-top:3px solid #1a1a1a}
   .doc-h-center{text-align:center;text-transform:uppercase}
   .pdf-page-foot{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:#555}
+  /* --- Tryb „Druk ZOSP”: odwzorowanie druku ZOSP RP (styl 1, pakiet walnego) --- */
+  .a4.druk .doc-runhead{text-align:right;font-size:.95em;line-height:1.35;margin:0 0 20px}
+  .a4.druk .doc-ptitle{text-align:center;font-weight:700;margin:0;line-height:1.5;font-size:1.06em}
+  .a4.druk .doc-ptitle:last-of-type{margin-bottom:12px}
+  .a4.druk{--doc-lh:1.3}
+  .a4.druk .doc-pline{margin:0 0 4px;text-align:left}
+  .a4.druk .doc-pline.ind{margin-left:3.4em}
+  .a4.druk .fill{display:inline-block;border-bottom:1px solid #222;padding:0 3px;vertical-align:baseline;min-height:1em;font-weight:400}
+  .a4.druk .doc-ph{display:flex;margin:8px 0 4px;font-weight:700}
+  .a4.druk .ph-num{flex:0 0 3.4em;font-weight:700}
+  .a4.druk .ph-body{flex:1;text-align:left}
+  .a4.druk .doc-taknie{margin:10px 0}
+  .a4.druk .tn-label{display:inline-block;min-width:225px}
+  .a4.druk .tn-box{display:inline-block;width:36px;height:15px;border:1px solid #222;vertical-align:-2px;margin:0 16px 0 6px;text-align:center;line-height:14px;font-size:13px}
+  .a4.druk .doc-pnum{margin:2px 0 8px}
+  .a4.druk .pnum-row{display:flex;margin:3px 0}
+  .a4.druk .pnum-n{flex:0 0 3.2em;text-align:right;padding-right:.7em}
+  .a4.druk .pnum-body{flex:1;min-height:1.2em}
+  .a4.druk .pnum-body .fill{border-bottom:none;padding:0}
+  .a4.druk .doc-table{table-layout:fixed}
+  .a4.druk .doc-table td{padding:3px 6px}
+  .a4.druk .doc-table.lista2 td{height:40px;vertical-align:top}
+  .a4.druk .doc-table tr.tall td{height:42px}
+  .a4.druk .doc-table.lista2 .lista-title td{font-weight:700;text-align:center;height:auto;padding:5px 6px}
+  .a4.druk .doc-table.lista2 th{text-align:center}
+  .a4.druk .doc-uwaga{margin-top:14px}
+  .a4.druk .doc-uwaga p{margin:0 0 6px}
+  .a4.druk .doc-uwaga .uw-item{margin-left:2em;text-indent:-1.4em}
+  .a4.druk .sig{text-align:center}
+  .a4.druk .sig-main{max-width:250px;margin:0 auto}
+  .a4.druk .sig-line{border-bottom:1px solid #222}
+  .a4.druk .sig-label{text-align:center}
+  .a4.druk .sig-cap{text-align:center}
+  .a4.druk .doc-table.plain th,.a4.druk .doc-table.plain td{border:none;padding:3px 6px}
+  .a4.druk .doc-table.plain th{background:#fff;color:#1a1a1a;font-weight:700}
+  .a4.druk .doc-table.plain td.num,.a4.druk .doc-table.plain th.num{text-align:center}
+  .a4.druk .unit-head{margin-bottom:6px}
+  .a4.druk .doc-table th{text-align:center}
+  .a4.druk .doc-table td.num{text-align:center}
+  .a4.druk .doc-table td.right{text-align:right}
+  .a4.druk .sig-label{font-weight:400}
+  .a4.druk .doc-pline.ind2{margin-left:5.4em}
+  .a4.druk .doc-pline.center{text-align:center}
+  .a4.druk .doc-pitem{display:flex;margin:4px 0;text-align:left}
+  .a4.druk .pi-num{flex:0 0 2.6em}
+  .a4.druk .pi-body{flex:1}
+  .a4.druk .doc-plines{margin:2px 0 6px}
+  .a4.druk .pl-row{display:flex;gap:.35em;margin:2px 0;min-height:1.15em}
+  .a4.druk .pl-row.ind{margin-left:3.4em}
+  .a4.druk .pl-dash{flex:0 0 auto}
+  .a4.druk .pl-text{flex:1}
+  .a4.druk .pl-line{flex:1;border-bottom:1px solid #222}
+  .a4.druk .doc-note{margin:18px 0 6px}
+  .a4.druk .doc-vote{margin:10px 0 14px}
+  .a4.druk .vote-subj{display:flex;font-weight:700;margin:0 0 6px;text-align:left}
+  .a4.druk .vote-n{flex:0 0 2.6em}
+  .a4.druk .vote-body{flex:1}
+  .a4.druk .vote-note{margin:4px 0 6px 2.6em}
+  .a4.druk .vote-res{margin:0 0 4px 3.4em}
+  .a4.druk .vote-row{margin:3px 0 3px 3.4em}
+  .a4.druk .sigstack{margin:10px 0 6px 52%}
+  .a4.druk .ss-line{border-bottom:1px solid #222;height:1.7em;margin-top:16px}
+  .a4.druk .ss-cap{text-align:center}
+  .a4.druk .uchsig{display:grid;grid-template-columns:1.15fr 1fr;gap:0 44px;margin-top:22px}
+  .a4.druk .us-label{margin:0 0 6px}
+  .a4.druk .us-row{display:flex;gap:6px;align-items:baseline;margin:16px 0 2px}
+  .a4.druk .us-n{flex:0 0 1.6em}
+  .a4.druk .us-name{flex:1;border-bottom:1px solid #222;text-align:center;min-height:1.2em}
+  .a4.druk .us-sign{flex:1;border-bottom:1px solid #222;min-height:1.2em}
+  .a4.druk .us-caps{display:flex;margin-left:1.6em;font-size:.85em}
+  .a4.druk .us-cap1{flex:1;text-align:center}
+  .a4.druk .us-cap2{flex:1;text-align:center;margin-left:1.2em}
+  .a4.druk .us-chair-line{border-bottom:1px solid #222;min-height:1.2em;margin-top:52px}
+  .a4.druk .us-chair-cap{text-align:center}
+  .a4.druk .krsig{margin-top:18px}
+  .a4.druk .kr-row{display:flex;gap:8px;align-items:flex-end;margin:14px 0}
+  .a4.druk .kr-line{border-bottom:1px solid #222;width:250px;height:1.6em}
+  .a4.druk .pd-row{display:flex;gap:8px;align-items:flex-end;margin-top:18px}
+  .a4.druk .pd-f{border-bottom:1px solid #222;min-width:180px;text-align:center;min-height:1.2em}
+  .a4.druk .pd-cap{font-size:.82em;text-align:left;width:180px}
+  .a4.druk .pdf-page-foot{display:flex;justify-content:space-between;padding:0 64px;color:#222;font-size:12px}
+  .pdf-page-head{position:absolute;left:0;right:0;text-align:right;font-size:12px;color:#222;line-height:1.35;padding-right:64px}
+  .druk-toggle{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+  .druk-toggle label{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+  .druk-toggle input{width:18px;height:18px;accent-color:var(--red)}
   @media print{
     .a4 .doc-table tr{break-inside:avoid}
     .a4 .sigs,.a4 .signatures{break-inside:avoid}
@@ -965,16 +1050,64 @@
   body.theme-simple .rail-btn.has-active{background:#b00020;border-color:#ffffff;color:#ffffff}
   body.theme-simple .hamburger-btn{background:#ffffff;color:#000000;border:2px solid #000000;border-radius:6px;width:56px;height:56px}
 
+  /* ---------- Niezależne przewijanie formularza i podglądu ---------- */
+  .preview-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .pv-btn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);background:var(--panel);
+    color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;font-weight:700;font-size:13.5px;
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .pv-btn:hover{border-color:var(--red);color:var(--red-dark)}
+  .pv-follow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;padding:8px 4px;min-height:40px}
+  .pv-follow input{width:20px;height:20px;accent-color:var(--red);cursor:pointer}
+  .pv-follow.paused{color:var(--muted)}
+  .form-col,.preview-scroll{overscroll-behavior:contain}
+  .preview-scroll:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:-3px}
+  @media (min-width:921px){
+    body{height:100dvh;overflow:hidden}
+    .app-shell{height:calc(100dvh - var(--bar-h,64px))}
+    .app-main{height:100%;min-height:0}
+    .app-main .wrap{height:100%;display:flex;flex-direction:column;padding:16px 22px 12px}
+    .layout{flex:1 1 auto;min-height:0;align-items:stretch}
+    .form-col{overflow-y:auto;min-height:0;padding:2px 8px 2px 2px;scrollbar-gutter:stable}
+    .preview-col{position:static;display:flex;flex-direction:column;min-height:0}
+    .preview-head{flex:0 0 auto}
+    .preview-scroll{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable}
+  }
+  .form-col .intro-note{margin:0 0 14px}
+  .form-col .page-note{margin:4px 0 0;padding-bottom:0}
+  .form-col .osp-credits{padding-bottom:6px;margin-top:8px}
+  @media (min-width:921px) and (max-width:1100px){
+    .layout{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+    .form-col{min-height:0}
+  }
+  @media (max-width:920px){
+    body{height:100dvh;overflow:hidden}
+    .app-shell{height:calc(100dvh - var(--bar-h,64px))}
+    .app-main{height:100%;min-height:0}
+    .app-main .wrap{height:100%;display:flex;flex-direction:column;padding:14px 14px 96px}
+    .mobile-view-switch{flex:0 0 auto}
+    .layout{flex:1 1 auto;min-height:0;align-items:stretch}
+    .form-col{overflow-y:auto;min-height:0;padding:2px 4px 2px 2px}
+    .preview-col{display:flex;flex-direction:column;min-height:0}
+    .preview-head{flex:0 0 auto}
+    .preview-scroll{flex:1 1 auto;min-height:0;overflow:auto}
+  }
+  body.theme-simple .pv-btn{border:2px solid #000;border-radius:6px;background:#fff;color:#000;font-size:16px;min-height:50px;padding:10px 14px}
+  body.theme-simple .pv-btn:hover{border-color:#b00020;color:#b00020}
+  body.theme-simple .pv-follow{font-size:17px;color:#000;min-height:50px}
+  body.theme-simple .pv-follow input{width:26px;height:26px;accent-color:#b00020}
+
   /* ---------- Druk: tylko dokument ---------- */
   @media print{
     @page{size:A4;margin:18mm 20mm}
-    body{background:#fff;padding:0}
+    body{background:#fff;padding:0;height:auto!important;overflow:visible!important}
     .topbar,.toolbar,.styles-panel,.form-col,.preview-head,.page-note,.osp-credits,.mobile-export,.toast,.modal-backdrop,.drawer,.drawer-scrim,.mobile-view-switch,.intro-note{display:none!important}
-    .app-shell,.app-main{display:block}
-    .wrap{max-width:none;padding:0}
-    .layout{display:block}
-    .preview-col{position:static;display:block!important}
-    .preview-scroll{background:#fff;border:0;padding:0}
+    .app-shell,.app-main{display:block;height:auto!important}
+    .wrap{max-width:none;padding:0;height:auto!important;display:block}
+    .layout{display:block;height:auto!important}
+    .preview-col{position:static;display:block!important;height:auto!important}
+    .preview-scroll{background:#fff;border:0;padding:0;overflow:visible!important;height:auto!important;max-height:none!important}
     .scaler{width:auto!important;height:auto!important}
     .a4{
       position:static;width:auto;min-height:0;transform:none!important;box-shadow:none;
@@ -1112,6 +1245,10 @@
     <h2>Styl dokumentu</h2>
     <p class="hint" id="styles-hint">10 stylów dla uchwały — kliknij, aby od razu zobaczyć efekt w podglądzie.</p>
     <div class="styles-grid" id="styles-grid"></div>
+    <div class="druk-toggle" id="druk-toggle" style="display:none">
+      <label><input type="checkbox" id="dodatki-toggle"> Pokaż dodatki kreatora</label>
+      <p class="hint">W stylu 1 dokumenty walnego zebrania odwzorowują druk ZOSP RP. Dodatki spoza druku (dodatkowe pola, kolumny i obliczenia pomocnicze) są wtedy ukryte — zaznacz, aby je pokazać.</p>
+    </div>
   </section>
       </section>
       <section class="drawer-section" aria-label="Akcje">
@@ -1179,7 +1316,6 @@
   <div class="drawer-scrim" id="drawer-scrim" hidden></div>
   <main class="app-main">
     <div class="wrap">
-      <p class="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Po lewej wpisujesz dane, a po prawej na żywo widzisz dokument na kartce A4. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce.</p>
       <div class="mobile-view-switch" role="group" aria-label="Przełącz widok: formularz lub podgląd">
         <button type="button" data-mobile-view-btn="form" aria-pressed="true">Formularz</button>
         <button type="button" data-mobile-view-btn="preview" aria-pressed="false">Podgląd A4</button>
@@ -1188,33 +1324,41 @@
 
 
   <div class="layout">
-    <div class="form-col" id="form-col"></div>
+    <div class="form-col" id="form-col" tabindex="0" role="region" aria-label="Formularz dokumentu (przewijany niezależnie od podglądu)">
+      <p class="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Po lewej wpisujesz dane, a po prawej na żywo widzisz dokument na kartce A4. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce.</p>
+      <div id="form-fields"></div>
+      <p class="page-note">Układy dokumentów oparto na prawdziwych polskich wzorach: ZOSP RP (wzorcowy statut OSP, wzorcowe regulaminy MDP i DDP), oddziałów ZOSP, BIP gmin i powiatów, gov.pl/PSP oraz jednostek OSP, a treść zweryfikowano z ustawą z 17.12.2021 r. o ochotniczych strażach pożarnych (Dz.U. z 2025 r. poz. 244 ze zm.), Standardami Ochrony Małoletnich i RODO. Generator składa dokument wyłącznie z wpisanych przez Ciebie danych — przed podpisaniem sprawdź zgodność treści ze statutem swojej jednostki; za zgodność z przepisami odpowiada zarząd jednostki. Wersja próbna z 21 grudnia 2026 r.</p>
+      <div class="osp-credits" id="stopka">
+        <p><strong>Źródła wzorów:</strong> dokumenty opracowano na podstawie wzorów druków Związku Ochotniczych
+        Straży Pożarnych Rzeczypospolitej Polskiej przyjętych do stosowania przez jednostki OSP
+        (<a href="https://zosprp.pl" target="_blank" rel="noopener">zosprp.pl</a>) oraz wzorów używanych w OSP Białogrady.
+        Układ, kod i funkcje generatora opracowała OSP Białogrady.</p>
+        <p class="osp-note">Generator jest bezpłatnym narzędziem pomocniczym OSP Białogrady i nie jest oficjalnym
+        produktem ZOSP RP. O treści dokumentów rozstrzygają statut jednostki oraz obowiązujące przepisy prawa —
+        przed podpisaniem dokumentu sprawdź jego zgodność ze statutem i aktualność wzoru.
+        Dane wpisywane w generatorze są przetwarzane wyłącznie w Twojej przeglądarce i nie są wysyłane na serwer.</p>
+      </div>
+    </div>
     <div class="preview-col">
       <div class="preview-head">
         <h2>Podgląd dokumentu</h2>
         <span class="badge">Format A4</span>
         <span class="badge" id="preview-style-badge"></span>
+        <div class="preview-tools">
+          <button type="button" class="pv-btn" id="pv-top" title="Przewiń podgląd do góry kartki">↑ Góra kartki</button>
+          <button type="button" class="pv-btn" id="pv-bottom" title="Przewiń podgląd do dołu kartki">↓ Dół kartki</button>
+          <label class="pv-follow" id="pv-follow-label" title="Podgląd sam przewija się do miejsca dokumentu, które właśnie edytujesz">
+            <input type="checkbox" id="pv-follow" /> Podążaj za edycją
+          </label>
+        </div>
       </div>
-      <div class="preview-scroll" id="preview-scroll">
+      <div class="preview-scroll" id="preview-scroll" tabindex="0" role="region" aria-label="Przewijany podgląd dokumentu w formacie A4">
         <div class="scaler" id="scaler">
           <article class="a4 style-1" id="a4" aria-label="Podgląd dokumentu w formacie A4"></article>
         </div>
       </div>
     </div>
   </div>
-
-<p class="page-note">Układy dokumentów oparto na prawdziwych polskich wzorach: ZOSP RP (wzorcowy statut OSP, wzorcowe regulaminy MDP i DDP), oddziałów ZOSP, BIP gmin i powiatów, gov.pl/PSP oraz jednostek OSP, a treść zweryfikowano z ustawą z 17.12.2021 r. o ochotniczych strażach pożarnych (Dz.U. z 2025 r. poz. 244 ze zm.), Standardami Ochrony Małoletnich i RODO. Generator składa dokument wyłącznie z wpisanych przez Ciebie danych — przed podpisaniem sprawdź zgodność treści ze statutem swojej jednostki; za zgodność z przepisami odpowiada zarząd jednostki. Wersja próbna z 21 grudnia 2026 r.</p>
-
-<div class="osp-credits" id="stopka">
-  <p><strong>Źródła wzorów:</strong> dokumenty opracowano na podstawie wzorów druków Związku Ochotniczych
-  Straży Pożarnych Rzeczypospolitej Polskiej przyjętych do stosowania przez jednostki OSP
-  (<a href="https://zosprp.pl" target="_blank" rel="noopener">zosprp.pl</a>) oraz wzorów używanych w OSP Białogrady.
-  Układ, kod i funkcje generatora opracowała OSP Białogrady.</p>
-  <p class="osp-note">Generator jest bezpłatnym narzędziem pomocniczym OSP Białogrady i nie jest oficjalnym
-  produktem ZOSP RP. O treści dokumentów rozstrzygają statut jednostki oraz obowiązujące przepisy prawa —
-  przed podpisaniem dokumentu sprawdź jego zgodność ze statutem i aktualność wzoru.
-  Dane wpisywane w generatorze są przetwarzane wyłącznie w Twojej przeglądarce i nie są wysyłane na serwer.</p>
-</div>
     </div>
   </main>
 </div>
@@ -1814,7 +1958,7 @@ var FIN_DOCHODY = [
 ];
 var FIN_WYDATKI = [
   ["sprzet","Zakup sprzętu i umundurowania strażackiego"],
-  ["skladkaOddzial","Składka na rzecz Oddziału Gminnego ZOSP RP"],
+  ["skladkaOddzial","Składka na rzecz Oddziału Gminnego (równorzędnego) ZOSP RP"],
   ["imprezy","Koszty imprez i uroczystości"],
   ["administracja","Koszty administracyjne"],
   ["inwestycje","Koszty inwestycji i remontów"],
@@ -1823,7 +1967,8 @@ var FIN_WYDATKI = [
 var WZ_KOMISJE = [
   ["mandatowa","Komisja Mandatowa"],
   ["uchwal","Komisja Uchwał i Wniosków"],
-  ["skrutacyjna","Komisja Skrutacyjna"]
+  ["skrutacyjna","Komisja Skrutacyjna"],
+  ["wyborcza","Komisja Wyborcza"]
 ];
 
 var DOCS = {
@@ -1870,7 +2015,7 @@ function normalizePara(p){
 
 /* ---------------- Stan ---------------- */
 function defaultState(){
-  var st = {tab:"uchwala", style:{}};
+  var st = {tab:"uchwala", style:{}, dodatki:false};
   DOC_IDS.forEach(function(id){
     st.style[id] = 1;
     st[id] = DOCS[id].blank();
@@ -1889,6 +2034,7 @@ function loadState(){
         if (styleById(saved.style[id])) base.style[id] = saved.style[id];
       });
     }
+    if (typeof saved.dodatki==="boolean") base.dodatki = saved.dodatki;
     DOC_IDS.forEach(function(id){
       if (saved[id] && typeof saved[id]==="object")
         base[id] = Object.assign(DOCS[id].blank(), saved[id]);
@@ -2259,7 +2405,7 @@ function customItems(d){
 function customSentencesHtml(d, heading){
   var items = customItems(d);
   if (!items.length) return "";
-  return '<h2 class="doc-h">' + esc(heading || "Oświadczenia") + '</h2><p class="doc-sentences">'
+  return '<h2 class="doc-h" data-sec="sentences" data-sec-name="oswiadczenia">' + esc(heading || "Oświadczenia") + '</h2><p class="doc-sentences">'
     + items.map(esc).join(" ") + '</p>';
 }
 function footerCard(){
@@ -3367,9 +3513,17 @@ function zdawczyForm(d){
   return h;
 }
 
+/* Pozycje przewijania: formularz i podgląd przewijają się niezależnie.
+   Rerender zachowuje pozycję; reset tylko przy zmianie/wyczyszczeniu dokumentu. */
+var formScrollReset = false;
+var previewScrollReset = false;
 function renderForm(){
-  var col = document.getElementById("form-col");
+  var col = document.getElementById("form-fields");
+  var scroller = document.getElementById("form-col");
+  var keepTop = scroller ? scroller.scrollTop : 0;
   col.innerHTML = DOCS[state.tab].form(state[state.tab]);
+  if (scroller) scroller.scrollTop = formScrollReset ? 0 : keepTop;
+  formScrollReset = false;
   /* Powiąż etykiety z polami (czytniki ekranu, klik w etykietę ustawia kursor). */
   var n = 0;
   col.querySelectorAll(".field, .mini").forEach(function(wrap){
@@ -3395,7 +3549,7 @@ function rerenderKeepingFocus(el){
     sel = '[data-bind="podstawaWlasna"]';
   if (sel){
     var next = document.querySelector("#form-col " + sel);
-    if (next) next.focus();
+    if (next) next.focus({preventScroll:true});
   }
 }
 
@@ -3450,10 +3604,10 @@ function sigsHtml(podpisy, heading, cols){
   if (!podpisy.length) return "";
   var showHead = heading && !/^Podpisy/.test(trim(heading));
   var cls = cols===3 ? " cols3" : (cols===1 ? " cols1" : "");
-  var h = '<div class="sigs">' + (showHead ? '<h3>'+esc(heading)+'</h3>' : '') + '<div class="sigs-list'+cls+'">';
+  var h = '<div class="sigs" data-sec="sigs">' + (showHead ? '<h3>'+esc(heading)+'</h3>' : '') + '<div class="sigs-list'+cls+'">';
   podpisy.forEach(function(s){
     h += '<div class="sig"><div class="sig-main">'
-      + (trim(s.funkcja) ? '<div class="sig-label">'+esc(trim(s.funkcja))+'</div>' : '')
+      + (trim(s.funkcja) ? '<div class="sig-label"'+(s.boldLabel?' style="font-weight:700"':'')+'>'+esc(trim(s.funkcja))+'</div>' : '')
       + '<div class="sig-line">'+(trim(s.nazwa)?esc(trim(s.nazwa)):"&nbsp;")+'</div>'
       + '<div class="sig-cap">(podpis)</div>'
       + '</div></div>';
@@ -3479,7 +3633,7 @@ function uchwalaDoc(u){
   var f = organForms(u.organ);
   var nazwa = trim(u.nazwaOSP) || "OSP …………………";
   var dataTxt = u.data ? fmtDate(u.data) + " r." : "…………………… r.";
-  var h = '<div class="doc-head">'
+  var h = '<div class="doc-head" data-sec="head">'
     + '<p class="doc-place">' + (trim(u.miejscowosc) ? esc(trim(u.miejscowosc)) + ", " : "") + "dnia " + dataTxt + '</p>'
     + '<p class="doc-kicker">Ochotnicza Straż Pożarna</p>'
     + '<h1 class="doc-title">Uchwała nr ' + orBlank(u.numer, "……") + "/" + orBlank(u.rok, "……") + '</h1>'
@@ -3487,7 +3641,7 @@ function uchwalaDoc(u){
     + '<p class="doc-subject">w sprawie ' + orBlank(u.tytul, "………………………………………………………………") + '</p>'
     + '<div class="doc-rule"></div></div>';
 
-  if (trim(u.podstawa)) h += '<p class="doc-basis">' + esc(trim(u.podstawa)) + '</p>';
+  if (trim(u.podstawa)) h += '<p class="doc-basis" data-sec="basis">' + esc(trim(u.podstawa)) + '</p>';
   h += '<p class="doc-intro">' + esc(f.short) + " " + esc(nazwa) + " uchwala, co następuje:</p>";
 
   var paras = u.paragrafy.slice();
@@ -3498,12 +3652,12 @@ function uchwalaDoc(u){
     if (trim(para.tekst)) body += richText(para.tekst);
     body += subpointsHtml(para);
     if (!body) body = '<p><span class="blank">………………………………………………………………………………</span></p>';
-    h += '<section class="para"><h3 class="para-label">§ '+(i+1)+'</h3><div class="para-body">'
+    h += '<section class="para" data-sec="para:'+i+'"><h3 class="para-label">§ '+(i+1)+'</h3><div class="para-body">'
        + body + '</div></section>';
   });
 
   if (trim(u.kworumObecni) || trim(u.kworumUprawnieni)){
-    h += '<p class="vote-line">W zebraniu uczestniczyło ' + orBlank(u.kworumObecni,"…")
+    h += '<p class="vote-line" data-sec="votes">W zebraniu uczestniczyło ' + orBlank(u.kworumObecni,"…")
        + " spośród " + orBlank(u.kworumUprawnieni,"…") + " uprawnionych członków"
        + (trim(u.kworumParagraf) ? ", co stanowi quorum wymagane § " + esc(trim(u.kworumParagraf)) + " Statutu OSP" : "")
        + ".</p>";
@@ -3511,7 +3665,7 @@ function uchwalaDoc(u){
   if (trim(u.kwotaSlownie))
     h += '<p class="vote-line">Kwota zobowiązania słownie: ' + esc(trim(u.kwotaSlownie)) + ".</p>";
   if (trim(u.glosZa) || trim(u.glosPrzeciw) || trim(u.glosWstrzymalo)){
-    h += '<p class="vote-line">Wynik głosowania: za — ' + orBlank(u.glosZa,"…")
+    h += '<p class="vote-line" data-sec="votes">Wynik głosowania: za — ' + orBlank(u.glosZa,"…")
        + ", przeciw — " + orBlank(u.glosPrzeciw,"…")
        + ", wstrzymało się — " + orBlank(u.glosWstrzymalo,"…") + ".</p>";
   }
@@ -3528,7 +3682,7 @@ function protokolDoc(p){
   var tytul = isZarzad
     ? "Protokół" + nr + " z posiedzenia Zarządu OSP"
     : "Protokół" + nr + " z Walnego Zebrania Członków OSP";
-  var h = '<div class="doc-head">'
+  var h = '<div class="doc-head" data-sec="head">'
     + '<p class="doc-place">' + (trim(p.miejscowosc) ? esc(trim(p.miejscowosc)) + ", " : "") + "dnia " + dataTxt + '</p>'
     + '<p class="doc-kicker">Ochotnicza Straż Pożarna</p>'
     + '<h1 class="doc-title">' + esc(tytul) + '</h1>'
@@ -3552,13 +3706,13 @@ function protokolDoc(p){
       ["Komisja skrutacyjna", p.komisjaSkrutacyjna]
     ].filter(function(x){ return trim(x[1]); });
     if (komisje.length){
-      h += '<h2 class="doc-h">Komisje zebrania:</h2><div class="meta-lines">';
+      h += '<h2 class="doc-h" data-sec-name="komisje-zebrania">Komisje zebrania:</h2><div class="meta-lines">';
       komisje.forEach(function(x){ h += "<p><b>" + esc(x[0]) + ":</b> " + esc(trim(x[1])) + "</p>"; });
       h += "</div>";
     }
   }
   if (p.obecni.length){
-    h += '<h2 class="doc-h">W zebraniu uczestniczyli:</h2>';
+    h += '<h2 class="doc-h" data-sec-name="w-zebraniu-uczestniczyli">W zebraniu uczestniczyli:</h2>';
     var anyFilled = p.obecni.some(function(x){ return trim(x); });
     if (anyFilled){
       h += '<ol class="doc-ol">';
@@ -3572,7 +3726,7 @@ function protokolDoc(p){
   }
   var porzadek = p.porzadek.filter(function(x){ return trim(x); });
   if (porzadek.length){
-    h += '<h2 class="doc-h">Porządek zebrania:</h2><ol class="doc-ol">';
+    h += '<h2 class="doc-h" data-sec-name="porzadek-zebrania">Porządek zebrania:</h2><ol class="doc-ol">';
     porzadek.forEach(function(x){ h += "<li>" + esc(trim(x)) + "</li>"; });
     h += "</ol>";
   }
@@ -3580,7 +3734,7 @@ function protokolDoc(p){
   if (przebieg.length){
     przebieg.forEach(function(text, i){
       var lines = String(text).split("\n").map(function(l){ return l.trim(); }).filter(Boolean);
-      h += '<div class="ad"><b>Ad '+(i+1)+'.</b> ' + esc(lines[0]||"");
+      h += '<div class="ad" data-sec="ad:'+i+'"><b>Ad '+(i+1)+'.</b> ' + esc(lines[0]||"");
       for (var j=1;j<lines.length;j++){
         if (/^[-–•]\s+/.test(lines[j])) h += "<br>• " + esc(lines[j].replace(/^[-–•]\s+/,""));
         else if (/^[.…\s]+$/.test(lines[j])) h += '<div class="dotted-line" style="margin-top:12px"></div>';
@@ -3591,7 +3745,7 @@ function protokolDoc(p){
   }
   var uchwaly = p.uchwaly.filter(function(x){ return trim(x.nr) || trim(x.tytul); });
   if (uchwaly.length){
-    h += '<h2 class="doc-h">Podjęte uchwały:</h2><ul class="doc-list">';
+    h += '<h2 class="doc-h" data-sec-name="podjete-uchwaly">Podjęte uchwały:</h2><ul class="doc-list">';
     uchwaly.forEach(function(x){
       h += "<li>Uchwała nr " + orBlank(x.nr, "………………")
          + (trim(x.tytul) ? " w sprawie " + esc(trim(x.tytul)) : "")
@@ -3600,7 +3754,7 @@ function protokolDoc(p){
     h += "</ul>";
   }
   if (trim(p.wolneWnioski)){
-    h += '<h2 class="doc-h">Wolne wnioski:</h2>' + richText(p.wolneWnioski);
+    h += '<h2 class="doc-h" data-sec-name="wolne-wnioski">Wolne wnioski:</h2>' + richText(p.wolneWnioski);
   }
   h += customSentencesHtml(p, "Oświadczenia");
   var zalP = [];
@@ -3609,7 +3763,7 @@ function protokolDoc(p){
     if (trim(l)) zalP.push(trim(l));
   });
   if (zalP.length){
-    h += '<h2 class="doc-h">Załączniki:</h2><ol class="doc-ol">';
+    h += '<h2 class="doc-h" data-sec-name="zalaczniki">Załączniki:</h2><ol class="doc-ol">';
     zalP.forEach(function(x){ h += "<li>" + esc(x) + "</li>"; });
     h += "</ol>";
   }
@@ -3635,6 +3789,8 @@ function ospGen(nazwa){
 function ospLoc(nazwa){
   var n = trim(nazwa);
   var m = n.match(/\bw\s+(.+)$/);
+  if (m) return trim(m[1]);
+  m = n.match(/^(?:Ochotnicza Straż Pożarna|OSP)\s+(.+)$/);
   return m ? trim(m[1]) : "";
 }
 function numOr(v){ var t = trim(v); return t || "……"; }
@@ -3650,6 +3806,91 @@ function attachText(rodzaj){
     : "Załącznik do Protokołu z walnego zebrania sprawozdawczego członków OSP";
 }
 function attachBlock(rodzaj){ return bk("attach", {text:attachText(rodzaj)}); }
+/* Tryb „Druk ZOSP”: styl 1 + dokument pakietu walnego zebrania + wyłączone
+   dodatki kreatora. Dokument odwzorowuje wtedy druk ZOSP RP 1:1. */
+var WALNE_TABS = ["wzprotokol","wzsprawozdanie","wzfinanse","wzplan","wzkr","wzuchwala1","wzkomisje","lista"];
+function isDruk(){
+  if (!state || !state.style || state.style[state.tab] !== 1) return false;
+  if (WALNE_TABS.indexOf(state.tab) < 0) return false;
+  if (state.tab==="lista" && String((state.lista||{}).rodzaj||"").indexOf("walne")!==0) return false;
+  return !state.dodatki;
+}
+function X(t){ return {x:t}; }
+function F(v, w){ return {f:trim(v), w:w||120}; }
+function partsText(parts){
+  return (parts||[]).map(function(p){ return p.x!=null ? p.x : (p.f||""); }).join("");
+}
+function partsHtml(parts){
+  return (parts||[]).map(function(p){
+    if (p.x!=null){
+      var t = esc(p.x);
+      if (p.b) t = "<b>" + t + "</b>";
+      if (p.u) t = "<u>" + t + "</u>";
+      return t;
+    }
+    if (p.br) return "<br>";
+    return '<span class="fill" style="min-width:' + (p.w||120) + 'px">' + (p.f ? esc(p.f) : "&nbsp;") + '</span>';
+  }).join("");
+}
+function dLocW(nazwa, w){
+  var loc = ospLoc(nazwa);
+  if (!loc) return [F("", w || 190)];
+  if (/\bw\s+/.test(trim(nazwa))) return [X("w "), F(loc, w || 190)];
+  return [F(loc, w || 190)];
+}
+function dDate(iso, w){ return F(iso ? fmtDate(iso) : "", w || 150); }
+function dNum(v, w){ return F(trim(v), w || 55); }
+function dMoneyF(v, w){
+  var n = parseNum(v);
+  return F(n != null ? moneyPlain(n) : trim(v), w || 90);
+}
+function dSumF(arr, w){
+  var s = sumaListy(arr);
+  return F(s != null ? String(s) : "", w || 55);
+}
+function dLines(text){
+  return String(text || "").split("\n").map(function(t){ return trim(t); })
+    .filter(Boolean)
+    .map(function(t){ return t.replace(/^[-–•]\s+/, ""); });
+}
+function dArea(b, num, headingParts, text, min, dash){
+  var lines = dLines(text);
+  var parts = (headingParts || []).slice();
+  parts.push(F(lines.length ? lines[0] : "", 300));
+  b.push(bk("pitem", {num:num, parts:parts}));
+  var rest = lines.slice(1).map(function(t){ return [X(t)]; });
+  b.push(bk("plines", {items:rest, min:Math.max(0, (min || 1) - 1), dash:!!dash}));
+}
+function dList(b, num, headingParts, items, min, dash){
+  b.push(bk("pitem", {num:num, parts:headingParts}));
+  b.push(bk("plines", {items:(items || []).map(function(t){ return [X(t)]; }), min:min || 0, dash:!!dash}));
+}
+function dAreaPline(b, headingParts, text, min, ind){
+  var lines = dLines(text);
+  var parts = (headingParts || []).slice();
+  parts.push(F(lines.length ? lines[0] : "", 280));
+  b.push(bk("pline", {parts:parts, ind:!!ind}));
+  var rest = lines.slice(1).map(function(t){ return [X(t)]; });
+  b.push(bk("plines", {items:rest, min:Math.max(0, (min || 1) - 1), ind:!!ind}));
+}
+function dSortNames(list){
+  var names = (list || []).map(function(x){
+    return trim(typeof x === "string" ? x : (x && x.nazwa));
+  }).filter(Boolean);
+  return names.map(function(n, i){ return {n:n, i:i}; }).sort(function(a, b){
+    var ka = a.n.split(/\s+/).pop(), kb = b.n.split(/\s+/).pop();
+    var c = ka.localeCompare(kb, "pl");
+    return c !== 0 ? c : a.i - b.i;
+  }).map(function(o){ return o.n; });
+}
+function tCell(c){
+  return (c && typeof c === "object" && !Array.isArray(c)) ? c : {t:(c == null ? "" : String(c))};
+}
+function drukNoPageNum(){
+  if (state.tab === "lista" || state.tab === "wzuchwala1") return true;
+  if (state.tab === "wzkomisje" && (state.wzkomisje || {}).komisja !== "skrutacyjna") return true;
+  return false;
+}
 function dataOr(iso){ return iso ? fmtDate(iso) + " r." : "…………………… r."; }
 function placeData(miejscowosc, data){
   return (trim(miejscowosc) ? trim(miejscowosc) + ", " : "") + "dnia " + dataOr(data);
@@ -4388,9 +4629,65 @@ function klauzulaBlocks(d){
   return b;
 }
 
-function listaBlocks(d){
+function listaBlocksDruk(d){
   var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  var wyborcza = trim(d.rodzajZebraniaLista)==="sprawozdawczo-wyborczym";
+  var rodzajGen = wyborcza ? "sprawozdawczo-wyborczego" : "sprawozdawczego";
+  var rodzajMian = wyborcza ? "sprawozdawczo-wyborcze" : "sprawozdawcze";
+  var dataNum = "";
+  if (d.data){
+    var dm = String(d.data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    dataNum = dm ? (dm[3] + "." + dm[2] + "." + dm[1]) : fmtDate(d.data);
+  }
+  var KAT_LABEL = {zwyczajny:"zwyczajny", honorowy:"honorowy", wspierajacy:"wspierający", mdp:"MDP", ddp:"DDP"};
+  function katOf(x){ return KAT_LABEL[x.kategoria] ? x.kategoria : "zwyczajny"; }
+  function namesOf(kat){
+    return (d.uczestnicy || []).filter(function(x){ return trim(x.nazwa) && katOf(x)===kat; })
+      .map(function(x){ return trim(x.nazwa); });
+  }
+  b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania " + rodzajGen + " członków OSP"]}));
+  b.push(bk("ptitle", {lines: wyborcza
+    ? [[X("Lista obecności członków OSP i MDP uprawnionych do głosowania")],
+       [X("na walnym zebraniu sprawozdawczo-wyborczym")],
+       [X("członków OSP "), F(loc, 200)],
+       [X("w dniu "), F(dataNum, 130)]]
+    : [[X("Lista obecności członków OSP i MDP uprawnionych do głosowania")],
+       [X("na walnym zebraniu sprawozdawczym członków OSP "), F(loc, 200)],
+       [X("w dniu "), F(dataNum, 130)]]}));
+  var ospNames = (d.uczestnicy || []).filter(function(x){ return trim(x.nazwa) && katOf(x)!=="mdp" && katOf(x)!=="ddp"; })
+    .map(function(x){ return trim(x.nazwa); });
+  var sections = [
+    {title:"Lista członków OSP", names:ospNames, minPlaces:34},
+    {title:"Lista członków MDP", names:namesOf("mdp"), minPlaces:16}
+  ];
+  var ddpNames = namesOf("ddp");
+  if (ddpNames.length) sections.push({title:"Lista członków DDP", names:ddpNames, minPlaces:16});
+  b.push(bk("lista2", {sections:sections}));
+  b.push(bk("pline", {parts:[{x:"Uwaga:", b:true, u:true}, X(" Przed zebraniem należy wpisać na listę wszystkich członków OSP. Na końcu dopisać członków MDP. W przypadku braku miejsca członków MDP wpisać na oddzielnej liście obecności (wg tego wzoru).")]}));
+  var goscie = (d.goscie || []).filter(function(x){ return trim(x.nazwa); });
+  if (goscie.length){
+    b.push(bk("pagebreak", {}));
+    b.push(bk("runhead", {lines:["Lista obecności osób zaproszonych", "walne zebranie " + rodzajMian + " OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Lista obecności osób zaproszonych")],
+      [X("walne zebranie " + rodzajMian + " członków Ochotniczej Straży Pożarnej "), F(loc, 130)],
+      [X("w dniu "), F(dataNum, 200)]
+    ]}));
+    var grows = goscie.map(function(x, i){ return [String(i+1)+".", trim(x.nazwa), trim(x.funkcja), trim(x.instytucja), ""]; });
+    while (grows.length < 20) grows.push([String(grows.length+1)+".", "", "", "", ""]);
+    b.push(bk("table", {
+      head:["Lp.", "Imię i nazwisko", "Funkcja", "Reprezentowana instytucja", "Podpis"],
+      widths:[6, 21, 16, 34, 23], tall:true, headBold:false, rows:grows
+    }));
+  }
+  return b;
+}
+function listaBlocks(d){
   var walneLista = String(d.rodzaj||"").indexOf("walne") === 0;
+  if (walneLista && isDruk()) return listaBlocksDruk(d);
+  var b = [];
   var szkolenie = d.rodzaj==="szkolenie";
   var nazwa = trim(d.nazwaOSP) || "OSP …………………";
   var KAT_LABEL = {zwyczajny:"zwyczajny", honorowy:"honorowy", wspierajacy:"wspierający", mdp:"MDP", ddp:"DDP"};
@@ -4695,7 +4992,7 @@ function blankWzProtokol(){
     stanZw:"", stanZwK:"", stanWsp:"", stanHon:"", stanMdp:"", stanMdp1618:"", stanDdp:"", stanKdp:"",
     obecniZw:"", obecniWsp:"", obecniHon:"", obecniMdp:"", obecniDdp:"", obecniKdp:"",
     goscie:[],
-    sprDzialalnosc:"", sprFinanse:"", sprKR:"", raportNaczelnik:"", planDzialalnosci:"",
+    sprDzialalnosc:"", sprFinanse:"", sprKR:"", sprMDP:"", raportNaczelnik:"", planDzialalnosci:"", oddzialTyp:"Gminnego",
     liczbaMowcow:"", dyskusja:"", liczbaMowcowPlany:"", dyskusjaPlany:"",
     kworumMdp1618:false, obecniMdp1618:"", wolneWnioskiWz:[],
     absZa:"", absPrzeciw:"", absWstrz:"",
@@ -4828,6 +5125,7 @@ function wzProtokolForm(d){
     field("Sprawozdanie z działalności przedstawił(a)", textInput("sprDzialalnosc", d.sprDzialalnosc, "np. Prezes OSP"))
     + field("Sprawozdanie finansowe i plan finansowy przedstawił(a)", textInput("sprFinanse", d.sprFinanse, "np. Skarbnik OSP"))
     + field("Sprawozdanie Komisji Rewizyjnej przedstawił(a)", textInput("sprKR", d.sprKR, "np. Przewodniczący Komisji Rewizyjnej"))
+    + field(opt("Sprawozdanie MDP przedstawił(a)"), textInput("sprMDP", d.sprMDP, "np. Opiekun MDP"))
     + field(opt("Raport naczelnika o stanie JOT przedstawił(a)"), textInput("raportNaczelnik", d.raportNaczelnik, "np. Naczelnik OSP"))
     + field("Plan działalności przedstawił(a)", textInput("planDzialalnosci", d.planDzialalnosci, "np. Prezes OSP"))
     + field(opt("Ilu członków i gości zabrało głos w dyskusji"), textInput("liczbaMowcow", d.liczbaMowcow, "np. 7", "number"))
@@ -4839,6 +5137,7 @@ function wzProtokolForm(d){
   if (wyborcze){
     h += card("Wybory", "Kandydatów przedstawia Komisja Wyborcza; walne zebranie wybiera skład władz, a funkcje organy ustalają na pierwszych posiedzeniach (ukonstytuowanie).",
       field("Tryb głosowania", selectInput("trybGlosowania", d.trybGlosowania, [["tajne","tajne"],["jawne","jawne"]]))
+      + field("Oddział ZOSP RP", selectInput("oddzialTyp", d.oddzialTyp || "Gminnego", [["Gminnego","Gminnego"],["Miejskiego","Miejskiego"],["Miejsko-Gminnego","Miejsko-Gminnego"]]))
       + '<p class="hint">Kandydaci zgłoszeni przez Komisję Wyborczą — wpisz w sekcjach poniżej listy kandydatów i składy po ukonstytuowaniu.</p>');
     h += nameListSection("Kandydaci do Zarządu OSP", "", "kandydaciZarzad", d.kandydaciZarzad, "Dodaj kandydata");
     h += nameListSection("Kandydaci do Komisji Rewizyjnej", "", "kandydaciKR", d.kandydaciKR, "Dodaj kandydata");
@@ -4847,15 +5146,26 @@ function wzProtokolForm(d){
     var skladRenderer = function(key){
       return function(item, i){
         return itemText(key, i, "nazwa", item.nazwa, "Imię i nazwisko")
-          + itemText(key, i, "funkcja", item.funkcja, "Funkcja po ukonstytuowaniu");
+          + itemText(key, i, "funkcja", item.funkcja, "Funkcja po ukonstytuowaniu")
+          + itemText(key, i, "adres", item.adres, "Adres korespondencyjny (druk ZOSP)")
+          + itemText(key, i, "telefon", item.telefon, "Telefon (druk ZOSP)");
       };
     };
     var sz = skladRenderer("skladZarzadu"); sz.cols = "cols";
     h += listSection("Skład Zarządu po ukonstytuowaniu", "Zarząd liczy 5–9 osób (§ 20 statutu wzorcowego).", "skladZarzadu", d.skladZarzadu, sz, "Dodaj osobę");
     var sk = skladRenderer("skladKR"); sk.cols = "cols";
     h += listSection("Skład Komisji Rewizyjnej po ukonstytuowaniu", "Komisja Rewizyjna liczy 3 osoby.", "skladKR", d.skladKR, sk, "Dodaj osobę");
-    h += nameListSection("Wybrani delegaci", "", "delegaci", d.delegaci, "Dodaj delegata");
-    h += nameListSection("Wybrani przedstawiciele", "", "przedstawiciele", d.przedstawiciele, "Dodaj przedstawiciela");
+    var delRenderer = function(key){
+      return function(item, i){
+        return itemText(key, i, "nazwa", item.nazwa, "Imię i nazwisko")
+          + itemText(key, i, "adres", item.adres, "Adres korespondencyjny (druk ZOSP)")
+          + itemText(key, i, "telefon", item.telefon, "Telefon (druk ZOSP)");
+      };
+    };
+    var dr1 = delRenderer("delegaci"); dr1.cols = "cols";
+    h += listSection("Wybrani delegaci", "", "delegaci", d.delegaci, dr1, "Dodaj delegata");
+    var dr2 = delRenderer("przedstawiciele"); dr2.cols = "cols";
+    h += listSection("Wybrani przedstawiciele", "", "przedstawiciele", d.przedstawiciele, dr2, "Dodaj przedstawiciela");
   }
   var uchRenderer = function(item, i){
     return itemText("uchwaly", i, "nr", item.nr, "Nr uchwały")
@@ -4885,7 +5195,199 @@ function wzProtokolForm(d){
   h += footerCard();
   return h;
 }
+function wzProtokolBlocksDruk(d){
+  var b = [];
+  var wyborcze = d.rodzaj==="wyborcze";
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzaj==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
+  var RN = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+  var n = 0;
+  function ph(parts){ b.push(bk("ph", {num:RN[n++]+".", parts:parts})); }
+  function pl(parts, ind, bold){ b.push(bk("pline", {parts:parts, ind:!!ind, bold:!!bold})); }
+  function komNames(p){
+    return [trim(d[p+"Przew"]), trim(d[p+"Sekr"]), trim(d[p+"Czl"])].filter(Boolean).join(", ");
+  }
+  b.push(bk("runhead", {lines:["Protokół", "z walnego zebrania " + rodzajGen + " członków OSP"]}));
+  b.push(bk("unitHead", {
+    left:[[X("Ochotnicza Straż Pożarna")], [X("w "), F(loc, 170)], [X("Gmina "), F(d.gmina, 160)]],
+    right:[[X("Nr Krajowego Rejestru Sądowego "), F(d.krs, 130)], [X("REGON "), F(d.regon, 160)], [X("NIP "), F(d.nip, 170)]],
+    extra:[]
+  }));
+  b.push(bk("taknie", {label:"Status Pożytku Publicznego", val:d.opp==="tak" ? "tak" : "nie"}));
+  b.push(bk("taknie", {label:"Przynależność do KSRG", val:d.ksrg==="tak" ? "tak" : "nie"}));
+  b.push(bk("ptitle", {lines:[
+    [X("Protokół")],
+    [X("z walnego zebrania " + rodzajGen + " członków OSP "), F(loc, 190), X(",")],
+    [X("przeprowadzonego w dniu "), F(d.data ? fmtDate(d.data) + " r." : "", 160)]
+  ]}));
+  pl([X("Porządek zebrania:")], false, true);
+  var porz = (d.porzadek || []).map(function(x){ return trim(x); }).filter(Boolean);
+  b.push(bk("ol", {items:porz.length ? porz : ["…………………"]}));
+  /* I. Otwarcie */
+  ph([X("Otwarcia zebrania dokonał/a: "), F(d.otworzyl, 390)]);
+  pl([X("Wybrano:")], true, true);
+  pl([X("przewodniczącego zebrania: "), F(d.przewodniczacy, 370)], true);
+  pl([X("protokolanta: "), F(d.protokolant, 410)], true);
+  if (wyborcze){
+    pl([X("komisję mandatową: "), F(komNames("komMand"), 360)], true);
+    pl([X("komisję wyborczą: "), F(komNames("komWyb"), 370)], true);
+  }
+  pl([X("komisję skrutacyjną: "), F(komNames("komSkrut"), 360)], true);
+  pl([X("komisję uchwał i wniosków: "), F(komNames("komUch"), 330)], true);
+  var inneKom = [];
+  if (!wyborcze && komNames("komMand")) inneKom.push(["komisję mandatową", komNames("komMand")]);
+  if (d.komStatutowa) inneKom.push(["komisję statutową", komNames("komStat")]);
+  if (inneKom.length){
+    pl([X("(*) inne komisje, w zależności od przyjętego porządku zebrania:")], true);
+    inneKom.forEach(function(k){ pl([X("- " + k[0] + ": "), F(k[1], 320)], true); });
+  }
+  pl([X("Składy komisji podaje się w ich protokołach.")], true);
+  /* II. Uczestnicy */
+  ph([X("Uczestnicy zebrania:")]);
+  var obZw = parseNum(d.obecniZw), obWsp = parseNum(d.obecniWsp), obHon = parseNum(d.obecniHon), obMdp = parseNum(d.obecniMdp);
+  var obRazem = (obZw!=null||obWsp!=null||obHon!=null||obMdp!=null) ? (obZw||0)+(obWsp||0)+(obHon||0)+(obMdp||0) : null;
+  b.push(bk("table", {
+    head:["Członkowie OSP/MDP", "Liczba członków obecnych na zebraniu"], widths:[55,45],
+    rows:[
+      ["Członkowie zwyczajni", numCell(d.obecniZw)],
+      ["Członkowie wspierający", numCell(d.obecniWsp)],
+      ["Członkowie honorowi", numCell(d.obecniHon)],
+      ["Członkowie MDP", numCell(d.obecniMdp)],
+      ["w tym: w wieku 16-18 lat", numCell(d.obecniMdp1618)],
+      ["Ogółem:", obRazem!=null ? String(obRazem) : ""]
+    ],
+    rowClasses:["","","","","","total"]
+  }));
+  /* III. Osoby zaproszone */
+  ph([X("Osoby zaproszone - uczestniczące w zebraniu:")]);
+  var goscie = (d.goscie || []).filter(function(x){ return trim(x.nazwa); })
+    .map(function(x){ return [F(trim(x.nazwa) + (trim(x.funkcja) ? ", " + trim(x.funkcja) : ""), 430)]; });
+  b.push(bk("pnum", {items:goscie, min:5}));
+  /* IV. Kworum */
+  var upr = parseNum(d.stanZw), ob = obZw;
+  if (d.kworumMdp1618){
+    var s1618 = parseNum(d.stanMdp1618), o1618 = parseNum(d.obecniMdp1618);
+    if (upr != null && s1618 != null) upr += s1618;
+    if (ob != null && o1618 != null) ob += o1618;
+  }
+  var pct = (upr != null && ob != null && upr > 0) ? String(Math.round(ob / upr * 100)) : "";
+  ph([X("Uprawnionych do głosowania zgodnie ze statutem było "), F(upr!=null?String(upr):"", 55), X(" członków, obecnych na zebraniu "), F(ob!=null?String(ob):"", 55), X(", co stanowi "), F(pct, 55), X("%.")]);
+  pl([X("Kworum wymagane do podjęcia uchwał zgodnie ze statutem OSP: " + ((upr!=null && ob!=null) ? (ob*2 >= upr ? "jest" : "brak") : "jest / brak (**)") + ".")], true);
+  /* V. Sprawozdania */
+  ph([X("Sprawozdania:")]);
+  pl([X("- Sprawozdanie z działalności OSP przedstawił/a "), F(d.sprDzialalnosc, 270)], true);
+  pl([X("- Sprawozdanie finansowe i plan finansowy na bieżący rok przedstawił/a "), F(d.sprFinanse, 270)], true);
+  pl([X("- Sprawozdanie Komisji Rewizyjnej OSP przedstawił/a "), F(d.sprKR, 270)], true);
+  pl([X("Inne np.:")], true);
+  pl([X("- Sprawozdanie z działalności Młodzieżowej Drużyny Pożarniczej przedstawił/a: "), F(d.sprMDP, 90)], true);
+  if (trim(d.raportNaczelnik)) pl([X("- Raport o stanie JOT przedstawił/a: "), F(d.raportNaczelnik, 270)], true);
+  /* VI. Dyskusja nad sprawozdaniami */
+  ph([X("W dyskusji nad sprawozdaniami zabrało głos "), F(d.liczbaMowcow, 60), X(" członków OSP.")]);
+  if (trim(d.dyskusja)) b.push(bk("rich", {text:d.dyskusja}));
+  /* VII. Absolutorium */
+  ph([X("Udzielenie absolutorium Zarządowi OSP: liczba głosów za "), F(d.absZa, 60), X(", przeciw "), F(d.absPrzeciw, 60), X(" wstrzymujących się "), F(d.absWstrz, 60)]);
+  /* VIII. Wybory (wariant wyborczy) */
+  if (wyborcze){
+    ph([X("Wybory – w głosowaniu " + (d.trybGlosowania==="jawne" ? "jawnym" : "tajnym") + " dokonano wyboru osób do składu:")]);
+    function wybraniLinie(tytul, list){
+      pl([X(tytul)], true, true);
+      var items = (list || []).filter(function(x){ return trim(x.nazwa); });
+      var lines = items.map(function(x){ return [F(trim(x.nazwa), 300), X(",")]; });
+      while (lines.length < 4) lines.push([F("", 300), X(",")]);
+      lines.forEach(function(ln){ pl(ln, true); });
+    }
+    wybraniLinie("Zarządu OSP: (imiona i nazwiska):", d.kandydaciZarzad);
+    wybraniLinie("Komisji Rewizyjnej: (imiona i nazwiska):", d.kandydaciKR);
+    function skladDruk(tytul, funkcje, list){
+      pl([X(tytul)], false, true);
+      var used = {};
+      var rows = funkcje.map(function(f){
+        var found = null;
+        (list||[]).forEach(function(x, i){
+          if (found || used[i]) return;
+          var fx = trim(x.funkcja).toLowerCase(), ff = f.toLowerCase();
+          if (fx===ff || (ff==="wiceprezes-naczelnik" && fx==="naczelnik") || (ff==="z-ca naczelnika" && (fx==="zastępca naczelnika" || fx==="z-ca naczelnika"))){ found = x; used[i] = true; }
+        });
+        return [f, found ? trim(found.nazwa) : "", found ? trim(found.adres) : "", found ? trim(found.telefon) : ""];
+      });
+      (list||[]).forEach(function(x, i){
+        if (!used[i] && (trim(x.nazwa) || trim(x.funkcja))) rows.push([trim(x.funkcja), trim(x.nazwa), trim(x.adres), trim(x.telefon)]);
+      });
+      b.push(bk("table", {head:["Funkcja","Imię i nazwisko","Adres korespondencyjny","Telefon"], widths:[24,28,30,18], rows:rows}));
+    }
+    skladDruk("Skład Zarządu OSP po ukonstytuowaniu się:", ["Prezes","Wiceprezes-naczelnik","Wiceprezes","Z-ca naczelnika","Sekretarz","Skarbnik","Gospodarz","Kronikarz","Członek"], d.skladZarzadu);
+    skladDruk("Skład Komisji Rewizyjnej OSP po ukonstytuowaniu się:", ["Przewodniczący","Wiceprzewodniczący","Sekretarz","Członek","Członek"], d.skladKR);
+    pl([X("Wybory:")], false, true);
+    var oddz = trim(d.oddzialTyp) || "Gminnego";
+    function delTable(tytul, list, nota){
+      pl([X(tytul)], false, true);
+      var rows = (list||[]).filter(function(x){ return trim(x.nazwa); }).map(function(x){ return [trim(x.nazwa), trim(x.adres), trim(x.telefon)]; });
+      while (rows.length < 4) rows.push(["","",""]);
+      b.push(bk("table", {head:["Imię i nazwisko","Adres korespondencyjny","Telefon"], widths:[34,40,26], rows:rows}));
+      b.push(bk("p", {text:nota, italic:true}));
+    }
+    delTable("Delegatów na Zjazd Oddziału " + oddz + " ZOSP RP:", d.delegaci,
+      "Liczbę delegatów ustala Zarząd Oddziału Gminnego (równorzędnego) ZOSP RP odpowiednią uchwałą w tej sprawie");
+    delTable("Przedstawicieli do Zarządu Oddziału " + oddz + " ZOSP RP:", d.przedstawiciele,
+      "Liczbę przedstawicieli ustala Zarząd Oddziału Gminnego (równorzędnego) ZOSP RP odpowiednią uchwałą w tej sprawie");
+  }
+  /* Projekt planu i dyskusja nad planami */
+  ph([X("Projekt planu działalności na rok bieżący przedstawił/a "), F(d.planDzialalnosci, 270)]);
+  ph([X("W dyskusji nad planami zabrało głos "), F(d.liczbaMowcowPlany, 60), X(" członków OSP.")]);
+  if (trim(d.dyskusjaPlany)) b.push(bk("rich", {text:d.dyskusjaPlany}));
+  /* Wolne wnioski */
+  ph([X("Wolne wnioski, tematy poruszone podczas zebrania:")]);
+  var wolne = (d.wolneWnioskiWz || []).map(function(x){ return trim(x); }).filter(Boolean)
+    .map(function(x){ return [F(x, 430)]; });
+  b.push(bk("pnum", {items:wolne, min:5}));
+  /* Podjęte uchwały */
+  ph([X("Podjęte uchwały:")]);
+  var uch = (d.uchwaly || []).filter(function(x){ return trim(x.tytul) || trim(x.nr); })
+    .map(function(x){ return [F("Uchwała nr " + (trim(x.nr) || "…") + " " + trim(x.tytul) + ".", 430)]; });
+  b.push(bk("pnum", {items:uch, min:4}));
+  /* Przyjęte wnioski */
+  ph([X("Przyjęte wnioski i ich adresaci:")]);
+  var wn = (d.wnioski || []).filter(function(x){ return trim(x.tresc); })
+    .map(function(x){ return [F(trim(x.tresc) + (trim(x.adresat) ? " — adresat: " + trim(x.adresat) : ""), 430)]; });
+  b.push(bk("pnum", {items:wn, min:5}));
+  /* Uwagi */
+  ph([X("Uwagi z przebiegu zebrania:")]);
+  if (trim(d.uwagi)) b.push(bk("rich", {text:d.uwagi}));
+  else b.push(bk("dotted", {count:5}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  pl([X("Na tym protokół zebrania zakończono i podpisano:")]);
+  b.push(bk("sigs", {heading:"", items:[
+    {funkcja:"Protokolant", nazwa:trim(d.protokolant)},
+    {funkcja:"Przewodniczący zebrania", nazwa:trim(d.przewodniczacy)}
+  ]}));
+  /* Załączniki */
+  ph([X("Załączniki:")]);
+  var zal = [];
+  if (d.zalLista) zal.push("Lista obecności członków OSP i MDP na walnym zebraniu " + (wyborcze ? "sprawozdawczo-wyborczym" : "sprawozdawczym") + ".");
+  if (d.zalSprDzial) zal.push("Sprawozdanie z działalności OSP.");
+  if (d.zalSprFin) zal.push("Sprawozdanie finansowe i plan finansowy.");
+  if (d.zalPlan) zal.push("Plan działalności.");
+  if (d.zalUchwala1) zal.push("Uchwała nr 1 w sprawie działalności OSP.");
+  if (wyborcze && d.zalUchwala2) zal.push("Uchwała nr 2 w sprawie wyborów.");
+  zal.push("Inne dokumenty (np. wystąpienia na piśmie, itp.).");
+  trim(d.zalInne).split(",").map(function(x){ return trim(x); }).filter(Boolean)
+    .forEach(function(x){ zal.push(x.charAt(0).toUpperCase() + x.slice(1) + "."); });
+  b.push(bk("ol", {items:zal}));
+  b.push(bk("uwaga", {lines: wyborcze
+    ? ["1. Wyboru delegatów na Zjazd Oddziału Gminnego (równorzędnego) ZOSP RP oraz przedstawicieli do zarządu tego oddziału, dokonuje się podczas kampanii sprawozdawczo-wyborczej.",
+       "2. W zależności od potrzeb można sporządzić szerszy protokół, zaś niniejszy druk stanowi wersję podstawową.",
+       "3. Protokół wraz z załącznikami sporządza się w 2-3 egz. Jeden pozostaje w aktach OSP, drugi przekazuje się do Zarządu Oddziału Gminnego (równorzędnego) ZOSP RP wraz z ankietami ewidencyjnymi delegatów na Zjazd Oddziału Gminnego ZOSP RP i przedstawicieli do Zarządu Oddziału Gminnego ZOSP RP w terminie 7 dni po odbyciu zebrania. W przypadku zmian w składzie Zarządu OSP i /lub/ Komisji Rewizyjnej OSP, sporządza się trzeci egzemplarz dla potrzeb Krajowego Rejestru Sądowego.",
+       "4. Sprawozdania finansowe, bilans sporządza się zgodnie z wymogami obowiązujących przepisów.",
+       "** – niepotrzebne skreślić"]
+    : ["1. W zależności od potrzeb można sporządzić szerszy protokół, zaś niniejszy druk stanowi wersję podstawową.",
+       "2. Protokół wraz z załącznikami sporządza się w 2-3 egz. Jeden pozostaje w aktach OSP, drugi przekazuje się do Zarządu Oddziału Gminnego (równorzędnego) ZOSP RP w terminie 7 dni po odbyciu zebrania. W przypadku zmian w składzie Zarządu OSP i /lub/ Komisji Rewizyjnej OSP, sporządza się trzeci egzemplarz dla potrzeb Krajowego Rejestru Sądowego.",
+       "3. Sprawozdania finansowe, bilans sporządza się zgodnie z wymogami obowiązujących przepisów.",
+       "** – niepotrzebne skreślić"]}));
+  return b;
+}
 function wzProtokolBlocks(d){
+  if (isDruk()) return wzProtokolBlocksDruk(d);
   var b = [];
   var wyborcze = d.rodzaj==="wyborcze";
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
@@ -5049,7 +5551,7 @@ function wzProtokolBlocks(d){
 function blankWzSprawozdanie(){
   return {
     nazwaOSP:"", rok:"", dataZebrania:"",
-    zwStan:"", zwPrzybylo:"", zwUbylo:"", zwKobiety:"",
+    zwStan:"", zwPrzybylo:"", zwUbylo:"", zwKobiety:"", kobietyPrzybylo:"", kobietyUbylo:"",
     honStan:"", honPrzybylo:"", honUbylo:"",
     wspStan:"", wspPrzybylo:"", wspUbylo:"",
     mdpLiczba:"", mdpChlopcy:"", mdpDziewczeta:"",
@@ -5073,7 +5575,7 @@ function demoWzSprawozdanie(){
   var d = blankWzSprawozdanie();
   d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
   d.rok=String(new Date().getFullYear()-1); d.dataZebrania=todayIso();
-  d.zwStan="24"; d.zwPrzybylo="2"; d.zwUbylo="1"; d.zwKobiety="6";
+  d.zwStan="24"; d.zwPrzybylo="2"; d.zwUbylo="1"; d.zwKobiety="6"; d.kobietyPrzybylo="1"; d.kobietyUbylo="0";
   d.honStan="1"; d.honPrzybylo="0"; d.honUbylo="0";
   d.wspStan="3"; d.wspPrzybylo="1"; d.wspUbylo="0";
   d.mdpLiczba="8"; d.mdpChlopcy="5"; d.mdpDziewczeta="3";
@@ -5126,7 +5628,11 @@ function wzSprawozdanieForm(d){
     + field("ubyło", textInput("zwUbylo", d.zwUbylo, "", "number"))
     + '</div>'
     + '<div class="grid3">'
-    + field("w tym kobiety (zwyczajne)", textInput("zwKobiety", d.zwKobiety, "", "number"))
+    + field("w tym kobiety — stan", textInput("zwKobiety", d.zwKobiety, "", "number"))
+    + field("w tym kobiety — przybyło", textInput("kobietyPrzybylo", d.kobietyPrzybylo, "", "number"))
+    + field("w tym kobiety — ubyło", textInput("kobietyUbylo", d.kobietyUbylo, "", "number"))
+    + '</div>'
+    + '<div class="grid2">'
     + field("Członkowie honorowi — stan", textInput("honStan", d.honStan, "", "number"))
     + field("Członkowie wspierający — stan", textInput("wspStan", d.wspStan, "", "number"))
     + '</div>'
@@ -5231,7 +5737,208 @@ function wzSprawozdanieForm(d){
   h += footerCard();
   return h;
 }
+function wzSprawozdanieBlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  function ph(num, text){ b.push(bk("ph", {num:num, parts:[X(text)]})); }
+  function pi(num, parts){ b.push(bk("pitem", {num:num, parts:parts})); }
+  b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania sprawozdawczego członków OSP"]}));
+  b.push(bk("ptitle", {lines:[
+    [X("Sprawozdanie z działalności")],
+    [X("Ochotniczej Straży Pożarnej "), F(loc, 230)],
+    [X("za rok "), F(trim(d.rok), 90)],
+    [X("walne zebranie sprawozdawcze członków OSP")],
+    [X("w dniu "), dDate(d.dataZebrania, 150)]
+  ]}));
+  ph("I.", "Stan organizacyjny OSP");
+  var razemStan = sumaListy([d.zwStan, d.honStan, d.wspStan]);
+  var razemPrzy = sumaListy([d.zwPrzybylo, d.honPrzybylo, d.wspPrzybylo]);
+  var razemUby = sumaListy([d.zwUbylo, d.honUbylo, d.wspUbylo]);
+  b.push(bk("table", {
+    head:["Członkowie OSP", "Stan w dniu walnego zebrania", "Przybyło w roku sprawozdawczym", "Ubyło w roku sprawozdawczym"],
+    widths:[34, 24, 21, 21], numCols:[1,2,3],
+    rows:[
+      ["Zwyczajni", numCell(d.zwStan), numCell(d.zwPrzybylo), numCell(d.zwUbylo)],
+      ["Honorowi", numCell(d.honStan), numCell(d.honPrzybylo), numCell(d.honUbylo)],
+      ["Wspierający", numCell(d.wspStan), numCell(d.wspPrzybylo), numCell(d.wspUbylo)],
+      [{t:"Razem", align:"right"}, razemStan != null ? String(razemStan) : "", razemPrzy != null ? String(razemPrzy) : "", razemUby != null ? String(razemUby) : ""],
+      [{t:"w tym kobiety", align:"right"}, numCell(d.zwKobiety), numCell(d.kobietyPrzybylo), numCell(d.kobietyUbylo)]
+    ],
+    rowClasses:["","","","total",""]
+  }));
+  b.push(bk("table", {
+    head:["", "Liczba osób", "Liczba chłopców", "Liczba dziewcząt"],
+    widths:[34, 22, 22, 22], numCols:[1,2,3],
+    rows:[
+      ["Młodzieżowa Drużyna Pożarnicza", numCell(d.mdpLiczba), numCell(d.mdpChlopcy), numCell(d.mdpDziewczeta)],
+      ["Dziecięca Drużyna Pożarnicza", numCell(d.ddpLiczba), numCell(d.ddpChlopcy), numCell(d.ddpDziewczeta)]
+    ]
+  }));
+  b.push(bk("table", {
+    head:["", "Stan w dniu walnego zebrania", "Przybyło w roku sprawozdawczym", "Ubyło w roku sprawozdawczym"],
+    widths:[34, 24, 21, 21], numCols:[1,2,3],
+    rows:[["JOT", numCell(d.jotStan), numCell(d.jotPrzybylo), numCell(d.jotUbylo)]]
+  }));
+  ph("II.", "W OSP działają inne drużyny i zespoły");
+  var stale = ["Kobieca Drużyna Pożarnicza", "Orkiestra", "Zespół artystyczny", "Drużyna sportowa"];
+  var druzyny = (d.druzyny || []).filter(function(x){ return trim(x.nazwa); });
+  function druzRow(nazwaD){
+    var found = null;
+    druzyny.forEach(function(x){ if (!found && trim(x.nazwa) === nazwaD) found = x; });
+    return [nazwaD, found ? numCell(found.liczba) : "", found ? trim(found.uwagi) : ""];
+  }
+  var dRows = stale.map(druzRow);
+  druzyny.forEach(function(x){
+    if (stale.indexOf(trim(x.nazwa)) < 0) dRows.push([trim(x.nazwa), numCell(x.liczba), trim(x.uwagi)]);
+  });
+  while (dRows.length < 5) dRows.push(["", "", ""]);
+  b.push(bk("table", {head:["Nazwa", "Liczba członków", "Uwagi"], widths:[48, 22, 30], numCols:[1], rows:dRows}));
+  ph("III.", "Działalność organizacyjna");
+  pi("1.", [X("W roku sprawozdawczym odbyło się "), dNum(d.posiedzeniaZarzadu, 80), X(" posiedzeń zarządu i "), dNum(d.inneZebrania, 80), X(" innych zebrań.")]);
+  var zTxt = trim(d.zmianySkladu);
+  if (!zTxt || /nie nastąpiły/i.test(zTxt)){
+    pi("2.", [X("W okresie sprawozdawczym nie nastąpiły zmiany w składzie zarządu.")]);
+  } else {
+    var zOpis = zTxt
+      .replace(/^W okresie sprawozdawczym\s+nastąpiły zmiany w składzie zarządu\s*\(?wymienić\)?\s*:?\s*/i, "")
+      .replace(/^W okresie sprawozdawczym\s*/i, "");
+    dArea(b, "2.", [X("W okresie sprawozdawczym nastąpiły zmiany w składzie zarządu (wymienić): ")], zOpis, 3);
+  }
+  dArea(b, "3.", [X("Zorganizowano uroczystości strażackie (wymienić): ")], d.uroczystosci, 3);
+  var wyr = (d.wyroznieni || []).filter(function(x){ return trim(x.nazwa); })
+    .map(function(x){ return trim(x.nazwa) + (trim(x.wyroznienie) ? " — " + trim(x.wyroznienie) : ""); });
+  dList(b, "4.", [X("Członkowie OSP wyróżnieni w okresie sprawozdawczym (wymienić):")], wyr, 5);
+  ph("IV.", "Działalność ratownicza:");
+  var akcjeRazem = sumaListy([d.pozary, d.miejscowe, d.wypadki, d.falszywe, d.inneAkcje]);
+  var inneParts = [];
+  if (trim(d.inneAkcje)) inneParts = [X("inne "), dNum(d.inneAkcje, 70)];
+  if (trim(d.inneAkcjeOpis)){
+    if (inneParts.length) inneParts.push(X(" (" + trim(d.inneAkcjeOpis) + ")"));
+    else inneParts = [X("inne "), X(trim(d.inneAkcjeOpis))];
+  }
+  if (!inneParts.length) inneParts = [X("inne "), F("", 200)];
+  pi("1.", [X("OSP w roku "), F(trim(d.rok), 70), X(" uczestniczyła "), F(akcjeRazem != null ? String(akcjeRazem) : "", 70),
+    X(" razy w akcjach ratowniczych, w tym: w gaszeniu pożarów "), dNum(d.pozary, 70),
+    X(" razy, w likwidacji miejscowych zagrożeń "), dNum(d.miejscowe, 70),
+    X(" razy, wypadkach komunikacyjnych "), dNum(d.wypadki, 70),
+    X(" razy, alarmy fałszywe "), dNum(d.falszywe, 70), X(" razy, ")].concat(inneParts));
+  b.push(bk("pline", {parts:[X("Łączna liczba wyjazdów: "), F(akcjeRazem != null ? String(akcjeRazem) : "", 150)], ind:true}));
+  pi("2.", [X("Liczba wyjazdów poza teren gminy "), dNum(d.wyjazdyPozaLiczba, 60), X(", dokąd "), F(trim(d.wyjazdyPozaDokad), 300)]);
+  b.push(bk("plines", {items:[], min:2}));
+  var dl = (d.druhowieLista || []).filter(function(x){ return trim(x.nazwa); })
+    .map(function(x){ return trim(x.nazwa) + (trim(x.razy) ? " — " + trim(x.razy) + " razy" : ""); });
+  dList(b, "3.", [X("W akcjach ratowniczych uczestniczyli następujący druhowie/druhny (podać ile razy)")], dl, 4);
+  ph("V.", "Działalność prewencyjno-szkoleniowa");
+  dArea(b, "1.", [X("Udział drużyn MDP i OSP w zawodach (wymienić), zajęte miejsca:")], d.zawody, 4);
+  var kursy = (d.kursy || []).filter(function(x){ return trim(x.nazwa); })
+    .map(function(x){ return trim(x.nazwa) + (trim(x.kto) ? " — " + trim(x.kto) : ""); });
+  dList(b, "2.", [X("W kursach, szkoleniach (jakich) uczestniczyli następujący członkowie OSP i MDP:")], kursy, 5);
+  pi("3.", [X("Członkowie MDP uczestniczący w obozach MDP: "), dNum(d.obozyLiczba, 90)]);
+  b.push(bk("pline", {parts:[X("(podać liczbę uczestników)")], center:true, small:true}));
+  pi("4.", [X("Przeprowadzono zbiórki szkoleniowe dla: "), dNum(d.zbiorkiOSP, 80), X(" członków OSP i "), dNum(d.zbiorkiMDP, 80), X(" członków MDP.")]);
+  pi("5.", [X("Pogadanki z zakresu prewencji ogółem: "), dNum(d.pogadankiOgolem, 80), X(", w tym dla dzieci i młodzieży "), dNum(d.pogadankiDzieci, 80), X(".")]);
+  dArea(b, "6.", [X("Inne działania prewencyjne: ")], d.innePrewencja, 3);
+  pi("7.", [X("Prenumerata czasopisma „Strażak” " + (d.prenumerata==="tak" ? "tak" : "nie"))]);
+  ph("VI.", "Sprawy gospodarcze:");
+  var sprz = (d.sprzetPozyskany || []).map(function(x){ return trim(x); }).filter(Boolean);
+  dList(b, "1.", [X("W roku sprawozdawczym OSP pozyskała następujący sprzęt i wyposażenie:")], sprz, 3);
+  dArea(b, "2.", [X("Wykonano następujące prace porządkowe, remontowe i budowlane przy obiektach i sprzęcie:")], d.prace, 4);
+  dArea(b, "3.", [X("Zdjęto ze stanu następujący sprzęt i wyposażenie:")], d.sprzetZdjety, 2);
+  b.push(bk("pline", {parts:[X("(protokół komisji inwentaryzacyjnej w załączeniu)")], ind:true}));
+  ph("VII.", "Działalność kulturalna, udział w konkursach/osiągnięcia:");
+  b.push(bk("plines", {items:dLines(d.kulturalna).map(function(t){ return [X(t)]; }), min:4}));
+  ph("VIII.", "Realizacja projektów własnych, ze środków publicznych, w ramach zadań zleconych (wymienić):");
+  b.push(bk("plines", {items:dLines(d.projekty).map(function(t){ return [X(t)]; }), min:4}));
+  ph("IX.", "Inne działania (w tym współpraca z innymi organizacjami, instytucjami oraz współpraca zagraniczna):");
+  b.push(bk("plines", {items:dLines(d.wspolpraca).map(function(t){ return [X(t)]; }), min:6}));
+  b.push(bk("sigs", {heading:"", cols:3, items:[
+    {funkcja:"Naczelnik", nazwa:trim(d.naczelnik), boldLabel:true},
+    {funkcja:"Gospodarz", nazwa:trim(d.gospodarz), boldLabel:true},
+    {funkcja:"Prezes OSP", nazwa:trim(d.prezes), boldLabel:true}
+  ]}));
+  return b;
+}
+function finTableDruk(d, prefix, plan){
+  function amt(v){ var n = parseNum(v); return n != null ? moneyPlain(n) : trim(v); }
+  var isDoch = prefix === "spr" || prefix === "plan";
+  var rows = [], rowClasses = [];
+  function pushRow(cells, cls){ rows.push(cells); rowClasses.push(cls || ""); }
+  var head = [{t:"Lp."}, {t:"Wyszczególnienie", cs:2}, {t:"Kwota w zł"}];
+  var widths = [8, 32, 32, 28];
+  if (isDoch && arguments[3] !== "wyd"){
+    pushRow(["1.", {t:"Składki członkowskie ogółem", cs:2}, amt(d[prefix+"_skladki"])]);
+    pushRow(["2.", {t: plan ? "Darowizny i zbiórki pieniężne" : "Darowizny i zbiórki pieniężne (w tym 1,5%)", cs:2}, amt(d[prefix+"_darowizny"])]);
+    pushRow(["3.", {t:"1,5% podatku dochodowego", cs:2}, amt(d[prefix+"_jedenProcent"])]);
+    var opisInne = trim(plan ? d.dotInneOpisPlan : d.dotInneOpisSpr);
+    pushRow([{t: plan ? "4." : "3.", rs:4}, {t:"Dotacje pieniężne:", rs:4}, "- Związek OSP RP", amt(d[prefix+"_dotZOSP"])]);
+    pushRow(["- PSP w tym: KSRG", amt(d[prefix+"_dotPSP"])]);
+    pushRow(["- jednostki samorządu terytorialnego", amt(d[prefix+"_dotJST"])]);
+    pushRow([opisInne ? "- inne: " + opisInne : "- inne", amt(d[prefix+"_dotInne"])]);
+    pushRow([plan ? "5." : "4.", {t:"Dochody z działalności gospodarczej*", cs:2}, amt(d[prefix+"_dzialGosp"])]);
+    var inneVals = [d[prefix+"_inneDochody"]];
+    (d.dochWlasne || []).forEach(function(x){ if (trim(x.nazwa)) inneVals.push(plan ? x.kwotaPlan : x.kwotaSpr); });
+    var inneSum = sumaListy(inneVals);
+    pushRow([plan ? "6." : "5.", {t:"Inne dochody", cs:2}, inneSum != null ? moneyPlain(inneSum) : ""]);
+    var sumaD = finSuma(d, prefix, FIN_DOCHODY, d.dochWlasne, plan ? "kwotaPlan" : "kwotaSpr");
+    pushRow([{t:"Razem dochody", cs:3, align:"right", bold:true}, sumaD != null ? moneyPlain(sumaD) : ""], "total");
+  } else {
+    var wydLabels = [
+      ["sprzet", "Zakup sprzętu i umundurowania strażackiego"],
+      ["skladkaOddzial", "Składka na rzecz Oddziału Gminnego (równorzędnego) ZOSP RP"],
+      ["imprezy", "Koszty imprez i uroczystości"],
+      ["administracja", plan ? "Wydatki administracyjne" : "Koszty administracyjne"],
+      ["inwestycje", "Koszty inwestycji i remontów"]
+    ];
+    wydLabels.forEach(function(p, i){
+      pushRow([String(i+1)+".", {t:p[1], cs:2}, amt(d[prefix+"_"+p[0]])]);
+    });
+    var inneWVals = [d[prefix+"_inneWydatki"]];
+    (d.wydWlasne || []).forEach(function(x){ if (trim(x.nazwa)) inneWVals.push(plan ? x.kwotaPlan : x.kwotaSpr); });
+    var inneWSum = sumaListy(inneWVals);
+    pushRow(["6.", {t:"Inne wydatki", cs:2}, inneWSum != null ? moneyPlain(inneWSum) : ""]);
+    var sumaW = finSuma(d, prefix, FIN_WYDATKI, d.wydWlasne, plan ? "kwotaPlan" : "kwotaSpr");
+    pushRow([{t:"Razem wydatki", cs:3, align:"right", bold:true}, sumaW != null ? moneyPlain(sumaW) : ""], "total");
+  }
+  return bk("table", {head:head, widths:widths, numCols:[3], rows:rows, rowClasses:rowClasses});
+}
+function wzFinanseBlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania sprawozdawczego członków OSP"]}));
+  b.push(bk("ptitle", {lines:[
+    [X("Sprawozdanie finansowe za rok "), F(trim(d.rokSpr), 90)],
+    [X("i plan finansowy na rok "), F(trim(d.rokPlan), 90)],
+    [X("Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+    [X("przedstawione i przyjęte")],
+    [X("na walnym zebraniu sprawozdawczym członków OSP")],
+    [X("w dniu "), dDate(d.dataZebrania, 150)]
+  ]}));
+  b.push(bk("ph", {num:"I", parts:[X("Sprawozdanie za rok "), F(trim(d.rokSpr), 80)]}));
+  b.push(bk("pitem", {num:"1.", parts:[{x:"Dochody:", b:true}]}));
+  b.push(finTableDruk(d, "spr", false));
+  b.push(bk("pline", {parts:[X("*) dotyczy OSP prowadzącej działalność gospodarczą")]}));
+  b.push(bk("pitem", {num:"2.", parts:[{x:"Wydatki:", b:true}]}));
+  b.push(finTableDruk(d, "spr", false, "wyd"));
+  b.push(bk("pitem", {num:"3.", parts:[{x:"Stan środków w kasie i na rachunku bankowym:", b:true}]}));
+  var kasaN = parseNum(d.kasa), kontoN = parseNum(d.konto);
+  var stanRazem = (kasaN != null && kontoN != null) ? kasaN + kontoN : null;
+  b.push(bk("pline", {parts:[X("w kasie "), dMoneyF(d.kasa, 90), X(" zł, na koncie "), dMoneyF(d.konto, 90),
+    X(" zł, razem "), F(stanRazem != null ? moneyPlain(stanRazem) : "", 90), X(" zł.")], ind:true}));
+  b.push(bk("ph", {num:"II", parts:[X("Plan finansowy na rok "), F(trim(d.rokPlan), 80)]}));
+  b.push(bk("pitem", {num:"1.", parts:[{x:"Dochody:", b:true}]}));
+  b.push(finTableDruk(d, "plan", true));
+  b.push(bk("pline", {parts:[X("*) dotyczy OSP prowadzącej działalność gospodarczą")]}));
+  b.push(bk("pitem", {num:"2.", parts:[{x:"Wydatki:", b:true}]}));
+  b.push(finTableDruk(d, "plan", true, "wyd"));
+  b.push(bk("sigs", {heading:"", items:[
+    {funkcja:"Skarbnik", nazwa:""},
+    {funkcja:"Prezes", nazwa:""}
+  ]}));
+  return b;
+}
 function wzSprawozdanieBlocks(d){
+  if (isDruk()) return wzSprawozdanieBlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var rok = trim(d.rok) || "……";
@@ -5328,7 +6035,7 @@ function wzSprawozdanieBlocks(d){
 function blankWzFinanse(){
   var d = {
     nazwaOSP:"", rokSpr:"", rokPlan:"", dataZebrania:"",
-    dochWlasne:[], wydWlasne:[],
+    dochWlasne:[], wydWlasne:[], dotInneOpisSpr:"", dotInneOpisPlan:"",
     kasa:"", konto:"", slownie:"",
     skarbnik:"", prezes:"",
     wlasneOswiadczenia:[]
@@ -5380,7 +6087,11 @@ function wzFinanseForm(d){
     + field("Rok planu", textInput("rokPlan", d.rokPlan, "np. 2027", "number"))
     + field("Data walnego zebrania", textInput("dataZebrania", d.dataZebrania, "", "date"))
     + '</div>');
-  h += card("Dochody", "Pozycje jak w druku ZOSP — wpisz kwoty sprawozdania i planu.", finFields("doch", d, FIN_DOCHODY));
+  h += card("Dochody", "Pozycje jak w druku ZOSP — wpisz kwoty sprawozdania i planu.", finFields("doch", d, FIN_DOCHODY)
+    + '<div class="grid2">'
+    + field(opt("Dotacje — inne: opis (sprawozdanie)"), textInput("dotInneOpisSpr", d.dotInneOpisSpr, "np. fundacja, sponsor"))
+    + field(opt("Dotacje — inne: opis (plan)"), textInput("dotInneOpisPlan", d.dotInneOpisPlan, "np. fundacja, sponsor"))
+    + '</div>');
   var dwRenderer = function(item, i){
     return itemText("dochWlasne", i, "nazwa", item.nazwa, "Nazwa pozycji dochodów")
       + itemText("dochWlasne", i, "kwotaSpr", item.kwotaSpr, "Sprawozdanie (zł)")
@@ -5447,9 +6158,10 @@ function finTable(d, prefix, pozycje, wlasne, wlasneProp, razemLabel, plan){
   });
   var suma = finSuma(d, prefix, pozycje, wlasne, wlasneProp);
   pushRow("", razemLabel, suma != null ? moneyPlain(suma) : "", "total");
-  return bk("table", {head:["Lp.", "Wyszczególnienie", "Kwota w zł"], widths:[8, 64, 28], rows:rows, rowClasses:rowClasses, subRows:subRows});
+  return bk("table", {head:["Lp.", "Wyszczególnienie", "Kwota w zł"], widths:[8, 64, 28], rows:rows, rowClasses:rowClasses, subRows:subRows, subCol:1});
 }
 function wzFinanseBlocks(d){
+  if (isDruk()) return wzFinanseBlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var rokSpr = trim(d.rokSpr) || "……", rokPlan = trim(d.rokPlan) || "……";
@@ -5497,7 +6209,7 @@ function wzFinanseBlocks(d){
 function blankWzPlan(){
   return {
     nazwaOSP:"", rok:"", dataUchwalenia:"",
-    nowiZw:"", nowiZwK:"", nowiWsp:"", nowiMdp:"",
+    nowiZw:"", nowiZwK:"", nowiWsp:"", nowiMdp:"", nowiInneNazwa:"", nowiInneLiczba:"",
     posiedzeniaZarzadu:"", posiedzeniaKR:"",
     inicjatywy:[], sprzetPlan:[],
     munduryWyj:"", koszarowe:"", ochronne:"", inneUmund:"",
@@ -5516,7 +6228,7 @@ function demoWzPlan(){
   var d = blankWzPlan();
   d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
   d.rok=String(new Date().getFullYear()); d.dataUchwalenia=todayIso();
-  d.nowiZw="3"; d.nowiZwK="1"; d.nowiWsp="2"; d.nowiMdp="4";
+  d.nowiZw="3"; d.nowiZwK="1"; d.nowiWsp="2"; d.nowiMdp="4"; d.nowiInneNazwa="członków honorowych"; d.nowiInneLiczba="1";
   d.posiedzeniaZarzadu="10"; d.posiedzeniaKR="2";
   d.inicjatywy=["Dzień Otwarty remizy dla mieszkańców", "Akcja „Czujka na straży Twojego bezpieczeństwa”"];
   d.sprzetPlan=["2 komplety ubrań specjalnych (nomex)", "detektor wielogazowy"];
@@ -5554,6 +6266,10 @@ function wzPlanForm(d){
     + field("Nowi członkowie MDP", textInput("nowiMdp", d.nowiMdp, "", "number"))
     + field("Posiedzenia Zarządu — liczba", textInput("posiedzeniaZarzadu", d.posiedzeniaZarzadu, "", "number"))
     + field("Posiedzenia Komisji Rewizyjnej — liczba", textInput("posiedzeniaKR", d.posiedzeniaKR, "", "number"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field(opt("Nowi członkowie — inna kategoria (nazwa)"), textInput("nowiInneNazwa", d.nowiInneNazwa, "np. członków honorowych"))
+    + field(opt("Nowi członkowie — inna kategoria (liczba)"), textInput("nowiInneLiczba", d.nowiInneLiczba, "", "number"))
     + '</div>'
     + '<div class="grid3">'
     + field("Mundury wyjściowe (komplety)", textInput("munduryWyj", d.munduryWyj, "", "number"))
@@ -5608,7 +6324,171 @@ function wzPlanForm(d){
   h += footerCard();
   return h;
 }
+function wzPlanBlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  function ph(num, text){ b.push(bk("ph", {num:num, parts:[X(text)]})); }
+  function pi(num, parts){ b.push(bk("pitem", {num:num, parts:parts})); }
+  b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania sprawozdawczego członków OSP"]}));
+  b.push(bk("ptitle", {lines:[
+    [X("Plan działalności na rok "), F(trim(d.rok), 90)],
+    [X("Ochotniczej Straży Pożarnej "), F(loc, 230)],
+    [X("uchwalony podczas walnego zebrania sprawozdawczego")],
+    [X("w dniu "), dDate(d.dataUchwalenia, 150)]
+  ]}));
+  ph("I", "Działalność organizacyjno – statutowa:");
+  pi("1.", [X("Przyjęcie nowych członków:")]);
+  b.push(bk("plines", {dash:true, min:3, items:[
+    [X("zwyczajnych ogółem "), dNum(d.nowiZw, 70), X(", w tym kobiet "), dNum(d.nowiZwK, 90), X(",")],
+    [X("wspierających "), dNum(d.nowiWsp, 80), X(", członków MDP"), dNum(d.nowiMdp, 80), X(",")],
+    [F(trim(d.nowiInneNazwa), 220), X(" "), dNum(d.nowiInneLiczba, 80)]
+  ]}));
+  pi("2.", [X("Liczba posiedzeń Zarządu "), dNum(d.posiedzeniaZarzadu, 80), X(", Komisji Rewizyjnej "), dNum(d.posiedzeniaKR, 100), X(",")]);
+  var inic = (d.inicjatywy || []).map(function(x){ return trim(x); }).filter(Boolean);
+  dList(b, "3.", [X("Działania w zakresie inicjatyw na rzecz OSP i lokalnej społeczności:")], inic, 3, true);
+  var sprz = (d.sprzetPlan || []).map(function(x){ return trim(x); }).filter(Boolean);
+  dList(b, "4.", [X("Pozyskanie (zakupy) sprzętu pożarniczego, w tym:")], sprz, 2, true);
+  pi("5.", [X("Zakupy umundurowania, środków ochrony osobistej w tym:")]);
+  var umundItems = [
+    [X("mundury wyjściowe "), dNum(d.munduryWyj, 60), X(" kompl")],
+    [X("ubrania koszarowe "), dNum(d.koszarowe, 60), X(" kompl")],
+    [X("ubrania ochronne "), dNum(d.ochronne, 60), X(" kompl")]
+  ];
+  var inneU = trim(d.inneUmund).split(";").map(function(t){ return trim(t); }).filter(Boolean);
+  if (inneU.length){
+    umundItems.push([X("inne: " + inneU[0])]);
+    inneU.slice(1).forEach(function(t){ umundItems.push([X(t)]); });
+  } else {
+    umundItems.push([X("inne: "), F("", 320)]);
+  }
+  b.push(bk("plines", {dash:true, min:7, items:umundItems}));
+  dArea(b, "6.", [X("Planowane inwestycje - remonty, w tym: ")], d.inwestycje, 2);
+  dArea(b, "7.", [X("Planowane inicjatywy w zakresie prowadzenia działalności gospodarczej, w tym:")], d.dzialalnoscGosp, 1);
+  ph("II", "Działalność prewencyjna:");
+  pi("1.", [X("Pogadanki o tematyce przeciwpożarowej i inne z zakresu bezpieczeństwa, w tym: w szkołach "), dNum(d.pogadankiSzkoly, 70), X(", na zebraniach wiejskich "), dNum(d.pogadankiWiejskie, 110), X(",")]);
+  dArea(b, "2.", [X("Inne zamierzenia prewencyjne: ")], d.innePrew, 2);
+  pi("3.", [X("Prenumerata czasopisma „Strażak” " + (d.prenumerata==="tak" ? "tak" : "nie"))]);
+  ph("III", "Szkolenie:");
+  var spec = sumaListy([d.szkKierowcy, d.szkRatTech, d.szkKPP]);
+  var dow = sumaListy([d.szkDowodcy, d.szkNaczelnicy]);
+  var ogolem = sumaListy([d.szkPodstawowe, d.szkKierowcy, d.szkRatTech, d.szkKPP, d.szkDowodcy, d.szkNaczelnicy]);
+  pi("1.", [X("Liczba członków OSP do przeszkolenia ogółem "), F(ogolem != null ? String(ogolem) : "", 70), X(", w tym:")]);
+  b.push(bk("pline", {parts:[{x:"W zakresie szkolenia podstawowego ", b:true}, dNum(d.szkPodstawowe, 60), X(",")], ind:true}));
+  b.push(bk("pline", {parts:[{x:"W zakresie szkolenia specjalistycznego ", b:true}, F(spec != null ? String(spec) : "", 60), X(", w tym:")], ind:true}));
+  b.push(bk("pline", {parts:[X("kierowców konserwatorów sprzętu ratowniczego "), dNum(d.szkKierowcy, 60), X(",")], ind:2}));
+  b.push(bk("pline", {parts:[X("z zakresu ratownictwa technicznego"), dNum(d.szkRatTech, 60), X(",")], ind:2}));
+  b.push(bk("pline", {parts:[X("z zakresu kwalifikowanej pierwszej pomocy "), dNum(d.szkKPP, 60), X(",")], ind:2}));
+  b.push(bk("pline", {parts:[{x:"W zakresie szkolenia dowódczego", b:true}, F(dow != null ? String(dow) : "", 60), X(" w tym:")], ind:true}));
+  b.push(bk("pline", {parts:[X("dowódców OSP "), dNum(d.szkDowodcy, 60), X(",")], ind:2}));
+  b.push(bk("pline", {parts:[X("naczelników OSP "), dNum(d.szkNaczelnicy, 60)], ind:2}));
+  b.push(bk("pline", {parts:[{x:"oraz: ", b:true}, X("członków MDP "), dNum(d.szkMDP, 60), X(", dowódców MDP "), dNum(d.szkDowodcyMDP, 60), X(",")], ind:true}));
+  pi("2.", [X("Liczba zbiórek szkoleniowych "), dNum(d.zbiorki, 90), X(", ćwiczeń na obiektach "), dNum(d.cwiczeniaObiekty, 70), X(",")]);
+  ph("IV", "Działalność kulturalna, wychowawcza, sportowa (wymienić działania w tym zakresie):");
+  b.push(bk("plines", {items:dLines(d.kulturalna).map(function(t){ return [X(t)]; }), min:3}));
+  b.push(bk("ph", {num:"V", parts:[X("Inne formy aktywności OSP we współdziałaniu z samorządem gminnym, organizacjami pozarządowymi, instytucjami: ")].concat([F(dLines(d.wspolpraca)[0] || "", 200)])}));
+  b.push(bk("plines", {items:dLines(d.wspolpraca).slice(1).map(function(t){ return [X(t)]; }), min:2}));
+  b.push(bk("ph", {num:"VI", parts:[X("Inne zadania: "), F(dLines(d.inneZadania)[0] || "", 320)]}));
+  b.push(bk("plines", {items:dLines(d.inneZadania).slice(1).map(function(t){ return [X(t)]; }), min:2}));
+  ph("VII", "Obozy szkoleniowo – wypoczynkowe MDP:");
+  pi("1.", [X("Obozy własne: liczba obozów (turnusów) "), dNum(d.obozyTurnusy, 60), X(", liczba młodzieży "), dNum(d.obozyMlodziez, 60), X(",")]);
+  pi("2.", [X("Liczba młodzieży z OSP uczestniczącej w innych obozach "), dNum(d.obozyInneLiczba, 110)]);
+  b.push(bk("ph", {num:"VIII", parts:[X("Składkę członkowską ustala się w wysokości "), dNum(d.skladka, 80), X(" zł.")]}));
+  b.push(bk("sigs", {heading:"", items:[
+    {funkcja:"Sekretarz", nazwa:""},
+    {funkcja:"Prezes", nazwa:""}
+  ]}));
+  return b;
+}
+function wzKRBlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  var wyborcze = d.rodzajZebrania === "sprawozdawczo-wyborcze";
+  var rodzaj = wyborcze ? "sprawozdawczo-wyborcze" : "sprawozdawcze";
+  var prowadzacy = d.prowadzacyKsiazke === "naczelnik" ? "Naczelnik" : "Sekretarz";
+  var prowadzacyGen = d.prowadzacyKsiazke === "naczelnik" ? "Naczelnika" : "Sekretarza";
+  function pl(parts, ind, bold){ b.push(bk("pline", {parts:parts, ind:!!ind, bold:!!bold})); }
+  b.push(bk("runhead", {lines:["Sprawozdanie Komisji Rewizyjnej OSP", "na walne zebranie " + rodzaj + " członków OSP"]}));
+  b.push(bk("ptitle", {lines:[
+    [X("Sprawozdanie z działalności Komisji Rewizyjnej")],
+    [X("Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+    [X("na walne zebranie " + rodzaj + " członków OSP "), F(loc, 190)],
+    [X("w dniu "), dDate(d.dataZebrania, 150)]
+  ]}));
+  pl([X("Komisja Rewizyjna w składzie:")], false, true);
+  pl([X("Przewodniczący - "), F(trim(d.przewodniczacy), 300)], true);
+  pl([X("Sekretarz - "), F(trim(d.sekretarz), 300)], true);
+  pl([X("Członek - "), F(trim(d.czlonek), 300)], true);
+  if (d.zmianySkladuWybor === "tak"){
+    dAreaPline(b, [X("W okresie sprawozdawczym w składzie osobowym Komisji Rewizyjnej nastąpiły zmiany (określić jakie): ")], d.zmianySkladu, 2, false);
+  } else {
+    pl([X("W okresie sprawozdawczym w składzie osobowym Komisji Rewizyjnej nie nastąpiły zmiany.")]);
+  }
+  pl([X("W okresie sprawozdawczym Komisja Rewizyjna odbyła: "), dNum(d.posiedzenia, 60), X(" posiedzeń, "), dNum(d.kontrole, 60), X(" kontroli.")]);
+  pl([X("Kontrolami objęto następujące zagadnienia:")]);
+  pl([X("- sprawdzenie środków pieniężnych i dokumentacji finansowej u Skarbnika OSP")], true);
+  pl([X("- sprawdzenie dokumentacji prowadzonej przez " + prowadzacyGen + " i Gospodarza OSP")], true);
+  dAreaPline(b, [X("- inne (wymienić) ")], d.zagadnienia, 2, true);
+  pl([X("Wyniki kontroli Komisji Rewizyjnej na zakończenie roku sprawozdawczego")], false, true);
+  pl([X("W dniu "), dDate(d.dataKontroliKasy, 130), X(" Komisja Rewizyjna dokonała kontroli kasy i dokumentacji finansowej OSP, którą prowadzi Skarbnik dh "), F(trim(d.skarbnik), 240)]);
+  pl([X("W wyniku przeprowadzonej kontroli stwierdzono co następuje:")]);
+  pl([X("- książka kasowa OSP została zamknięta na poz. Nr "), F(trim(d.ksiazkaPozycja), 80)], true);
+  var kasaN = parseNum(d.kasa), bankN = parseNum(d.bank);
+  var stanRazem = (kasaN != null && bankN != null) ? kasaN + bankN : null;
+  pl([X("- stan środków finansowych w dniu kontroli wynosił "), F(stanRazem != null ? moneyPlain(stanRazem) : "", 90),
+      X(" zł, w tym: w kasie "), dMoneyF(d.kasa, 90), X(" zł, w banku "), dMoneyF(d.bank, 90), X(" zł")], true);
+  pl([X("- składek członkowskich na dzień kontroli nie opłaciło "), dNum(d.skladkiZaleglosci, 60), X(" druhów.")], true);
+  if (trim(d.uwagiKsiazka)){
+    pl([X("Do zapisów w książce kasowej OSP Komisja Rewizyjna wnosi następujące uwagi (wymienić):")]);
+    b.push(bk("plines", {dash:true, ind:true, items:dLines(d.uwagiKsiazka).map(function(t){ return [X(t)]; }), min:1}));
+  } else {
+    pl([X("Do zapisów w książce kasowej OSP Komisja Rewizyjna nie wnosi uwag.")]);
+  }
+  pl([X("Komisja Rewizyjna badała także działalność statutową OSP za okres sprawozdawczy i stwierdziła:")]);
+  b.push(bk("pagebreak", {}));
+  var formaPracy = d.formaKsiazkiPracy === "elektroniczna" ? "elektronicznej" : "papierowej";
+  if (trim(d.uwagiKsiazkaPracy)){
+    dAreaPline(b, [X("- " + prowadzacy + " prowadzi książkę pracy OSP w formie " + formaPracy + ". Do dokonywanych w niej zapisów wnosi się uwagi (wymienić): ")], d.uwagiKsiazkaPracy, 2, true);
+  } else {
+    pl([X("- " + prowadzacy + " prowadzi książkę pracy OSP w formie " + formaPracy + ". Do dokonywanych w niej zapisów nie wnosi się uwag.")], true);
+  }
+  var formaGosp = d.formaKsiazkiGospodarza === "elektroniczna" ? "elektronicznej" : "papierowej";
+  if (trim(d.uwagiKsiazkaGospodarza)){
+    dAreaPline(b, [X("- gospodarz OSP prowadzi książkę gospodarza OSP w formie " + formaGosp + ". Do dokonywanych w niej zapisów wnosi się uwagi (wymienić): ")], d.uwagiKsiazkaGospodarza, 2, true);
+  } else {
+    pl([X("- gospodarz OSP prowadzi książkę gospodarza OSP w formie " + formaGosp + ". Do dokonywanych w niej zapisów nie wnosi się uwag.")], true);
+  }
+  pl([X("- plan działalności zrealizowany został w (skala procentowa 0-100%) "), dNum(d.realizacjaPlanu, 60), X("%.")], true);
+  pl([X("- rejestr wnioskowanych i przyznanych odznak, odznaczeń i wyróżnień " + (d.rejestrWybor === "nie-jest" ? "nie jest" : "jest") + " prowadzony na bieżąco.")], true);
+  pl([X("W okresie sprawozdawczym nastąpiły zmiany w liczbie członków zwyczajnych OSP:")]);
+  pl([X("- przybyło nowych członków "), dNum(d.przybyloCzlonkow, 60)], true);
+  var przyczyny = [d.ubSmierc, d.ubPrzeprowadzka, d.ubSkreslenia, d.ubWystapienie, d.ubWykluczenie];
+  var wszystkie = przyczyny.every(function(v){ return parseNum(v) != null; });
+  var ubyloSuma = wszystkie ? przyczyny.reduce(function(s, v){ return s + parseNum(v); }, 0) : null;
+  pl([X("- ubyło członków "), F(ubyloSuma != null ? String(ubyloSuma) : "", 60),
+      X(" z następujących przyczyn: śmierci "), dNum(d.ubSmierc, 50),
+      X(", zmiany miejsca zamieszkania "), dNum(d.ubPrzeprowadzka, 50),
+      X(", skreślenia przez zarząd OSP "), dNum(d.ubSkreslenia, 50),
+      X(", dobrowolnego wystąpienia "), dNum(d.ubWystapienie, 50),
+      X(", wykluczenia za działalność sprzeczną ze statutem OSP "), dNum(d.ubWykluczenie, 50), X(",")], true);
+  if (trim(d.uwagiSkreslenia)){
+    dAreaPline(b, [X("Do dokonanych przez Zarząd OSP skreśleń i wykluczeń Komisja Rewizyjna wnosi uwagi (wymienić): ")], d.uwagiSkreslenia, 2, false);
+  } else {
+    pl([X("Do dokonanych przez Zarząd OSP skreśleń i wykluczeń Komisja Rewizyjna nie wnosi uwag.")]);
+  }
+  pl([X("Z posiedzeń zarządu OSP sporządzono "), dNum(d.protokolyLiczba, 60), X(" protokoły.")]);
+  pl([X("W czasie przeprowadzonych kontroli stwierdzono, że materiały, przedmioty nietrwałe, środki trwałe i przedmioty wyposażenia osobistego składowane i utrzymywane są " + (d.stanSkladowania === "nieprawidlowo" ? "nieprawidłowo" : "prawidłowo") + ".")]);
+  pl([X("Zarząd OSP " + (d.prenumerataKR === "tak" ? "wykupił" : "nie wykupił") + " roczną prenumeratę czasopisma „Strażak”.")]);
+  dAreaPline(b, [X("Ocena końcowa dokonanej kontroli komisji rewizyjnej OSP "), F(loc, 190), X(": ")], d.ocenaKoncowa, 5, false);
+  b.push(bk("pagebreak", {}));
+  pl([X("Wobec powyższego Komisja Rewizyjna OSP "), F(loc, 190),
+      X(" stawia wniosek o " + (d.wniosekAbsolutorium === "nieudzielic" ? "nie udzielenie" : "udzielenie") + " absolutorium Zarządowi OSP za okres sprawozdawczy.")]);
+  b.push(bk("krsig", {place:trim(d.miejscowosc), date:d.dataPodpisu}));
+  return b;
+}
 function wzPlanBlocks(d){
+  if (isDruk()) return wzPlanBlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var rok = trim(d.rok) || "……";
@@ -5655,7 +6535,7 @@ function wzPlanBlocks(d){
       ["Ogółem", ogolem != null ? String(ogolem) : ""]
     ],
     rowClasses:["","total","","","","total","","","","","total"],
-    subRows:[false,false,true,true,true,false,true,true,false,false,false]
+    subRows:[false,false,true,true,true,false,true,true,false,false,false], subCol:0
   }));
   b.push(bk("p", {text:"2. Liczba zbiórek szkoleniowych " + numOr(d.zbiorki) + ", ćwiczeń na obiektach " + numOr(d.cwiczeniaObiekty) + "."}));
   b.push(bk("h", {text:"IV. Działalność kulturalna"}));
@@ -5681,13 +6561,13 @@ function blankWzKR(){
   return {
     nazwaOSP:"", rodzajZebrania:"sprawozdawcze", dataZebrania:"", rok:"",
     przewodniczacy:"", wiceprzewodniczacy:"", sekretarz:"", czlonek:"", czlonek2:"",
-    zmianySkladu:"", posiedzenia:"", kontrole:"", zagadnienia:"",
+    zmianySkladu:"", zmianySkladuWybor:"nie", prowadzacyKsiazke:"sekretarz", posiedzenia:"", kontrole:"", zagadnienia:"",
     dataKontroliKasy:"", skarbnik:"", ksiazkaPozycja:"", kasa:"", bank:"",
     oswiadczenieSkarbnika:"zlozyl", uwagiKsiazka:"",
     skladkiZaleglosci:"", uwagiSkladki:"",
     ksiazkaPracy:"prawidlowo", uwagiKsiazkaPracy:"",
     ksiazkaGospodarza:"prawidlowo", uwagiKsiazkaGospodarza:"",
-    realizacjaPlanu:"", rejestrOdznaczen:"", zmianyCzlonkow:"", protokolyZarzadu:"",
+    realizacjaPlanu:"", rejestrOdznaczen:"", rejestrWybor:"jest", przybyloCzlonkow:"", zmianyCzlonkow:"", protokolyZarzadu:"",
     ubSmierc:"", ubPrzeprowadzka:"", ubSkreslenia:"", ubWystapienie:"", ubWykluczenie:"", uwagiSkreslenia:"",
     protokolyLiczba:"", prenumerataKR:"tak", formaKsiazkiPracy:"papierowa", formaKsiazkiGospodarza:"papierowa",
     wybrakowane:"", stanSkladowania:"prawidlowo", uwagiMajatek:"",
@@ -5711,7 +6591,7 @@ function demoWzKR(){
   d.uwagiKsiazka="Zapisy w książce kasowej prowadzone są chronologicznie, bez skreśleń; dowody księgowe kompletne.";
   d.skladkiZaleglosci="2"; d.uwagiSkladki="Zaległości dotyczą składek za bieżący rok; Zarząd wysłał przypomnienia.";
   d.ksiazkaPracy="prawidlowo"; d.ksiazkaGospodarza="prawidlowo";
-  d.realizacjaPlanu="90";
+  d.realizacjaPlanu="90"; d.przybyloCzlonkow="2";
   d.rejestrOdznaczen="Rejestr wnioskowanych i przyznanych odznaczeń prowadzony na bieżąco.";
   d.zmianyCzlonkow="Przyjęto 2 nowych członków zwyczajnych.";
   d.ubSmierc="0"; d.ubPrzeprowadzka="0"; d.ubSkreslenia="0"; d.ubWystapienie="1"; d.ubWykluczenie="0";
@@ -5743,12 +6623,14 @@ function wzKRForm(d){
     + field(opt("Wiceprzewodniczący Komisji"), textInput("wiceprzewodniczacy", d.wiceprzewodniczacy, "Imię i nazwisko"))
     + field(opt("Drugi członek Komisji"), textInput("czlonek2", d.czlonek2, "Imię i nazwisko"))
     + '</div>'
+    + field("Czy nastąpiły zmiany w składzie Komisji?", selectInput("zmianySkladuWybor", d.zmianySkladuWybor, [["nie","nie nastąpiły zmiany"],["tak","nastąpiły zmiany (opisz poniżej)"]]))
     + field("Zmiany w składzie Komisji w okresie sprawozdawczym", TA("zmianySkladu", d.zmianySkladu, 2, "np. Skład Komisji nie uległ zmianie."))
     + '<div class="grid2">'
     + field("Liczba posiedzeń Komisji", textInput("posiedzenia", d.posiedzenia, "", "number"))
     + field("Liczba przeprowadzonych kontroli", textInput("kontrole", d.kontrole, "", "number"))
     + '</div>'
-    + field("Zagadnienia objęte kontrolą", TA("zagadnienia", d.zagadnienia, 2, "np. Gospodarka finansowa, składki, majątek…")));
+    + field("Zagadnienia objęte kontrolą (inne)", TA("zagadnienia", d.zagadnienia, 2, "np. Gospodarka finansowa, składki, majątek…"))
+    + field("Książkę pracy OSP prowadzi", selectInput("prowadzacyKsiazke", d.prowadzacyKsiazke, [["sekretarz","Sekretarz"],["naczelnik","Naczelnik"]])));
   h += card("Wyniki kontroli na zakończenie roku", "",
     '<div class="grid2">'
     + field("Data kontroli kasy i dokumentacji finansowej", textInput("dataKontroliKasy", d.dataKontroliKasy, "", "date"))
@@ -5774,7 +6656,9 @@ function wzKRForm(d){
     + field(opt("Uwagi do książki gospodarza"), textInput("uwagiKsiazkaGospodarza", d.uwagiKsiazkaGospodarza, ""))
     + '</div>'
     + field("Realizacja planu działalności (%)", textInput("realizacjaPlanu", d.realizacjaPlanu, "np. 90", "number"))
-    + field("Rejestr wnioskowanych i przyznanych odznaczeń i wyróżnień", TA("rejestrOdznaczen", d.rejestrOdznaczen, 2, ""))
+    + field("Rejestr odznak, odznaczeń i wyróżnień prowadzony na bieżąco", selectInput("rejestrWybor", d.rejestrWybor, [["jest","jest prowadzony"],["nie-jest","nie jest prowadzony"]]))
+    + field(opt("Rejestr — uwagi"), TA("rejestrOdznaczen", d.rejestrOdznaczen, 2, ""))
+    + field("Przybyło nowych członków zwyczajnych — liczba", textInput("przybyloCzlonkow", d.przybyloCzlonkow, "np. 2", "number"))
     + field("Zmiany w liczbie członków (przyjęcia)", TA("zmianyCzlonkow", d.zmianyCzlonkow, 2, ""))
     + '<div class="grid3">'
     + field("Ubyło — śmierci", textInput("ubSmierc", d.ubSmierc, "", "number"))
@@ -5808,6 +6692,7 @@ function wzKRForm(d){
   return h;
 }
 function wzKRBlocks(d){
+  if (isDruk()) return wzKRBlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var loc = ospLoc(nazwa);
@@ -5933,7 +6818,189 @@ function wzUchwala1Form(d){
   h += footerCard();
   return h;
 }
+function wzUchwala1BlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var wyborcze = d.rodzajZebrania === "sprawozdawczo-wyborcze";
+  var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania === "nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
+  b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania " + rodzajGen + " członków OSP"]}));
+  b.push(bk("ptitle", {lines:[
+    [X("Uchwała nr "), F(trim(d.nrUchwaly) || "1", 60)],
+    [X("walnego zebrania " + rodzajGen + " członków")],
+    [X("Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+    [X("z dnia "), dDate(d.data, 150)]
+  ]}));
+  b.push(bk("pline", {parts:[X("w sprawie: działalności organizacyjno-programowej")], bold:true}));
+  b.push(bk("pline", {parts:[X("Działając na podstawie Statutu Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)).concat([X(" walne zebranie postanawia:")])}));
+  var punkty = [];
+  if (d.p1) punkty.push([X("Przyjąć sprawozdanie z działalności za rok "), F(trim(d.rokSpr), 70), X(".")]);
+  if (d.p2) punkty.push([X("Przyjąć sprawozdanie finansowe za rok "), F(trim(d.rokSpr), 70), X(".")]);
+  if (d.p3) punkty.push([X("Przyjąć sprawozdanie Komisji Rewizyjnej.")]);
+  if (d.p4) punkty.push([X("Na wniosek Komisji Rewizyjnej " + (d.absolutorium === "nieudzielic" ? "nie udzielić" : "udzielić") + " absolutorium Zarządowi Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)).concat([X(".")]));
+  if (d.p5) punkty.push([X("Zatwierdzić plan działalności i plan finansowy na rok "), F(trim(d.rok), 70), X(".")]);
+  if (d.p6) punkty.push([X("Ustalić wysokość rocznej składki członkowskiej na kwotę "), dNum(d.skladka, 80), X(" zł.")]);
+  punkty.forEach(function(p, i){ b.push(bk("pitem", {num:String(i+1)+".", parts:p})); });
+  if (d.p7){
+    b.push(bk("pitem", {num:String(punkty.length+1)+".", parts:[X("Zatwierdzić do realizacji następujące wnioski zgłoszone w czasie dyskusji")]}));
+    var wn = (d.wnioski || []).filter(function(x){ return trim(x.tresc); });
+    if (wn.length){
+      wn.forEach(function(x){ b.push(bk("pline", {parts:[X(trim(x.tresc))], ind:true})); });
+    } else {
+      b.push(bk("plines", {items:[], min:5}));
+    }
+  }
+  b.push(bk("uchsig", {names:[trim(d.komPrzew), trim(d.komSekr), trim(d.komCzl)]}));
+  return b;
+}
+function wzKomisjeBlocksDruk(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP);
+  var loc = ospLoc(nazwa);
+  function pl(parts, ind, bold){ b.push(bk("pline", {parts:parts, ind:!!ind, bold:!!bold})); }
+  function sklad(dash){
+    b.push(bk("pnum", {min:3, items:[
+      [X("Przewodniczący" + (dash ? " - " : " ")), F(trim(d.przewodniczacy), 280)],
+      [X("Sekretarz" + (dash ? " - " : " ")), F(trim(d.sekretarz), 280)],
+      [X("Członek" + (dash ? " - " : " ")), F(trim(d.czlonek), 280)]
+    ]}));
+  }
+  function blankSigs(){
+    b.push(bk("sigs", {heading:"", items:[
+      {funkcja:"Sekretarz", nazwa:""},
+      {funkcja:"Przewodniczący", nazwa:""}
+    ]}));
+  }
+  if (d.komisja === "mandatowa"){
+    b.push(bk("runhead", {lines:["Protokół wraz ze sprawozdaniem Komisji Mandatowej", "walnego zebrania sprawozdawczego członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Protokół wraz ze sprawozdaniem")],
+      [X("Komisji Mandatowej")],
+      [X("walnego zebrania sprawozdawczego członków")],
+      [X("Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)).concat([X(" z dnia "), dDate(d.data, 150)])
+    ]}));
+    pl([X("I. Wybrana na walnym zebraniu sprawozdawczym członków OSP Komisja Mandatowa ukonstytuowała się następująco:")]);
+    sklad(false);
+    var upr = parseNum(d.uprawnieni), ob = parseNum(d.obecni);
+    var pct = (upr != null && ob != null && upr > 0) ? String(Math.round(ob / upr * 100)) : "";
+    pl([X("Na podstawie listy obecności uprawnionych do głosowania komisja stwierdza, że na ogólną liczbę "),
+        F(upr != null ? String(upr) : "", 60),
+        X(" członków OSP i MDP, w walnym zebraniu sprawozdawczym członków OSP uczestniczy "),
+        F(ob != null ? String(ob) : "", 60),
+        X(", co stanowi "), F(pct, 55), X(" %.")]);
+    var prog = parseNum(d.prog); if (prog == null || prog <= 0) prog = 50;
+    var prawomocne = d.wniosekMandatowa === "prawomocne" ? true
+      : d.wniosekMandatowa === "nieprawomocne" ? false
+      : (upr != null && ob != null ? (ob * 100 >= upr * prog) : null);
+    if (prawomocne === null){
+      pl([X("Na podstawie powyższego walne zebranie sprawozdawcze członków OSP jest "), F("", 150), X(" do podejmowania uchwał.")]);
+    } else {
+      pl([X("Na podstawie powyższego walne zebranie sprawozdawcze członków OSP jest " + (prawomocne ? "prawomocne" : "nieprawomocne") + " do podejmowania uchwał.")]);
+    }
+    b.push(bk("sigstack", {items:["(przewodniczący)", "(sekretarz)", "(członek)"]}));
+    b.push(bk("note", {parts:[
+      {x:"Uwaga! ", b:true},
+      X("Uchwały Walnego Zebrania zapadają zwykłą większością głosów, w obecności co najmniej połowy uprawnionych do głosowania. "),
+      {x:"Lista obecności, w oryginale, stanowi załącznik do protokołu z walnego zebrania sprawozdawczego członków OSP.", b:true}
+    ]}));
+  } else if (d.komisja === "uchwal"){
+    b.push(bk("runhead", {lines:["Protokół Komisji Uchwał i Wniosków", "walnego zebrania sprawozdawczego członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Protokół")],
+      [X("Komisji Uchwał i Wniosków walnego zebrania sprawozdawczego")],
+      [X("członków Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+      [X("w dniu "), dDate(d.data, 150)]
+    ]}));
+    pl([X("Wybrana na walnym zebraniu Komisja Uchwał i Wniosków ukonstytuowała się następująco:")]);
+    sklad(false);
+    pl([X("Komisja Uchwał i Wniosków, po zapoznaniu się z materiałami na walne zebranie sprawozdawcze członków OSP, po wysłuchaniu sprawozdań i dyskusji przedkłada projekty uchwał w sprawach:")]);
+    var items = [[X("w sprawie działalności organizacyjno-programowej wraz z wnioskami przyjętymi do realizacji.")]];
+    (d.projekty || []).map(function(x){ return trim(x.nazwa); }).filter(Boolean).forEach(function(p){
+      var low = p.toLowerCase();
+      if (/działalności organizacyjno-programowej/.test(low) && (/^uchwała nr 1/.test(low) || /^w sprawie/.test(low))) return;
+      items.push([X(/\.$/.test(p) ? p : p + ".")]);
+    });
+    b.push(bk("pnum", {items:items, min:3}));
+    blankSigs();
+    b.push(bk("note", {parts:[
+      {x:"Uwaga! ", b:true},
+      X("Załącznikami do niniejszego protokołu są oryginały podjętych uchwał podpisane przez przewodniczącego obrad i członków Komisji Uchwał i Wniosków walnego zebrania.")
+    ]}));
+  } else if (d.komisja === "skrutacyjna"){
+    b.push(bk("runhead", {lines:["Protokół Komisji Skrutacyjnej", "walnego zebrania sprawozdawczego członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Protokół")],
+      [X("Komisji Skrutacyjnej walnego zebrania")],
+      [X("sprawozdawczego członków Ochotniczej Straży Pożarnej")],
+      [X("w "), F(loc, 190), X(" w dniu "), dDate(d.data, 150)]
+    ]}));
+    pl([X("Wybrana na walnym zebraniu sprawozdawczym Komisja Skrutacyjna ukonstytuowała się następująco:")]);
+    sklad(false);
+    pl([X("Komisja Skrutacyjna stwierdza, że uczestniczący w walnym zebraniu sprawozdawczym głosowali nad:")], false, true);
+    var subjects = [
+      [X("Sprawozdaniem z działalności za rok "), F(trim(d.rokSpr), 70)],
+      [X("Sprawozdaniem finansowym za rok "), F(trim(d.rokSpr), 70)],
+      [X("Sprawozdaniem Komisji Rewizyjnej za rok "), F(trim(d.rokSpr), 70)],
+      [X("Na wniosek Komisji Rewizyjnej nad " + (d.absWniosek === "nieudzieleniem" ? "nieudzieleniem" : "udzieleniem") + " absolutorium Zarządowi Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+      [X("Zatwierdzeniem planu działalności i planu finansowego na rok "), F(trim(d.rokPlan), 70),
+        X(" " + (d.planPoprawkiSkrut === "z-poprawkami" ? "z poprawkami określonymi w załączonym planie" : "bez żadnych zmian"))],
+      [X("Ustaleniem wysokości rocznej składki członkowskiej na kwotę "), dNum(d.skladkaKwota, 80), X(" zł")],
+      [X("Uchwałą nr 1 w sprawie działalności organizacyjno-programowej OSP")],
+      [X("Zatwierdzeniem do realizacji wniosków zgłoszonych w czasie dyskusji /zgłoszone wnioski poddaje się pod głosowanie oddzielnie/.")],
+      [X("Uchwałą nr 2 w sprawie zmian w Statucie Ochotniczej Straży Pożarnej")]
+    ];
+    var gl = d.glosowania || [];
+    subjects.forEach(function(subj, i){
+      var g = gl[i] || {};
+      var vote = {num:String(i+1)+".", parts:subj, za:g.za, przeciw:g.przeciw, wstrz:g.wstrz};
+      if (i === 8){
+        vote.noteBefore = [
+          {x:"Uwaga! ", b:true},
+          {x:"Jeżeli przewidziano ten punkt w przebiegu zebrania sprawozdawczego /każdą zmianę poddaje się pod głosowanie oddzielnie/", b:true}
+        ];
+        vote.noteAfter = [
+          {x:"Uwaga! ", b:true},
+          X("Jeśli zmiany w statucie zostaną przyjęte w drodze głosowania, to należy wpisać w uchwale nr 1 (np. jako punkt 7 „Przyjąć zmiany w Statucie OSP” i dalej kolejne punkty).")
+        ];
+        if (!d.zmianyStatutu){ vote.za = ""; vote.przeciw = ""; vote.wstrz = ""; }
+      }
+      b.push(bk("vote", vote));
+      if (i === 2 || i === 7) b.push(bk("pagebreak", {}));
+    });
+    gl.slice(9).forEach(function(g, i){
+      if (!trim(g.przedmiot)) return;
+      b.push(bk("vote", {num:String(10+i)+".", parts:[X(trim(g.przedmiot))], za:g.za, przeciw:g.przeciw, wstrz:g.wstrz}));
+    });
+    blankSigs();
+  } else if (d.komisja === "wyborcza"){
+    b.push(bk("runhead", {lines:["Protokół wraz ze sprawozdaniem Komisji Wyborczej", "walnego zebrania sprawozdawczo – wyborczego członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Protokół wraz ze sprawozdaniem")],
+      [X("Komisji Wyborczej na walnym zebraniu")],
+      [X("sprawozdawczo-wyborczym członków OSP "), F(loc, 190)],
+      [X("w dniu "), dDate(d.data, 150)]
+    ]}));
+    pl([X("I. Wybrana na walnym zebraniu sprawozdawczo-wyborczym członków OSP Komisja Wyborcza ukonstytuowała się następująco:")]);
+    sklad(true);
+    var szczebel = d.szczebelOddzialu === "rownowazny" ? "równorzędnego"
+      : d.szczebelOddzialu === "miejski" ? "Miejskiego"
+      : d.szczebelOddzialu === "miejsko-gminny" ? "Miejsko-Gminnego" : "Gminnego";
+    pl([X("Zadaniem Komisji Wyborczej jest przedstawienie kandydatów: do składu władz OSP, delegatów na Zjazd Oddziału " + szczebel + " ZOSP RP i przedstawicieli do Zarządu Oddziału " + szczebel + " ZOSP RP.")]);
+    function sekcja(num, text, list, min){
+      pl([X(num + " " + text)]);
+      b.push(bk("pnum", {items:dSortNames(list).map(function(n){ return [F(n, 300)]; }), min:min}));
+    }
+    sekcja("II.1.", "Komisja Wyborcza przedstawia do zatwierdzenia przez walne zebranie sprawozdawczo-wyborcze członków OSP następujący skład Zarządu OSP:", d.kandydaciZarzad, 7);
+    sekcja("2.", "Komisja Wyborcza przedstawia kandydatów do Komisji Rewizyjnej OSP:", d.kandydaciKR, 6);
+    b.push(bk("pagebreak", {}));
+    sekcja("3.", "Komisja Wyborcza przedstawia kandydatów na delegatów na Zjazd Oddziału " + szczebel + " ZOSP RP:", d.delegaci, 7);
+    sekcja("4.", "Komisja Wyborcza przedstawia kandydatów na przedstawicieli do Zarządu Oddziału " + szczebel + " ZOSP RP:", d.przedstawiciele, 7);
+    pl([X("• kolejność nazwisk w porządku alfabetycznym")], false, true);
+    blankSigs();
+  }
+  return b;
+}
 function wzUchwala1Blocks(d){
+  if (isDruk()) return wzUchwala1BlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var loc = ospLoc(nazwa);
@@ -6005,6 +7072,8 @@ function blankWzKomisje(){
       {przedmiot:"Zatwierdzenie do realizacji wniosków zgłoszonych w czasie dyskusji (każdy wniosek oddzielnie)", za:"", przeciw:"", wstrz:""},
       {przedmiot:"Uchwała nr 2 w sprawie zmian w Statucie (każda zmiana oddzielnie)", za:"", przeciw:"", wstrz:""}
     ],
+    absWniosek:"udzieleniem", planPoprawkiSkrut:"bez-zmian",
+    szczebelOddzialu:"gminny", kandydaciZarzad:[], kandydaciKR:[], delegaci:[], przedstawiciele:[],
     uwagi:"",
     wlasneOswiadczenia:[]
   };
@@ -6030,6 +7099,11 @@ function demoWzKomisje(){
   d.wnioski=[
     {tresc:"Wystąpić do Wójta Gminy o dofinansowanie zakupu ubrań specjalnych dla członków JOT.", wnioskodawca:"Jan Kowalski", adresat:"Zarząd OSP — do końca I kwartału", wynik:"przyjęty jednogłośnie"}
   ];
+  d.szczebelOddzialu="gminny";
+  d.kandydaciZarzad=["Marek Zieliński", "Jan Kowalski", "Ewa Lewandowska", "Tomasz Wójcik", "Piotr Wiśniewski"];
+  d.kandydaciKR=["Anna Nowak", "Piotr Wiśniewski", "Jan Kowalski"];
+  d.delegaci=["Marek Zieliński", "Jan Kowalski"];
+  d.przedstawiciele=["Marek Zieliński"];
   return d;
 }
 function wzKomisjeForm(d){
@@ -6049,7 +7123,7 @@ function wzKomisjeForm(d){
   if (d.komisja==="mandatowa"){
     h += card("Stwierdzenie prawomocności zebrania", "Komisja mandatowa stwierdza kworum na podstawie listy obecności. Oryginał listy obecności jest załącznikiem do protokołu z zebrania.",
       '<div class="grid3">'
-      + field("Członkowie uprawnieni do głosowania (zwyczajni)", textInput("uprawnieni", d.uprawnieni, "np. 24", "number"))
+      + field("Ogólna liczba członków OSP i MDP", textInput("uprawnieni", d.uprawnieni, "np. 24", "number"))
       + field("Obecni uprawnieni", textInput("obecni", d.obecni, "np. 19", "number"))
       + field("Wymagany próg obecności (%)", textInput("prog", d.prog, "np. 50", "number"))
       + '</div>'
@@ -6081,7 +7155,11 @@ function wzKomisjeForm(d){
       + field("Składka członkowska (zł)", textInput("skladkaKwota", d.skladkaKwota, "np. 30", "number"))
       + '</div>'
       + CHK("zmianyStatutu", d.zmianyStatutu, "Głosowano uchwałę nr 2 w sprawie zmian w statucie (pkt 9 druku)", true)
-      + CHK("czlonekPodpis", d.czlonekPodpis, "Dodaj podpis członka komisji (druk: sekretarz i przewodniczący)", true));
+      + CHK("czlonekPodpis", d.czlonekPodpis, "Dodaj podpis członka komisji (druk: sekretarz i przewodniczący)", true)
+      + '<div class="grid2">'
+      + field("Wniosek KR o absolutorium", selectInput("absWniosek", d.absWniosek, [["udzieleniem","udzieleniem absolutorium"],["nieudzieleniem","nieudzieleniem absolutorium"]]))
+      + field("Plany zatwierdzono", selectInput("planPoprawkiSkrut", d.planPoprawkiSkrut, [["bez-zmian","bez żadnych zmian"],["z-poprawkami","z poprawkami określonymi w załączonym planie"]]))
+      + '</div>');
     var glRenderer = function(item, i){
       return itemText("glosowania", i, "przedmiot", item.przedmiot, "Przedmiot głosowania")
         + itemText("glosowania", i, "za", item.za, "Za")
@@ -6091,6 +7169,14 @@ function wzKomisjeForm(d){
     glRenderer.cols = "cols2";
     h += listSection("Głosowania", "Suma głosów w każdym wierszu nie powinna przekraczać liczby obecnych uprawnionych — kreator ostrzeże przed pobraniem.",
       "glosowania", d.glosowania, glRenderer, "Dodaj głosowanie");
+  } else if (d.komisja==="wyborcza"){
+    h += card("Kandydaci Komisji Wyborczej", "Komisja Wyborcza przedstawia kandydatów do władz OSP oraz na delegatów i przedstawicieli. W druku nazwiska układają się alfabetycznie.",
+      field("Szczebel oddziału ZOSP RP", selectInput("szczebelOddzialu", d.szczebelOddzialu, [["gminny","Oddział Gminny"],["rownowazny","Oddział równorzędny (miejski/miejsko-gminny)"]]))
+      + '<p class="hint">Kandydatów wpisz poniżej — osobno do Zarządu, Komisji Rewizyjnej, na delegatów i przedstawicieli.</p>');
+    h += textListSection("Kandydaci do Zarządu OSP", "", "kandydaciZarzad", d.kandydaciZarzad || [], "Dodaj kandydata", "Imię i nazwisko");
+    h += textListSection("Kandydaci do Komisji Rewizyjnej OSP", "", "kandydaciKR", d.kandydaciKR || [], "Dodaj kandydata", "Imię i nazwisko");
+    h += textListSection("Kandydaci na delegatów na Zjazd Oddziału ZOSP RP", "", "delegaci", d.delegaci || [], "Dodaj kandydata", "Imię i nazwisko");
+    h += textListSection("Kandydaci na przedstawicieli do Zarządu Oddziału ZOSP RP", "", "przedstawiciele", d.przedstawiciele || [], "Dodaj kandydata", "Imię i nazwisko");
   }
   h += card("Uwagi", "",
     field(opt("Uwagi komisji"), TA("uwagi", d.uwagi, 2, "")));
@@ -6099,6 +7185,7 @@ function wzKomisjeForm(d){
   return h;
 }
 function wzKomisjeBlocks(d){
+  if (isDruk()) return wzKomisjeBlocksDruk(d);
   var b = [];
   var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
   var loc = ospLoc(nazwa);
@@ -6168,7 +7255,18 @@ function wzKomisjeBlocks(d){
     }));
     if (d.zmianyStatutu) b.push(bk("small", {text:"Uwaga! Każdą zmianę statutu poddaje się pod głosowanie oddzielnie; przyjęte zmiany wpisuje się do uchwały nr 2, a informację o nich do uchwały nr 1."}));
   } else {
-    b.push(bk("p", {text:"Komisja Wyborcza przedstawiła walnemu zebraniu kandydatów do władz OSP oraz na delegatów i przedstawicieli. Składy wybranych władz i wyniki głosowań podaje protokół z walnego zebrania oraz protokół komisji skrutacyjnej."}));
+    var szczebelTxt = d.szczebelOddzialu==="rownowazny" ? "równorzędnego" : "Gminnego";
+    b.push(bk("p", {text:"Zadaniem Komisji Wyborczej jest przedstawienie kandydatów: do składu władz OSP, delegatów na Zjazd Oddziału " + szczebelTxt + " ZOSP RP i przedstawicieli do Zarządu Oddziału " + szczebelTxt + " ZOSP RP."}));
+    function kandydaciSekcja(tytul, list){
+      b.push(bk("h", {text:tytul}));
+      var names = dSortNames(list);
+      if (names.length) b.push(bk("ol", {items:names})); else b.push(bk("dotted", {count:2}));
+    }
+    kandydaciSekcja("Kandydaci do Zarządu OSP", d.kandydaciZarzad);
+    kandydaciSekcja("Kandydaci do Komisji Rewizyjnej OSP", d.kandydaciKR);
+    kandydaciSekcja("Kandydaci na delegatów na Zjazd Oddziału ZOSP RP", d.delegaci);
+    kandydaciSekcja("Kandydaci na przedstawicieli do Zarządu Oddziału ZOSP RP", d.przedstawiciele);
+    b.push(bk("p", {text:"Kolejność nazwisk w porządku alfabetycznym. Składy wybranych władz i wyniki głosowań podaje protokół z walnego zebrania oraz protokół komisji skrutacyjnej."}));
   }
   if (trim(d.uwagi)){
     b.push(bk("h", {text:"Uwagi komisji"}));
@@ -6298,12 +7396,91 @@ function wzZawiadomienieBlocks(d){
 /* ---------------- Render bloków do HTML (podgląd i PDF) ---------------- */
 function blocksToHtml(blocks){
   var h = "";
+  var secN = {};
+  function nextSec(kind){ secN[kind] = (secN[kind]||0); return kind + ":" + (secN[kind]++); }
   blocks.forEach(function(bl){
-    if (bl.t==="attach"){
+    if (bl.t==="runhead"){
+      h += '<div class="doc-runhead">' + (bl.lines||[]).map(esc).join("<br>") + '</div>';
+    } else if (bl.t==="ptitle"){
+      (bl.lines||[]).forEach(function(ln){ h += '<p class="doc-ptitle">' + partsHtml(ln) + '</p>'; });
+    } else if (bl.t==="pline"){
+      h += '<p class="doc-pline' + (bl.ind===2 ? ' ind2' : (bl.ind ? ' ind' : '')) + (bl.center ? ' center' : '') + '"' + ((bl.bold||bl.small) ? ' style="' + (bl.bold?'font-weight:700;':'') + (bl.small?'font-size:.85em;':'') + '"' : '') + '>' + partsHtml(bl.parts) + '</p>';
+    } else if (bl.t==="ph"){
+      h += '<p class="doc-ph"><span class="ph-num">' + esc(bl.num||"") + '</span><span class="ph-body">' + partsHtml(bl.parts) + '</span></p>';
+    } else if (bl.t==="taknie"){
+      h += '<p class="doc-taknie"><span class="tn-label">' + esc(bl.label) + '</span>TAK<span class="tn-box">' + (bl.val==="tak" ? "✕" : "") + '</span>NIE<span class="tn-box">' + (bl.val==="nie" ? "✕" : "") + '</span></p>';
+    } else if (bl.t==="pnum"){
+      var pitems = (bl.items||[]).slice();
+      var pmin = bl.min || 0;
+      while (pitems.length < pmin) pitems.push([F("", 420)]);
+      h += '<div class="doc-pnum">' + pitems.map(function(it, ii){
+        return '<div class="pnum-row"><span class="pnum-n">' + (ii+1) + '.</span><span class="pnum-body">' + (Array.isArray(it) ? partsHtml(it) : esc(it)) + '</span></div>';
+      }).join("") + '</div>';
+        } else if (bl.t==="pitem"){
+      h += '<p class="doc-pitem"><span class="pi-num">' + esc(bl.num||"") + '</span><span class="pi-body"' + (bl.bold ? ' style="font-weight:700"' : '') + '>' + partsHtml(bl.parts) + '</span></p>';
+    } else if (bl.t==="plines"){
+      var litems = (bl.items||[]).slice();
+      while (litems.length < (bl.min||0)) litems.push(null);
+      h += '<div class="doc-plines">' + litems.map(function(it){
+        var filled = it && partsText(it).trim();
+        return '<div class="pl-row' + (bl.ind ? ' ind' : '') + (filled ? '' : ' empty') + '">'
+          + (bl.dash ? '<span class="pl-dash">- </span>' : '')
+          + (filled ? '<span class="pl-text">' + partsHtml(it) + '</span>' : '<span class="pl-line"></span>')
+          + '</div>';
+      }).join("") + '</div>';
+    } else if (bl.t==="note"){
+      h += '<p class="doc-note">' + partsHtml(bl.parts) + '</p>';
+    } else if (bl.t==="vote"){
+      h += '<div class="doc-vote"><p class="vote-subj"><span class="vote-n">' + esc(bl.num||"") + '</span><span class="vote-body">' + partsHtml(bl.parts) + '</span></p>'
+        + (bl.noteBefore ? '<p class="vote-note">' + partsHtml(bl.noteBefore) + '</p>' : '')
+        + '<p class="vote-res">Wynik głosowania:</p>'
+        + [["za przyjęciem", bl.za], ["przeciwnych", bl.przeciw], ["wstrzymujących się", bl.wstrz]].map(function(v){
+            return '<p class="vote-row">- ' + v[0] + ' ' + partsHtml([F(v[1], 70)]) + ' głosów</p>';
+          }).join("")
+        + (bl.noteAfter ? '<p class="vote-note after">' + partsHtml(bl.noteAfter) + '</p>' : '')
+        + '</div>';
+    } else if (bl.t==="sigstack"){
+      h += '<div class="sigstack">' + (bl.items||[]).map(function(c){
+        return '<div class="ss-item"><div class="ss-line"></div><div class="ss-cap">' + esc(c) + '</div></div>';
+      }).join("") + '</div>';
+    } else if (bl.t==="uchsig"){
+      h += '<div class="uchsig"><div class="us-col"><p class="us-label">Komisja Uchwał i Wniosków</p>'
+        + (bl.names||[]).map(function(n, i){
+            return '<div class="us-row"><span class="us-n">' + (i+1) + '.</span><span class="us-name">' + (trim(n) ? esc(trim(n)) : "&nbsp;") + '</span><span class="us-dash">-</span><span class="us-sign">&nbsp;</span></div>'
+              + '<div class="us-caps"><span class="us-cap1">(Imię i nazwisko)</span><span class="us-cap2">(Podpis)</span></div>';
+          }).join("")
+        + '</div><div class="us-col"><p class="us-label">Przewodniczący zebrania</p>'
+        + '<div class="us-chair-line">&nbsp;</div><div class="us-chair-cap">(Podpis)</div></div></div>';
+    } else if (bl.t==="krsig"){
+      h += '<div class="krsig"><p class="kr-head">Podpisy członków Komisji Rewizyjnej OSP:</p>'
+        + [1,2,3].map(function(i){
+            return '<div class="kr-row"><span class="kr-n">' + i + '.</span><span class="kr-line"></span></div>';
+          }).join("")
+        + '<div class="pd-row"><span class="pd-f">' + (trim(bl.place) ? esc(trim(bl.place)) : "&nbsp;") + '</span><span class="pd-mid">, dnia</span><span class="pd-f">' + (bl.date ? esc(fmtDate(bl.date)) : "&nbsp;") + '</span></div>'
+        + '<div class="pd-cap">(miejscowość)</div></div>';
+} else if (bl.t==="uwaga"){
+      h += '<div class="doc-uwaga"><p><b>Uwaga!</b></p>' + (bl.lines||[]).map(function(l, i){
+        return '<p class="' + (i < (bl.lines.length-1) ? 'uw-item' : '') + '">' + esc(l) + '</p>';
+      }).join("") + '</div>';
+    } else if (bl.t==="lista2"){
+      h += '<table class="doc-table lista2" data-sec="' + nextSec("table") + '"><colgroup><col style="width:6%"><col style="width:27%"><col style="width:15%"><col style="width:6%"><col style="width:27%"><col style="width:19%"></colgroup>';
+      (bl.sections||[]).forEach(function(sec){
+        var names = sec.names || [];
+        var R = Math.max(Math.ceil((sec.minPlaces||0)/2), Math.ceil(names.length/2), 1);
+        h += '<tr class="lista-title"><td colspan="6">' + esc(sec.title) + '</td></tr>';
+        h += '<tr><th>Lp.</th><th>Imię i nazwisko</th><th>Podpis</th><th>Lp.</th><th>Imię i nazwisko</th><th>Podpis</th></tr>';
+        for (var r=0;r<R;r++){
+          h += '<tr><td>' + (r+1) + '.</td><td>' + esc(names[r]||"") + '</td><td></td>'
+            + '<td>' + (R+r+1) + '.</td><td>' + esc(names[R+r]||"") + '</td><td></td></tr>';
+        }
+      });
+      h += '</table>';
+    } else if (bl.t==="attach"){
       h += '<p class="doc-attach">' + esc(bl.text) + '</p>';
     } else if (bl.t==="unitHead"){
-      h += '<div class="unit-head"><div class="uh-l">' + (bl.left||[]).map(function(l){ return "<p>"+esc(l)+"</p>"; }).join("") + '</div>'
-        + '<div class="uh-r">' + (bl.right||[]).map(function(l){ return "<p>"+esc(l)+"</p>"; }).join("") + '</div></div>'
+      var uhLine = function(l){ return "<p>" + (Array.isArray(l) ? partsHtml(l) : esc(l)) + "</p>"; };
+      h += '<div class="unit-head" data-sec="head"><div class="uh-l">' + (bl.left||[]).map(uhLine).join("") + '</div>'
+        + '<div class="uh-r">' + (bl.right||[]).map(uhLine).join("") + '</div></div>'
         + (bl.extra||[]).map(function(l){ return "<p>"+esc(l)+"</p>"; }).join("");
     } else if (bl.t==="logo"){
       if (bl.src) h += '<img class="unit-logo" src="' + esc(bl.src) + '" alt="">';
@@ -6316,25 +7493,25 @@ function blocksToHtml(blocks){
     } else if (bl.t==="right"){
       h += '<div class="doc-right">' + bl.lines.map(esc).join("<br>") + '</div>';
     } else if (bl.t==="head"){
-      h += '<div class="doc-head"><p class="doc-kicker">Ochotnicza Straż Pożarna</p>'
+      h += '<div class="doc-head" data-sec="head"><p class="doc-kicker">Ochotnicza Straż Pożarna</p>'
         + '<h1 class="doc-title">' + esc(bl.title) + '</h1>'
         + (bl.organ ? '<p class="doc-organ">' + esc(bl.organ) + '</p>' : '')
         + (bl.subject ? '<p class="doc-subject">' + esc(bl.subject) + '</p>' : '')
         + (bl.subject2 ? '<p class="doc-subject">' + esc(bl.subject2) + '</p>' : '')
         + '<div class="doc-rule"></div></div>';
     } else if (bl.t==="h"){
-      h += '<h2 class="doc-h' + (bl.center ? ' doc-h-center' : '') + '">' + esc(bl.text) + '</h2>';
+      h += '<h2 class="doc-h' + (bl.center ? ' doc-h-center' : '') + '" data-sec="' + nextSec("h") + '" data-sec-name="' + normTxt(bl.text) + '">' + esc(bl.text) + '</h2>';
     } else if (bl.t==="p"){
-      h += '<p' + (bl.bold ? ' style="font-weight:700"' : '') + '>'
+      h += '<p' + ((bl.bold||bl.italic) ? ' style="' + (bl.bold?'font-weight:700;':'') + (bl.italic?'font-style:italic;':'') + '"' : '') + '>'
         + esc(bl.text).replace(/\n/g, "<br>") + '</p>';
     } else if (bl.t==="rich"){
       h += richText(bl.text);
     } else if (bl.t==="small"){
-      h += '<p class="doc-small">' + esc(bl.text) + '</p>';
+      h += '<p class="doc-small">' + esc(bl.text).replace(/\n/g, "<br>") + '</p>';
     } else if (bl.t==="pagebreak"){
       h += '<div class="doc-pagebreak" aria-hidden="true"></div>';
     } else if (bl.t==="rodo"){
-      h += '<section class="doc-rodo"><h2>' + esc(bl.title) + '</h2><p class="rodo-intro">' + esc(bl.intro) + '</p>';
+      h += '<section class="doc-rodo" data-sec="rodo"><h2>' + esc(bl.title) + '</h2><p class="rodo-intro">' + esc(bl.intro) + '</p>';
       bl.sections.forEach(function(sec){
         h += '<h3>' + esc(sec.h) + '</h3>';
         if (sec.p) h += '<p>' + esc(sec.p) + '</p>';
@@ -6360,7 +7537,7 @@ function blocksToHtml(blocks){
       }
       h += '</section>';
     } else if (bl.t==="fields"){
-      h += '<div class="doc-fields">';
+      h += '<div class="doc-fields" data-sec="' + nextSec("fields") + '">';
       bl.rows.forEach(function(r){
         var wide = r[0].length > 42 || (r[1] && r[1].length > 48);
         h += '<div class="doc-field' + (wide ? ' wide' : '') + '"><span class="fl">' + esc(r[0]) + ':</span>'
@@ -6370,28 +7547,48 @@ function blocksToHtml(blocks){
       h += '</div>';
     } else if (bl.t==="pesel"){
       var digits = String(bl.value || "").replace(/\D/g, "");
-      h += '<div class="pesel-row"><span class="fl">' + esc(bl.label) + '</span><div class="pesel-boxes">';
+      h += '<div class="pesel-row" data-sec="pesel"><span class="fl">' + esc(bl.label) + '</span><div class="pesel-boxes">';
       for (var pi=0; pi<11; pi++) h += '<span>' + (digits.charAt(pi) ? esc(digits.charAt(pi)) : '&nbsp;') + '</span>';
       h += '</div></div>';
     } else if (bl.t==="table"){
-      h += '<table class="doc-table"><thead><tr>';
-      bl.head.forEach(function(c, i){
-        h += '<th' + (bl.widths && bl.widths[i] ? ' style="width:' + bl.widths[i] + '%"' : '') + '>' + esc(c) + '</th>';
+      h += '<table class="doc-table' + (bl.plain ? ' plain' : '') + '" data-sec="' + nextSec("table") + '"><thead><tr>';
+      var hci = 0;
+      (bl.head||[]).forEach(function(c){
+        var o = tCell(c);
+        var thStyle = (bl.widths && bl.widths[hci] ? 'width:' + bl.widths[hci] + '%;' : '')
+          + (bl.headBold===false ? 'font-weight:400;' : '')
+          + (o.align ? 'text-align:' + o.align + ';' : '');
+        h += '<th' + (thStyle ? ' style="' + thStyle + '"' : '')
+          + (o.cs ? ' colspan="' + o.cs + '"' : '') + (o.rs ? ' rowspan="' + o.rs + '"' : '')
+          + '>' + (o.t ? esc(o.t) : '&nbsp;') + '</th>';
+        hci += (o.cs || 1);
       });
       h += '</tr></thead><tbody>';
-      bl.rows.forEach(function(row, ri){
+      var subCol = bl.subCol != null ? bl.subCol : 1;
+      (bl.rows||[]).forEach(function(row, ri){
         var rc = (bl.rowClasses && bl.rowClasses[ri]) || "";
         h += '<tr' + ((bl.tall || rc) ? ' class="' + ((bl.tall ? 'tall ' : '') + rc).trim() + '"' : '') + '>';
-        row.forEach(function(c, ci){
-          var sub = bl.subRows && bl.subRows[ri] && ci===0;
-          h += '<td' + (sub ? ' class="sub"' : '') + '>' + (c ? esc(c) : '&nbsp;') + '</td>';
+        var ci = 0;
+        row.forEach(function(c){
+          var o = tCell(c);
+          var cls = [];
+          if (o.sub || (bl.subRows && bl.subRows[ri] && ci===subCol)) cls.push("sub");
+          if (bl.numCols && bl.numCols.indexOf(ci) >= 0) cls.push("num");
+          if (o.align === "right") cls.push("right");
+          if (o.align === "center") cls.push("num");
+          var tdStyle = o.align && o.align!=="right" && o.align!=="center" ? 'text-align:' + o.align + ';' : '';
+          h += '<td' + (cls.length ? ' class="' + cls.join(" ") + '"' : '')
+            + (tdStyle ? ' style="' + tdStyle + '"' : '')
+            + (o.cs ? ' colspan="' + o.cs + '"' : '') + (o.rs ? ' rowspan="' + o.rs + '"' : '')
+            + '>' + (o.bold && o.t ? '<b>' + esc(o.t) + '</b>' : (o.t ? esc(o.t) : '&nbsp;')) + '</td>';
+          ci += (o.cs || 1);
         });
         h += '</tr>';
       });
       h += '</tbody></table>';
     } else if (bl.t==="sentences"){
-      if (bl.heading) h += '<h2 class="doc-h">' + esc(bl.heading) + '</h2>';
-      h += '<p class="doc-sentences">' + bl.items.map(esc).join(" ") + '</p>';
+      if (bl.heading) h += '<h2 class="doc-h" data-sec="sentences" data-sec-name="' + normTxt(bl.heading) + '">' + esc(bl.heading) + '</h2>';
+      h += '<p class="doc-sentences"' + (bl.heading ? '' : ' data-sec="sentences"') + '>' + bl.items.map(esc).join(" ") + '</p>';
     } else if (bl.t==="nameTop"){
       h += '<div class="doc-name-top"><div class="line">' + esc(bl.text) + '</div>'
         + '<div class="cap">' + esc(bl.caption || "") + '</div></div>';
@@ -6404,7 +7601,7 @@ function blocksToHtml(blocks){
     } else if (bl.t==="separator"){
       h += '<div class="doc-separator' + (bl.thick ? ' thick' : '') + '"></div>';
     } else if (bl.t==="signatures"){
-      h += '<div class="signatures' + (bl.align==="right" ? ' align-right' : '') + '">'
+      h += '<div class="signatures' + (bl.align==="right" ? ' align-right' : '') + '" data-sec="sigs">'
         + (bl.heading ? '<h3>' + esc(bl.heading) + '</h3>' : '')
         + '<div class="sig-grid' + (bl.cols===2 ? ' cols2' : (bl.cols===3 ? ' cols3' : '')) + '">';
       var anySigLabel = bl.items.some(function(it){ return trim(it.label); });
@@ -6417,9 +7614,9 @@ function blocksToHtml(blocks){
       });
       h += '</div></div>';
     } else if (bl.t==="ol"){
-      h += '<ol class="doc-ol">' + bl.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ol>';
+      h += '<ol class="doc-ol" data-sec="' + nextSec("list") + '">' + bl.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ol>';
     } else if (bl.t==="ul"){
-      h += '<ul class="doc-list">' + bl.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
+      h += '<ul class="doc-list" data-sec="' + nextSec("list") + '">' + bl.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
     } else if (bl.t==="dotted"){
       for (var i=0;i<(bl.count||2);i++) h += '<div class="dotted-line"></div>';
     } else if (bl.t==="sigs"){
@@ -6436,15 +7633,23 @@ function blocksToHtml(blocks){
 
 function renderPreview(){
   var a4 = document.getElementById("a4");
-  a4.className = "a4 style-" + state.style[state.tab] + " doc-" + state.tab;
+  a4.className = "a4 style-" + state.style[state.tab] + " doc-" + state.tab + (isDruk() ? " druk" : "");
+  var dt = document.getElementById("druk-toggle");
+  if (dt) dt.style.display = (WALNE_TABS.indexOf(state.tab)>=0 && state.style[state.tab]===1) ? "" : "none";
+  var dtg = document.getElementById("dodatki-toggle");
+  if (dtg) dtg.checked = !!state.dodatki;
   a4.innerHTML = state.tab==="uchwala" ? uchwalaDoc(state.uchwala)
     : state.tab==="protokol" ? protokolDoc(state.protokol)
     : blocksToHtml(DOCS[state.tab].blocks(state[state.tab]));
-  requestAnimationFrame(scalePreview);
+  requestAnimationFrame(function(){
+    scalePreview();
+    applyFollowScroll();
+  });
 }
 function scalePreview(){
   var scroll = document.getElementById("preview-scroll");
   if (!scroll || scroll.clientWidth===0) return;
+  var keepTop = scroll.scrollTop;
   var scaler = document.getElementById("scaler");
   var a4 = document.getElementById("a4");
   var avail = scroll.clientWidth - 36;
@@ -6453,8 +7658,203 @@ function scalePreview(){
   a4.style.transform = "scale(" + scale + ")";
   scaler.style.width = (794 * scale) + "px";
   scaler.style.height = (a4.offsetHeight * scale) + "px";
+  /* Wpisywanie i przeskalowanie nie resetują pozycji podglądu;
+     reset tylko przy zmianie/wyczyszczeniu dokumentu. Przypisanie scrollTop
+     tylko, gdy treść skurczyła się poniżej bieżącej pozycji — zbędne
+     przypisanie kasowałoby trwającą płynną animację przewijania. */
+  if (previewScrollReset){ scroll.scrollTop = 0; previewScrollReset = false; }
+  else {
+    var maxTop = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+    if (keepTop > maxTop) scroll.scrollTop = maxTop;
+  }
 }
 window.addEventListener("resize", scalePreview);
+
+/* ---------------- Podgląd: przyciski i „Podążaj za edycją” ---------------- */
+var FOLLOW_KEY = "generator-osp-podazaj";
+var followOn = false;
+var followPausedUntil = 0;
+var lastProgrammaticScroll = 0;
+var pendingFollowEl = null;
+function reducedMotion(){
+  try{ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; }
+}
+function previewScroller(){ return document.getElementById("preview-scroll"); }
+function programmaticPreviewScroll(top){
+  var sc = previewScroller();
+  if (!sc) return;
+  lastProgrammaticScroll = Date.now();
+  var max = Math.max(0, sc.scrollHeight - sc.clientHeight);
+  sc.scrollTo({top: Math.max(0, Math.min(top, max)), behavior: reducedMotion() ? "auto" : "smooth"});
+}
+function scrollPreviewToEl(target){
+  var sc = previewScroller();
+  if (!sc || !target) return;
+  var tr = target.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+  programmaticPreviewScroll(sc.scrollTop + (tr.top - sr.top) - 14);
+}
+function normTxt(s){
+  return String(s || "").toLowerCase()
+    .replace(/ą/g,"a").replace(/ć/g,"c").replace(/ę/g,"e").replace(/ł/g,"l")
+    .replace(/ń/g,"n").replace(/ó/g,"o").replace(/ś/g,"s").replace(/ź/g,"z").replace(/ż/g,"z")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+function secEl(sec){ return document.querySelector('#a4 [data-sec="' + sec + '"]'); }
+function secByName(name){
+  var n = normTxt(name);
+  if (!n) return null;
+  var found = null;
+  document.querySelectorAll("#a4 [data-sec-name]").forEach(function(el){
+    if (found) return;
+    var en = el.getAttribute("data-sec-name");
+    if (en && (en===n || en.indexOf(n)>=0 || n.indexOf(en)>=0)) found = el;
+  });
+  return found;
+}
+function lastParaEl(){
+  var list = document.querySelectorAll('#a4 [data-sec^="para:"]');
+  return list.length ? list[list.length-1] : null;
+}
+/* Mapowanie edytowanego pola na sekcję dokumentu (data-sec w podglądzie).
+   Brak mapowania = brak ruchu podglądu. */
+function previewTargetForField(el){
+  if (!el || !el.getAttribute) return null;
+  var i;
+  if (el.hasAttribute("data-para-text")) return secEl("para:" + el.getAttribute("data-para-text"));
+  if (el.hasAttribute("data-sub")) return secEl("para:" + el.getAttribute("data-sub"));
+  if (el.hasAttribute("data-sub-style")) return secEl("para:" + el.getAttribute("data-sub-style"));
+  if (el.hasAttribute("data-list-check")){
+    var ck = el.getAttribute("data-list-check");
+    if (ck==="podpisy") return secEl("sigs");
+  }
+  if (el.hasAttribute("data-list")){
+    var key = el.getAttribute("data-list");
+    var idx = el.getAttribute("data-idx");
+    if (key==="podpisy") return secEl("sigs");
+    if (key==="przebieg") return secEl("ad:" + idx) || secByName("przebieg") || secEl("list:0");
+    if (key==="obecni") return secByName("w-zebraniu-uczestniczyli") || secEl("list:0");
+    if (key==="porzadek") return secByName("porzadek-zebrania") || secEl("list:0");
+    if (key==="uchwaly") return secByName("podjete-uchwaly") || secEl("list:0");
+    if (key==="pozycje" || key==="zrodla") return secEl("table:0");
+    if (key==="paragrafy") return secEl("para:" + idx);
+    var byKey = secByName(key);
+    if (byKey) return byKey;
+  }
+  if (el.hasAttribute("data-check")) return secEl("sentences") || secEl("rodo");
+  if (el.hasAttribute("data-bind")){
+    var b = el.getAttribute("data-bind");
+    if (["numer","rok","tytul","nazwaOSP","miejscowosc","data","organ","temat","rodzaj","numerProtokolu"].indexOf(b)>=0) return secEl("head");
+    if (b==="podstawa") return secEl("basis") || secEl("head");
+    if (["glosZa","glosPrzeciw","glosWstrzymalo","kworumObecni","kworumUprawnieni","kworumParagraf","kwotaSlownie"].indexOf(b)>=0) return secEl("votes") || secEl("sigs");
+    if (b==="wejscie" || b==="wejscieData") return lastParaEl();
+    if (b==="przewodniczacy" || b==="protokolant" || b==="godzOd" || b==="godzDo" || b==="miejsce") return secEl("head");
+    if (b==="wolneWnioski") return secByName("wolne-wnioski");
+    if (b==="zalacznikListaNr" || b==="zalacznikiProtokolu") return secByName("zalaczniki");
+    if (b==="komisjaMandatowa" || b==="komisjaUchwal" || b==="komisjaSkrutacyjna") return secByName("komisje-zebrania");
+    if (/podpis/i.test(b)) return secEl("sigs");
+    if (/pesel/i.test(b)) return secEl("pesel") || secEl("fields:0");
+    var byBind = secByName(b);
+    if (byBind) return byBind;
+  }
+  /* Dopasowanie po nagłówku karty formularza do nagłówka sekcji dokumentu. */
+  var card = el.closest ? el.closest(".card") : null;
+  var h2 = card ? card.querySelector("h2") : null;
+  if (h2){
+    var t = normTxt(h2.textContent);
+    var byHead = secByName(t);
+    if (byHead) return byHead;
+    if (t.indexOf("podpis")>=0) return secEl("sigs");
+    if (t.indexOf("paragraf")>=0) return secEl("para:0");
+    if (t.indexOf("oswiadcz")>=0 || t.indexOf("zgod")>=0) return secEl("sentences") || secEl("rodo");
+    if (t.indexOf("rodo")>=0 || t.indexOf("informac")>=0) return secEl("rodo");
+    if (t.indexOf("finans")>=0 || t.indexOf("koszt")>=0 || t.indexOf("pozycj")>=0 || t.indexOf("tabela")>=0 || t.indexOf("sprzet")>=0 || t.indexOf("lista")>=0 || t.indexOf("obecnosc")>=0)
+      return secEl("table:0") || secEl("list:0");
+    if (t.indexOf("dan")>=0 || t.indexOf("podstaw")>=0 || t.indexOf("naglow")>=0 || t.indexOf("jednostk")>=0)
+      return secEl("fields:0") || secEl("head");
+    if (t.indexOf("kworum")>=0 || t.indexOf("glosowan")>=0) return secEl("votes") || secEl("sigs");
+    if (t.indexOf("zalacznik")>=0) return secByName("zalaczniki");
+    if (t.indexOf("komisj")>=0) return secByName("komisje-zebrania") || secEl("table:0");
+  }
+  return null;
+}
+function applyFollowScroll(){
+  if (!followOn || !pendingFollowEl) return;
+  if (Date.now() < followPausedUntil) return;
+  var sc = previewScroller();
+  if (!sc || sc.clientWidth===0) return; /* na telefonie podgląd ukryty — zastosujemy po przełączeniu widoku */
+  var target = previewTargetForField(pendingFollowEl);
+  if (target) scrollPreviewToEl(target);
+}
+function pauseFollow(){
+  followPausedUntil = Date.now() + 3000;
+  var lbl = document.getElementById("pv-follow-label");
+  if (lbl){
+    lbl.classList.add("paused");
+    setTimeout(function(){ if (Date.now() >= followPausedUntil) lbl.classList.remove("paused"); }, 3050);
+  }
+}
+function initPreviewTools(){
+  var sc = previewScroller();
+  var topBtn = document.getElementById("pv-top");
+  var bottomBtn = document.getElementById("pv-bottom");
+  var followBox = document.getElementById("pv-follow");
+  try{ followOn = localStorage.getItem(FOLLOW_KEY)==="1"; }catch(e){ followOn = false; }
+  if (followBox) followBox.checked = followOn;
+  if (topBtn) topBtn.addEventListener("click", function(){ pauseFollow(); programmaticPreviewScroll(0); });
+  if (bottomBtn) bottomBtn.addEventListener("click", function(){
+    pauseFollow();
+    var s = previewScroller();
+    if (s) programmaticPreviewScroll(s.scrollHeight);
+  });
+  if (followBox) followBox.addEventListener("change", function(){
+    followOn = followBox.checked;
+    followPausedUntil = 0;
+    try{ localStorage.setItem(FOLLOW_KEY, followOn ? "1" : "0"); }catch(e){}
+    if (followOn) applyFollowScroll();
+  });
+  if (sc){
+    /* Ręczne przewinięcie podglądu pauzuje podążanie na 3 s, żeby nie walczyło z użytkownikiem. */
+    sc.addEventListener("wheel", pauseFollow, {passive:true});
+    sc.addEventListener("touchstart", pauseFollow, {passive:true});
+    sc.addEventListener("scroll", function(){
+      if (Date.now() - lastProgrammaticScroll > 700) pauseFollow();
+    }, {passive:true});
+    sc.addEventListener("keydown", function(e){
+      if (["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].indexOf(e.key)>=0) pauseFollow();
+    });
+  }
+  var fc = document.getElementById("form-col");
+  if (fc){
+    fc.addEventListener("focusin", function(e){
+      if (e.target && e.target.matches && e.target.matches("input, select, textarea")){
+        pendingFollowEl = e.target;
+        applyFollowScroll();
+      }
+    });
+    fc.addEventListener("input", function(e){
+      if (e.target && e.target.matches && e.target.matches("input, select, textarea"))
+        pendingFollowEl = e.target;
+    });
+  }
+  /* Link „Źródła i licencje” w szufladzie prowadzi do stopki na dole kolumny formularza. */
+  document.querySelectorAll('.drawer-foot a[href="#stopka"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      if (isMobileDrawer()){
+        closeMobileDrawer(false);
+        setMobileView("form");
+      }
+      requestAnimationFrame(function(){
+        var stopka = document.getElementById("stopka");
+        var fcol = document.getElementById("form-col");
+        if (stopka && fcol){
+          var sr = stopka.getBoundingClientRect(), fr = fcol.getBoundingClientRect();
+          fcol.scrollTo({top: fcol.scrollTop + (sr.top - fr.top) - 8, behavior: reducedMotion() ? "auto" : "smooth"});
+        }
+      });
+    });
+  });
+}
 
 /* ---------------- Przełączanie i zdarzenia ---------------- */
 function groupOfTab(tab){
@@ -6521,7 +7921,12 @@ function renderAll(){
 document.querySelectorAll("[data-tab]").forEach(function(btn){
   btn.addEventListener("click", function(){
     var tab = btn.getAttribute("data-tab");
-    if (state.tab!==tab){ state.tab=tab; renderAll(); }
+    if (state.tab!==tab){
+      state.tab=tab;
+      /* Nowy dokument: formularz i podgląd celowo wracają na górę. */
+      formScrollReset = true; previewScrollReset = true; pendingFollowEl = null;
+      renderAll();
+    }
     if (!suppressDrawerClose && isMobileDrawer() && drawerMobileOpen) closeMobileDrawer(true);
   });
 });
@@ -6543,6 +7948,11 @@ document.querySelector(".tabs").addEventListener("keydown", function(e){
   var n = (i + dir + btns.length) % btns.length;
   btns[n].focus(); suppressDrawerClose = true; btns[n].click(); suppressDrawerClose = false;
   e.preventDefault();
+});
+document.getElementById("dodatki-toggle").addEventListener("change", function(e){
+  state.dodatki = !!e.target.checked;
+  saveState();
+  renderPreview();
 });
 document.getElementById("styles-grid").addEventListener("click", function(e){
   var btn = e.target.closest("[data-style]");
@@ -6746,6 +8156,7 @@ document.getElementById("modal-confirm").addEventListener("click", function(){
   var tab = state.tab;
   var snapshot = JSON.parse(JSON.stringify(state[tab]));
   state[tab] = DOCS[tab].blank();
+  formScrollReset = true; previewScrollReset = true; pendingFollowEl = null;
   renderForm(); renderPreview(); saveState();
   toast("Formularz wyczyszczony.", "Cofnij", function(){
     state[tab] = snapshot; renderForm(); renderPreview(); saveState();
@@ -7028,6 +8439,38 @@ function exportPdfLoaded(btn){
      z rzeczywistego końca treści i ręcznych podziałów, więc dolny margines
      kartki nie dokłada pustej strony, a treść nie jest ucinana. */
   var cloneTop = clone.getBoundingClientRect().top;
+  /* Tryb Druk ZOSP: na stronach 2+ treść zaczyna się pod nagłówkiem bieżącym,
+     a u dołu strony zostaje miejsce na stopkę „Wzór: Druk OSP”. Wstawiamy
+     odstępy przed blokami, które weszłyby w strefę nagłówka/stopki. */
+  if (isDruk()){
+    for (var fp2=1; fp2<12; fp2++){
+      var limit = fp2*PAGE_H - 40;
+      var kids = Array.prototype.slice.call(clone.children);
+      var target = null, tTop = 0;
+      for (var ki=0; ki<kids.length; ki++){
+        var rr = kids[ki].getBoundingClientRect();
+        var top = rr.top - cloneTop, bottom = rr.bottom - cloneTop;
+        if (bottom > limit + 2){ target = kids[ki]; tTop = top; break; }
+      }
+      if (!target) break;
+      if (tTop >= fp2*PAGE_H + 50) continue;
+      if (tTop < limit - 500) continue;
+      var isTableT = target.tagName==="TABLE";
+      for (var pv=0; pv<(isTableT ? 3 : 1); pv++){
+        var prev = target.previousElementSibling;
+        if (!prev) break;
+        var pr = prev.getBoundingClientRect();
+        var pTop = pr.top - cloneTop;
+        var pCls = (prev.className || "").toString();
+        if (pTop >= limit - (isTableT ? 120 : 80) && pTop < fp2*PAGE_H && (pv===0 || /doc-ph|doc-pitem|doc-ptitle/.test(pCls))){ target = prev; tTop = pTop; }
+        else break;
+      }
+      var sp = document.createElement("div");
+      sp.className = "pdf-top-spacer";
+      sp.style.height = (fp2*PAGE_H + 48 - tTop) + "px";
+      clone.insertBefore(sp, target);
+    }
+  }
   var contentBottom = 0;
   var breakTops = [];
   clone.querySelectorAll("*").forEach(function(el){
@@ -7045,12 +8488,31 @@ function exportPdfLoaded(btn){
   clone.style.height = (pages * PAGE_H) + "px";
   clone.style.overflow = "hidden";
   clone.style.position = "relative";
+  var drukPdf = isDruk();
+  var runheadEl = clone.querySelector(".doc-runhead");
+  var runheadLines = runheadEl ? runheadEl.innerText.split("\n").map(function(x){ return x.trim(); }).filter(Boolean) : [];
   for (var fp=0; fp<pages; fp++){
     var foot = document.createElement("div");
     foot.className = "pdf-page-foot";
     foot.style.top = ((fp+1)*PAGE_H - 30) + "px";
-    foot.textContent = "Strona " + (fp+1) + " z " + pages;
+    if (drukPdf){
+      var fL = document.createElement("span"); fL.textContent = "Wzór: Druk OSP";
+      foot.appendChild(fL);
+      if (!drukNoPageNum()){
+        var fR = document.createElement("span"); fR.textContent = String(fp+1);
+        foot.appendChild(fR);
+      }
+    } else {
+      foot.textContent = "Strona " + (fp+1) + " z " + pages;
+    }
     clone.appendChild(foot);
+    if (drukPdf && fp>0 && runheadLines.length){
+      var head = document.createElement("div");
+      head.className = "pdf-page-head";
+      head.style.top = (fp*PAGE_H + 14) + "px";
+      head.innerHTML = runheadLines.map(function(l){ return esc(l); }).join("<br>");
+      clone.appendChild(head);
+    }
   }
   /* Ramka stylu 6: html2canvas nie rysuje outline, więc ramkę dokładamy
      jako element wewnątrz klonu (22 px od krawędzi, jak w podglądzie). */
@@ -7070,7 +8532,7 @@ function exportPdfLoaded(btn){
     image: {type:"jpeg", quality:0.98},
     html2canvas: {scale:2, useCORS:true, letterRendering:true, backgroundColor:"#ffffff", scrollX:0, scrollY:0},
     jsPDF: {unit:"mm", format:"a4", orientation:"portrait"},
-    pagebreak: {mode:["css","legacy"], avoid:[".sigs",".sig",".stamp-row",".doc-h","table",".para",".doc-field","li","tr","p"]}
+    pagebreak: {mode:["css","legacy"], avoid:[".sigs",".sig",".stamp-row",".doc-h",".para",".doc-field","li","tr","p",".sigstack",".uchsig",".krsig",".doc-vote"]}
   }).from(clone).save().then(function(){
     holder.remove();
     if (btn) btn.disabled = false;
@@ -7106,7 +8568,8 @@ function exportDocxLoaded(btn){
       size: o.size || 22, /* połówki punktu: 22 = 11 pt */
       font: st.docxFont,
       color: o.color || "1D1D1F",
-      allCaps: !!o.caps
+      allCaps: !!o.caps,
+      underline: o.underline ? {type: o.underline==="single" ? ((D.UnderlineType && D.UnderlineType.SINGLE) || "single") : ((D.UnderlineType && D.UnderlineType.DOTTED) || "dotted")} : undefined
     });
   }
   function para(children, o){
@@ -7168,16 +8631,18 @@ function exportDocxLoaded(btn){
     var out = showHead ? [para(run(heading,{bold:true,color:st.accent}), {before:220, after:160, keepNext:true})] : [para(run(""), {before:120, after:40})];
     var grid = podpisy.length>1;
     var anyFunkcja = podpisy.some(function(s){ return trim(s.funkcja); });
+    var drukS = isDruk();
     function sigCell(s){
       var cell = [];
-      if (anyFunkcja) cell.push(para(run(trim(s.funkcja) || " ", {bold:true, size:21}), {after:120}));
+      if (anyFunkcja) cell.push(para(run(trim(s.funkcja) || " ", {bold: s.boldLabel ? true : !drukS, size:21}), {after:120, align: drukS ? D.AlignmentType.CENTER : undefined}));
       return cell.concat([
         new D.Paragraph({
+          alignment: drukS ? D.AlignmentType.CENTER : undefined,
           spacing:{after:30, line:320},
-          border:{bottom:{style:D.BorderStyle.DOTTED, size:6, color:"777777", space:2}},
+          border:{bottom: drukS ? {style:D.BorderStyle.SINGLE, size:6, color:"222222", space:2} : {style:D.BorderStyle.DOTTED, size:6, color:"777777", space:2}},
           children:[run(trim(s.nazwa) || " ", {size:22})]
         }),
-        para(run("(podpis)", {size:18, color:"555555"}), {after:140})
+        para(run("(podpis)", {size:18, color: drukS ? "1D1D1F" : "555555"}), {after:140, align: drukS ? D.AlignmentType.CENTER : undefined})
       ]);
     }
     if (grid){
@@ -7200,13 +8665,14 @@ function exportDocxLoaded(btn){
       }));
     } else {
       podpisy.forEach(function(s){
-        out.push(para(run(trim(s.funkcja) || " ", {bold:true, size:21}), {before:140, after:120}));
+        out.push(para(run(trim(s.funkcja) || " ", {bold: s.boldLabel ? true : !drukS, size:21}), {before:140, after:120, align: drukS ? D.AlignmentType.CENTER : undefined}));
         out.push(new D.Paragraph({
+          alignment: drukS ? D.AlignmentType.CENTER : undefined,
           spacing:{after:30, line:320},
-          border:{bottom:{style:D.BorderStyle.DOTTED, size:6, color:"777777", space:2}},
+          border:{bottom: drukS ? {style:D.BorderStyle.SINGLE, size:6, color:"222222", space:2} : {style:D.BorderStyle.DOTTED, size:6, color:"777777", space:2}},
           children:[run(trim(s.nazwa) || " ", {size:22})]
         }));
-        out.push(para(run("(podpis)", {size:18, color:"555555"}), {after:140}));
+        out.push(para(run("(podpis)", {size:18, color: drukS ? "1D1D1F" : "555555"}), {after:140, align: drukS ? D.AlignmentType.CENTER : undefined}));
       });
     }
     return out;
@@ -7299,25 +8765,45 @@ function exportDocxLoaded(btn){
 
 
   function docxTable(bl){
-    var border = st.id===1 ? {style:D.BorderStyle.SINGLE, size:6, color:"000000"} : {style:D.BorderStyle.SINGLE, size:6, color:"B6BFC9"};
-    function cell(text, header, width, boldRow, sub){
+    var border = bl.plain ? {style:D.BorderStyle.NONE} : (st.id===1 ? {style:D.BorderStyle.SINGLE, size:6, color:"000000"} : {style:D.BorderStyle.SINGLE, size:6, color:"B6BFC9"});
+    var subCol = bl.subCol != null ? bl.subCol : 1;
+    function alignOf(o, ci, header){
+      if (o.align === "right") return D.AlignmentType.RIGHT;
+      if (o.align === "center") return D.AlignmentType.CENTER;
+      if (bl.numCols && bl.numCols.indexOf(ci) >= 0) return D.AlignmentType.CENTER;
+      if (header && isDruk()) return D.AlignmentType.CENTER;
+      return undefined;
+    }
+    function cell(c, header, width, boldRow, sub, ci){
+      var o = tCell(c);
       var runs = header
-        ? run(text || " ", st.id===1 ? {bold:true, color:"1D1D1F", size:19} : {bold:true, color:"FFFFFF", size:19})
-        : run(text || " ", {bold:!!boldRow, size:19});
-      return new D.TableCell({
+        ? run(o.t || " ", st.id===1 ? {bold:bl.headBold!==false, color:"1D1D1F", size:19} : {bold:true, color:"FFFFFF", size:19})
+        : run(o.t || " ", {bold:!!boldRow || !!o.bold, size:19});
+      var opts = {
         width: width ? {size:width, type:D.WidthType.PERCENTAGE} : undefined,
         shading: (header && st.id!==1) ? {type:D.ShadingType.CLEAR, fill:st.accent} : undefined,
-        margins: {top:45, bottom:45, left: sub?260:90, right:90},
-        children: [para(runs, {after:0, line:290})]
-      });
+        margins: {top:45, bottom:45, left: (sub || o.sub)?260:90, right:90},
+        children: [para(runs, {after:0, line:290, align:alignOf(o, ci, header)})]
+      };
+      if (o.cs) opts.columnSpan = o.cs;
+      if (o.rs){ opts.rowSpan = o.rs; if (D.VerticalAlign) opts.verticalAlign = D.VerticalAlign.CENTER; }
+      return new D.TableCell(opts);
     }
-    var rows = [new D.TableRow({tableHeader:true, children:bl.head.map(function(c, i){
-      return cell(c, true, bl.widths && bl.widths[i]);
+    var hci = 0;
+    var rows = [new D.TableRow({tableHeader:true, children:(bl.head||[]).map(function(c){
+      var o = tCell(c);
+      var cellOut = cell(c, true, bl.widths && bl.widths[hci], false, false, hci);
+      hci += (o.cs || 1);
+      return cellOut;
     })})];
-    bl.rows.forEach(function(row, ri){
+    (bl.rows||[]).forEach(function(row, ri){
       var boldRow = bl.rowClasses && /total/.test(bl.rowClasses[ri]||"");
-      rows.push(new D.TableRow({children:row.map(function(c, i){
-        return cell(c, false, bl.widths && bl.widths[i], boldRow, bl.subRows && bl.subRows[ri] && i===0);
+      var ci = 0;
+      rows.push(new D.TableRow({children:row.map(function(c){
+        var o = tCell(c);
+        var cellOut = cell(c, false, bl.widths && bl.widths[ci], boldRow, bl.subRows && bl.subRows[ri] && ci===subCol, ci);
+        ci += (o.cs || 1);
+        return cellOut;
       })}));
     });
     return new D.Table({
@@ -7327,10 +8813,142 @@ function exportDocxLoaded(btn){
       rows:rows
     });
   }
+  var docxRunheadLines = null;
+  function partsRuns(parts, o){
+    o = o || {};
+    var runs = [];
+    (parts||[]).forEach(function(p){
+      if (p.x!=null){ if (p.x) runs.push(run(p.x, {bold:!!o.bold||!!p.b, size:o.size, underline:p.u ? "single" : undefined})); }
+      else if (p.br){ runs.push(run("", o)); }
+      else {
+        var w = Math.max(4, Math.round((p.w||120)/7));
+        if (p.f) runs.push(run(p.f, {bold:!!o.bold, size:o.size, underline:true}));
+        else runs.push(run(new Array(w+1).join("…"), {size:o.size, color:"444444"}));
+      }
+    });
+    return runs.length ? runs : [run("")];
+  }
   function blocksToDocx(blocks){
     var out = [];
     blocks.forEach(function(bl){
-      if (bl.t==="attach"){
+      if (bl.t==="runhead"){
+        docxRunheadLines = bl.lines || [];
+      } else if (bl.t==="ptitle"){
+        (bl.lines||[]).forEach(function(ln, li){
+          out.push(para(partsRuns(ln, {bold:true, size:24}), {align:D.AlignmentType.CENTER, after: li===(bl.lines.length-1) ? 200 : 40, keepNext:true}));
+        });
+      } else if (bl.t==="pline"){
+        out.push(para(partsRuns(bl.parts, {bold:!!bl.bold, size: bl.small ? 17 : undefined}), {align: bl.center ? D.AlignmentType.CENTER : both, after:90, indent: bl.ind===2 ? {left:1080} : (bl.ind ? {left:680} : undefined)}));
+      } else if (bl.t==="ph"){
+        out.push(para([run((bl.num||"") + "  ", {bold:true})].concat(partsRuns(bl.parts, {})), {after:90, before:170, keepNext:true, indent:{left:680, hanging:680}}));
+      } else if (bl.t==="taknie"){
+        out.push(para(run(bl.label + "      TAK " + (bl.val==="tak" ? "☑" : "☐") + "   NIE " + (bl.val==="nie" ? "☑" : "☐")), {after:120}));
+      } else if (bl.t==="pnum"){
+        var pitems = (bl.items||[]).slice();
+        var pmin = bl.min || 0;
+        while (pitems.length < pmin) pitems.push([F("", 420)]);
+        pitems.forEach(function(it, ii){
+          var runs = [run((ii+1) + ".  ")].concat(Array.isArray(it) ? partsRuns(it, {}) : [run(it)]);
+          out.push(para(runs, {after:70, indent:{left:680, hanging:420}}));
+        });
+        out.push(para(run(""), {after:60}));
+            } else if (bl.t==="pitem"){
+        out.push(para([run((bl.num||"") + "  ")].concat(partsRuns(bl.parts, {bold:!!bl.bold})), {align:both, after:80, indent:{left:560, hanging:560}, keepNext:true}));
+      } else if (bl.t==="plines"){
+        var litems = (bl.items||[]).slice();
+        while (litems.length < (bl.min||0)) litems.push(null);
+        litems.forEach(function(it){
+          var filled = it && partsText(it).trim();
+          if (filled){
+            out.push(para((bl.dash ? [run("- ")] : []).concat(partsRuns(it, {})), {align:both, after:60, indent: bl.ind ? {left:680} : undefined}));
+          } else {
+            out.push(new D.Paragraph({
+              spacing:{after:120, line:300},
+              indent: bl.ind ? {left:680} : undefined,
+              border:{bottom:{style:D.BorderStyle.SINGLE, size:6, color:"222222", space:1}},
+              children:[run(bl.dash ? "- " : " ")]
+            }));
+          }
+        });
+        out.push(para(run(""), {after:40}));
+      } else if (bl.t==="note"){
+        out.push(para(partsRuns(bl.parts, {}), {align:both, before:160, after:100}));
+      } else if (bl.t==="vote"){
+        out.push(para([run((bl.num||"") + "  ", {bold:true})].concat(partsRuns(bl.parts, {bold:true})), {after:60, indent:{left:560, hanging:560}, keepNext:true}));
+        if (bl.noteBefore) out.push(para(partsRuns(bl.noteBefore, {}), {align:both, after:60, indent:{left:560}, keepNext:true}));
+        out.push(para(run("Wynik głosowania:"), {after:40, indent:{left:680}, keepNext:true}));
+        [["za przyjęciem", bl.za], ["przeciwnych", bl.przeciw], ["wstrzymujących się", bl.wstrz]].forEach(function(v){
+          out.push(para([run("- " + v[0] + " ")].concat(partsRuns([F(v[1], 70)], {})).concat([run(" głosów")]), {after:40, indent:{left:680}}));
+        });
+        if (bl.noteAfter) out.push(para(partsRuns(bl.noteAfter, {}), {align:both, before:60, after:100}));
+      } else if (bl.t==="sigstack"){
+        var noBs = {style:D.BorderStyle.NONE};
+        var ssCell = [];
+        (bl.items||[]).forEach(function(c){
+          ssCell.push(new D.Paragraph({spacing:{before:260, after:30, line:300}, border:{bottom:{style:D.BorderStyle.SINGLE, size:6, color:"222222", space:2}}, children:[run(" ")]}));
+          ssCell.push(para(run(c, {size:19}), {align:D.AlignmentType.CENTER, after:60}));
+        });
+        out.push(new D.Table({
+          width:{size:100, type:D.WidthType.PERCENTAGE},
+          borders:{top:noBs, bottom:noBs, left:noBs, right:noBs, insideHorizontal:noBs, insideVertical:noBs},
+          rows:[new D.TableRow({children:[
+            new D.TableCell({width:{size:52, type:D.WidthType.PERCENTAGE}, children:[para(run(" "), {after:0})]}),
+            new D.TableCell({width:{size:48, type:D.WidthType.PERCENTAGE}, children:ssCell})
+          ]})]
+        }));
+      } else if (bl.t==="uchsig"){
+        var noBu2 = {style:D.BorderStyle.NONE};
+        var usLeft = [para(run("Komisja Uchwał i Wniosków", {size:21}), {after:100, keepNext:true})];
+        (bl.names||[]).forEach(function(n, i){
+          usLeft.push(para([run((i+1) + ". "), run(trim(n) || "          ", {underline:true}), run(" - "), run("            ", {underline:true})], {after:20}));
+          usLeft.push(para(run("(Imię i nazwisko)      (Podpis)", {size:17}), {after:120}));
+        });
+        var usRight = [
+          para(run("Przewodniczący zebrania", {size:21}), {after:100, keepNext:true}),
+          new D.Paragraph({spacing:{before:200, after:30, line:300}, border:{bottom:{style:D.BorderStyle.SINGLE, size:6, color:"222222", space:2}}, children:[run(" ")]}),
+          para(run("(Podpis)", {size:19}), {align:D.AlignmentType.CENTER, after:60})
+        ];
+        out.push(new D.Table({
+          width:{size:100, type:D.WidthType.PERCENTAGE},
+          borders:{top:noBu2, bottom:noBu2, left:noBu2, right:noBu2, insideHorizontal:noBu2, insideVertical:noBu2},
+          rows:[new D.TableRow({children:[
+            new D.TableCell({width:{size:54, type:D.WidthType.PERCENTAGE}, children:usLeft}),
+            new D.TableCell({width:{size:46, type:D.WidthType.PERCENTAGE}, children:usRight})
+          ]})]
+        }));
+      } else if (bl.t==="krsig"){
+        out.push(para(run("Podpisy członków Komisji Rewizyjnej OSP:"), {before:160, after:80, keepNext:true}));
+        [1,2,3].forEach(function(i){
+          out.push(para([run(i + ". "), run("                              ", {underline:true})], {after:140}));
+        });
+        out.push(para([run(trim(bl.place) || "          ", {underline:true}), run(", dnia "), run(bl.date ? fmtDate(bl.date) : "          ", {underline:true})], {before:80, after:20}));
+        out.push(para(run("(miejscowość)", {size:17}), {after:60}));
+} else if (bl.t==="uwaga"){
+        out.push(para(run("Uwaga!", {bold:true}), {before:220, after:60}));
+        (bl.lines||[]).forEach(function(l, i){
+          out.push(para(run(l), {align:both, after:50, indent: i < (bl.lines.length-1) ? {left:560, hanging:360} : undefined}));
+        });
+      } else if (bl.t==="lista2"){
+        var noBl = {style:D.BorderStyle.SINGLE, size:6, color:"000000"};
+        var lrows = [];
+        (bl.sections||[]).forEach(function(sec){
+          var names = sec.names || [];
+          var R = Math.max(Math.ceil((sec.minPlaces||0)/2), Math.ceil(names.length/2), 1);
+          lrows.push(new D.TableRow({children:[new D.TableCell({columnSpan:6, children:[para(run(sec.title,{bold:true,size:20}),{align:D.AlignmentType.CENTER, after:30})]})]}));
+          lrows.push(new D.TableRow({tableHeader:true, children:["Lp.","Imię i nazwisko","Podpis","Lp.","Imię i nazwisko","Podpis"].map(function(c){
+            return new D.TableCell({children:[para(run(c,{bold:true,size:19}),{align:D.AlignmentType.CENTER, after:30})]});
+          })}));
+          for (var r=0;r<R;r++){
+            var cells = [String(r+1)+".", names[r]||"", "", String(R+r+1)+".", names[R+r]||"", ""];
+            lrows.push(new D.TableRow({height:{value:510, rule:D.HeightRule ? D.HeightRule.AT_LEAST : "atLeast"}, children:cells.map(function(c){
+              return new D.TableCell({children:[para(run(c,{size:19}),{after:30})]});
+            })}));
+          }
+        });
+        out.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},
+          borders:{top:noBl,bottom:noBl,left:noBl,right:noBl,insideHorizontal:noBl,insideVertical:noBl}, rows:lrows}));
+        out.push(para(run(""), {after:80}));
+      } else if (bl.t==="attach"){
         out.push(para(run(bl.text, {size:18, color:"333333"}), {align:D.AlignmentType.RIGHT, after:140, keepNext:true}));
       } else if (bl.t==="unitHead"){
         var noBu = {style:D.BorderStyle.NONE};
@@ -7338,8 +8956,8 @@ function exportDocxLoaded(btn){
           width:{size:100, type:D.WidthType.PERCENTAGE},
           borders:{top:noBu,bottom:noBu,left:noBu,right:noBu,insideHorizontal:noBu,insideVertical:noBu},
           rows:[new D.TableRow({children:[
-            new D.TableCell({width:{size:52,type:D.WidthType.PERCENTAGE}, children:(bl.left||[]).map(function(l){ return para(run(l,{size:20}),{after:30}); })}),
-            new D.TableCell({width:{size:48,type:D.WidthType.PERCENTAGE}, children:(bl.right||[]).map(function(l){ return para(run(l,{size:20}),{after:30}); })})
+            new D.TableCell({width:{size:52,type:D.WidthType.PERCENTAGE}, children:(bl.left||[]).map(function(l){ return para(Array.isArray(l) ? partsRuns(l,{size:20}) : run(l,{size:20}),{after:30}); })}),
+            new D.TableCell({width:{size:48,type:D.WidthType.PERCENTAGE}, children:(bl.right||[]).map(function(l){ return para(Array.isArray(l) ? partsRuns(l,{size:20}) : run(l,{size:20}),{after:30}); })})
           ]})]
         }));
         (bl.extra||[]).forEach(function(l){ out.push(para(run(l,{size:20}),{after:40})); });
@@ -7373,12 +8991,14 @@ function exportDocxLoaded(btn){
         out.push(heading(bl.text));
       } else if (bl.t==="p"){
         String(bl.text).split("\n").forEach(function(l){
-          out.push(para(run(l, {bold:!!bl.bold}), {align:both, after:80}));
+          out.push(para(run(l, {bold:!!bl.bold, italics:!!bl.italic}), {align:both, after:80}));
         });
       } else if (bl.t==="rich"){
         out = out.concat(richParas(bl.text));
       } else if (bl.t==="small"){
-        out.push(para(run(bl.text, {size:18, color:"555555"}), {align:both, before:100, after:110, line:300}));
+        String(bl.text).split("\n").forEach(function(l, li){
+          out.push(para(run(l, {size:18, color:"555555"}), {align:both, before: li===0?100:0, after: li===String(bl.text).split("\n").length-1?110:30, line:300}));
+        });
       } else if (bl.t==="pagebreak"){
         out.push(new D.Paragraph({children:[new D.PageBreak()]}));
       } else if (bl.t==="rodo"){
@@ -7701,7 +9321,17 @@ function exportDocxLoaded(btn){
       children:[field], size:18, font:st.docxFont, color:"666666"
     });
   }
-  var footer = new D.Footer({
+  var drukDocx = isDruk();
+  var footer = drukDocx ? new D.Footer({
+    children:[new D.Paragraph({
+      alignment: D.AlignmentType.LEFT,
+      spacing: {before:0, after:0, line:280},
+      tabStops: [{type: D.TabStopType.RIGHT, position: 9638}],
+      children: drukNoPageNum()
+        ? [run("Wzór: Druk OSP", {size:18, color:"333333"})]
+        : [run("Wzór: Druk OSP", {size:18, color:"333333"}), run("\t", {size:18}), pageNumRun(D.PageNumber.CURRENT)]
+    })]
+  }) : new D.Footer({
     children:[new D.Paragraph({
       alignment: D.AlignmentType.CENTER,
       spacing: {before:0, after:0, line:280},
@@ -7713,11 +9343,19 @@ function exportDocxLoaded(btn){
       ]
     })]
   });
+  var section = {properties: sectionProps, footers:{default: footer}, children: children};
+  if (drukDocx && docxRunheadLines && docxRunheadLines.length){
+    section.headers = {default: new D.Header({
+      children: docxRunheadLines.map(function(l){
+        return para(run(l, {size:18, color:"333333"}), {align:D.AlignmentType.RIGHT, after:20});
+      })
+    })};
+  }
 
   var doc = new D.Document({
     creator: "Generator dokumentów OSP",
     title: DOCS[state.tab].label + " — OSP",
-    sections: [{properties: sectionProps, footers:{default: footer}, children: children}]
+    sections: [section]
   });
   var filename = fileBase() + ".docx";
   if (btn) btn.disabled = true;
@@ -7845,7 +9483,7 @@ function setMobileView(view){
   document.querySelectorAll("[data-mobile-view-btn]").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-mobile-view-btn")===view ? "true" : "false");
   });
-  if (view==="preview") requestAnimationFrame(scalePreview);
+  if (view==="preview") requestAnimationFrame(function(){ scalePreview(); applyFollowScroll(); });
 }
 function drawerFocusables(){
   var drawer = document.getElementById("app-drawer");
@@ -7945,6 +9583,7 @@ function initDrawer(){
 /* ---------------- Start ---------------- */
 initGroups();
 initDrawer();
+initPreviewTools();
 renderAll();
 setTimeout(scalePreview, 350); /* po dociągnięciu fontów podgląd może zmienić wysokość */
 setTimeout(function(){
