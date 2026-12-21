@@ -386,6 +386,11 @@
   .a4.druk .doc-table.plain th,.a4.druk .doc-table.plain td{border:none;padding:3px 6px}
   .a4.druk .doc-table.plain th{background:#fff;color:#1a1a1a;font-weight:700}
   .a4.druk .doc-table.plain td.num,.a4.druk .doc-table.plain th.num{text-align:center}
+  .a4.druk .doc-fields{display:block;margin:8px 0 12px}
+  .a4.druk .doc-field{display:flex;gap:12px;align-items:baseline;margin:8px 0}
+  .a4.druk .doc-field .fl{flex:0 0 auto;font-weight:700}
+  .a4.druk .doc-field .fv{flex:1;border-bottom:1px dotted #555;min-height:1.3em}
+  .a4.druk .doc-field .fc{display:none}
   .a4.druk .unit-head{margin-bottom:6px}
   .a4.druk .doc-table th{text-align:center}
   .a4.druk .doc-table td.num{text-align:center}
@@ -431,6 +436,21 @@
   .a4.druk .pd-f{border-bottom:1px solid #222;min-width:180px;text-align:center;min-height:1.2em}
   .a4.druk .pd-cap{font-size:.82em;text-align:left;width:180px}
   .a4.druk .pdf-page-foot{display:flex;justify-content:space-between;padding:0 64px;color:#222;font-size:12px}
+  .karty-grid{display:grid;gap:14px;margin:10px 0}
+  .karty-grid.per-1{grid-template-columns:1fr}
+  .karty-grid.per-2{grid-template-columns:1fr}
+  .karty-grid.per-4{grid-template-columns:1fr 1fr}
+  .karta{border:1.6px dashed #333;padding:16px 18px;break-inside:avoid;page-break-inside:avoid;background:#fff}
+  .karta .k-unit{text-align:center;font-size:.92em;margin:0 0 2px}
+  .karta .k-meeting{text-align:center;font-size:.88em;margin:0 0 8px;color:#333}
+  .karta .k-title{text-align:center;font-weight:700;font-size:1.15em;margin:0;letter-spacing:.04em}
+  .karta .k-sub{text-align:center;font-weight:700;margin:2px 0 10px}
+  .karta .k-instr{font-size:.82em;line-height:1.45;margin:0 0 12px;text-align:justify}
+  .karta .k-row{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:1em}
+  .karta .k-box{flex:0 0 20px;width:20px;height:20px;border:1.6px solid #222;margin-top:1px}
+  .karta .k-name{flex:1;border-bottom:1px dotted #999;min-height:1.25em}
+  .karta .k-stamp{text-align:right;font-size:.8em;color:#555;margin-top:14px}
+  @media print{.karta{break-inside:avoid}}
   .pdf-page-head{position:absolute;left:0;right:0;text-align:right;font-size:12px;color:#222;line-height:1.35;padding-right:64px}
   .druk-toggle{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
   .druk-toggle label{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
@@ -1192,6 +1212,10 @@
             <button type="button" role="tab" data-tab="zaswiadczenie" aria-selected="false">Zaświadczenie</button>
             <button type="button" role="tab" data-tab="lista" aria-selected="false">Lista obecności</button>
             <button type="button" role="tab" data-tab="zdawczy" aria-selected="false">Przyjęcie sprzętu na stan</button>
+            <button type="button" role="tab" data-tab="inwentaryzacja" aria-selected="false">Inwentaryzacja</button>
+            <button type="button" role="tab" data-tab="dowodykasowe" aria-selected="false">Dowody kasowe KP/KW</button>
+            <button type="button" role="tab" data-tab="umowa" aria-selected="false">Umowa użyczenia / darowizny</button>
+            <button type="button" role="tab" data-tab="wniosekdofin" aria-selected="false">Wniosek o dofinansowanie</button>
           </div>
         </div>
       </div>
@@ -1222,7 +1246,16 @@
             <button type="button" role="tab" data-tab="wzkr" aria-selected="false">Komisja Rewizyjna</button>
             <button type="button" role="tab" data-tab="wzuchwala1" aria-selected="false">Uchwała walnego zebrania</button>
             <button type="button" role="tab" data-tab="wzkomisje" aria-selected="false">Protokoły komisji</button>
+            <button type="button" role="tab" data-tab="wzzwolanie" aria-selected="false">Uchwała o zwołaniu zebrania</button>
             <button type="button" role="tab" data-tab="wzzawiadomienie" aria-selected="false">Zawiadomienie o zebraniu</button>
+            <button type="button" role="tab" data-tab="wzuchwala2wybory" aria-selected="false">Uchwała nr 2 — wybory</button>
+            <button type="button" role="tab" data-tab="wzuchwala2statut" aria-selected="false">Uchwała — zmiana statutu + wykaz</button>
+            <button type="button" role="tab" data-tab="wzkarty" aria-selected="false">Karty do głosowania</button>
+            <button type="button" role="tab" data-tab="wzkartyevid" aria-selected="false">Karty ewidencyjne</button>
+            <button type="button" role="tab" data-tab="wzuchwalafin" aria-selected="false">Uchwała — sprawozdanie finansowe</button>
+            <button type="button" role="tab" data-tab="wzuchwalaewid" aria-selected="false">Uchwała — uproszczona ewidencja</button>
+            <button type="button" role="tab" data-tab="wzukonstytuowanie" aria-selected="false">Ukonstytuowanie władz</button>
+            <button type="button" role="tab" data-tab="wzpelnomocnictwo" aria-selected="false">Pełnomocnictwo na zebranie</button>
           </div>
         </div>
       </div>
@@ -1325,7 +1358,7 @@
 
   <div class="layout">
     <div class="form-col" id="form-col" tabindex="0" role="region" aria-label="Formularz dokumentu (przewijany niezależnie od podglądu)">
-      <p class="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Po lewej wpisujesz dane, a po prawej na żywo widzisz dokument na kartce A4. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce.</p>
+      <p class="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Po lewej wpisujesz dane, a po prawej na żywo widzisz dokument na kartce A4. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce. Pakiet walnego zebrania obejmuje też uchwałę nr 2 w sprawie wyborów, uchwałę o zmianie statutu z wykazem zmian, karty do głosowania tajnego, karty ewidencyjne delegatów i przedstawicieli, uchwały finansowe, ukonstytuowanie władz, pełnomocnictwo i uchwałę o zwołaniu zebrania, a poza pakietem — inwentaryzację, dowody kasowe, umowę użyczenia/darowizny i wniosek o dofinansowanie.</p>
       <div id="form-fields"></div>
       <p class="page-note">Układy dokumentów oparto na prawdziwych polskich wzorach: ZOSP RP (wzorcowy statut OSP, wzorcowe regulaminy MDP i DDP), oddziałów ZOSP, BIP gmin i powiatów, gov.pl/PSP oraz jednostek OSP, a treść zweryfikowano z ustawą z 17.12.2021 r. o ochotniczych strażach pożarnych (Dz.U. z 2025 r. poz. 244 ze zm.), Standardami Ochrony Małoletnich i RODO. Generator składa dokument wyłącznie z wpisanych przez Ciebie danych — przed podpisaniem sprawdź zgodność treści ze statutem swojej jednostki; za zgodność z przepisami odpowiada zarząd jednostki. Wersja próbna z 21 grudnia 2026 r.</p>
       <div class="osp-credits" id="stopka">
@@ -1968,7 +2001,8 @@ var WZ_KOMISJE = [
   ["mandatowa","Komisja Mandatowa"],
   ["uchwal","Komisja Uchwał i Wniosków"],
   ["skrutacyjna","Komisja Skrutacyjna"],
-  ["wyborcza","Komisja Wyborcza"]
+  ["wyborcza","Komisja Wyborcza"],
+  ["statutowa","Komisja Statutowa"]
 ];
 
 var DOCS = {
@@ -1990,7 +2024,20 @@ var DOCS = {
   wzkr:         {label:"Sprawozdanie Komisji Rewizyjnej", gen:"sprawozdania Komisji Rewizyjnej", blank:blankWzKR, demo:demoWzKR, form:wzKRForm, blocks:wzKRBlocks},
   wzuchwala1:   {label:"Uchwała nr 1 walnego zebrania (organizacyjno-programowa)", gen:"uchwały nr 1 walnego zebrania", blank:blankWzUchwala1, demo:demoWzUchwala1, form:wzUchwala1Form, blocks:wzUchwala1Blocks},
   wzkomisje:    {label:"Protokół komisji walnego zebrania", gen:"protokołu komisji zebrania", blank:blankWzKomisje, demo:demoWzKomisje, form:wzKomisjeForm, blocks:wzKomisjeBlocks},
-  wzzawiadomienie:{label:"Zawiadomienie o walnym zebraniu", gen:"zawiadomienia o walnym zebraniu", blank:blankWzZawiadomienie, demo:demoWzZawiadomienie, form:wzZawiadomienieForm, blocks:wzZawiadomienieBlocks}
+  wzzawiadomienie:{label:"Zawiadomienie o walnym zebraniu", gen:"zawiadomienia o walnym zebraniu", blank:blankWzZawiadomienie, demo:demoWzZawiadomienie, form:wzZawiadomienieForm, blocks:wzZawiadomienieBlocks},
+  wzzwolanie:   {label:"Uchwała zarządu o zwołaniu walnego zebrania", gen:"uchwały o zwołaniu walnego zebrania", blank:blankWzZwolanie, demo:demoWzZwolanie, form:wzZwolanieForm, blocks:wzZwolanieBlocks},
+  wzuchwala2wybory:{label:"Uchwała nr 2 walnego zebrania (wybory)", gen:"uchwały nr 2 w sprawie wyborów", blank:blankWzUchwala2Wybory, demo:demoWzUchwala2Wybory, form:wzUchwala2WyboryForm, blocks:wzUchwala2WyboryBlocks},
+  wzuchwala2statut:{label:"Uchwała walnego zebrania o zmianie Statutu OSP z wykazem zmian", gen:"uchwały o zmianie statutu", blank:blankWzUchwala2Statut, demo:demoWzUchwala2Statut, form:wzUchwala2StatutForm, blocks:wzUchwala2StatutBlocks},
+  wzkarty:      {label:"Karty do głosowania tajnego", gen:"kart do głosowania", blank:blankWzKarty, demo:demoWzKarty, form:wzKartyForm, blocks:wzKartyBlocks},
+  wzkartyevid:  {label:"Karty ewidencyjne delegata i przedstawiciela", gen:"kart ewidencyjnych", blank:blankWzKartyEwid, demo:demoWzKartyEwid, form:wzKartyEwidForm, blocks:wzKartyEwidBlocks},
+  wzuchwalafin: {label:"Uchwała o zatwierdzeniu sprawozdania finansowego", gen:"uchwały o zatwierdzeniu sprawozdania finansowego", blank:blankWzUchwalaFin, demo:demoWzUchwalaFin, form:wzUchwalaFinForm, blocks:wzUchwalaFinBlocks},
+  wzuchwalaewid:{label:"Uchwała o uproszczonej ewidencji przychodów i kosztów", gen:"uchwały o uproszczonej ewidencji", blank:blankWzUchwalaEwid, demo:demoWzUchwalaEwid, form:wzUchwalaEwidForm, blocks:wzUchwalaEwidBlocks},
+  wzukonstytuowanie:{label:"Ukonstytuowanie się Zarządu / Komisji Rewizyjnej", gen:"protokołu ukonstytuowania władz", blank:blankWzUkonstytuowanie, demo:demoWzUkonstytuowanie, form:wzUkonstytuowanieForm, blocks:wzUkonstytuowanieBlocks},
+  wzpelnomocnictwo:{label:"Pełnomocnictwo na walne zebranie", gen:"pełnomocnictwa", blank:blankWzPelnomocnictwo, demo:demoWzPelnomocnictwo, form:wzPelnomocnictwoForm, blocks:wzPelnomocnictwoBlocks},
+  inwentaryzacja:{label:"Inwentaryzacja (spis z natury i protokoły)", gen:"inwentaryzacji", blank:blankInwentaryzacja, demo:demoInwentaryzacja, form:inwentaryzacjaForm, blocks:inwentaryzacjaBlocks},
+  dowodykasowe: {label:"Dowody kasowe KP/KW i raport kasowy", gen:"dowodów kasowych", blank:blankDowodyKasowe, demo:demoDowodyKasowe, form:dowodyKasoweForm, blocks:dowodyKasoweBlocks},
+  umowa:        {label:"Umowa użyczenia / darowizny sprzętu", gen:"umowy", blank:blankUmowa, demo:demoUmowa, form:umowaForm, blocks:umowaBlocks},
+  wniosekdofin: {label:"Wniosek o dofinansowanie do gminy", gen:"wniosku o dofinansowanie", blank:blankWniosekDofin, demo:demoWniosekDofin, form:wniosekDofinForm, blocks:wniosekDofinBlocks}
 };
 var DOC_IDS = Object.keys(DOCS);
 
@@ -2115,7 +2162,7 @@ function loadState(){
     if (!Array.isArray(base.uchwala.paragrafy) || !base.uchwala.paragrafy.length)
       base.uchwala.paragrafy = [blankPara()];
     base.uchwala.paragrafy = base.uchwala.paragrafy.map(normalizePara);
-    ["wzprotokol","wzsprawozdanie","wzfinanse","wzplan","wzkr","wzuchwala1","wzkomisje","wzzawiadomienie"].forEach(function(id){
+    DOC_IDS.forEach(function(id){
       var def = DOCS[id].blank();
       Object.keys(def).forEach(function(k){
         if (Array.isArray(def[k]) && !Array.isArray(base[id][k])) base[id][k] = def[k];
@@ -2227,6 +2274,19 @@ function fileBase(){
     case "wzuchwala1": return "uchwala-nr-" + safeName(trim(d.nrUchwaly) || "1") + "-walnego-zebrania-" + safeName(trim(d.rok) || dzis);
     case "wzkomisje": return "protokol-komisji-" + safeName(d.komisja || "zebrania") + "-" + (d.data || dzis);
     case "wzzawiadomienie": return "zawiadomienie-o-walnym-zebraniu-" + (d.dataZebrania || dzis);
+    case "wzzwolanie": return "uchwala-o-zwolaniu-walnego-zebrania-" + (d.dataZebrania || dzis);
+    case "wzuchwala2wybory": return "uchwala-nr-2-wybory-" + (d.data || dzis);
+    case "wzuchwala2statut": return "uchwala-zmiana-statutu-" + (d.data || dzis);
+    case "wzkarty": return "karty-do-glosowania-" + (d.data || dzis);
+    case "wzkartyevid": return "karty-ewidencyjne-" + (d.dataPodpisania || dzis);
+    case "wzuchwalafin": return "uchwala-zatwierdzenie-sprawozdania-finansowego-" + safeName(trim(d.rokObrotowy) || dzis);
+    case "wzuchwalaewid": return "uchwala-uproszczona-ewidencja-" + (d.data || dzis);
+    case "wzukonstytuowanie": return "ukonstytuowanie-" + safeName(d.organ || "zarzadu") + "-" + (d.data || dzis);
+    case "wzpelnomocnictwo": return "pelnomocnictwo-walne-zebranie-" + (d.data || dzis);
+    case "inwentaryzacja": return "inwentaryzacja-" + (d.data || dzis);
+    case "dowodykasowe": return "dowody-kasowe-" + (d.data || dzis);
+    case "umowa": return "umowa-" + safeName(d.rodzaj || "uzyczenia") + "-" + (d.data || dzis);
+    case "wniosekdofin": return "wniosek-o-dofinansowanie-" + (d.data || dzis);
   }
   return "dokument-osp";
 }
@@ -3558,7 +3618,10 @@ function renderStyles(){
   var grid = document.getElementById("styles-grid");
   var current = state.style[state.tab];
   document.getElementById("styles-hint").textContent =
-    "10 stylów dla " + DOCS[state.tab].gen + " — kliknij, aby od razu zobaczyć efekt w podglądzie.";
+    "10 stylów dla " + DOCS[state.tab].gen + " — kliknij, aby od razu zobaczyć efekt w podglądzie."
+    + ((typeof WALNE_TABS !== "undefined" && WALNE_TABS.indexOf(state.tab) >= 0)
+      ? " Styl 1 „Klasyczny urzędowy” przy wyłączonych dodatkach kreatora odwzorowuje druk ZOSP RP 1:1 — taki dokument trafia do protokołu i akt KRS."
+      : "");
   grid.innerHTML = STYLES.map(function(s){
     var t = s.thumb;
     var lines = t.dense
@@ -3808,7 +3871,7 @@ function attachText(rodzaj){
 function attachBlock(rodzaj){ return bk("attach", {text:attachText(rodzaj)}); }
 /* Tryb „Druk ZOSP”: styl 1 + dokument pakietu walnego zebrania + wyłączone
    dodatki kreatora. Dokument odwzorowuje wtedy druk ZOSP RP 1:1. */
-var WALNE_TABS = ["wzprotokol","wzsprawozdanie","wzfinanse","wzplan","wzkr","wzuchwala1","wzkomisje","lista"];
+var WALNE_TABS = ["wzprotokol","wzsprawozdanie","wzfinanse","wzplan","wzkr","wzuchwala1","wzkomisje","lista","wzzwolanie","wzzawiadomienie","wzuchwala2wybory","wzuchwala2statut","wzkarty","wzkartyevid","wzuchwalafin","wzuchwalaewid","wzukonstytuowanie","wzpelnomocnictwo"];
 function isDruk(){
   if (!state || !state.style || state.style[state.tab] !== 1) return false;
   if (WALNE_TABS.indexOf(state.tab) < 0) return false;
@@ -3825,6 +3888,7 @@ function partsHtml(parts){
     if (p.x!=null){
       var t = esc(p.x);
       if (p.b) t = "<b>" + t + "</b>";
+      if (p.i) t = "<i>" + t + "</i>";
       if (p.u) t = "<u>" + t + "</u>";
       return t;
     }
@@ -6996,6 +7060,39 @@ function wzKomisjeBlocksDruk(d){
     sekcja("4.", "Komisja Wyborcza przedstawia kandydatów na przedstawicieli do Zarządu Oddziału " + szczebel + " ZOSP RP:", d.przedstawiciele, 7);
     pl([X("• kolejność nazwisk w porządku alfabetycznym")], false, true);
     blankSigs();
+  } else if (d.komisja === "statutowa"){
+    var wyborczeS = d.rodzajZebrania==="sprawozdawczo-wyborcze";
+    var rodzajGenS = wyborczeS ? "sprawozdawczo-wyborczego" : "sprawozdawczego";
+    var rodzajLokS = wyborczeS ? "sprawozdawczo-wyborczym" : "sprawozdawczym";
+    var uwagiList = (d.uwagiZebrania || []).map(function(x){ return trim(x && x.tekst); }).filter(Boolean);
+    var przyjeteList = (d.zmianyPrzyjete || []).map(function(x){ return trim(x && x.tekst); }).filter(Boolean);
+    function listaParen(items){
+      var src = items.length ? items : ["", "", ""];
+      src.forEach(function(x, k){ pl([X((k+1) + ") "), F(x, 420)], true); });
+      if (!items.length) pl([X("itd.")], true);
+    }
+    b.push(bk("runhead", {lines:["Protokół wraz ze sprawozdaniem Komisji Statutowej", "walnego zebrania " + rodzajGenS + " członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [X("Protokół wraz ze sprawozdaniem")],
+      [X("Komisji Statutowej walnego zebrania " + rodzajGenS + " członków")],
+      [X("Ochotniczej Straży Pożarnej ")].concat(dLocW(nazwa, 200)),
+      [X("w dniu "), dDate(d.data, 150)]
+    ]}));
+    pl([X("I. Wybrana na walnym zebraniu " + rodzajLokS + " członków OSP Komisja Statutowa ukonstytuowała się następująco:")]);
+    sklad(false);
+    pl([X("Komisja stwierdza, co następuje:")], false, true);
+    pl([X("1. W materiałach na walne zebranie " + (wyborczeS ? "sprawozdawczo-wyborcze" : "sprawozdawcze") + " uczestniczący otrzymali projekt statutu OSP uwzględniający propozycje i uwagi zgłoszone w okresie poprzedzającym walne zebranie OSP (np. na poprzednich zebraniach OSP).")], true);
+    pl([X("2. Przewodniczący Komisji dokonał na walnym zebraniu " + rodzajLokS + " prezentacji projektu zmian do statutu OSP.")], true);
+    pl([X("3. Komisja Statutowa stwierdza, że podczas obrad walnego zebrania " + rodzajGenS + " zgłoszono dodatkowo następujące uwagi i propozycje do projektu statutu:")], true);
+    listaParen(uwagiList);
+    pl([X("4. W wyniku głosowania w projekcie statutu OSP zostały uwzględnione następujące zmiany:")], true);
+    listaParen(przyjeteList);
+    pl([X("5. Komisja Statutowa przekazuje projekt statutu OSP z przyjętymi w drodze głosowania zmianami z wnioskiem o przedłożenie walnemu zebraniu " + (wyborczeS ? "sprawozdawczo-wyborczemu" : "sprawozdawczemu") + " projektu uchwały w sprawie zmian statutu OSP.")], true);
+    b.push(bk("sigs", {heading:"", items:[
+      {funkcja:"(sekretarz)", nazwa:""},
+      {funkcja:"(przewodniczący)", nazwa:""}
+    ]}));
+    b.push(bk("note", {parts:[{x:"Uwaga! ", b:true}, X("Komisję Statutową walnego zebrania " + rodzajGenS + " wybiera się tylko wówczas, gdy w okresie przygotowawczym do walnego zebrania Zarząd OSP opracował projekt statutu OSP, uczestnicy walnego zebrania " + rodzajGenS + " ten projekt otrzymali i zostali o tym fakcie poinformowani w zaproszeniu.")]}));
   }
   return b;
 }
@@ -7074,6 +7171,7 @@ function blankWzKomisje(){
     ],
     absWniosek:"udzieleniem", planPoprawkiSkrut:"bez-zmian",
     szczebelOddzialu:"gminny", kandydaciZarzad:[], kandydaciKR:[], delegaci:[], przedstawiciele:[],
+    uwagiZebrania:[{tekst:""}], zmianyPrzyjete:[{tekst:""}],
     uwagi:"",
     wlasneOswiadczenia:[]
   };
@@ -7104,6 +7202,8 @@ function demoWzKomisje(){
   d.kandydaciKR=["Anna Nowak", "Piotr Wiśniewski", "Jan Kowalski"];
   d.delegaci=["Marek Zieliński", "Jan Kowalski"];
   d.przedstawiciele=["Marek Zieliński"];
+  d.uwagiZebrania=[{tekst:"Wydłużyć termin zawiadamiania członków o walnym zebraniu z 7 do 14 dni."}];
+  d.zmianyPrzyjete=[{tekst:"§ 20 ust. 2 pkt 5 — zarząd OSP liczy od 5 do 11 osób."},{tekst:"§ 22 ust. 1 — zawiadomienie o walnym zebraniu co najmniej na 14 dni przed terminem, w formie pisemnej lub elektronicznej."}];
   return d;
 }
 function wzKomisjeForm(d){
@@ -7172,11 +7272,24 @@ function wzKomisjeForm(d){
   } else if (d.komisja==="wyborcza"){
     h += card("Kandydaci Komisji Wyborczej", "Komisja Wyborcza przedstawia kandydatów do władz OSP oraz na delegatów i przedstawicieli. W druku nazwiska układają się alfabetycznie.",
       field("Szczebel oddziału ZOSP RP", selectInput("szczebelOddzialu", d.szczebelOddzialu, [["gminny","Oddział Gminny"],["rownowazny","Oddział równorzędny (miejski/miejsko-gminny)"]]))
-      + '<p class="hint">Kandydatów wpisz poniżej — osobno do Zarządu, Komisji Rewizyjnej, na delegatów i przedstawicieli.</p>');
+      + '<p class="hint">Kandydatów wpisz poniżej — osobno do Zarządu, Komisji Rewizyjnej, na delegatów i przedstawicieli.</p>'
+      + importBtn("komisja-wyborcza-z-protokolu", "Pobierz kandydatów z protokołu walnego zebrania")
+      + '<div class="start-actions"><button type="button" class="btn btn-navy btn-sm" data-sort-alpha>Ułóż listy alfabetycznie</button></div>');
     h += textListSection("Kandydaci do Zarządu OSP", "", "kandydaciZarzad", d.kandydaciZarzad || [], "Dodaj kandydata", "Imię i nazwisko");
     h += textListSection("Kandydaci do Komisji Rewizyjnej OSP", "", "kandydaciKR", d.kandydaciKR || [], "Dodaj kandydata", "Imię i nazwisko");
     h += textListSection("Kandydaci na delegatów na Zjazd Oddziału ZOSP RP", "", "delegaci", d.delegaci || [], "Dodaj kandydata", "Imię i nazwisko");
     h += textListSection("Kandydaci na przedstawicieli do Zarządu Oddziału ZOSP RP", "", "przedstawiciele", d.przedstawiciele || [], "Dodaj kandydata", "Imię i nazwisko");
+  } else if (d.komisja==="statutowa"){
+    h += card("Komisja Statutowa", "Protokół wraz ze sprawozdaniem Komisji Statutowej (druk uzupełniający ZOSP RP uzup. 1). Komisję wybiera się tylko wówczas, gdy Zarząd OSP opracował projekt statutu przed zebraniem, uczestnicy otrzymali go w materiałach i zostali o tym poinformowani w zaproszeniu. Wyniki głosowań nad zmianami dokumentuje protokół komisji skrutacyjnej; przyjęte zmiany wpisuje się do wykazu zmian (załącznik nr 1 do uchwały o zmianie statutu).",
+      '<p class="hint">Skład komisji (przewodniczący, sekretarz, członek) wpisujesz w sekcji „Dane protokołu komisji” powyżej.</p>');
+    var uwRenderer = function(item, i){
+      return itemTextarea("uwagiZebrania", i, item.tekst, 2, "Uwaga lub propozycja zgłoszona podczas obrad (pkt 3 protokołu)");
+    };
+    h += listSection("Pkt 3 — uwagi i propozycje zgłoszone na zebraniu", "", "uwagiZebrania", d.uwagiZebrania || [], uwRenderer, "Dodaj uwagę");
+    var zpRenderer = function(item, i){
+      return itemTextarea("zmianyPrzyjete", i, item.tekst, 2, "Zmiana uwzględniona w wyniku głosowania (pkt 4 protokołu) — powinna odpowiadać wykazowi zmian");
+    };
+    h += listSection("Pkt 4 — zmiany przyjęte w głosowaniu", "", "zmianyPrzyjete", d.zmianyPrzyjete || [], zpRenderer, "Dodaj zmianę");
   }
   h += card("Uwagi", "",
     field(opt("Uwagi komisji"), TA("uwagi", d.uwagi, 2, "")));
@@ -7192,7 +7305,7 @@ function wzKomisjeBlocks(d){
   var wyborcze = d.rodzajZebrania==="sprawozdawczo-wyborcze";
   var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
   var dataTxt = d.data ? fmtDate(d.data) + " r." : "…………………";
-  var komGen = d.komisja==="mandatowa" ? "Mandatowej" : d.komisja==="uchwal" ? "Uchwał i Wniosków" : d.komisja==="skrutacyjna" ? "Skrutacyjnej" : "Wyborczej";
+  var komGen = d.komisja==="mandatowa" ? "Mandatowej" : d.komisja==="uchwal" ? "Uchwał i Wniosków" : d.komisja==="skrutacyjna" ? "Skrutacyjnej" : d.komisja==="statutowa" ? "Statutowej" : "Wyborczej";
   var tytul = d.komisja==="mandatowa"
     ? "Protokół wraz ze sprawozdaniem Komisji Mandatowej walnego zebrania " + rodzajGen + " członków OSP" + (loc ? " w " + loc : "") + " z dnia " + dataTxt
     : "Protokół Komisji " + komGen + " walnego zebrania " + rodzajGen + " członków " + ospGen(nazwa) + " w dniu " + dataTxt;
@@ -7273,13 +7386,27 @@ function wzKomisjeBlocks(d){
     b.push(bk("rich", {text:d.uwagi}));
   }
   pushB(b, sentencesBlock("", customPairs(d)));
-  var sigs = [
-    {funkcja:"Sekretarz", nazwa:trim(d.sekretarz)},
-    {funkcja:"Przewodniczący", nazwa:trim(d.przewodniczacy)}
-  ];
+  if (d.komisja==="statutowa"){
+    var rodzajLokS2 = wyborcze ? "sprawozdawczo-wyborczym" : "sprawozdawczym";
+    var uwagiList2 = (d.uwagiZebrania || []).map(function(x){ return trim(x && x.tekst); }).filter(Boolean);
+    var przyjeteList2 = (d.zmianyPrzyjete || []).map(function(x){ return trim(x && x.tekst); }).filter(Boolean);
+    b.push(bk("p", {text:"Komisja stwierdza, co następuje:", bold:true}));
+    b.push(bk("p", {text:"1. W materiałach na walne zebranie " + (wyborcze ? "sprawozdawczo-wyborcze" : "sprawozdawcze") + " uczestniczący otrzymali projekt statutu OSP uwzględniający propozycje i uwagi zgłoszone w okresie poprzedzającym walne zebranie OSP (np. na poprzednich zebraniach OSP)."}));
+    b.push(bk("p", {text:"2. Przewodniczący Komisji dokonał na walnym zebraniu " + rodzajLokS2 + " prezentacji projektu zmian do statutu OSP."}));
+    b.push(bk("p", {text:"3. Komisja Statutowa stwierdza, że podczas obrad walnego zebrania " + rodzajGen + " zgłoszono dodatkowo następujące uwagi i propozycje do projektu statutu:"}));
+    b.push(bk("ol", {items:uwagiList2.length ? uwagiList2 : ["…………………"]}));
+    b.push(bk("p", {text:"4. W wyniku głosowania w projekcie statutu OSP zostały uwzględnione następujące zmiany:"}));
+    b.push(bk("ol", {items:przyjeteList2.length ? przyjeteList2 : ["…………………"]}));
+    b.push(bk("p", {text:"5. Komisja Statutowa przekazuje projekt statutu OSP z przyjętymi w drodze głosowania zmianami z wnioskiem o przedłożenie walnemu zebraniu " + (wyborcze ? "sprawozdawczo-wyborczemu" : "sprawozdawczemu") + " projektu uchwały w sprawie zmian statutu OSP."}));
+  }
+  var sigs = d.komisja==="statutowa"
+    ? [{funkcja:"(sekretarz)", nazwa:trim(d.sekretarz)}, {funkcja:"(przewodniczący)", nazwa:trim(d.przewodniczacy)}]
+    : [{funkcja:"Sekretarz", nazwa:trim(d.sekretarz)}, {funkcja:"Przewodniczący", nazwa:trim(d.przewodniczacy)}];
   if (d.komisja==="mandatowa" || d.komisja==="wyborcza" || d.czlonekPodpis)
     sigs.push({funkcja:"Członek", nazwa:trim(d.czlonek)});
   b.push(bk("sigs", {heading:"", items:sigs}));
+  if (d.komisja==="statutowa")
+    b.push(bk("p", {text:"Uwaga! Komisję Statutową walnego zebrania " + rodzajGen + " wybiera się tylko wówczas, gdy w okresie przygotowawczym do walnego zebrania Zarząd OSP opracował projekt statutu OSP, uczestnicy walnego zebrania " + rodzajGen + " ten projekt otrzymali i zostali o tym fakcie poinformowani w zaproszeniu.", bold:true, italic:true}));
   return b;
 }
 
@@ -7389,6 +7516,1883 @@ function wzZawiadomienieBlocks(d){
   pushB(b, sentencesBlock("", customPairs(d)));
   b.push(bk("sigs", {heading:"W imieniu Zarządu:", stamp:"pieczęć OSP", items:[
     {funkcja:"Prezes OSP", nazwa:trim(d.prezes)}
+  ]}));
+  return b;
+}
+
+
+/* ============================================================
+   TURA 2 i 3 pakietu walnego zebrania + dokumenty towarzyszące.
+   Dokumenty odwzorowują druki ZOSP RP (tryb „Druk ZOSP”:
+   styl 1 + wyłączone dodatki kreatora) i są wypełniane
+   w kreatorze. Poza trybem druku te same dokumenty renderują
+   się w standardowym układzie kreatora.
+   ============================================================ */
+function drukOn(){ return typeof isDruk==="function" && isDruk(); }
+function pX(t){ return {x:t}; }
+function pF(v, w){ return {f:trim(v), w:w||120}; }
+function pBr(){ return {br:true}; }
+function drukRunhead(wyborcze){
+  return bk("runhead", {lines:[
+    wyborcze ? "Załącznik do Protokołu" : "Załącznik do Protokołu",
+    wyborcze ? "z walnego zebrania sprawozdawczo-wyborczego członków OSP"
+             : "z walnego zebrania sprawozdawczego członków OSP"
+  ]});
+}
+function wzOrganTxt(d, wyborcze){
+  return "walnego zebrania " + (wyborcze ? "sprawozdawczo-wyborczego"
+    : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego")
+    + " członków " + ospGen(trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………")
+    + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………");
+}
+function wzUchwalaDrukTitle(d, nr, wyborcze){
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var loc = ospLoc(nazwa);
+  return bk("ptitle", {lines:[
+    [pX("Uchwała nr " + (trim(d.nrUchwaly) || nr))],
+    [pX("walnego zebrania " + (wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego") + " członków")],
+    [pX("Ochotniczej Straży Pożarnej "), pF(loc, 260)],
+    [pX("z dnia "), pF(d.data ? fmtDate(d.data) : "", 180)]
+  ]});
+}
+function wzKomisjaSigs(d){
+  return bk("signatures", {cols:2, items:[
+    {label:"Komisja Uchwał i Wniosków", name:trim(d.komPrzew), caption:"(Imię i nazwisko) – (Podpis)"},
+    {label:"Przewodniczący zebrania", name:trim(d.przewodniczacy), caption:"(Podpis)"},
+    {label:"", name:trim(d.komSekr), caption:"(Imię i nazwisko) – (Podpis)"},
+    {label:"", name:"", caption:""},
+    {label:"", name:trim(d.komCzl), caption:"(Imię i nazwisko) – (Podpis)"}
+  ]});
+}
+function namesOf(list){
+  return (list || []).map(function(x){ return trim(x && x.nazwa); }).filter(Boolean);
+}
+function namesParts(list, min){
+  var names = namesOf(list);
+  var items = names.map(function(n){ return [pF(n, 420)]; });
+  while (items.length < (min || 0)) items.push([pF("", 420)]);
+  return items;
+}
+function importBtn(action, label){
+  return '<div class="start-actions"><button type="button" class="btn btn-navy btn-sm" data-import="' + action + '">' + esc(label) + '</button></div>';
+}
+function kwotaSlownieAuto(v){
+  var n = parseNum(v);
+  if (n == null || n < 0) return "";
+  var zl = Math.floor(n), gr = Math.round((n - zl) * 100);
+  var J = ["zero","jeden","dwa","trzy","cztery","pięć","sześć","siedem","osiem","dziewięć"];
+  var N = ["dziesięć","jedenaście","dwanaście","trzynaście","czternaście","piętnaście","szesnaście","siedemnaście","osiemnaście","dziewiętnaście"];
+  var D = ["","","dwadzieścia","trzydzieści","czterdzieści","pięćdziesiąt","sześćdziesiąt","siedemdziesiąt","osiemdziesiąt","dziewięćdziesiąt"];
+  var S = ["","sto","dwieście","trzysta","czterysta","pięćset","sześćset","siedemset","osiemset","dziewięćset"];
+  function odm(n, f1, f2, f5){ return n===1 ? f1 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? f2 : f5; }
+  function grupa(n){
+    var parts = [];
+    var s = Math.floor(n/100), r = n%100, dz = Math.floor(r/10), j = r%10;
+    if (s) parts.push(S[s]);
+    if (r>=10 && r<20) parts.push(N[r-10]);
+    else { if (dz) parts.push(D[dz]); if (j) parts.push(J[j]); }
+    return parts.join(" ");
+  }
+  if (zl === 0 && gr === 0) return "zero złotych";
+  var out = [];
+  var mln = Math.floor(zl/1000000), tys = Math.floor((zl%1000000)/1000), reszta = zl%1000;
+  if (mln) out.push(grupa(mln) + " " + odm(mln, "milion", "miliony", "milionów"));
+  if (tys) out.push(grupa(tys) + " " + odm(tys, "tysiąc", "tysiące", "tysięcy"));
+  if (reszta) out.push(grupa(reszta));
+  var txt = (out.length ? out.join(" ") : "zero") + " " + odm(zl, "złoty", "złote", "złotych");
+  if (gr) txt += " " + grupa(gr) + " " + odm(gr, "grosz", "grosze", "groszy");
+  return txt;
+}
+
+/* ---- 9. Uchwała nr 2 w sprawie wyborów (druk ZOSP 2026 nr 13) ---- */
+function blankWzUchwala2Wybory(){
+  return {
+    nazwaOSP:"", nrUchwaly:"2", rok:"", data:"",
+    uchwalaOddzialNr:"", uchwalaOddzialData:"", oddzialGmina:"",
+    zarzad:[], komisjaRew:[], delegaci:[], przedstawiciele:[],
+    komPrzew:"", komSekr:"", komCzl:"", przewodniczacy:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzUchwala2Wybory(){
+  var d = blankWzUchwala2Wybory();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.rok=String(new Date().getFullYear()); d.data=todayIso();
+  d.uchwalaOddzialNr="3/2026"; d.uchwalaOddzialData=todayIso(); d.oddzialGmina="Przykładów";
+  d.zarzad=[{nazwa:"Marek Zieliński"},{nazwa:"Anna Nowak"},{nazwa:"Jan Kowalski"},{nazwa:"Piotr Wiśniewski"},{nazwa:"Ewa Lewandowska"}];
+  d.komisjaRew=[{nazwa:"Tomasz Wójcik"},{nazwa:"Maria Kaczmarek"},{nazwa:"Paweł Kamiński"}];
+  d.delegaci=[{nazwa:"Marek Zieliński"},{nazwa:"Anna Nowak"},{nazwa:"Jan Kowalski"}];
+  d.przedstawiciele=[{nazwa:"Marek Zieliński"},{nazwa:"Piotr Wiśniewski"}];
+  d.komPrzew="Ewa Lewandowska"; d.komSekr="Tomasz Wójcik"; d.komCzl="Anna Nowak";
+  d.przewodniczacy="Marek Zieliński";
+  return d;
+}
+function wzUchwala2WyboryForm(d){
+  var h = startCard();
+  h += card("Dane uchwały", "Uchwała nr 2 walnego zebrania sprawozdawczo-wyborczego w sprawie wyborów (druk ZOSP RP 2026 nr 13) — załącznik do protokołu z zebrania wyborczego.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 2"))
+    + field("Rok", textInput("rok", d.rok, "np. 2026", "number"))
+    + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Uchwała Zarządu Oddziału Gminnego nr", textInput("uchwalaOddzialNr", d.uchwalaOddzialNr, "np. 3/2026"))
+    + field("z dnia", textInput("uchwalaOddzialData", d.uchwalaOddzialData, "", "date"))
+    + field("Oddział Gminny ZOSP RP w", textInput("oddzialGmina", d.oddzialGmina, "np. Przykładów"))
+    + '</div>');
+  h += importBtn("uchwala2wybory-z-protokolu", "Pobierz składy z protokołu walnego zebrania");
+  h += nameListSection("1. Zarząd OSP — skład wybrany", "Walne zebranie wybiera skład zarządu (5–9 osób); funkcje zarząd ustala na pierwszym posiedzeniu.", "zarzad", d.zarzad, "Dodaj osobę");
+  h += nameListSection("2. Komisja Rewizyjna OSP — skład wybrany", "Komisja Rewizyjna liczy 3 osoby.", "komisjaRew", d.komisjaRew, "Dodaj osobę");
+  h += nameListSection("3. Delegaci na Zjazd Oddziału Gminnego ZOSP RP", "", "delegaci", d.delegaci, "Dodaj delegata");
+  h += nameListSection("4. Przedstawiciele do Zarządu Oddziału Gminnego ZOSP RP", "", "przedstawiciele", d.przedstawiciele, "Dodaj przedstawiciela");
+  h += card("Podpisy", "",
+    '<p class="hint">Komisja uchwał i wniosków:</p>' + skladFields("kom", d)
+    + field("Przewodniczący zebrania", textInput("przewodniczacy", d.przewodniczacy, "Imię i nazwisko")));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzUchwala2WyboryBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var podstawaTxt = "Działając na podstawie statutu Ochotniczej Straży Pożarnej oraz Uchwały nr "
+    + valOr(d.uchwalaOddzialNr, "……") + " z dnia " + (d.uchwalaOddzialData ? fmtDate(d.uchwalaOddzialData) + " r." : "…………………")
+    + " Zarządu Oddziału Gminnego (równorzędnego) ZOSP RP w " + valOr(d.oddzialGmina, "…………………")
+    + " w sprawie zwołania Zwyczajnego Zjazdu Oddziału Gminnego (równorzędnego) ZOSP RP, walne zebranie sprawozdawczo-wyborcze dokonało wyboru:";
+  var sklady = [
+    ["1.", "Zarządu OSP w składzie:", d.zarzad, 7],
+    ["2.", "Komisji Rewizyjnej OSP w składzie:", d.komisjaRew, 5],
+    ["3.", "Delegatów na Zjazd Oddziału Gminnego (równorzędnego) ZOSP RP:", d.delegaci, 5],
+    ["4.", "Przedstawicieli do Zarządu Oddziału Gminnego (równorzędnego) ZOSP RP:", d.przedstawiciele, 3]
+  ];
+  if (drukOn()){
+    b.push(drukRunhead(true));
+    b.push(wzUchwalaDrukTitle(d, "2", true));
+    b.push(bk("pline", {bold:true, parts:[pX("w sprawie: wyborów")]}));
+    b.push(bk("pline", {parts:[
+      pX("Działając na podstawie statutu Ochotniczej Straży Pożarnej oraz Uchwały nr "), pF(d.uchwalaOddzialNr, 110),
+      pX(" z dnia "), pF(d.uchwalaOddzialData ? fmtDate(d.uchwalaOddzialData) + " r." : "", 190),
+      pX(" Zarządu Oddziału Gminnego /równorzędnego/ ZOSP RP w "), pF(d.oddzialGmina, 200),
+      pX(" w sprawie zwołania Zwyczajnego Zjazdu Oddziału Gminnego /równorzędnego/ ZOSP RP, walne zebranie sprawozdawczo-wyborcze dokonało wyboru:")
+    ]}));
+    sklady.forEach(function(s){
+      b.push(bk("ph", {num:s[0], parts:[pX(s[1])]}));
+      b.push(bk("pnum", {items:namesParts(s[2], s[3])}));
+    });
+  } else {
+    b.push(attachBlock("wyborcze"));
+    b.push(bk("head", {
+      title:"Uchwała nr " + (trim(d.nrUchwaly) || "2") + (trim(d.rok) ? "/" + trim(d.rok) : ""),
+      organ:wzOrganTxt(d, true),
+      subject:"w sprawie: wyborów"
+    }));
+    b.push(bk("p", {text:podstawaTxt}));
+    sklady.forEach(function(s){
+      b.push(bk("h", {text:s[0] + " " + s[1]}));
+      var names = namesOf(s[2]);
+      b.push(bk("ul", {items:names.length ? names : ["…………………"]}));
+    });
+  }
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(wzKomisjaSigs(d));
+  return b;
+}
+
+/* ---- 10. Uchwała w sprawie zmian w statucie + wykaz zmian (druki uzup. 2 i 3) ---- */
+function blankWzUchwala2Statut(){
+  return {
+    nazwaOSP:"", nrUchwaly:"", rok:"", data:"", rodzajZebrania:"sprawozdawcze",
+    paragrafStatutu:"39",
+    zmiany:[{paragraf:"", dotychczasowe:"", nowe:"", za:"", przeciw:"", wstrz:""}],
+    uprawnieni:"", obecni:"",
+    sekretarz:"", przewodniczacy:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzUchwala2Statut(){
+  var d = blankWzUchwala2Statut();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.rok=String(new Date().getFullYear()); d.data=todayIso();
+  d.zmiany=[
+    {paragraf:"20 ust. 2 pkt 5", dotychczasowe:"wybór zarządu OSP w składzie 5–9 osób", nowe:"wybór zarządu OSP w składzie 5–11 osób", za:"19", przeciw:"1", wstrz:"0"},
+    {paragraf:"22 ust. 1", dotychczasowe:"Zarząd zawiadamia członków o terminie zebrania co najmniej na 7 dni przed terminem.", nowe:"Zarząd zawiadamia członków o terminie zebrania co najmniej na 14 dni przed terminem, w formie pisemnej lub elektronicznej.", za:"18", przeciw:"2", wstrz:"0"}
+  ];
+  d.uprawnieni="24"; d.obecni="20";
+  d.sekretarz="Anna Nowak"; d.przewodniczacy="Marek Zieliński";
+  return d;
+}
+function wzZmianaPrzyjeta(z, d){
+  var za = parseNum(z.za), pr = parseNum(z.przeciw), ws = parseNum(z.wstrz);
+  if (za == null || pr == null || ws == null) return null;
+  var oddane = za + pr + ws;
+  if (oddane <= 0) return null;
+  var upr = parseNum(d.uprawnieni), ob = parseNum(d.obecni);
+  if (upr != null && ob != null && ob * 2 < upr) return false;
+  return za * 3 >= oddane * 2;
+}
+function wzUchwala2StatutForm(d){
+  var h = startCard();
+  h += card("Dane uchwały", "Uchwała walnego zebrania w sprawie zmiany Statutu OSP wraz z wykazem zmian (druki uzupełniające ZOSP RP uzup. 2 i uzup. 3). Numer uchwały: nr 3 na zebraniu sprawozdawczo-wyborczym, nr 2 na sprawozdawczym — puste pole = numer automatyczny. Zmiana statutu wymaga większości 2/3 głosów przy obecności co najmniej połowy członków zwyczajnych (§ 39 statutu wzorcowego); wyniki głosowań dokumentuje protokół komisji skrutacyjnej, a zmianę zgłasza się do KRS.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Numer uchwały (puste = automatyczny)", textInput("nrUchwaly", d.nrUchwaly, "np. 3"))
+    + field("Rok", textInput("rok", d.rok, "np. 2026", "number"))
+    + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Rodzaj walnego zebrania", selectInput("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"],["nadzwyczajne","nadzwyczajne"]]))
+    + field("Paragraf statutu o zmianie statutu (sam numer)", textInput("paragrafStatutu", d.paragrafStatutu, "np. 39"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Członkowie zwyczajni uprawnieni", textInput("uprawnieni", d.uprawnieni, "np. 24", "number"))
+    + field("Obecni na zebraniu", textInput("obecni", d.obecni, "np. 20", "number"))
+    + '</div>');
+  var zmRenderer = function(item, i){
+    return itemText("zmiany", i, "paragraf", item.paragraf, "Numer paragrafu statutu (np. 20 ust. 2 pkt 5)")
+      + itemTextarea("zmiany", i, item.dotychczasowe, 2, "Brzmienie dotychczasowe (opcjonalnie — wejdzie do wykazu jako zastępowany zapis)")
+      + itemTextarea("zmiany", i, item.nowe, 2, "Treść zmiany do wykazu (np. otrzymuje brzmienie: „…” albo skreśla się)")
+      + itemText("zmiany", i, "za", item.za, "Głosy za (dodatek kreatora)")
+      + itemText("zmiany", i, "przeciw", item.przeciw, "Głosy przeciw (dodatek kreatora)")
+      + itemText("zmiany", i, "wstrz", item.wstrz, "Wstrzymujący się (dodatek kreatora)");
+  };
+  zmRenderer.cols = "cols2";
+  h += listSection("Wykaz zmian w Statucie (załącznik nr 1)", "Wpisuj kolejno dokonywane zmiany w poszczególnych paragrafach. Każdą zmianę głosuje się oddzielnie; kreator sprawdzi większość 2/3 i kworum połowy członków (tabela głosowań jest dodatkiem kreatora — w trybie „Druk ZOSP” nie drukuje się).", "zmiany", d.zmiany, zmRenderer, "Dodaj zmianę");
+  h += card("Podpisy", "Uchwałę podpisują sekretarz i przewodniczący zebrania (jak w druku).",
+    '<div class="grid2">'
+    + field("Sekretarz zebrania", textInput("sekretarz", d.sekretarz, "Imię i nazwisko"))
+    + field("Przewodniczący zebrania", textInput("przewodniczacy", d.przewodniczacy, "Imię i nazwisko"))
+    + '</div>');
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzUchwala2StatutBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var loc = ospLoc(nazwa);
+  var wyborcze = d.rodzajZebrania==="sprawozdawczo-wyborcze";
+  var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
+  var rodzajLok = wyborcze ? "sprawozdawczo-wyborczym" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnym" : "sprawozdawczym";
+  var nr = trim(d.nrUchwaly) || (wyborcze ? "3" : "2");
+  var dataTxt = d.data ? fmtDate(d.data) : "";
+  var zmiany = (d.zmiany || []).filter(function(z){ return trim(z.paragraf) || trim(z.nowe) || trim(z.dotychczasowe); });
+  if (drukOn()){
+    b.push(bk("runhead", {lines:["Załącznik do Protokołu", "z walnego zebrania " + rodzajGen + " członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [pX("Uchwała nr " + nr)],
+      [pX("walnego zebrania " + rodzajGen + " członków OSP")],
+      [pX("Ochotniczej Straży Pożarnej "), pF(loc, 260)],
+      [pX("z dnia "), pF(dataTxt, 180)]
+    ]}));
+  } else {
+    b.push(attachBlock(wyborcze ? "wyborcze" : "sprawozdawcze"));
+    b.push(bk("head", {
+      title:"Uchwała nr " + nr + (trim(d.rok) ? "/" + trim(d.rok) : ""),
+      organ:"walnego zebrania " + rodzajGen + " członków " + ospGen(nazwa) + " z dnia " + (dataTxt || "…………………"),
+      subject:"w sprawie: zmiany Statutu OSP"
+    }));
+  }
+  b.push(bk("pline", {bold:true, parts:[pX("w sprawie: zmiany Statutu OSP")]}));
+  b.push(bk("pline", {parts:[
+    pX("Na podstawie ustawy z dnia 7 kwietnia 1989 r. Prawo o stowarzyszeniach, ustawy z 17 grudnia 2021 r. o ochotniczych strażach pożarnych oraz ustawy z 24 sierpnia 1991 r. o ochronie przeciwpożarowej zgodnie z treścią §"),
+    pF(trim(d.paragrafStatutu) || "......", 70),
+    pX(" Statutu OSP, na wniosek Zarządu OSP, po zapoznaniu się z treścią proponowanych zmian w Statucie OSP oraz wysłuchaniu głosów w dyskusji Ochotnicza Straż Pożarna w "),
+    pF(loc, 220)
+  ]}));
+  b.push(bk("center", {lines:["p o s t a n a w i a :"]}));
+  b.push(bk("h", {text:"§ 1", center:true}));
+  b.push(bk("p", {text:"Uchwalić zmianę Statutu OSP zgodnie z załącznikiem nr 1 do niniejszej uchwały."}));
+  b.push(bk("h", {text:"§ 2", center:true}));
+  b.push(bk("p", {text:"Zobowiązać Zarząd OSP do niezwłocznego zawiadomienia sądu rejestrowego o zmianie Statutu OSP."}));
+  b.push(bk("h", {text:"§ 3", center:true}));
+  b.push(bk("pline", {parts:[
+    pX("Przyjąć do realizacji i stosowania przez wszystkich członków OSP w "), pF(loc, 220),
+    pX(" jednolity tekst Statutu OSP stanowiący załącznik nr 2 do niniejszej uchwały.")
+  ]}));
+  b.push(bk("h", {text:"§ 4", center:true}));
+  b.push(bk("p", {text:"Za realizację niniejszej uchwały czyni się odpowiedzialnymi wszystkich członków OSP."}));
+  b.push(bk("h", {text:"§ 5", center:true}));
+  b.push(bk("p", {text:"Uchwała wchodzi w życie z dniem jej podjęcia."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("sigs", {heading:"", items:[
+    {funkcja:"Sekretarz", nazwa:trim(d.sekretarz)},
+    {funkcja:"Przewodniczący", nazwa:trim(d.przewodniczacy)}
+  ]}));
+  /* Załącznik nr 1 — Wykaz zmian w Statucie OSP (druk uzup. 3) */
+  b.push(bk("pagebreak", {}));
+  b.push(bk("right", {lines:[
+    "Załącznik nr 1 do Uchwały nr " + nr,
+    "walnego zebrania " + rodzajGen + " członków",
+    "Ochotniczej Straży Pożarnej " + (loc || "…………………") + " z dnia " + (dataTxt || "…………………") + " r."
+  ]}));
+  b.push(bk("ptitle", {lines:[
+    [pX("Wykaz zmian w Statucie OSP")],
+    [pX("przyjętych na walnym zebraniu " + rodzajLok + " członków")],
+    [pX("Ochotniczej Straży Pożarnej "), pF(loc, 260)],
+    [pX("w dniu "), pF(dataTxt, 180)]
+  ]}));
+  var pozycje = zmiany.map(function(z){
+    var par = trim(z.paragraf), dot = trim(z.dotychczasowe), nowe = trim(z.nowe);
+    var tresc = (dot && nowe) ? "w miejsce dotychczasowego brzmienia: „" + dot + "” wprowadza się: „" + nowe + "”"
+      : nowe ? nowe
+      : "skreśla się zapis: „" + dot + "”";
+    return [pX("§ " + par + " "), pX(tresc)];
+  });
+  if (!pozycje.length){ for (var i=0;i<10;i++) pozycje.push([pX("§")]); }
+  b.push(bk("pnum", {items:pozycje}));
+  b.push(bk("p", {text:"Uwaga!  wpisywać kolejno dokonywane zmiany w poszczególnych paragrafach", bold:true, italic:true}));
+  if (!drukOn()){
+    var upr = parseNum(d.uprawnieni), ob = parseNum(d.obecni);
+    b.push(bk("h", {text:"Głosowanie nad zmianami (dodatek kreatora)"}));
+    b.push(bk("p", {text:"W głosowaniu uczestniczyło " + (ob != null ? ob : "……") + " członków zwyczajnych spośród "
+      + (upr != null ? upr : "……") + " uprawnionych do głosowania"
+      + (upr != null && ob != null ? " (co stanowi " + (pctTxt(d.obecni, d.uprawnieni) || "……%") + ")" : "")
+      + ". Każdą zmianę poddano pod głosowanie oddzielnie; zmiana statutu wymaga większości 2/3 głosów przy obecności co najmniej połowy członków zwyczajnych. Wyniki głosowań dokumentuje protokół komisji skrutacyjnej."}));
+    b.push(bk("table", {
+      head:["Lp.", "Paragraf statutu", "Za", "Przeciw", "Wstrzymujący się", "Wynik"],
+      widths:[5, 35, 10, 12, 16, 22],
+      rows: zmiany.length ? zmiany.map(function(z, i){
+        var przyjeta = wzZmianaPrzyjeta(z, d);
+        return [String(i+1)+".", "§ " + trim(z.paragraf), numCell(z.za), numCell(z.przeciw), numCell(z.wstrz),
+          przyjeta === true ? "zmiana przyjęta" : przyjeta === false ? "zmiana nieprzyjęta" : ""];
+      }) : [["1.", "", "", "", "", ""]]
+    }));
+    var odrzucone = zmiany.filter(function(z){ return wzZmianaPrzyjeta(z, d) === false; });
+    if (odrzucone.length)
+      b.push(bk("p", {text:"Zmiany oznaczone jako nieprzyjęte nie wchodzą w życie i nie podlegają zgłoszeniu do Krajowego Rejestru Sądowego."}));
+    b.push(bk("small", {text:"Załącznik nr 2 do uchwały (jednolity tekst Statutu OSP po zmianach) przygotowuje Zarząd OSP — kreator go nie generuje. Zmianę statutu zgłasza się do KRS; skutek zmiany następuje z chwilą wpisu do rejestru."}));
+  }
+  return b;
+}
+
+/* ---- 11. Karty do głosowania tajnego ---- */
+function blankWzKarty(){
+  return {
+    nazwaOSP:"", data:"",
+    kartyZarzad:true, kartyKR:true, kartyDelegaci:true, kartyPrzedstawiciele:true,
+    miejscaZarzad:"7", miejscaKR:"3", miejscaDelegaci:"3", miejscaPrzedstawiciele:"2",
+    kandydaciZarzad:[], kandydaciKR:[], kandydaciDelegaci:[], kandydaciPrzedstawiciele:[],
+    metoda:"x", liczbaKart:"10", kartNaStronie:"4", pusteWiersze:"0",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzKarty(){
+  var d = blankWzKarty();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.data=todayIso();
+  d.kandydaciZarzad=[{nazwa:"Anna Nowak"},{nazwa:"Jan Kowalski"},{nazwa:"Ewa Lewandowska"},{nazwa:"Marek Zieliński"},{nazwa:"Piotr Wiśniewski"},{nazwa:"Maria Kaczmarek"},{nazwa:"Paweł Kamiński"},{nazwa:"Tomasz Wójcik"}];
+  d.kandydaciKR=[{nazwa:"Paweł Kamiński"},{nazwa:"Maria Kaczmarek"},{nazwa:"Tomasz Wójcik"},{nazwa:"Ewa Lewandowska"}];
+  d.kandydaciDelegaci=[{nazwa:"Anna Nowak"},{nazwa:"Jan Kowalski"},{nazwa:"Marek Zieliński"}];
+  d.kandydaciPrzedstawiciele=[{nazwa:"Marek Zieliński"},{nazwa:"Piotr Wiśniewski"}];
+  return d;
+}
+function wzKartyForm(d){
+  var h = startCard();
+  h += card("Dane kart do głosowania", "Karty do głosowania tajnego na walnym zebraniu sprawozdawczo-wyborczym — osobna karta na każde głosowanie. Karty przygotowuje komisja skrutacyjna; karta nie zawiera podpisu głosującego. Wydrukuj karty, wytnij wzdłuż linii przerywanych i opieczętuj pieczęcią OSP.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
+    + field("Liczba kart do wydruku (na każde głosowanie)", textInput("liczbaKart", d.liczbaKart, "np. 20", "number"))
+    + field("Kart na stronie A4", selectInput("kartNaStronie", d.kartNaStronie, [["1","1 karta"],["2","2 karty"],["4","4 karty"]]))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Metoda głosowania", selectInput("metoda", d.metoda, [["x","znak „X” w kratce przy nazwisku"],["skreslanie","skreślanie nazwisk, na które się nie głosuje"]]))
+    + field("Puste wiersze na kandydatów zgłoszonych na sali", textInput("pusteWiersze", d.pusteWiersze, "np. 0", "number"))
+    + '</div>'
+    + importBtn("karty-z-komisji-wyborczej", "Pobierz kandydatów z protokołu komisji wyborczej"));
+  h += card("Głosowania", "Wybierz głosowania, dla których drukujesz karty, i liczbę miejsc do obsadzenia (instrukcja na karcie poda ją głosującym).",
+    CHK("kartyZarzad", d.kartyZarzad, "Karta na członków Zarządu OSP", true)
+    + (d.kartyZarzad ? field("Miejsc w Zarządzie", textInput("miejscaZarzad", d.miejscaZarzad, "np. 7", "number")) : "")
+    + CHK("kartyKR", d.kartyKR, "Karta na członków Komisji Rewizyjnej OSP", true)
+    + (d.kartyKR ? field("Miejsc w Komisji Rewizyjnej", textInput("miejscaKR", d.miejscaKR, "np. 3", "number")) : "")
+    + CHK("kartyDelegaci", d.kartyDelegaci, "Karta na delegatów na Zjazd Oddziału Gminnego ZOSP RP", true)
+    + (d.kartyDelegaci ? field("Miejsc dla delegatów", textInput("miejscaDelegaci", d.miejscaDelegaci, "np. 3", "number")) : "")
+    + CHK("kartyPrzedstawiciele", d.kartyPrzedstawiciele, "Karta na przedstawicieli do Zarządu Oddziału Gminnego ZOSP RP", true)
+    + (d.kartyPrzedstawiciele ? field("Miejsc dla przedstawicieli", textInput("miejscaPrzedstawiciele", d.miejscaPrzedstawiciele, "np. 2", "number")) : ""));
+  if (d.kartyZarzad) h += nameListSection("Kandydaci do Zarządu OSP", "Kolejność alfabetyczna, jak w protokole komisji wyborczej.", "kandydaciZarzad", d.kandydaciZarzad, "Dodaj kandydata");
+  if (d.kartyKR) h += nameListSection("Kandydaci do Komisji Rewizyjnej OSP", "", "kandydaciKR", d.kandydaciKR, "Dodaj kandydata");
+  if (d.kartyDelegaci) h += nameListSection("Kandydaci na delegatów", "", "kandydaciDelegaci", d.kandydaciDelegaci, "Dodaj kandydata");
+  if (d.kartyPrzedstawiciele) h += nameListSection("Kandydaci na przedstawicieli", "", "kandydaciPrzedstawiciele", d.kandydaciPrzedstawiciele, "Dodaj kandydata");
+  h += footerCard();
+  return h;
+}
+function wzKartyBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var dataTxt = d.data ? fmtDate(d.data) + " r." : "…………………";
+  var liczba = parseNum(d.liczbaKart); if (liczba == null || liczba < 1) liczba = 1; if (liczba > 200) liczba = 200;
+  var puste = parseNum(d.pusteWiersze); if (puste == null || puste < 0) puste = 0; if (puste > 10) puste = 10;
+  var defs = [
+    [d.kartyZarzad, "na członków Zarządu OSP", d.kandydaciZarzad, d.miejscaZarzad],
+    [d.kartyKR, "na członków Komisji Rewizyjnej OSP", d.kandydaciKR, d.miejscaKR],
+    [d.kartyDelegaci, "na delegatów na Zjazd Oddziału Gminnego ZOSP RP", d.kandydaciDelegaci, d.miejscaDelegaci],
+    [d.kartyPrzedstawiciele, "na przedstawicieli do Zarządu Oddziału Gminnego ZOSP RP", d.kandydaciPrzedstawiciele, d.miejscaPrzedstawiciele]
+  ];
+  var cards = [];
+  defs.forEach(function(def){
+    if (!def[0]) return;
+    var miejsca = parseNum(def[3]); if (miejsca == null || miejsca < 1) miejsca = 1;
+    var instrukcja = d.metoda==="skreslanie"
+      ? "Głosuj, skreślając nazwiska kandydatów, na których nie oddajesz głosu. Nieskreślonych może zostać nie więcej niż " + miejsca + " nazwisk (tyle, ile jest miejsc do obsadzenia). Głos jest nieważny, jeżeli: nieskreślonych nazwisk jest więcej niż " + miejsca + "; na karcie dopisano inne nazwiska lub uwagi; głos oddano na karcie innej niż ustalona (bez pieczęci OSP). Karta całkowicie przedarta jest nieważna. Nie podpisuj karty."
+      : "Głosuj, stawiając znak „X” (dwie linie przecinające się wewnątrz kratki) w kratce przy nazwiskach kandydatów, na których oddajesz głos. Możesz zaznaczyć nie więcej niż " + miejsca + " kandydatów (tyle, ile jest miejsc do obsadzenia). Głos jest nieważny, jeżeli: znak „X” postawiono przy większej liczbie nazwisk niż " + miejsca + "; na karcie dopisano inne nazwiska lub uwagi; głos oddano na karcie innej niż ustalona (bez pieczęci OSP). Karta całkowicie przedarta jest nieważna. Nie podpisuj karty.";
+    var names = namesOf(def[2]);
+    for (var i=0;i<liczba;i++)
+      cards.push({
+        unit:nazwa,
+        meeting:"Walne zebranie sprawozdawczo-wyborcze członków OSP w dniu " + dataTxt,
+        title:"KARTA DO GŁOSOWANIA",
+        subtitle:def[1],
+        instruction:instrukcja,
+        candidates:names,
+        emptyRows:puste,
+        metoda:d.metoda
+      });
+  });
+  b.push(bk("small", {text:"Karty do głosowania tajnego — wydrukuj, wytnij wzdłuż linii przerywanych i opieczętuj pieczęcią OSP. Komisja skrutacyjna liczy karty wydane, karty w urnie oraz głosy ważne i nieważne; wyniki wpisuje do protokołu komisji skrutacyjnej i uchwały nr 2 w sprawie wyborów."}));
+  if (cards.length) b.push(bk("karty", {cards:cards, perPage:parseNum(d.kartNaStronie) || 4}));
+  else b.push(bk("p", {text:"Wybierz co najmniej jedno głosowanie i wpisz kandydatów."}));
+  return b;
+}
+
+/* ---- 12. Karty ewidencyjne delegata i przedstawiciela (druki ZOSP 2026 poz. 14–15) ---- */
+function blankWzKartyEwid(){
+  return {
+    nazwaOSP:"", wojewodztwo:"", powiat:"", gmina:"", dataPodpisania:"",
+    osoby:[{rodzaj:"delegat", imieNazwisko:"", dataUrodzenia:"", funkcjaOSP:"", funkcjaZwiazek:"", stazOSP:"", stazWladze:"", emeryt:"", zatrudnienie:"", funkcjaPubliczna:"", funkcjaInstytucja:"", funkcjaCiag:"", odznaczenia:"", kodMiejscowosc:"", ulica:"", telefon:"", email:""}],
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzKartyEwid(){
+  var d = blankWzKartyEwid();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.wojewodztwo="podlaskie"; d.powiat="grajewski"; d.gmina="Przykładów"; d.dataPodpisania=todayIso();
+  d.osoby=[
+    {rodzaj:"delegat", imieNazwisko:"Marek Zieliński", dataUrodzenia:"1980-05-12", funkcjaOSP:"Prezes Zarządu OSP", funkcjaZwiazek:"", stazOSP:"od 2005 r.", stazWladze:"od 2021 r. — Zarząd OSP", emeryt:"Nie", zatrudnienie:"Urząd Gminy w Przykładowie", funkcjaPubliczna:"", funkcjaInstytucja:"", funkcjaCiag:"", odznaczenia:"Medal „Za Zasługi dla Pożarnictwa” | 2019-05-04\nOdznaka „Strażak Wzorowy” | 2015-05-03", kodMiejscowosc:"00-000 Przykładów", ulica:"ul. Strażacka 1", telefon:"600 100 200", email:"marek.zielinski@example.pl"},
+    {rodzaj:"przedstawiciel", imieNazwisko:"Piotr Wiśniewski", dataUrodzenia:"1985-09-30", funkcjaOSP:"Wiceprezes – Naczelnik OSP", funkcjaZwiazek:"", stazOSP:"od 2010 r.", stazWladze:"od 2021 r. — Zarząd OSP", emeryt:"Nie", zatrudnienie:"Zakład usługowy", funkcjaPubliczna:"", funkcjaInstytucja:"", funkcjaCiag:"", odznaczenia:"", kodMiejscowosc:"00-000 Przykładów", ulica:"ul. Polna 5", telefon:"600 300 400", email:""}
+  ];
+  return d;
+}
+function wzKartyEwidForm(d){
+  var h = startCard();
+  h += card("Dane kart ewidencyjnych", "Karty ewidencyjne delegatów na Zjazd Oddziału Gminnego ZOSP RP i przedstawicieli do Zarządu Oddziału Gminnego (druki ZOSP RP 2026 poz. 14–15) — oryginały przekazuje się z protokołem walnego zebrania do zarządu oddziału gminnego w terminie 7 dni. Każda karta ma 3 strony jak druk. Dane osobowe (data urodzenia, adres, telefon, e-mail) trafiają do Związku OSP RP — karta nie zawiera pola PESEL.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Województwo", textInput("wojewodztwo", d.wojewodztwo, "np. podlaskie"))
+    + field("Powiat", textInput("powiat", d.powiat, "np. grajewski"))
+    + field("Gmina", textInput("gmina", d.gmina, "np. Przykładów"))
+    + '</div>'
+    + field("Data podpisania kart", textInput("dataPodpisania", d.dataPodpisania, "", "date"))
+    + importBtn("kartyewid-z-uchwaly2", "Pobierz delegatów i przedstawicieli z uchwały nr 2 w sprawie wyborów"));
+  var osRenderer = function(item, i){
+    return itemText("osoby", i, "rodzaj", item.rodzaj, "Rodzaj karty: delegat / przedstawiciel")
+      + itemText("osoby", i, "imieNazwisko", item.imieNazwisko, "1. Imię i nazwisko")
+      + itemText("osoby", i, "dataUrodzenia", item.dataUrodzenia, "2. Data urodzenia (RRRR-MM-DD)")
+      + itemText("osoby", i, "funkcjaOSP", item.funkcjaOSP, "3. Aktualna funkcja w OSP")
+      + itemText("osoby", i, "funkcjaZwiazek", item.funkcjaZwiazek, "Aktualna funkcja w Związku OSP RP")
+      + itemText("osoby", i, "stazOSP", item.stazOSP, "4. Staż działalności w OSP")
+      + itemText("osoby", i, "stazWladze", item.stazWladze, "Staż we władzach ZOSP RP i oddziałów")
+      + itemText("osoby", i, "emeryt", item.emeryt, "5. Emeryt (Tak / Nie)")
+      + itemText("osoby", i, "zatrudnienie", item.zatrudnienie, "6. Miejsce zatrudnienia")
+      + itemText("osoby", i, "funkcjaPubliczna", item.funkcjaPubliczna, "7. Pełniona funkcja publiczna")
+      + itemText("osoby", i, "funkcjaInstytucja", item.funkcjaInstytucja, "(instytucja, nazwa organu samorządowego, miejscowość)")
+      + itemText("osoby", i, "funkcjaCiag", item.funkcjaCiag, "Ciąg dalszy pkt 7")
+      + itemTextarea("osoby", i, item.odznaczenia, 3, "8. Odznaczenia — każde w osobnym wierszu: rodzaj | data nadania")
+      + itemText("osoby", i, "kodMiejscowosc", item.kodMiejscowosc, "9. Kod i miejscowość")
+      + itemText("osoby", i, "ulica", item.ulica, "Ulica, nr domu, mieszkania")
+      + itemText("osoby", i, "telefon", item.telefon, "Nr telefonu kontaktowego")
+      + itemText("osoby", i, "email", item.email, "E-mail");
+  };
+  osRenderer.cols = "cols2";
+  h += listSection("Karty ewidencyjne", "Każda osoba dostaje osobną 3-stronicową kartę.", "osoby", d.osoby, osRenderer, "Dodaj kartę");
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzKartyEwidBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var loc = ospLoc(nazwa);
+  var dataPod = d.dataPodpisania ? fmtDate(d.dataPodpisania) + " r." : "";
+  var osoby = (d.osoby || []).filter(function(o){ return trim(o.imieNazwisko) || trim(o.rodzaj); });
+  if (!osoby.length) osoby = [blankWzKartyEwid().osoby[0]];
+  osoby.forEach(function(o, i){
+    if (i > 0) b.push(bk("pagebreak", {}));
+    var delegat = String(o.rodzaj || "").toLowerCase().indexOf("przedstaw") < 0;
+    b.push(bk("runhead", {lines:["Karta ewidencyjna"]}));
+    b.push(bk("ptitle", {lines:[[pX(delegat ? "KARTA DELEGATA (*)" : "KARTA PRZEDSTAWICIELA (*)")]]}));
+    pushB(b, fieldsBlock([
+      fld("Województwo", d.wojewodztwo, true),
+      fld("Powiat", d.powiat, true),
+      fld("Gmina", d.gmina, true),
+      fld("OSP", loc || nazwa, true)
+    ]));
+    b.push(bk("pline", {parts: delegat
+      ? [{x:"(*) DELEGAT - osoba z głosem decydującym reprezentująca OSP", b:true}, pX(" na zjeździe oddziału gminnego lub równorzędnego, z możliwością wyboru jako delegata na zjazd powiatowy, następnie wojewódzki, krajowy Związku OSP RP.")]
+      : [{x:"(*) PRZEDSTAWICIEL - osoba reprezentująca OSP", b:true}, pX(", wybrana do zarządu oddziału gminnego/równorzędnego ZOSP RP, z możliwością wyboru do zarządów szczebli wyższych organizacji tj. zarządu oddziału powiatowego/wojewódzkiego/zarządu głównego Związku OSP RP.")]}));
+    if (!delegat)
+      b.push(bk("pline", {parts:[
+      {x:"Uwaga: ", b:true},
+      pX("§ 38 ust. 3 Statutu Związku OSP RP: "),
+      {x:"„Powołani w skład zarządu oddziału wojewódzkiego przedstawiciele organizacji, stowarzyszeń lub innych instytucji współpracujących ze Związkiem nie mogą być wybierani w skład Zarządu Głównego”", i:true},
+      pX(". Odpowiednio stosuje się również § 51 ust. 3 Statutu Związku OSP RP w przypadku zarządów oddziałów powiatowych oraz § 62 ust. 3 Statutu Związku OSP RP w odniesieniu do zarządów oddziałów gminnych (równorzędnych).")
+    ]}));
+    b.push(bk("center", {lines:["KARTA EWIDENCYJNA", "działacza Związku Ochotniczych Straży Pożarnych RP"], bold:true}));
+    pushB(b, fieldsBlock([
+      fld("1. Imię i nazwisko", o.imieNazwisko, true),
+      fld("2. Data urodzenia", o.dataUrodzenia ? fmtDate(o.dataUrodzenia) : "", true),
+      fld("3. Aktualna funkcja w OSP", o.funkcjaOSP, true),
+      fld("Aktualna funkcja w Związku OSP RP", o.funkcjaZwiazek, true),
+      fld("4. Staż działalności w OSP", o.stazOSP, true),
+      fld("we władzach ZOSP RP i oddziałów", o.stazWladze, true),
+      fld("5. Emeryt", o.emeryt, true),
+      fld("6. Miejsce zatrudnienia", o.zatrudnienie, true),
+      fld("7. Pełniona funkcja publiczna", o.funkcjaPubliczna, true),
+      fld("(instytucja, nazwa organu samorządowego, miejscowość)", o.funkcjaInstytucja, true),
+      fld("ciąg dalszy", o.funkcjaCiag, true)
+    ]));
+    b.push(bk("pagebreak", {}));
+    b.push(bk("h", {text:"8. Posiadane odznaczenia państwowe, Związku OSP RP, inne:"}));
+    var odz = String(o.odznaczenia || "").split("\n").map(function(s){ return trim(s); }).filter(Boolean)
+      .map(function(s){ var p = s.split("|"); return [trim(p[0]), trim(p[1] || "")]; });
+    var odzRows = odz.map(function(x, k){ return [String(k+1)+".", x[0], x[1]]; });
+    while (odzRows.length < 9) odzRows.push([String(odzRows.length+1)+".", "", ""]);
+    b.push(bk("table", {head:["Lp.", "Rodzaj odznaczenia", "Data nadania"], widths:[8, 62, 30], rows:odzRows}));
+    b.push(bk("h", {text:"9. Adres do korespondencji:"}));
+    var adresLinie = [
+      [o.kodMiejscowosc, "(kod, miejscowość)"],
+      [o.ulica, "(ulica, nr domu, mieszkania)"],
+      [o.telefon, "(nr tel. kontaktowego)"],
+      [o.email, "(e-mail)"]
+    ];
+    adresLinie.forEach(function(x){
+      b.push(bk("pline", {parts:[pF(trim(x[0]), 460)]}));
+      b.push(bk("small", {text:x[1]}));
+    });
+    b.push(bk("p", {text:"Stwierdzam zgodność powyższych danych."}));
+    b.push(bk("pline", {parts:[pX("Data: "), pF(dataPod, 170), pX("            Podpis: "), pF("", 200)]}));
+    b.push(bk("pagebreak", {}));
+    b.push(bk("p", {text:"Wyrażam zgodę na przetwarzanie moich danych osobowych przez Administratora Danych Osobowych, tj. Związek Ochotniczych Straży Pożarnych Rzeczypospolitej Polskiej z siedzibą w Warszawie przy ul. Oboźnej 1 wyłącznie w celach działalności statutowej Związku OSP RP."}));
+    b.push(bk("p", {text:"Dodatkowo, potwierdzam otrzymanie informacji, że:"}));
+    b.push(bk("ul", {items:[
+      "aby skontaktować się z Administratorem Danych Osobowych należy wysłać wiadomość e-mail na adres iod@zosprp.org.pl z adresu, którego zgoda dotyczy. Listy w formie tradycyjnej można również kierować pod adres: Związek OSP RP, ul. Oboźna 1, 00-815 Warszawa. List musi być opatrzony czytelnym podpisem oraz informacjami umożliwiającymi dokładną weryfikację osoby wnioskującej,",
+      "podanie powyższych danych jest dobrowolne,",
+      "mam prawo do:",
+      "— bycia poinformowanym o operacjach przetwarzania,",
+      "— dostępu do danych osobowych,",
+      "— sprostowania/uzupełnienia danych osobowych,",
+      "— usunięcia danych osobowych (prawo do bycia zapomnianym),",
+      "— ograniczenia przetwarzania danych osobowych,",
+      "— przenoszenia danych osobowych,",
+      "— sprzeciwu wobec przetwarzania danych osobowych,",
+      "moje dane nie będą udostępniane innym podmiotom, chyba, że jest to niezbędne ze względu na realizację celu lub ustawowego obowiązku,",
+      "moje dane nie są profilowane,",
+      "moje dane nie będą przekazywane poza Europejski Obszar Gospodarczy,",
+      "jeżeli podejrzewam, że przetwarzanie moich danych osobowych narusza przepisy prawa mam możliwość wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych,",
+      "moje dane osobowe zostaną usunięte po 50 latach od ustania członkostwa we władzach Związku OSP RP."
+    ]}));
+    b.push(bk("pline", {parts:[pX("Data: "), pF(dataPod, 170), pX("            Podpis: "), pF("", 200)]}));
+    b.push(bk("p", {text:"W toku przetwarzania danych należy zastosować środki techniczne i organizacyjne zapewniające ochronę przetwarzanych danych osobowych odpowiednią do zagrożeń oraz kategorii danych objętych ochroną, a w szczególności należy zabezpieczyć dane przed ich udostępnieniem osobom nieupoważnionym, zabraniem przez osobę nieuprawnioną, przetwarzaniem z naruszeniem ustawy o ochronie danych osobowych oraz zmianą, utratą, uszkodzeniem lub zniszczeniem.", italic:true}));
+    b.push(bk("p", {text:"Informacja dotycząca przekazywania dokumentacji w toku kampanii sprawozdawczo-wyborczej w Związku OSP RP:", bold:true, italic:true}));
+    if (delegat){
+      b.push(bk("ul", {items:["Karta ewidencyjna delegata OSP na zjazd oddziału gminnego/równorzędnego ZOSP RP w oryginale pozostaje w dokumentacji oddziału gminnego/równorzędnego. Kopię karty ewidencyjnej wraz z dokumentacją ze zjazdu należy przekazać do zarządu oddziału powiatowego. W przypadku wyboru delegata na zjazd wojewódzki kopię karty wraz z dokumentacją ze zjazdu powiatowego należy przekazać do oddziału wojewódzkiego. W przypadku wyboru delegata na zjazd krajowy, kopię karty należy załączyć do dokumentacji do przekazania do Zarządu Głównego."]}));
+    } else {
+      b.push(bk("ul", {items:[
+        "Karta ewidencyjna przedstawiciela OSP do zarządu oddziału gminnego/równorzędnego ZOSP RP w oryginale pozostaje w dokumentacji oddziału gminnego/równorzędnego.",
+        "Kopię karty ewidencyjnej w przypadku wyboru przedstawiciela należy wraz z dokumentacją zjazdową przekazać na wyższy szczebel organizacji.",
+        "Karta ewidencyjna przedstawiciela, reprezentującego instytucję lub inny podmiot współpracujący ze Związkiem OSP RP na danym szczeblu organizacji, powołanego uchwałą zjazdu, pozostaje w dokumentacji oddziału ZOSP RP."
+      ]}));
+    }
+    b.push(bk("small", {text:"Druk obowiązuje na wszystkich szczeblach organizacyjnych Związku OSP RP."}));
+  });
+  pushB(b, sentencesBlock("", customPairs(d)));
+  return b;
+}
+
+/* ---- 13. Uchwała o zatwierdzeniu sprawozdania finansowego (druk uzup. 5) ---- */
+function blankWzUchwalaFin(){
+  return {
+    nazwaOSP:"", nrUchwaly:"", rok:"", data:"", rodzajZebrania:"sprawozdawcze",
+    paragrafStatutu:"", rokObrotowy:"",
+    przewodniczacy:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzUchwalaFin(){
+  var d = blankWzUchwalaFin();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.nrUchwaly="3"; d.rok=String(new Date().getFullYear()); d.data=todayIso();
+  d.rokObrotowy=String(new Date().getFullYear()-1);
+  d.przewodniczacy="Marek Zieliński";
+  return d;
+}
+function wzUchwalaFinForm(d){
+  var h = startCard();
+  h += card("Dane uchwały", "Uchwała walnego zebrania o zatwierdzeniu rocznego sprawozdania finansowego sporządzonego wg ustawy o rachunkowości (druk uzupełniający ZOSP RP uzup. 5). Numer w druku jest pusty — wpisz kolejny numer po uchwałach nr 1–3. Uchwała dotyczy OSP prowadzącej pełną księgowość; skan uchwały dołącza się do e-sprawozdania składanego do Szefa Krajowej Administracji Skarbowej. Druk nie zawiera postanowień o wyniku finansowym — rozstrzygnięcie o nadwyżce/strata zapisz w uniwersalnej uchwale kreatora.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 3"))
+    + field("Rok", textInput("rok", d.rok, "np. 2027", "number"))
+    + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Rodzaj walnego zebrania", selectInput("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"],["nadzwyczajne","nadzwyczajne"]]))
+    + field("Rok obrotowy sprawozdania", textInput("rokObrotowy", d.rokObrotowy, "np. 2026", "number"))
+    + field("Paragraf statutu (sam numer, puste = „§ __”)", textInput("paragrafStatutu", d.paragrafStatutu, "np. 20"))
+    + '</div>');
+  h += card("Podpis", "Uchwałę podpisuje wyłącznie przewodniczący zebrania (jak w druku).",
+    field("Przewodniczący zebrania", textInput("przewodniczacy", d.przewodniczacy, "Imię i nazwisko")));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzUchwalaFinBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var loc = ospLoc(nazwa);
+  var wyborcze = d.rodzajZebrania==="sprawozdawczo-wyborcze";
+  var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
+  var rokOb = trim(d.rokObrotowy) || "…………";
+  if (drukOn()){
+    b.push(bk("runhead", {lines:["Uchwała", "walnego zebrania " + rodzajGen + " członków OSP", "w sprawie zatwierdzenia sprawozdania finansowego"]}));
+    b.push(bk("ptitle", {lines:[
+      [pX("Uchwała nr "), pF(d.nrUchwaly, 190)],
+      [pX("walnego zebrania " + rodzajGen + " członków")],
+      [pX("Ochotniczej Straży Pożarnej "), pF(loc, 260)],
+      [pX("z dnia "), pF(d.data ? fmtDate(d.data) : "", 190)]
+    ]}));
+  } else {
+    b.push(attachBlock(wyborcze ? "wyborcze" : "sprawozdawcze"));
+    b.push(bk("head", {
+      title:"Uchwała nr " + (trim(d.nrUchwaly) || "……") + (trim(d.rok) ? "/" + trim(d.rok) : ""),
+      organ:"walnego zebrania " + rodzajGen + " członków " + ospGen(nazwa) + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………"),
+      subject:"w sprawie: zatwierdzenia sprawozdania finansowego"
+    }));
+  }
+  b.push(bk("pline", {bold:true, parts:[pX("w sprawie: zatwierdzenia sprawozdania finansowego")]}));
+  b.push(bk("pline", {parts:[
+    pX("Na podstawie ustawy z dnia 7 kwietnia 1989 r. Prawo o stowarzyszeniach oraz art. 53 ust. 1 ustawy z dnia 29 września 1994 r. o rachunkowości, zgodnie z treścią § "),
+    pF(trim(d.paragrafStatutu) || "__", 60),
+    pX(" Statutu OSP, na wniosek Zarządu OSP, po wysłuchaniu głosów w dyskusji Ochotnicza Straż Pożarna w "),
+    pF(loc, 220),
+    pX(" p o s t a n a w i a:")
+  ]}));
+  b.push(bk("h", {text:"§ 1.", center:true}));
+  b.push(bk("p", {text:"Zatwierdzić roczne sprawozdanie finansowe OSP za rok " + rokOb}));
+  b.push(bk("h", {text:"§ 2.", center:true}));
+  b.push(bk("p", {text:"Uchwała wchodzi w życie z dniem jej podjęcia."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("signatures", {cols:2, items:[
+    {label:"", name:"", caption:""},
+    {label:"Przewodniczący zebrania", name:trim(d.przewodniczacy), caption:"(podpis)"}
+  ]}));
+  b.push(bk("p", {text:"Uwaga!: Wyłącznie do zastosowania w OSP, która nie korzysta z uproszczonej formy prowadzenia rachunkowości", bold:true, italic:true}));
+  if (!drukOn())
+    b.push(bk("small", {text:"Sprawozdanie finansowe zatwierdza się w terminie 6 miesięcy od dnia bilansowego (zwykle do 30 czerwca). Złożenie e-sprawozdania wraz ze skanem uchwały do Szefa KAS następuje w terminie 15 dni od zatwierdzenia (art. 69 ustawy o rachunkowości)."}));
+  return b;
+}
+
+/* ---- 14. Uchwała o uproszczonej ewidencji przychodów i kosztów (druk uzup. 4) ---- */
+function blankWzUchwalaEwid(){
+  return {
+    nazwaOSP:"", nrUchwaly:"", rok:"", data:"", rodzajZebrania:"sprawozdawcze",
+    rokPodatkowy:"",
+    przewodniczacy:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzUchwalaEwid(){
+  var d = blankWzUchwalaEwid();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.nrUchwaly="4"; d.rok=String(new Date().getFullYear()); d.data=todayIso();
+  d.rokPodatkowy=String(new Date().getFullYear());
+  d.przewodniczacy="Marek Zieliński";
+  return d;
+}
+function wzUchwalaEwidForm(d){
+  var h = startCard();
+  h += card("Dane uchwały", "Uchwała walnego zebrania o prowadzeniu uproszczonej ewidencji przychodów i kosztów zamiast ksiąg rachunkowych (art. 10a ustawy o działalności pożytku publicznego i o wolontariacie; druk uzupełniający ZOSP RP uzup. 4). Numer w druku jest pusty — wpisz kolejny numer po uchwałach nr 1–3. Warunki art. 10a ust. 1: OSP nie prowadzi działalności gospodarczej, nie ma statusu OPP, a jej przychody w roku poprzedzającym nie przekroczyły 1 000 000 zł. Po uchwale Zarząd zawiadamia naczelnika urzędu skarbowego do końca 3. miesiąca roku podatkowego — dlatego zebranie powinno odbyć się najpóźniej do końca marca. Rok podatkowy poniżej jest tylko informacyjny i nie drukuje się w uchwale (jak w druku).",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 4"))
+    + field("Rok", textInput("rok", d.rok, "np. 2027", "number"))
+    + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Rodzaj walnego zebrania", selectInput("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"],["nadzwyczajne","nadzwyczajne"]]))
+    + field("Rok podatkowy od którego (informacyjnie)", textInput("rokPodatkowy", d.rokPodatkowy, "np. 2027", "number"))
+    + '</div>');
+  h += card("Podpis", "Uchwałę podpisuje wyłącznie przewodniczący zebrania (jak w druku).",
+    field("Przewodniczący zebrania", textInput("przewodniczacy", d.przewodniczacy, "Imię i nazwisko")));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzUchwalaEwidBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var loc = ospLoc(nazwa);
+  var wyborcze = d.rodzajZebrania==="sprawozdawczo-wyborcze";
+  var rodzajGen = wyborcze ? "sprawozdawczo-wyborczego" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego";
+  var rodzajMian = wyborcze ? "sprawozdawczo-wyborcze" : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajne" : "sprawozdawcze";
+  if (drukOn()){
+    b.push(bk("runhead", {lines:["Uchwała", "walnego zebrania " + rodzajGen + " członków OSP"]}));
+    b.push(bk("ptitle", {lines:[
+      [pX("Uchwała nr "), pF(d.nrUchwaly, 190)],
+      [pX("walnego zebrania " + rodzajGen + " członków OSP")],
+      [pX("Ochotniczej Straży Pożarnej "), pF(loc, 260)],
+      [pX("z dnia "), pF(d.data ? fmtDate(d.data) : "", 190)]
+    ]}));
+  } else {
+    b.push(attachBlock(wyborcze ? "wyborcze" : "sprawozdawcze"));
+    b.push(bk("head", {
+      title:"Uchwała nr " + (trim(d.nrUchwaly) || "……") + (trim(d.rok) ? "/" + trim(d.rok) : ""),
+      organ:"walnego zebrania " + rodzajGen + " członków " + ospGen(nazwa) + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………"),
+      subject:"w sprawie: prowadzenia uproszczonej ewidencji przychodów i kosztów"
+    }));
+  }
+  b.push(bk("pline", {bold:true, parts:[pX("w sprawie: prowadzenia uproszczonej ewidencji przychodów i kosztów")]}));
+  b.push(bk("pline", {parts:[
+    pX("Działając, na podstawie Statutu Ochotniczej Straży Pożarnej "), pF(loc, 220),
+    pX(" oraz na podstawie, art. 2 ust. 5 ustawy o rachunkowości w zw. z art. 10a "),
+    {x:"warunki prowadzenia uproszczonej ewidencji przychodów i kosztów", i:true},
+    pX(" ust. 1 ustawy z dnia 24 kwietnia 2003 r. o działalności pożytku publicznego i o wolontariacie, walne zebranie " + rodzajMian + " członków OSP postanawia:")
+  ]}));
+  b.push(bk("h", {text:"§ 1.", center:true}));
+  b.push(bk("pline", {parts:[
+    pX("Podjąć decyzję w sprawie prowadzenia uproszczonej ewidencji przychodów i kosztów w Ochotniczej Straży Pożarnej w "),
+    pF(loc, 220),
+    pX(" z zastosowaniem Rozporządzenia Ministra Finansów z dnia 22 grudnia 2025 r. (Dz.U. z 2025 r. poz. 1880).")
+  ]}));
+  b.push(bk("h", {text:"§ 2.", center:true}));
+  b.push(bk("p", {text:"Wykonanie uchwały powierzyć Zarządowi."}));
+  b.push(bk("h", {text:"§ 3.", center:true}));
+  b.push(bk("p", {text:"Uchwała wchodzi w życie z dniem podjęcia."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("signatures", {cols:2, items:[
+    {label:"", name:"", caption:""},
+    {label:"Przewodniczący zebrania", name:trim(d.przewodniczacy), caption:"(podpis)"}
+  ]}));
+  if (!drukOn()){
+    b.push(bk("h", {text:"Informacja dla Zarządu (nie jest częścią uchwały)"}));
+    b.push(bk("p", {text:"Zarząd OSP zawiadamia naczelnika urzędu skarbowego właściwego ze względu na siedzibę OSP o wyborze prowadzenia uproszczonej ewidencji przychodów i kosztów w terminie do końca 3. miesiąca roku podatkowego"
+      + (trim(d.rokPodatkowy) ? " " + trim(d.rokPodatkowy) : "") + " (art. 10a ust. 3 ustawy o działalności pożytku publicznego i o wolontariacie)."}));
+    b.push(bk("p", {text:"Warunki prowadzenia uproszczonej ewidencji (art. 10a ust. 1): OSP nie prowadzi działalności gospodarczej w rozumieniu Prawa przedsiębiorców, nie posiada statusu organizacji pożytku publicznego, a jej przychody w roku poprzedzającym rok wyboru nie przekroczyły 1 000 000 zł (bez darowizn rzeczowych na działalność statutową). Jednostka na uproszczonej ewidencji nie sporządza sprawozdania finansowego."}));
+  }
+  return b;
+}
+
+/* ---- 15. Ukonstytuowanie się Zarządu i Komisji Rewizyjnej ---- */
+function blankWzUkonstytuowanie(){
+  return {
+    nazwaOSP:"", organ:"zarzad", forma:"protokol",
+    nrUchwaly:"1", data:"", miejsce:"", dataWyboru:"", paragrafStatutu:"§ 24",
+    prowadzacy:"", protokolant:"", trybGlosowania:"jawne",
+    obecni:[], sklad:[],
+    glosZa:"", glosPrzeciw:"", glosWstrz:"",
+    postKrs:true, postOddzial:true, postBank:true, postPrzekazanie:false,
+    reprezentacja:"prezes-skarbnik", zalacznikReprezentacja:false,
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzUkonstytuowanie(){
+  var d = blankWzUkonstytuowanie();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.data=todayIso(); d.dataWyboru=todayIso(); d.miejsce="remiza OSP w Przykładowie";
+  d.prowadzacy="Marek Zieliński"; d.protokolant="Anna Nowak";
+  d.obecni=[{nazwa:"Marek Zieliński"},{nazwa:"Anna Nowak"},{nazwa:"Jan Kowalski"},{nazwa:"Piotr Wiśniewski"},{nazwa:"Ewa Lewandowska"}];
+  d.sklad=[
+    {nazwa:"Marek Zieliński", funkcja:"Prezes Zarządu"},
+    {nazwa:"Piotr Wiśniewski", funkcja:"Wiceprezes – Naczelnik"},
+    {nazwa:"Jan Kowalski", funkcja:"Wiceprezes"},
+    {nazwa:"Anna Nowak", funkcja:"Sekretarz"},
+    {nazwa:"Ewa Lewandowska", funkcja:"Skarbnik"}
+  ];
+  d.glosZa="5"; d.glosPrzeciw="0"; d.glosWstrz="0";
+  return d;
+}
+function wzUkonstytuowanieForm(d){
+  var zarzad = d.organ!=="kr";
+  var h = startCard();
+  h += card("Dane ukonstytuowania", "Walne zebranie wybiera skład władz, a funkcje zarząd i komisja rewizyjna ustalają ze swego grona na pierwszym posiedzeniu (zwykle w przerwie zebrania wyborczego). Pakiet ZOSP RP nie ma osobnego druku — dokument oparto na wzorach uchwał ukonstytuowania.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid2">'
+    + field("Organ", SELR("organ", d.organ, [["zarzad","Zarząd OSP"],["kr","Komisja Rewizyjna OSP"]]))
+    + field("Forma dokumentu", SELR("forma", d.forma, [["protokol","Protokół pierwszego posiedzenia z uchwałą"],["uchwala","Sama uchwała o ukonstytuowaniu"]]))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Numer uchwały / protokołu", textInput("nrUchwaly", d.nrUchwaly, "np. 1"))
+    + field("Data posiedzenia", textInput("data", d.data, "", "date"))
+    + field("Data walnego zebrania wyborczego", textInput("dataWyboru", d.dataWyboru, "", "date"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Miejsce posiedzenia", textInput("miejsce", d.miejsce, "np. remiza OSP"))
+    + field("Paragraf statutu o wyborze funkcyjnych", textInput("paragrafStatutu", d.paragrafStatutu, "np. § 24"))
+    + '</div>'
+    + importBtn("ukonstytuowanie-z-uchwaly2", "Pobierz skład wybrany z uchwały nr 2 w sprawie wyborów"));
+  if (d.forma==="protokol"){
+    h += card("Przebieg posiedzenia", "",
+      '<div class="grid3">'
+      + field("Posiedzenie otworzył i prowadził", textInput("prowadzacy", d.prowadzacy, "Imię i nazwisko"))
+      + field("Protokolant", textInput("protokolant", d.protokolant, "Imię i nazwisko"))
+      + field("Tryb głosowania", selectInput("trybGlosowania", d.trybGlosowania, [["jawne","jawne"],["tajne","tajne"]]))
+      + '</div>');
+    h += nameListSection("Obecni członkowie " + (zarzad ? "Zarządu" : "Komisji Rewizyjnej"), "Uchwały zapadają zwykłą większością przy obecności co najmniej połowy członków organu.", "obecni", d.obecni, "Dodaj osobę");
+  }
+  var skRenderer = function(item, i){
+    return itemText("sklad", i, "nazwa", item.nazwa, "Imię i nazwisko")
+      + itemText("sklad", i, "funkcja", item.funkcja, zarzad ? "Funkcja (Prezes / Wiceprezes – Naczelnik / Wiceprezes / Sekretarz / Skarbnik / Gospodarz / Kronikarz / Zastępca naczelnika / Członek Zarządu)" : "Funkcja (Przewodniczący / Wiceprzewodniczący / Sekretarz / Członek Komisji)");
+  };
+  skRenderer.cols = "cols";
+  h += listSection("Skład po ukonstytuowaniu", zarzad
+      ? "Funkcje obligatoryjne: prezes, wiceprezes-naczelnik, sekretarz i skarbnik; opcjonalnie gospodarz, kronikarz i zastępca naczelnika. Podpis pod dokumentem oznacza zgodę na objęcie funkcji (potrzebną do KRS)."
+      : "Komisja wybiera przewodniczącego, a opcjonalnie wiceprzewodniczącego i sekretarza. Funkcji w zarządzie i komisji rewizyjnej nie można łączyć.",
+    "sklad", d.sklad, skRenderer, "Dodaj osobę");
+  h += card("Głosowanie i postanowienia dodatkowe", "",
+    glosyFields("glos", d)
+    + CHK("postKrs", d.postKrs, "Zgłoszenie zmian w składzie władz do KRS w terminie 7 dni (formularz KRS-Z20 + załącznik KRS-ZK)", true)
+    + CHK("postOddzial", d.postOddzial, "Przekazanie protokołu walnego zebrania do Zarządu Oddziału Gminnego ZOSP RP", true)
+    + CHK("postBank", d.postBank, "Aktualizacja danych władz w banku, komendzie PSP i urzędzie gminy", true)
+    + CHK("postPrzekazanie", d.postPrzekazanie, "Przejęcie dokumentacji i majątku od ustępującego zarządu (protokół przekazania)", true)
+    + CHK("zalacznikReprezentacja", d.zalacznikReprezentacja, "Załącznik informacyjny: osoby uprawnione do reprezentacji OSP wg statutu (z miejscem na wzór podpisu)", true)
+    + (d.zalacznikReprezentacja ? field("Zasada reprezentacji wg statutu", selectInput("reprezentacja", d.reprezentacja, [
+        ["prezes-skarbnik","prezes lub wiceprezes i skarbnik"],
+        ["dwoch-lacznie","dwaj członkowie zarządu działający łącznie, w tym prezes lub wiceprezes"]
+      ])) : ""));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzUkonstytuowanieBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var zarzad = d.organ!=="kr";
+  var organNazwa = zarzad ? "Zarządu" : "Komisji Rewizyjnej";
+  var dataTxt = d.data ? fmtDate(d.data) + " r." : "…………………";
+  var dataWybTxt = d.dataWyboru ? fmtDate(d.dataWyboru) + " r." : "…………………";
+  var sklad = (d.sklad || []).filter(function(x){ return trim(x.nazwa); });
+  var uchwalaTresc = function(){
+    var out = [];
+    out.push(bk("p", {text:"Działając na podstawie " + (trim(d.paragrafStatutu) || "§ 24") + " statutu " + ospGen(nazwa)
+      + ", " + (zarzad ? "Zarząd OSP wybrany" : "Komisja Rewizyjna OSP wybrana")
+      + " przez walne zebranie członków w dniu " + dataWybTxt + " postanawia wybrać ze swego grona:"}));
+    out.push(bk("h", {text:"§ 1"}));
+    if (sklad.length){
+      out.push(bk("table", {
+        head:["Funkcja", "Imię i nazwisko", "Podpis (zgoda na objęcie funkcji)"],
+        widths:[34, 33, 33],
+        rows:sklad.map(function(x){ return [trim(x.funkcja) || "Członek " + organNazwa, trim(x.nazwa), ""]; }),
+        tall:true
+      }));
+    } else {
+      out.push(bk("p", {text:(zarzad
+        ? "Prezesa: …………………, wiceprezesa-naczelnika: …………………, wiceprezesa: …………………, sekretarza: …………………, skarbnika: …………………, członków Zarządu: …………………."
+        : "Przewodniczącego: …………………, wiceprzewodniczącego: …………………, sekretarza: …………………, członków Komisji: ………………….")}));
+    }
+    out.push(bk("h", {text:"§ 2"}));
+    out.push(bk("p", {text:"Uchwała wchodzi w życie z dniem podjęcia."}));
+    return out;
+  };
+  var postanowienia = [];
+  if (d.postKrs) postanowienia.push("zgłosić zmiany w składzie " + organNazwa + " do Krajowego Rejestru Sądowego w terminie 7 dni od dnia wyboru (formularz KRS-Z20 wraz z załącznikiem KRS-ZK)");
+  if (d.postOddzial) postanowienia.push("przekazać protokół z walnego zebrania sprawozdawczo-wyborczego do Zarządu Oddziału Gminnego ZOSP RP");
+  if (d.postBank) postanowienia.push("zaktualizować dane władz OSP w banku, komendzie powiatowej PSP i urzędzie gminy");
+  if (d.postPrzekazanie) postanowienia.push("przejąć dokumentację i majątek OSP od ustępującego zarządu na podstawie protokołu przekazania");
+  if (d.forma==="uchwala"){
+    b.push(bk("head", {
+      title:"Uchwała nr " + (trim(d.nrUchwaly) || "……"),
+      organ:organNazwa + " " + ospGen(nazwa) + " z dnia " + dataTxt,
+      subject:"w sprawie ukonstytuowania się " + organNazwa + " OSP"
+    }));
+    uchwalaTresc().forEach(function(x){ b.push(x); });
+  } else {
+    b.push(bk("head", {
+      title:"Protokół nr " + (trim(d.nrUchwaly) || "……") + " z posiedzenia " + organNazwa + " " + ospGen(nazwa),
+      organ:"odbytego w dniu " + dataTxt + (trim(d.miejsce) ? " w " + trim(d.miejsce) : "")
+    }));
+    b.push(bk("p", {text:"Posiedzenie otworzył i prowadził " + valOr(d.prowadzacy)
+      + ". Protokolantem wybrano " + valOr(d.protokolant) + "."}));
+    var obecni = namesOf(d.obecni);
+    b.push(bk("p", {text:"Obecni członkowie " + organNazwa + ": "
+      + (obecni.length ? obecni.join(", ") : "…………………")
+      + ". Obecnych " + (obecni.length || "……") + " na " + (sklad.length || "……")
+      + " członków " + organNazwa + " — posiedzenie jest zdolne do podejmowania uchwał."}));
+    b.push(bk("h", {text:"Porządek posiedzenia"}));
+    b.push(bk("ol", {items:[
+      "Ukonstytuowanie się " + organNazwa + " — wybór funkcyjnych.",
+      "Sprawy organizacyjne związane ze zmianą władz OSP.",
+      "Wolne wnioski."
+    ]}));
+    b.push(bk("h", {text:"Ukonstytuowanie się " + organNazwa}));
+    b.push(bk("p", {text:"W głosowaniu " + (d.trybGlosowania==="tajne" ? "tajnym" : "jawnym")
+      + " zgłoszono kandydatów na poszczególne funkcje (za zgodą kandydatów) i podjęto uchwałę o następującej treści:"}));
+    uchwalaTresc().forEach(function(x){ b.push(x); });
+    var za = parseNum(d.glosZa), pr = parseNum(d.glosPrzeciw), ws = parseNum(d.glosWstrz);
+    b.push(bk("p", {text:"Wynik głosowania nad uchwałą: za " + (za != null ? za : "……") + ", przeciw " + (pr != null ? pr : "……")
+      + ", wstrzymujących się " + (ws != null ? ws : "……") + " — uchwałę "
+      + (za != null && pr != null ? (za > pr ? "podjęto" : "nie podjęto") : "podjęto") + "."}));
+    if (postanowienia.length){
+      b.push(bk("h", {text:"Sprawy organizacyjne"}));
+      b.push(bk("p", {text:"Postanowiono: " + postanowienia.join("; ") + "."}));
+    }
+    b.push(bk("p", {text:"Na tym posiedzenie zakończono i protokół podpisano."}));
+  }
+  if (d.forma!=="uchwala" && postanowienia.length && false) {}
+  if (d.forma==="uchwala" && postanowienia.length)
+    b.push(bk("p", {text:"Postanowiono ponadto: " + postanowienia.join("; ") + "."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  if (d.forma==="uchwala"){
+    b.push(bk("sigs", {heading:"Podpisy członków " + organNazwa + " OSP", items:sklad.length
+      ? sklad.map(function(x){ return {funkcja:trim(x.funkcja) || "Członek " + organNazwa, nazwa:trim(x.nazwa)}; })
+      : [{funkcja:"Członek " + organNazwa, nazwa:""}]}));
+  } else {
+    b.push(bk("signatures", {cols:2, items:[
+      {label:"Przewodniczący posiedzenia", name:trim(d.prowadzacy), caption:"(podpis)"},
+      {label:"Protokolant", name:trim(d.protokolant), caption:"(podpis)"}
+    ]}));
+  }
+  if (d.zalacznikReprezentacja){
+    b.push(bk("pagebreak", {}));
+    b.push(bk("h", {text:"Załącznik informacyjny: osoby uprawnione do reprezentacji OSP"}));
+    b.push(bk("p", {text:"Zgodnie ze statutem " + ospGen(nazwa) + " umowy, pełnomocnictwa i dokumenty finansowe podpisuje w imieniu OSP "
+      + (d.reprezentacja==="dwoch-lacznie"
+          ? "dwóch członków zarządu działających łącznie, w tym prezes lub wiceprezes"
+          : "prezes lub wiceprezes i skarbnik")
+      + ". Załącznik ma charakter pomocniczy — bank przyjmuje własną kartę wzorów podpisów na podstawie aktualnego odpisu z KRS i statutu."}));
+    var rep = sklad.filter(function(x){ return /prezes|skarbnik/i.test(x.funkcja || ""); });
+    b.push(bk("table", {
+      head:["Funkcja", "Imię i nazwisko", "Wzór podpisu"],
+      widths:[34, 33, 33],
+      rows:(rep.length ? rep : sklad).map(function(x){ return [trim(x.funkcja), trim(x.nazwa), ""]; }),
+      tall:true
+    }));
+  }
+  return b;
+}
+
+/* ---- 16. Pełnomocnictwo na walne zebranie ---- */
+function blankWzPelnomocnictwo(){
+  return {
+    nazwaOSP:"", miejscowosc:"", data:"",
+    mocodawca:"", mocodawcaAdres:"", mocodawcaDowol:"",
+    pelnomocnik:"", pelnomocnikAdres:"", pelnomocnikDowol:"", pelnomocnikCzlonkiem:true,
+    rodzajZebrania:"sprawozdawcze", dataZebrania:"", miejsceZebrania:"",
+    zakres:"wszystkie", zakresOpis:"", paragrafStatutu:"",
+    oswBrakInnego:true,
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzPelnomocnictwo(){
+  var d = blankWzPelnomocnictwo();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.miejscowosc="Przykładów"; d.data=todayIso();
+  d.mocodawca="Jan Kowalski"; d.mocodawcaAdres="ul. Polna 3, 00-000 Przykładów";
+  d.pelnomocnik="Anna Nowak"; d.pelnomocnikAdres="ul. Leśna 7, 00-000 Przykładów";
+  d.dataZebrania=todayIso(); d.miejsceZebrania="remiza OSP w Przykładowie";
+  d.paragrafStatutu="§ 9 ust. 3";
+  return d;
+}
+function wzPelnomocnictwoForm(d){
+  var h = startCard();
+  h += card("Dane pełnomocnictwa", "UWAGA: użyj tylko, jeśli statut Twojej OSP dopuszcza udział i głosowanie przez pełnomocnika albo co najmniej go nie zabrania. Wzorcowy statut OSP takiego zapisu nie zawiera — przy milczeniu statutu głos pełnomocnika może zostać zakwestionowany, zwłaszcza przy wyborach władz i zmianie statutu. Bezpieczniej najpierw dopisać zasady pełnomocnictwa do statutu lub regulaminu obrad.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid2">'
+    + field("Miejscowość udzielenia", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
+    + field("Data udzielenia", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + field(opt("Paragraf statutu dopuszczający pełnomocnictwo"), textInput("paragrafStatutu", d.paragrafStatutu, "np. § 9 ust. 3")));
+  h += card("Mocodawca (członek OSP)", "",
+    field("Imię i nazwisko mocodawcy", textInput("mocodawca", d.mocodawca, "Imię i nazwisko"))
+    + '<div class="grid2">'
+    + field("Adres zamieszkania", textInput("mocodawcaAdres", d.mocodawcaAdres, "ul. …, kod, miejscowość"))
+    + field(opt("Seria i numer dowodu osobistego / PESEL"), textInput("mocodawcaDowol", d.mocodawcaDowol, ""))
+    + '</div>');
+  h += card("Pełnomocnik", "",
+    field("Imię i nazwisko pełnomocnika", textInput("pelnomocnik", d.pelnomocnik, "Imię i nazwisko"))
+    + '<div class="grid2">'
+    + field("Adres zamieszkania", textInput("pelnomocnikAdres", d.pelnomocnikAdres, "ul. …, kod, miejscowość"))
+    + field(opt("Seria i numer dowodu osobistego / PESEL"), textInput("pelnomocnikDowol", d.pelnomocnikDowol, ""))
+    + '</div>'
+    + CHK("pelnomocnikCzlonkiem", d.pelnomocnikCzlonkiem, "Pełnomocnik jest członkiem zwyczajnym OSP", true));
+  h += card("Zebranie i zakres pełnomocnictwa", "",
+    '<div class="grid3">'
+    + field("Rodzaj walnego zebrania", selectInput("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"],["nadzwyczajne","nadzwyczajne"]]))
+    + field("Data zebrania", textInput("dataZebrania", d.dataZebrania, "", "date"))
+    + field("Miejsce zebrania", textInput("miejsceZebrania", d.miejsceZebrania, "np. remiza OSP"))
+    + '</div>'
+    + field("Zakres pełnomocnictwa", selectInput("zakres", d.zakres, [
+        ["wszystkie","wszystkie sprawy objęte porządkiem obrad"],
+        ["wskazane","tylko wskazane sprawy"]
+      ]))
+    + (d.zakres==="wskazane" ? field("Sprawy objęte pełnomocnictwem", TA("zakresOpis", d.zakresOpis, 2, "np. głosowanie w sprawie wyboru zarządu i udzielenia absolutorium")) : "")
+    + CHK("oswBrakInnego", d.oswBrakInnego, "Oświadczenie: mocodawca nie udzielił pełnomocnictwa innej osobie na to zebranie", true));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzPelnomocnictwoBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var rodzaj = d.rodzajZebrania==="sprawozdawczo-wyborcze" ? "sprawozdawczo-wyborczym"
+    : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajnym" : "sprawozdawczym";
+  b.push(bk("place", {text:placeData(d.miejscowosc, d.data)}));
+  b.push(bk("head", {
+    title:"Pełnomocnictwo",
+    subject:"do udziału i głosowania na walnym zebraniu " + rodzaj + " członków " + ospGen(nazwa)
+      + " w dniu " + (d.dataZebrania ? fmtDate(d.dataZebrania) + " r." : "…………………")
+  }));
+  pushB(b, fieldsBlock([
+    fld("Mocodawca (członek zwyczajny OSP)", d.mocodawca, true),
+    fld("Adres zamieszkania mocodawcy", d.mocodawcaAdres, true),
+    fld("Dowód tożsamości mocodawcy", d.mocodawcaDowol, false),
+    fld("Pełnomocnik", d.pelnomocnik, true),
+    fld("Adres zamieszkania pełnomocnika", d.pelnomocnikAdres, true),
+    fld("Dowód tożsamości pełnomocnika", d.pelnomocnikDowol, false)
+  ]));
+  var zakresTxt = d.zakres==="wskazane"
+    ? "udziału i wykonywania prawa głosu wyłącznie w następujących sprawach: " + (trim(d.zakresOpis) || "…………………")
+    : "udziału i wykonywania prawa głosu we wszystkich sprawach objętych porządkiem obrad, w których przysługuje mi prawo głosowania";
+  b.push(bk("p", {text:"Ja, niżej podpisany(a), jako członek zwyczajny " + ospGen(nazwa)
+    + ", niniejszym udzielam oznaczonemu wyżej Pełnomocnikowi"
+    + (d.pelnomocnikCzlonkiem ? ", będącemu członkiem zwyczajnym OSP," : "")
+    + " pełnomocnictwa do reprezentowania mnie na walnym zebraniu " + rodzaj + " członków " + ospGen(nazwa)
+    + ", zwołanym na dzień " + (d.dataZebrania ? fmtDate(d.dataZebrania) + " r." : "…………………")
+    + (trim(d.miejsceZebrania) ? " w " + trim(d.miejsceZebrania) : "")
+    + ", tj. do wzięcia w nim udziału, złożenia podpisu na liście obecności oraz oddawania głosów w moim imieniu — "
+    + zakresTxt + "."}));
+  if (trim(d.paragrafStatutu))
+    b.push(bk("p", {text:"Pełnomocnictwo udzielone na podstawie " + trim(d.paragrafStatutu) + " Statutu " + ospGen(nazwa) + "."}));
+  b.push(bk("p", {text:"Pełnomocnictwo nie obejmuje uprawnienia do udzielenia dalszego pełnomocnictwa i traci ważność po zakończeniu obrad wskazanego walnego zebrania."}));
+  pushB(b, sentencesBlock("Oświadczenia", [
+    [d.oswBrakInnego, "Oświadczam, że nie udzieliłem(am) pełnomocnictwa innej osobie na to zebranie"]
+  ]));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("signatures", {cols:2, items:[
+    {label:"Mocodawca", name:trim(d.mocodawca), caption:"(czytelny podpis)"},
+    {label:"Pełnomocnik (przyjmuję pełnomocnictwo)", name:trim(d.pelnomocnik), caption:"(podpis)"}
+  ]}));
+  b.push(bk("small", {text:"Uwagi praktyczne: oryginał pełnomocnictwa składa się komisji mandatowej lub przewodniczącemu zebrania przed rozpoczęciem obrad; pełnomocnictwo dołącza się do dokumentów walnego zebrania, a pełnomocnik podpisuje listę obecności w imieniu reprezentowanego członka. Głos członka reprezentowanego przez pełnomocnika liczy się do kworum tylko, jeśli statut lub regulamin obrad tak stanowi. Pełnomocnictwo nie daje głosu stanowiącego członkom wspierającym i honorowym, którzy mają wyłącznie głos doradczy."}));
+  return b;
+}
+
+/* ---- 17. Uchwała zarządu o zwołaniu walnego zebrania ---- */
+function blankWzZwolanie(){
+  return {
+    nazwaOSP:"", nrUchwaly:"", rok:"", data:"",
+    paragrafStatutu:"§ 22",
+    rodzajZebrania:"sprawozdawcze", inicjatywa:"zarzad", sprawyNadzwyczajne:"",
+    dataZebrania:"", godzina1:"", miejsce:"",
+    drugiTermin:false, dataZebrania2:"", godzina2:"",
+    porzadek:PORZADEK_SPRAWOZDAWCZY.slice(),
+    dniZawiadomienia:"7", sposobZawiadomienia:"", udzialZdalny:false, opisZdalny:"",
+    wykonawca:"Prezes OSP",
+    glosZa:"", glosPrzeciw:"", glosWstrz:"", obecniZarzad:"",
+    podpisyZarzadu:[],
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWzZwolanie(){
+  var d = blankWzZwolanie();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.nrUchwaly="5"; d.rok=String(new Date().getFullYear()); d.data=todayIso();
+  d.dataZebrania=todayIso(); d.godzina1="17:00"; d.miejsce="remiza OSP w Przykładowie";
+  d.drugiTermin=true; d.godzina2="17:30";
+  d.sposobZawiadomienia="pisemnie oraz przez ogłoszenie w remizie i wiadomość SMS";
+  d.glosZa="5"; d.glosPrzeciw="0"; d.glosWstrz="0"; d.obecniZarzad="5";
+  d.podpisyZarzadu=[{nazwa:"Marek Zieliński", funkcja:"Prezes Zarządu"},{nazwa:"Anna Nowak", funkcja:"Sekretarz"},{nazwa:"Ewa Lewandowska", funkcja:"Skarbnik"}];
+  return d;
+}
+function wzZwolanieForm(d){
+  var h = startCard();
+  h += card("Dane uchwały", "Uchwała zarządu o zwołaniu walnego zebrania (pierwszy krok przygotowań; pakiet ZOSP RP nie zawiera jej jako osobnego druku — wzór praktyczny). Z tej uchwały wygenerujesz też zawiadomienie członków w dokumencie „Zawiadomienie o walnym zebraniu”.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 5"))
+    + field("Rok", textInput("rok", d.rok, "np. 2026", "number"))
+    + field("Data podjęcia uchwały", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Rodzaj walnego zebrania", SELR("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"],["nadzwyczajne","nadzwyczajne"]]),
+        "Po zmianie rodzaju porządek obrad podmieni się na wzór z druku ZOSP.")
+    + field("Podstawa — paragraf statutu OSP", textInput("paragrafStatutu", d.paragrafStatutu, "np. § 22"))
+    + '</div>'
+    + (d.rodzajZebrania==="nadzwyczajne"
+        ? field("Inicjatywa zwołania", selectInput("inicjatywa", d.inicjatywa, [
+            ["zarzad","z inicjatywy Zarządu OSP"],
+            ["kr","na żądanie Komisji Rewizyjnej"],
+            ["czlonkowie","na żądanie co najmniej połowy członków zwyczajnych"]
+          ]))
+          + field("Sprawy, dla których zwołano zebranie nadzwyczajne", TA("sprawyNadzwyczajne", d.sprawyNadzwyczajne, 2, "Zebranie nadzwyczajne obraduje tylko nad sprawami z żądania."))
+        : "")
+    + '<div class="grid3">'
+    + field("Data zebrania (I termin)", textInput("dataZebrania", d.dataZebrania, "", "date"))
+    + field("Godzina (I termin)", textInput("godzina1", d.godzina1, "", "time"))
+    + field("Miejsce zebrania", textInput("miejsce", d.miejsce, "np. remiza OSP"))
+    + '</div>'
+    + CHK("drugiTermin", d.drugiTermin, "Drugi termin zebrania (§ 2 uchwały — tylko, gdy przewiduje go statut jednostki)", true)
+    + (d.drugiTermin
+        ? '<div class="grid2">'
+          + field("Data zebrania (II termin)", textInput("dataZebrania2", d.dataZebrania2, "", "date"))
+          + field("Godzina (II termin)", textInput("godzina2", d.godzina2, "", "time"))
+          + '</div>'
+        : ""));
+  h += textListSection("Porządek obrad (załącznik do uchwały)", "Szablon z druku ZOSP „Przykładowy przebieg walnego zebrania” — edytuj pod rodzaj zebrania.", "porzadek", d.porzadek, "Dodaj punkt porządku", "np. Otwarcie zebrania, powitanie gości.");
+  h += card("Zawiadomienie i wykonanie", "",
+    '<div class="grid2">'
+    + field("Zawiadomienie co najmniej (dni przed zebraniem)", textInput("dniZawiadomienia", d.dniZawiadomienia, "np. 7", "number"))
+    + field("Wykonanie uchwały powierzyć", textInput("wykonawca", d.wykonawca, "np. Prezes OSP"))
+    + '</div>'
+    + field(opt("Sposób zawiadomienia członków"), textInput("sposobZawiadomienia", d.sposobZawiadomienia, "np. pisemnie oraz ogłoszenie w remizie"))
+    + CHK("udzialZdalny", d.udzialZdalny, "Przewiduje się udział w zebraniu przy użyciu środków komunikacji elektronicznej", true)
+    + (d.udzialZdalny ? field("Sposób uczestnictwa i oddawania głosu zdalnie", TA("opisZdalny", d.opisZdalny, 2, "Zawiadomienie musi dokładnie opisywać sposób uczestnictwa i wykonywania prawa głosu (art. 10 ust. 1b Prawa o stowarzyszeniach).")) : ""));
+  h += card("Głosowanie zarządu", "Uchwałę zarząd podejmuje zwykłą większością przy obecności co najmniej połowy członków zarządu.",
+    field("Obecni członkowie Zarządu", textInput("obecniZarzad", d.obecniZarzad, "np. 5", "number"))
+    + glosyFields("glos", d));
+  var pzRenderer = function(item, i){
+    return itemText("podpisyZarzadu", i, "nazwa", item.nazwa, "Imię i nazwisko")
+      + itemText("podpisyZarzadu", i, "funkcja", item.funkcja, "Funkcja (np. Prezes Zarządu)");
+  };
+  pzRenderer.cols = "cols";
+  h += listSection("Podpisy członków Zarządu", "", "podpisyZarzadu", d.podpisyZarzadu, pzRenderer, "Dodaj podpis");
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wzZwolanieBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var rodzaj = d.rodzajZebrania==="sprawozdawczo-wyborcze" ? "sprawozdawczo-wyborcze"
+    : d.rodzajZebrania==="nadzwyczajne" ? "nadzwyczajne" : "sprawozdawcze";
+  var dataTxt = d.dataZebrania ? fmtDate(d.dataZebrania) + " r." : "…………………";
+  b.push(bk("head", {
+    title:"Uchwała nr " + (trim(d.nrUchwaly) || "……") + (trim(d.rok) ? "/" + trim(d.rok) : ""),
+    organ:"Zarządu " + ospGen(nazwa) + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………"),
+    subject:"w sprawie zwołania walnego zebrania członków"
+  }));
+  b.push(bk("p", {text:"Działając na podstawie " + (trim(d.paragrafStatutu) || "§ 22") + " statutu " + ospGen(nazwa) + ", Zarząd OSP postanawia:"}));
+  var par = 1;
+  var parHead = function(){ return "§ " + (par++); };
+  b.push(bk("h", {text:parHead()}));
+  var s1 = "Zwołać walne zebranie " + rodzaj + " członków OSP na dzień " + dataTxt
+    + (trim(d.godzina1) ? " o godz. " + trim(d.godzina1) : "") + " w " + valOr(d.miejsce) + ".";
+  if (d.rodzajZebrania==="nadzwyczajne"){
+    var inicj = d.inicjatywa==="kr" ? "na żądanie Komisji Rewizyjnej"
+      : d.inicjatywa==="czlonkowie" ? "na żądanie co najmniej połowy członków zwyczajnych" : "z inicjatywy Zarządu OSP";
+    s1 += " Zebranie zwołuje się " + inicj
+      + (trim(d.sprawyNadzwyczajne) ? " w sprawie: " + trim(d.sprawyNadzwyczajne) : "") + ".";
+  }
+  b.push(bk("p", {text:s1}));
+  if (d.drugiTermin){
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"W razie braku wymaganej liczby członków zebranie odbędzie się w drugim terminie"
+      + (d.dataZebrania2 ? ", w dniu " + fmtDate(d.dataZebrania2) + " r." : (trim(d.godzina2) ? " tego samego dnia" : ""))
+      + (trim(d.godzina2) ? " o godz. " + trim(d.godzina2) : "") + " w tym samym miejscu."}));
+  }
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:"Ustalić porządek obrad stanowiący załącznik do niniejszej uchwały."}));
+  b.push(bk("h", {text:parHead()}));
+  var s4 = "Zawiadomić członków OSP o terminie, miejscu i porządku obrad co najmniej " + (trim(d.dniZawiadomienia) || "7") + " dni przed zebraniem, w sposób określony w statucie"
+    + (trim(d.sposobZawiadomienia) ? " (" + trim(d.sposobZawiadomienia) + ")" : "") + ".";
+  if (d.udzialZdalny)
+    s4 += " Zawiadomienie opisze sposób uczestnictwa i oddawania głosu przy użyciu środków komunikacji elektronicznej"
+      + (trim(d.opisZdalny) ? ": " + trim(d.opisZdalny) : "") + ".";
+  b.push(bk("p", {text:s4}));
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:"Wykonanie uchwały powierzyć " + (trim(d.wykonawca) ? trim(d.wykonawca) : "Prezesowi OSP") + "."}));
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:"Uchwała wchodzi w życie z dniem podjęcia."}));
+  var za = parseNum(d.glosZa), pr = parseNum(d.glosPrzeciw), ws = parseNum(d.glosWstrz), ob = parseNum(d.obecniZarzad);
+  if (za != null || pr != null || ws != null || ob != null)
+    b.push(bk("p", {text:"Wynik głosowania Zarządu: za " + (za != null ? za : "……") + ", przeciw " + (pr != null ? pr : "……")
+      + ", wstrzymujących się " + (ws != null ? ws : "……")
+      + (ob != null ? " (obecnych członków Zarządu: " + ob + ")" : "") + "."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  var podpisy = (d.podpisyZarzadu || []).filter(function(x){ return trim(x.nazwa); });
+  b.push(bk("sigs", {heading:"Podpisy członków Zarządu OSP", cols:2, items:podpisy.length
+    ? podpisy.map(function(x){ return {funkcja:trim(x.funkcja) || "Członek Zarządu", nazwa:trim(x.nazwa)}; })
+    : [{funkcja:"Prezes Zarządu", nazwa:""}, {funkcja:"Sekretarz", nazwa:""}]}));
+  b.push(bk("pagebreak", {}));
+  b.push(bk("small", {text:"Załącznik do Uchwały nr " + (trim(d.nrUchwaly) || "……") + (trim(d.rok) ? "/" + trim(d.rok) : "")
+    + " Zarządu " + ospGen(nazwa) + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………")}));
+  b.push(bk("head", {
+    title:"Porządek obrad",
+    organ:"walnego zebrania " + (rodzaj==="sprawozdawczo-wyborcze" ? "sprawozdawczo-wyborczego" : rodzaj==="nadzwyczajne" ? "nadzwyczajnego" : "sprawozdawczego")
+      + " członków " + ospGen(nazwa) + " w dniu " + dataTxt
+  }));
+  var porz = (d.porzadek || []).map(function(x){ return trim(x); }).filter(Boolean);
+  b.push(bk("ol", {items:porz.length ? porz : ["…………………"]}));
+  return b;
+}
+
+/* ---- 18. Inwentaryzacja (arkusz spisu, protokół, protokół kasy) ---- */
+function blankInwentaryzacja(){
+  return {
+    nazwaOSP:"", adresOSP:"", nrProtokolu:"", rodzaj:"roczna",
+    podstawaNr:"", podstawaData:"", stanNaDzien:"",
+    spisOd:"", spisDo:"", osobaOdpowiedzialna:"",
+    komPrzewodniczacy:"", komCzlonkowie:[], obecniInni:"",
+    pozycje:[{nazwa:"", nrInw:"", jm:"szt.", iloscEwid:"", iloscFakt:"", cena:"", uwagi:""}],
+    wnioski:"", oswPrzed:true, oswPo:true,
+    kasaGotowka:"", kasaBank:"", ksiazkaPoz:"", drukiScisle:"", kasaZgodna:"zgodny", kasaWyjasnienia:"",
+    skarbnik:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoInwentaryzacja(){
+  var d = blankInwentaryzacja();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.adresOSP="ul. Strażacka 1, 00-000 Przykładów";
+  d.nrProtokolu="1/2026"; d.stanNaDzien=todayIso(); d.spisOd=todayIso(); d.spisDo=todayIso();
+  d.podstawaNr="8/2026"; d.podstawaData=todayIso();
+  d.osobaOdpowiedzialna="Jan Kowalski (gospodarz)";
+  d.komPrzewodniczacy="Anna Nowak";
+  d.komCzlonkowie=[{nazwa:"Piotr Wiśniewski"},{nazwa:"Maria Kaczmarek"}];
+  d.pozycje=[
+    {nazwa:"Motopompa Tohatsu VE1500", nrInw:"OSP/001", jm:"szt.", iloscEwid:"1", iloscFakt:"1", cena:"18500", uwagi:"sprawna"},
+    {nazwa:"Wąż pożarniczy W-75", nrInw:"OSP/014", jm:"szt.", iloscEwid:"10", iloscFakt:"9", cena:"420", uwagi:"1 szt. uszkodzona — do wybrakowania"},
+    {nazwa:"Ubranie specjalne (komplet)", nrInw:"OSP/021", jm:"kpl.", iloscEwid:"8", iloscFakt:"8", cena:"2600", uwagi:""}
+  ];
+  d.kasaGotowka="1240"; d.kasaBank="8630"; d.ksiazkaPoz="148"; d.skarbnik="Ewa Lewandowska";
+  d.wnioski="Komisja wnioskuje o wybrakowanie 1 szt. węża W-75 (uszkodzony) oraz o rozliczenie niedoboru zgodnie z decyzją Zarządu.";
+  return d;
+}
+function inwentaryzacjaForm(d){
+  var h = startCard();
+  h += card("Dane inwentaryzacji", "Inwentaryzacja majątku OSP (art. 26 ustawy o rachunkowości, ewidencja majątku z art. 35 ustawy o OSP) — arkusz spisu z natury, protokół komisji inwentaryzacyjnej i protokół inwentaryzacji kasy w jednym dokumencie.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + field("Adres jednostki", textInput("adresOSP", d.adresOSP, "ul. …, kod, miejscowość"))
+    + '<div class="grid3">'
+    + field("Nr protokołu", textInput("nrProtokolu", d.nrProtokolu, "np. 1/2026"))
+    + field("Rodzaj inwentaryzacji", selectInput("rodzaj", d.rodzaj, [["roczna","roczna (na dzień bilansowy)"],["zdawczo-odbiorcza","zdawczo-odbiorcza (zmiana zarządu/gospodarza)"],["wybrakowanie","w związku z wybrakowaniem sprzętu"],["nadzwyczajna","nadzwyczajna"]]))
+    + field("Stan na dzień", textInput("stanNaDzien", d.stanNaDzien, "", "date"))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Podstawa: uchwała/zarządzenie nr", textInput("podstawaNr", d.podstawaNr, "np. 8/2026"))
+    + field("z dnia", textInput("podstawaData", d.podstawaData, "", "date"))
+    + field("Osoba materialnie odpowiedzialna", textInput("osobaOdpowiedzialna", d.osobaOdpowiedzialna, "np. Jan Kowalski (gospodarz)"))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Spis rozpoczęto", textInput("spisOd", d.spisOd, "", "date"))
+    + field("Spis zakończono", textInput("spisDo", d.spisDo, "", "date"))
+    + field("Przewodniczący komisji inwentaryzacyjnej", textInput("komPrzewodniczacy", d.komPrzewodniczacy, "Imię i nazwisko"))
+    + '</div>');
+  h += nameListSection("Członkowie komisji inwentaryzacyjnej (zespół spisowy)", "", "komCzlonkowie", d.komCzlonkowie, "Dodaj członka komisji");
+  var pozRenderer = function(item, i){
+    return itemText("pozycje", i, "nazwa", item.nazwa, "Nazwa przedmiotu spisywanego")
+      + itemText("pozycje", i, "nrInw", item.nrInw, "Nr inwentarzowy / symbol")
+      + itemText("pozycje", i, "jm", item.jm, "J.m.")
+      + itemText("pozycje", i, "iloscEwid", item.iloscEwid, "Ilość wg ewidencji")
+      + itemText("pozycje", i, "iloscFakt", item.iloscFakt, "Ilość stwierdzona")
+      + itemText("pozycje", i, "cena", item.cena, "Cena jednostkowa (zł)")
+      + itemText("pozycje", i, "uwagi", item.uwagi, "Uwagi");
+  };
+  pozRenderer.cols = "cols2";
+  h += listSection("Arkusz spisu z natury", "Różnice (nadwyżka/niedobór) i wartość pozycji kreator policzy automatycznie.", "pozycje", d.pozycje, pozRenderer, "Dodaj pozycję spisu");
+  h += card("Protokół inwentaryzacji kasy", "",
+    '<div class="grid3">'
+    + field("Gotówka w kasie (zł)", textInput("kasaGotowka", d.kasaGotowka, "np. 1240", "number"))
+    + field("Środki na rachunku bankowym (zł)", textInput("kasaBank", d.kasaBank, "np. 8630", "number"))
+    + field("Książka kasowa zamknięta na pozycji nr", textInput("ksiazkaPoz", d.ksiazkaPoz, "np. 148"))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Skarbnik (osoba materialnie odpowiedzialna za kasę)", textInput("skarbnik", d.skarbnik, "Imię i nazwisko"))
+    + field("Zgodność ze stanem ewidencyjnym", selectInput("kasaZgodna", d.kasaZgodna, [["zgodny","stan zgodny z ewidencją"],["roznice","stwierdzono różnice"]]))
+    + '</div>'
+    + field(opt("Druki ścisłego zarachowania (KP/KW — numery)"), textInput("drukiScisle", d.drukiScisle, "np. KP nr 101–130, KW nr 55–70"))
+    + (d.kasaZgodna==="roznice" ? field("Różnice i wyjaśnienia", TA("kasaWyjasnienia", d.kasaWyjasnienia, 2, "")) : ""));
+  h += card("Oświadczenia i wnioski komisji", "",
+    CHK("oswPrzed", d.oswPrzed, "Oświadczenie osoby materialnie odpowiedzialnej przed spisem (przychody i rozchody udokumentowane dowodami)", true)
+    + CHK("oswPo", d.oswPo, "Oświadczenie po spisie (brak pretensji do komisji co do ilości i jakości składników)", true)
+    + field("Wnioski komisji inwentaryzacyjnej", TA("wnioski", d.wnioski, 3, "np. rozliczenie różnic, wybrakowanie sprzętu…")));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function inwentaryzacjaBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var rodzajTxt = d.rodzaj==="zdawczo-odbiorcza" ? "zdawczo-odbiorczej"
+    : d.rodzaj==="wybrakowanie" ? "w związku z wybrakowaniem sprzętu"
+    : d.rodzaj==="nadzwyczajna" ? "nadzwyczajnej" : "rocznej";
+  b.push(bk("head", {
+    title:"Protokół inwentaryzacyjny nr " + (trim(d.nrProtokolu) || "……"),
+    organ:"z inwentaryzacji " + rodzajTxt + " majątku " + ospGen(nazwa),
+    subject:"stan na dzień " + (d.stanNaDzien ? fmtDate(d.stanNaDzien) + " r." : "…………………")
+  }));
+  pushB(b, fieldsBlock([
+    fld("Nazwa i adres jednostki inwentaryzowanej", nazwa + (trim(d.adresOSP) ? ", " + trim(d.adresOSP) : ""), true),
+    fld("Podstawa przeprowadzenia inwentaryzacji", "uchwała/zarządzenie Zarządu OSP nr " + valOr(d.podstawaNr, "……")
+      + (d.podstawaData ? " z dnia " + fmtDate(d.podstawaData) + " r." : ""), true),
+    fld("Osoba materialnie odpowiedzialna", d.osobaOdpowiedzialna, true),
+    fld("Przewodniczący komisji inwentaryzacyjnej", d.komPrzewodniczacy, true),
+    fld("Spis rozpoczęto", d.spisOd ? fmtDate(d.spisOd) + " r." : "", true),
+    fld("Spis zakończono", d.spisDo ? fmtDate(d.spisDo) + " r." : "", true)
+  ]));
+  var czlonkowie = namesOf(d.komCzlonkowie);
+  if (czlonkowie.length) b.push(bk("p", {text:"Skład komisji inwentaryzacyjnej (zespołu spisowego): przewodniczący " + valOr(d.komPrzewodniczacy)
+    + ", członkowie: " + czlonkowie.join(", ") + "."}));
+  pushB(b, sentencesBlock("Oświadczenia osoby materialnie odpowiedzialnej", [
+    [d.oswPrzed, "Oświadczam, że wszystkie przychody i rozchody składników majątku powierzonych mojej pieczy zostały udokumentowane dowodami i ujęte w ewidencji"],
+    [d.oswPo, "Oświadczam, że nie zgłaszam pretensji do komisji inwentaryzacyjnej co do ilości i jakości spisanych składników majątku"]
+  ]));
+  b.push(bk("h", {text:"Arkusz spisu z natury"}));
+  var pozycje = (d.pozycje || []).filter(function(x){ return trim(x.nazwa); });
+  var sumaWartosci = 0, maWartosc = false;
+  var rows = pozycje.map(function(x, i){
+    var ew = parseNum(x.iloscEwid), fa = parseNum(x.iloscFakt), cena = parseNum(x.cena);
+    var roznica = (ew != null && fa != null) ? (fa - ew) : null;
+    var wartosc = (fa != null && cena != null) ? fa * cena : null;
+    if (wartosc != null){ sumaWartosci += wartosc; maWartosc = true; }
+    return [String(i+1)+".", trim(x.nazwa), trim(x.nrInw), trim(x.jm) || "szt.",
+      numCell(x.iloscEwid), numCell(x.iloscFakt),
+      roznica == null ? "" : (roznica > 0 ? "+" + roznica : String(roznica)),
+      cena != null ? fmtMoney(cena) : trim(x.cena),
+      wartosc != null ? fmtMoney(wartosc) : "",
+      trim(x.uwagi)];
+  });
+  b.push(bk("table", {
+    head:["Lp.", "Nazwa przedmiotu spisywanego", "Nr inwentarzowy", "J.m.", "Ilość wg ewidencji", "Ilość stwierdzona", "Różnica", "Cena", "Wartość", "Uwagi"],
+    widths:[4, 24, 11, 5, 9, 9, 7, 9, 10, 12],
+    rows:rows.length ? rows : [["1.", "", "", "", "", "", "", "", "", ""]]
+  }));
+  b.push(bk("p", {text:"Spis zakończono na pozycji " + (pozycje.length || "……") + "."
+    + (maWartosc ? " Łączna wartość spisanych składników: " + fmtMoney(sumaWartosci) + " (słownie: " + kwotaSlownieAuto(String(sumaWartosci)) + ")." : ""), bold:true}));
+  var roznice = pozycje.filter(function(x){
+    var ew = parseNum(x.iloscEwid), fa = parseNum(x.iloscFakt);
+    return ew != null && fa != null && fa !== ew;
+  });
+  b.push(bk("h", {text:"Wyniki inwentaryzacji"}));
+  if (roznice.length){
+    b.push(bk("table", {
+      head:["Składnik majątku", "Stan ewidencyjny", "Stan faktyczny", "Różnica", "Wyjaśnienia"],
+      widths:[34, 16, 16, 12, 22],
+      rows:roznice.map(function(x){
+        var ew = parseNum(x.iloscEwid), fa = parseNum(x.iloscFakt);
+        return [trim(x.nazwa) + (trim(x.nrInw) ? " (" + trim(x.nrInw) + ")" : ""), numCell(x.iloscEwid), numCell(x.iloscFakt),
+          (fa - ew > 0 ? "nadwyżka +" + (fa - ew) : "niedobór " + (fa - ew)), trim(x.uwagi)];
+      })
+    }));
+  } else {
+    b.push(bk("p", {text:"Stan faktyczny składników majątku jest zgodny ze stanem ewidencyjnym — różnic nie stwierdzono."}));
+  }
+  if (trim(d.wnioski)){
+    b.push(bk("h", {text:"Wnioski komisji inwentaryzacyjnej"}));
+    b.push(bk("rich", {text:d.wnioski}));
+  }
+  b.push(bk("h", {text:"Protokół inwentaryzacji kasy"}));
+  var got = parseNum(d.kasaGotowka), bank = parseNum(d.kasaBank);
+  b.push(bk("p", {text:"W obecności skarbnika " + valOr(d.skarbnik) + " stwierdzono: gotówka w kasie "
+    + (got != null ? fmtMoney(got) : "…… zł") + ", środki na rachunku bankowym "
+    + (bank != null ? fmtMoney(bank) : "…… zł")
+    + (got != null && bank != null ? ", razem " + fmtMoney(got + bank) : "")
+    + ". Książka kasowa zamknięta na pozycji nr " + valOr(d.ksiazkaPoz, "……") + "."
+    + (trim(d.drukiScisle) ? " Druki ścisłego zarachowania: " + trim(d.drukiScisle) + "." : "")
+    + (d.kasaZgodna==="roznice"
+        ? " Stwierdzono różnice względem stanu ewidencyjnego: " + (trim(d.kasaWyjasnienia) || "…………………") + "."
+        : " Stan kasy jest zgodny ze stanem ewidencyjnym.")}));
+  b.push(bk("small", {text:"Protokół inwentaryzacji kasy sporządzono w 2 egzemplarzach, z których jeden pozostawiono w kasie."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  var sigItems = [{funkcja:"Przewodniczący komisji inwentaryzacyjnej", nazwa:trim(d.komPrzewodniczacy)}];
+  czlonkowie.forEach(function(n){ sigItems.push({funkcja:"Członek komisji", nazwa:n}); });
+  sigItems.push({funkcja:"Osoba materialnie odpowiedzialna", nazwa:trim(d.osobaOdpowiedzialna)});
+  sigItems.push({funkcja:"Skarbnik", nazwa:trim(d.skarbnik)});
+  b.push(bk("sigs", {heading:"Podpisy", cols:2, items:sigItems}));
+  return b;
+}
+
+/* ---- 19. Dowody kasowe KP/KW, raport kasowy, przekazanie kasy ---- */
+function blankDowodyKasowe(){
+  return {
+    nazwaOSP:"", rodzaj:"kp",
+    nrDowodu:"", data:"", kontrahent:"", kwota:"", kwotaSlownie:"", tytul:"", pozycjaRaportu:"",
+    skarbnik:"", kontrahentPodpis:"", prezes:"",
+    okresOd:"", okresDo:"", stanPoczatkowy:"",
+    operacje:[{data:"", nrDowodu:"", tresc:"", przychod:"", rozchod:""}],
+    zdajacy:"", przyjmujacy:"", obecnyPrzy:"", ostatniRaport:"", bloczki:"", inneDruki:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoDowodyKasowe(){
+  var d = blankDowodyKasowe();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.nrDowodu="12/2026"; d.data=todayIso();
+  d.kontrahent="Jan Kowalski"; d.kwota="30"; d.tytul="składka członkowska za rok " + new Date().getFullYear();
+  d.pozycjaRaportu="5";
+  d.skarbnik="Ewa Lewandowska"; d.kontrahentPodpis="Jan Kowalski"; d.prezes="Marek Zieliński";
+  d.okresOd=todayIso(); d.okresDo=todayIso(); d.stanPoczatkowy="1210";
+  d.operacje=[
+    {data:todayIso(), nrDowodu:"KP 12/2026", tresc:"Składka członkowska — Jan Kowalski", przychod:"30", rozchod:""},
+    {data:todayIso(), nrDowodu:"KW 7/2026", tresc:"Zakup paliwa do samochodu pożarniczego (faktura nr FV/2026/114)", przychod:"", rozchod:"350"}
+  ];
+  d.zdajacy="Ewa Lewandowska"; d.przyjmujacy="Anna Nowak"; d.obecnyPrzy="Tomasz Wójcik (przewodniczący Komisji Rewizyjnej)";
+  d.ostatniRaport="11/2026"; d.bloczki="KP nr 101–130 (ostatni zrealizowany: 112), KW nr 55–70 (ostatni: 61)";
+  return d;
+}
+function dowodyKasoweForm(d){
+  var h = startCard();
+  h += card("Rodzaj dokumentu kasowego", "Dowody kasowe OSP: KP (kasa przyjmie), KW (kasa wyda), raport kasowy oraz protokół przekazania gotówki w kasie przy zmianie skarbnika.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + field("Dokument", SELR("rodzaj", d.rodzaj, [
+        ["kp","KP — kasa przyjmie (dowód wpłaty)"],
+        ["kw","KW — kasa wyda (dowód wypłaty)"],
+        ["raport","Raport kasowy"],
+        ["przekazanie","Protokół przekazania gotówki w kasie"]
+      ])));
+  if (d.rodzaj==="kp" || d.rodzaj==="kw"){
+    var kp = d.rodzaj==="kp";
+    h += card(kp ? "Dowód wpłaty KP" : "Dowód wypłaty KW", "",
+      '<div class="grid3">'
+      + field("Nr dowodu", textInput("nrDowodu", d.nrDowodu, "np. 12/2026"))
+      + field("Data", textInput("data", d.data, "", "date"))
+      + field("Pozycja raportu kasowego", textInput("pozycjaRaportu", d.pozycjaRaportu, "np. 5"))
+      + '</div>'
+      + field(kp ? "Od kogo przyjęto" : "Komu wypłacono", textInput("kontrahent", d.kontrahent, "Imię i nazwisko / nazwa"))
+      + '<div class="grid2">'
+      + field("Kwota (zł)", textInput("kwota", d.kwota, "np. 30", "number"))
+      + field(opt("Kwota słownie (puste = automatycznie)"), textInput("kwotaSlownie", d.kwotaSlownie, ""))
+      + '</div>'
+      + field(kp ? "Tytuł wpłaty" : "Tytuł wypłaty", TA("tytul", d.tytul, 2, kp ? "np. składka członkowska za rok 2026" : "np. zwrot kosztów zakupu paliwa — faktura nr …"))
+      + '<div class="grid3">'
+      + field(kp ? "Przyjmujący (skarbnik/kasjer)" : "Wypłacający (skarbnik/kasjer)", textInput("skarbnik", d.skarbnik, "Imię i nazwisko"))
+      + field(kp ? "Wpłacający" : "Odbierający", textInput("kontrahentPodpis", d.kontrahentPodpis, "Imię i nazwisko"))
+      + (kp ? "" : field("Zatwierdzający (prezes)", textInput("prezes", d.prezes, "Imię i nazwisko")))
+      + '</div>');
+  } else if (d.rodzaj==="raport"){
+    h += card("Raport kasowy", "Zapisy chronologiczne w dniu operacji; dowody oznacza się datą, numerem i pozycją raportu. Saldo końcowe kreator policzy automatycznie.",
+      '<div class="grid3">'
+      + field("Okres od", textInput("okresOd", d.okresOd, "", "date"))
+      + field("Okres do", textInput("okresDo", d.okresDo, "", "date"))
+      + field("Stan kasy na początek okresu (zł)", textInput("stanPoczatkowy", d.stanPoczatkowy, "np. 1210", "number"))
+      + '</div>'
+      + field("Skarbnik", textInput("skarbnik", d.skarbnik, "Imię i nazwisko")));
+    var opRenderer = function(item, i){
+      return itemText("operacje", i, "data", item.data, "Data (RRRR-MM-DD)")
+        + itemText("operacje", i, "nrDowodu", item.nrDowodu, "Nr dowodu KP/KW")
+        + itemText("operacje", i, "tresc", item.tresc, "Treść operacji")
+        + itemText("operacje", i, "przychod", item.przychod, "Przychód (zł)")
+        + itemText("operacje", i, "rozchod", item.rozchod, "Rozchód (zł)");
+    };
+    opRenderer.cols = "cols2";
+    h += listSection("Operacje kasowe", "", "operacje", d.operacje, opRenderer, "Dodaj operację");
+  } else {
+    h += card("Protokół przekazania gotówki w kasie", "Przy zmianie skarbnika — przekazanie gotówki, raportów i druków ścisłego zarachowania.",
+      '<div class="grid3">'
+      + field("Data przekazania", textInput("data", d.data, "", "date"))
+      + field("Zdający (ustępujący skarbnik)", textInput("zdajacy", d.zdajacy, "Imię i nazwisko"))
+      + field("Przyjmujący (nowy skarbnik)", textInput("przyjmujacy", d.przyjmujacy, "Imię i nazwisko"))
+      + '</div>'
+      + '<div class="grid2">'
+      + field("Gotówka w kasie (zł)", textInput("kwota", d.kwota, "np. 1240", "number"))
+      + field(opt("Kwota słownie (puste = automatycznie)"), textInput("kwotaSlownie", d.kwotaSlownie, ""))
+      + '</div>'
+      + '<div class="grid2">'
+      + field("Ostatni raport kasowy nr", textInput("ostatniRaport", d.ostatniRaport, "np. 11/2026"))
+      + field("Osoba obecna przy przekazaniu", textInput("obecnyPrzy", d.obecnyPrzy, "np. przewodniczący Komisji Rewizyjnej"))
+      + '</div>'
+      + field("Bloczki KP/KW i druki ścisłego zarachowania", TA("bloczki", d.bloczki, 2, "np. KP nr 101–130 (ostatni zrealizowany: 112), KW nr 55–70 (ostatni: 61)"))
+      + field(opt("Inne przekazane dokumenty"), TA("inneDruki", d.inneDruki, 2, "")));
+  }
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function dowodyKasoweBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var kwota = parseNum(d.kwota);
+  var slownie = trim(d.kwotaSlownie) || kwotaSlownieAuto(d.kwota);
+  if (d.rodzaj==="kp" || d.rodzaj==="kw"){
+    var kp = d.rodzaj==="kp";
+    b.push(bk("left", {lines:[nazwa], bold:true}));
+    b.push(bk("head", {
+      title: kp ? "Kasa przyjmie (KP)" : "Kasa wyda (KW)",
+      subject:"Dowód nr " + valOr(d.nrDowodu, "……") + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………")
+    }));
+    pushB(b, fieldsBlock([
+      fld(kp ? "Od kogo przyjęto" : "Komu wypłacono", d.kontrahent, true),
+      fld("Kwota", kwota != null ? fmtMoney(kwota) : "", true),
+      fld("Pozycja raportu kasowego", d.pozycjaRaportu, false)
+    ]));
+    b.push(bk("p", {text:"Kwota słownie: " + (slownie || "…………………") + ".", bold:true}));
+    b.push(bk("p", {text:(kp ? "Tytuł wpłaty: " : "Tytuł wypłaty: ") + (trim(d.tytul) || "…………………") + "."}));
+    var items = [
+      {label: kp ? "Przyjmujący (skarbnik/kasjer)" : "Wypłacający (skarbnik/kasjer)", name:trim(d.skarbnik), caption:"(podpis)"},
+      {label: kp ? "Wpłacający" : "Odbierający", name:trim(d.kontrahentPodpis), caption:"(podpis)"}
+    ];
+    if (!kp) items.push({label:"Zatwierdzający (prezes OSP)", name:trim(d.prezes), caption:"(podpis)"});
+    b.push(bk("signatures", {cols:2, items:items}));
+  } else if (d.rodzaj==="raport"){
+    b.push(bk("left", {lines:[nazwa], bold:true}));
+    b.push(bk("head", {
+      title:"Raport kasowy",
+      subject:"za okres od " + (d.okresOd ? fmtDate(d.okresOd) + " r." : "…………………") + " do " + (d.okresDo ? fmtDate(d.okresDo) + " r." : "…………………")
+    }));
+    var stanP = parseNum(d.stanPoczatkowy);
+    var sumaP = 0, sumaR = 0;
+    var ops = (d.operacje || []).filter(function(x){ return trim(x.tresc) || trim(x.nrDowodu); });
+    var rows = ops.map(function(x, i){
+      var p = parseNum(x.przychod), r = parseNum(x.rozchod);
+      if (p != null) sumaP += p;
+      if (r != null) sumaR += r;
+      var dataOp = /^\d{4}-\d{2}-\d{2}$/.test(trim(x.data)) ? fmtDate(trim(x.data)) : trim(x.data);
+      return [String(i+1)+".", dataOp, trim(x.nrDowodu), trim(x.tresc),
+        p != null ? fmtMoney(p) : "", r != null ? fmtMoney(r) : ""];
+    });
+    b.push(bk("p", {text:"Stan kasy na początek okresu: " + (stanP != null ? fmtMoney(stanP) : "…… zł") + "."}));
+    b.push(bk("table", {
+      head:["Poz.", "Data", "Nr dowodu", "Treść", "Przychód", "Rozchód"],
+      widths:[7, 14, 14, 37, 14, 14],
+      rows:rows.length ? rows : [["1.", "", "", "", "", ""]]
+    }));
+    b.push(bk("p", {text:"Razem przychody: " + fmtMoney(sumaP) + ". Razem rozchody: " + fmtMoney(sumaR) + ".", bold:true}));
+    if (stanP != null)
+      b.push(bk("p", {text:"Stan kasy na koniec okresu: " + fmtMoney(stanP + sumaP - sumaR) + " (słownie: " + kwotaSlownieAuto(String(stanP + sumaP - sumaR)) + ").", bold:true}));
+    b.push(bk("signatures", {cols:2, items:[
+      {label:"Skarbnik", name:trim(d.skarbnik), caption:"(podpis)"},
+      {label:"Prezes OSP", name:trim(d.prezes), caption:"(podpis)"}
+    ]}));
+  } else {
+    b.push(bk("head", {
+      title:"Protokół przekazania gotówki w kasie",
+      organ:ospGen(nazwa) + " z dnia " + (d.data ? fmtDate(d.data) + " r." : "…………………")
+    }));
+    b.push(bk("p", {text:"W dniu " + (d.data ? fmtDate(d.data) + " r." : "…………………")
+      + " zdający " + valOr(d.zdajacy) + " przekazał przyjmującemu " + valOr(d.przyjmujacy)
+      + " kasę " + ospGen(nazwa) + " w obecności " + valOr(d.obecnyPrzy) + "."}));
+    b.push(bk("p", {text:"Gotówka w kasie na dzień przekazania: " + (kwota != null ? fmtMoney(kwota) : "…… zł")
+      + (slownie ? " (słownie: " + slownie + ")" : "") + "."}));
+    pushB(b, fieldsBlock([
+      fld("Ostatni raport kasowy nr", d.ostatniRaport, true),
+      fld("Bloczki KP/KW i druki ścisłego zarachowania", d.bloczki, true),
+      fld("Inne przekazane dokumenty", d.inneDruki, false)
+    ]));
+    b.push(bk("p", {text:"Przyjmujący potwierdza zgodność stanu gotówki i druków z niniejszym protokołem oraz przyjmuje odpowiedzialność materialną za powierzone środki."}));
+    b.push(bk("signatures", {cols:3, items:[
+      {label:"Zdający", name:trim(d.zdajacy), caption:"(podpis)"},
+      {label:"Przyjmujący", name:trim(d.przyjmujacy), caption:"(podpis)"},
+      {label:"Obecny przy przekazaniu", name:trim(d.obecnyPrzy), caption:"(podpis)"}
+    ]}));
+  }
+  pushB(b, sentencesBlock("", customPairs(d)));
+  return b;
+}
+
+/* ---- 20. Umowa użyczenia / darowizny sprzętu ---- */
+function blankUmowa(){
+  return {
+    rodzaj:"uzyczenie", nrUmowy:"", miejscowosc:"", data:"",
+    stronaNazwa:"", stronaAdres:"", stronaNip:"", stronaRep:"", stronaRepFunkcja:"",
+    nazwaOSP:"", adresOSP:"", nipOSP:"", krsOSP:"", prezes:"", skarbnik:"",
+    przedmiotRodzaj:"", przedmiotOpis:"", przedmiotNr:"", przedmiotNrInw:"",
+    wartosc:"", wartoscSlownie:"",
+    czasRodzaj:"nieokreslony", czasDo:"",
+    koszty:"bioracy", ubezpieczenie:true,
+    egzemplarze:"2",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoUmowa(){
+  var d = blankUmowa();
+  d.nrUmowy="1/2026"; d.miejscowosc="Przykładów"; d.data=todayIso();
+  d.stronaNazwa="Gmina Przykładów"; d.stronaAdres="ul. Główna 1, 00-000 Przykładów"; d.stronaNip="1234567890";
+  d.stronaRep="Jan Malinowski"; d.stronaRepFunkcja="Wójt Gminy Przykładów";
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie"; d.adresOSP="ul. Strażacka 1, 00-000 Przykładów";
+  d.nipOSP="0987654321"; d.krsOSP="0000123456";
+  d.prezes="Marek Zieliński"; d.skarbnik="Ewa Lewandowska";
+  d.przedmiotRodzaj="samochód pożarniczy";
+  d.przedmiotOpis="MAN TGM 13.290, rok produkcji 2020";
+  d.przedmiotNr="nr rejestracyjny WPR 12345, VIN WMAN08ZZ0LY123456";
+  d.przedmiotNrInw="UG/2020/014";
+  d.wartosc="650000";
+  return d;
+}
+function umowaForm(d){
+  var uz = d.rodzaj!=="darowizna";
+  var h = startCard();
+  h += card("Rodzaj umowy i strony", "Umowa użyczenia (art. 710–719 Kodeksu cywilnego — bezpłatne używanie, własność zostaje u użyczającego) albo darowizny (art. 888–902 KC — nieodpłatne przeniesienie własności). Typowa sytuacja: gmina przekazuje OSP pojazd, sprzęt albo budynek remizy (art. 32 ustawy o OSP).",
+    field("Rodzaj umowy", SELR("rodzaj", d.rodzaj, [["uzyczenie","Umowa użyczenia"],["darowizna","Umowa darowizny"]]))
+    + '<div class="grid3">'
+    + field("Numer umowy", textInput("nrUmowy", d.nrUmowy, "np. 1/2026"))
+    + field("Miejscowość zawarcia", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
+    + field("Data zawarcia", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + field(uz ? "Użyczający (nazwa)" : "Darczyńca (nazwa)", textInput("stronaNazwa", d.stronaNazwa, "np. Gmina Przykładów"))
+    + '<div class="grid2">'
+    + field("Adres", textInput("stronaAdres", d.stronaAdres, "ul. …, kod, miejscowość"))
+    + field("NIP", textInput("stronaNip", d.stronaNip, ""))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Reprezentowana przez", textInput("stronaRep", d.stronaRep, "Imię i nazwisko"))
+    + field("Funkcja reprezentanta", textInput("stronaRepFunkcja", d.stronaRepFunkcja, "np. Wójt Gminy"))
+    + '</div>');
+  h += card(uz ? "Biorący w użyczenie (OSP)" : "Obdarowany (OSP)", "",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + '<div class="grid3">'
+    + field("Adres OSP", textInput("adresOSP", d.adresOSP, "ul. …, kod, miejscowość"))
+    + field("NIP OSP", textInput("nipOSP", d.nipOSP, ""))
+    + field("KRS OSP", textInput("krsOSP", d.krsOSP, ""))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Prezes Zarządu", textInput("prezes", d.prezes, "Imię i nazwisko"))
+    + field("Skarbnik", textInput("skarbnik", d.skarbnik, "Imię i nazwisko"))
+    + '</div>');
+  h += card("Przedmiot umowy", "",
+    '<div class="grid2">'
+    + field("Rodzaj przedmiotu", textInput("przedmiotRodzaj", d.przedmiotRodzaj, "np. samochód pożarniczy / motopompa / budynek remizy"))
+    + field("Nr inwentarzowy", textInput("przedmiotNrInw", d.przedmiotNrInw, ""))
+    + '</div>'
+    + field("Opis przedmiotu (marka, model, rok produkcji)", TA("przedmiotOpis", d.przedmiotOpis, 2, ""))
+    + field("Numery identyfikacyjne (rejestracyjny / VIN / seryjny)", textInput("przedmiotNr", d.przedmiotNr, ""))
+    + '<div class="grid2">'
+    + field("Wartość przedmiotu (zł)", textInput("wartosc", d.wartosc, "np. 650000", "number"))
+    + field(opt("Wartość słownie (puste = automatycznie)"), textInput("wartoscSlownie", d.wartoscSlownie, ""))
+    + '</div>'
+    + (uz
+        ? '<div class="grid2">'
+          + field("Czas użyczenia", selectInput("czasRodzaj", d.czasRodzaj, [["nieokreslony","na czas nieokreślony (do czasu prowadzenia działalności statutowej)"],["okreslony","na czas określony do dnia"]]))
+          + (d.czasRodzaj==="okreslony" ? field("Użyczenie do dnia", textInput("czasDo", d.czasDo, "", "date")) : "")
+          + '</div>'
+          + field("Koszty eksploatacji i utrzymania ponosi", selectInput("koszty", d.koszty, [["bioracy","biorący w użyczenie (OSP)"],["uzyczajacy","użyczający"],["wspolnie","strony wspólnie, wg odrębnych ustaleń"]]))
+          + CHK("ubezpieczenie", d.ubezpieczenie, "Biorący zobowiązuje się do ubezpieczenia przedmiotu (OC/AC lub majątkowe)", true)
+        : "")
+    + field("Liczba egzemplarzy umowy", textInput("egzemplarze", d.egzemplarze, "np. 2", "number")));
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function umowaBlocks(d){
+  var b = [];
+  var uz = d.rodzaj!=="darowizna";
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  var strona = trim(d.stronaNazwa) || "…………………";
+  var wartosc = parseNum(d.wartosc);
+  var slownie = trim(d.wartoscSlownie) || kwotaSlownieAuto(d.wartosc);
+  var przedmiot = (trim(d.przedmiotRodzaj) || "przedmiot umowy")
+    + (trim(d.przedmiotOpis) ? " " + trim(d.przedmiotOpis) : "")
+    + (trim(d.przedmiotNr) ? ", " + trim(d.przedmiotNr) : "")
+    + (trim(d.przedmiotNrInw) ? ", nr inwentarzowy " + trim(d.przedmiotNrInw) : "");
+  b.push(bk("head", {
+    title:(uz ? "Umowa użyczenia" : "Umowa darowizny") + (trim(d.nrUmowy) ? " nr " + trim(d.nrUmowy) : ""),
+    subject:"zawarta w dniu " + (d.data ? fmtDate(d.data) + " r." : "…………………") + (trim(d.miejscowosc) ? " w " + trim(d.miejscowosc) : "")
+  }));
+  b.push(bk("p", {text:"pomiędzy:"}));
+  b.push(bk("p", {text:strona + (trim(d.stronaAdres) ? " z siedzibą: " + trim(d.stronaAdres) : "")
+    + (trim(d.stronaNip) ? ", NIP " + trim(d.stronaNip) : "")
+    + ", reprezentowaną przez " + valOr(d.stronaRep) + (trim(d.stronaRepFunkcja) ? " — " + trim(d.stronaRepFunkcja) : "")
+    + ", zwaną dalej „" + (uz ? "Użyczającym" : "Darczyńcą") + "”,"
+    + " a " + nazwa + (trim(d.adresOSP) ? " z siedzibą: " + trim(d.adresOSP) : "")
+    + (trim(d.nipOSP) ? ", NIP " + trim(d.nipOSP) : "") + (trim(d.krsOSP) ? ", KRS " + trim(d.krsOSP) : "")
+    + ", reprezentowaną przez Prezesa Zarządu " + valOr(d.prezes) + " oraz Skarbnika " + valOr(d.skarbnik)
+    + ", zwaną dalej „" + (uz ? "Biorącym" : "Obdarowanym") + "”."}));
+  var par = 1;
+  var parHead = function(){ return "§ " + (par++); };
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:(uz ? "Użyczający" : "Darczyńca") + " oświadcza, że jest właścicielem następującego przedmiotu: " + przedmiot
+    + (wartosc != null ? ", o wartości " + fmtMoney(wartosc) + (slownie ? " (słownie: " + slownie + ")" : "") : "") + "."}));
+  b.push(bk("h", {text:parHead()}));
+  if (uz){
+    b.push(bk("p", {text:"Użyczający oddaje Biorącemu przedmiot określony w § 1 w bezpłatne używanie "
+      + (d.czasRodzaj==="okreslony"
+          ? "na czas określony, do dnia " + (d.czasDo ? fmtDate(d.czasDo) + " r." : "…………………")
+          : "na czas nieokreślony, do czasu prowadzenia przez Biorącego działalności statutowej")
+      + ", a Biorący przedmiot ten przyjmuje."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Biorący zobowiązuje się używać przedmiotu zgodnie z jego przeznaczeniem i właściwościami, wyłącznie do prowadzenia działalności statutowej OSP, oraz utrzymywać go w należytym stanie technicznym."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Biorący ponosi odpowiedzialność za szkody powstałe w przedmiocie użyczenia w czasie trwania umowy, do pełnej wysokości szkody"
+      + (d.ubezpieczenie ? ", oraz zobowiązuje się do ubezpieczenia przedmiotu w zakresie odpowiedzialności cywilnej i majątkowym" : "") + "."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Koszty eksploatacji i utrzymania przedmiotu użyczenia ponosi "
+      + (d.koszty==="uzyczajacy" ? "Użyczający" : d.koszty==="wspolnie" ? "każda ze stron w zakresie ustalonym odrębnie na piśmie" : "Biorący") + "."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Po zakończeniu umowy Biorący zwróci przedmiot Użyczającemu w stanie niepogorszonym ponad normalne zużycie wynikające z prawidłowego używania. Przekazanie i zwrot przedmiotu następują na podstawie protokołu zdawczo-odbiorczego."}));
+  } else {
+    b.push(bk("p", {text:"Darczyńca daruje Obdarowanemu przedmiot określony w § 1, tj. nieodpłatnie przenosi na Obdarowanego jego własność, a Obdarowany darowiznę przyjmuje."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Obdarowany zobowiązuje się przeznaczyć przedmiot darowizny wyłącznie na prowadzenie działalności statutowej OSP oraz wpisać go do ewidencji majątku jednostki."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Wydanie przedmiotu darowizny następuje na podstawie protokołu przekazania, stanowiącego integralną część niniejszej umowy."}));
+    b.push(bk("h", {text:parHead()}));
+    b.push(bk("p", {text:"Koszty zawarcia umowy ponosi Obdarowany."}));
+  }
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:"W sprawach nieuregulowanych niniejszą umową stosuje się przepisy Kodeksu cywilnego"
+    + (uz ? " o użyczeniu (art. 710–719)" : " o darowiźnie (art. 888–902)") + ". Zmiany umowy wymagają formy pisemnej pod rygorem nieważności."}));
+  b.push(bk("h", {text:parHead()}));
+  b.push(bk("p", {text:"Umowę sporządzono w " + (trim(d.egzemplarze) || "2") + " jednobrzmiących egzemplarzach, po jednym dla każdej ze stron."}));
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("signatures", {cols:2, items:[
+    {label: uz ? "Użyczający" : "Darczyńca", name:trim(d.stronaRep), caption:"(podpis)"},
+    {label:(uz ? "Biorący" : "Obdarowany") + " — Prezes Zarządu OSP", name:trim(d.prezes), caption:"(podpis)"},
+    {label:"", name:"", caption:""},
+    {label:"Skarbnik OSP", name:trim(d.skarbnik), caption:"(podpis)"}
+  ]}));
+  return b;
+}
+
+/* ---- 21. Wniosek o dofinansowanie do gminy ---- */
+function blankWniosekDofin(){
+  return {
+    nazwaOSP:"", adresOSP:"", krs:"", nip:"", regon:"", telefon:"", email:"",
+    adresat:"", miejscowosc:"", data:"",
+    osobaOdpowiedzialna:"", osobaTelefon:"", osobaEmail:"",
+    nazwaZadania:"", uzasadnienie:"", terminRealizacji:"",
+    pozycje:[{pozycja:"", ilosc:"1", cena:"", uwagi:""}],
+    zrodla:[{zrodlo:"Wnioskowana dotacja", kwota:""},{zrodlo:"Środki własne OSP", kwota:""}],
+    oswPrawdziwosc:true, oswWydatkowanie:true, oswBrakPodwojnego:true,
+    zalaczniki:["Uchwała Zarządu OSP o złożeniu wniosku", "Oferty cenowe"],
+    prezes:"", skarbnik:"",
+    wlasneOswiadczenia:[]
+  };
+}
+function demoWniosekDofin(){
+  var d = blankWniosekDofin();
+  d.nazwaOSP="Ochotnicza Straż Pożarna w Przykładowie";
+  d.adresOSP="ul. Strażacka 1, 00-000 Przykładów";
+  d.krs="0000123456"; d.nip="0987654321"; d.regon="123456789";
+  d.telefon="600 100 200"; d.email="osp.przykladow@example.pl";
+  d.adresat="Wójt Gminy Przykładów"; d.miejscowosc="Przykładów"; d.data=todayIso();
+  d.osobaOdpowiedzialna="Marek Zieliński"; d.osobaTelefon="600 100 200"; d.osobaEmail="marek.zielinski@example.pl";
+  d.nazwaZadania="Zakup ubrań specjalnych i hełmów dla członków Jednostki Operacyjno-Technicznej OSP w Przykładowie";
+  d.uzasadnienie="Jednostka OSP w Przykładowie jest włączona do Krajowego Systemu Ratowniczo-Gaśniczego i rocznie uczestniczy w kilkudziesięciu akcjach ratowniczych. Obecnie używane ubrania specjalne części druhów nie spełniają już wymagań normy EN 469, co zagraża bezpieczeństwu ratowników podczas działań. Zakup nowych kompletów ubrań i hełmów jest niezbędny do utrzymania gotowości bojowej jednostki.";
+  d.terminRealizacji="do 30 listopada " + new Date().getFullYear() + " r.";
+  d.pozycje=[
+    {pozycja:"Ubranie specjalne (komplet) zgodne z EN 469", ilosc:"6", cena:"2600", uwagi:""},
+    {pozycja:"Hełm strażacki z przyłbicą", ilosc:"6", cena:"950", uwagi:""}
+  ];
+  d.zrodla=[
+    {zrodlo:"Wnioskowana dotacja z budżetu gminy", kwota:"17000"},
+    {zrodlo:"Środki własne OSP", kwota:"4300"}
+  ];
+  d.prezes="Marek Zieliński"; d.skarbnik="Ewa Lewandowska";
+  return d;
+}
+function wniosekDofinForm(d){
+  var h = startCard();
+  h += card("Wnioskodawca i adresat", "Uniwersalny wniosek o dofinansowanie z budżetu gminy (art. 32 ustawy o OSP — gmina zapewnia OSP m.in. sprzęt i środki ochrony indywidualnej). Programy dotacyjne (KSRG, WFOŚiGW, urzędy marszałkowskie) mają własne formularze — ten wniosek służy do wójta/burmistrza.",
+    field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
+    + field("Adres OSP", textInput("adresOSP", d.adresOSP, "ul. …, kod, miejscowość, gmina, powiat"))
+    + '<div class="grid3">'
+    + field("KRS", textInput("krs", d.krs, ""))
+    + field("NIP", textInput("nip", d.nip, ""))
+    + field("REGON", textInput("regon", d.regon, ""))
+    + '</div>'
+    + '<div class="grid2">'
+    + field("Telefon OSP", textInput("telefon", d.telefon, ""))
+    + field("Adres e-mail OSP", textInput("email", d.email, ""))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Adresat wniosku", textInput("adresat", d.adresat, "np. Wójt Gminy Przykładów"))
+    + field("Miejscowość", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
+    + field("Data wniosku", textInput("data", d.data, "", "date"))
+    + '</div>'
+    + '<div class="grid3">'
+    + field("Osoba odpowiedzialna za realizację zadania", textInput("osobaOdpowiedzialna", d.osobaOdpowiedzialna, "Imię i nazwisko"))
+    + field("Telefon osoby odpowiedzialnej", textInput("osobaTelefon", d.osobaTelefon, ""))
+    + field("E-mail osoby odpowiedzialnej", textInput("osobaEmail", d.osobaEmail, ""))
+    + '</div>');
+  h += card("Zadanie", "",
+    field("Nazwa przedsięwzięcia / zadania", TA("nazwaZadania", d.nazwaZadania, 2, "np. Zakup ubrań specjalnych dla członków JOT"))
+    + field("Uzasadnienie wniosku", TA("uzasadnienie", d.uzasadnienie, 5, "Potrzeba, sytuacja problemowa, charakterystyka jednostki (KSRG, liczba członków, wyjazdy)…"))
+    + field("Termin zakończenia zadania", textInput("terminRealizacji", d.terminRealizacji, "np. do 30 listopada 2026 r.")));
+  var pozRenderer = function(item, i){
+    return itemText("pozycje", i, "pozycja", item.pozycja, "Pozycja kosztorysu")
+      + itemText("pozycje", i, "ilosc", item.ilosc, "Ilość")
+      + itemText("pozycje", i, "cena", item.cena, "Cena jednostkowa (zł)")
+      + itemText("pozycje", i, "uwagi", item.uwagi, "Uwagi");
+  };
+  pozRenderer.cols = "cols2";
+  h += listSection("Kosztorys zadania", "Całkowity koszt zadania kreator policzy z pozycji kosztorysu.", "pozycje", d.pozycje, pozRenderer, "Dodaj pozycję");
+  var zrRenderer = function(item, i){
+    return itemText("zrodla", i, "zrodlo", item.zrodlo, "Źródło finansowania")
+      + itemText("zrodla", i, "kwota", item.kwota, "Kwota (zł)");
+  };
+  zrRenderer.cols = "cols";
+  h += listSection("Źródła finansowania", "Suma źródeł powinna równać się całkowitemu kosztowi zadania — kreator ostrzeże przed pobraniem.", "zrodla", d.zrodla, zrRenderer, "Dodaj źródło");
+  h += card("Oświadczenia i załączniki", "",
+    CHK("oswPrawdziwosc", d.oswPrawdziwosc, "Oświadczenie o prawdziwości danych zawartych we wniosku", true)
+    + CHK("oswWydatkowanie", d.oswWydatkowanie, "Oświadczenie o wydatkowaniu środków zgodnie z przepisami i przeznaczeniem", true)
+    + CHK("oswBrakPodwojnego", d.oswBrakPodwojnego, "Oświadczenie o braku podwójnego finansowania zadania", true));
+  h += textListSection("Załączniki do wniosku", "", "zalaczniki", d.zalaczniki, "Dodaj załącznik", "np. Uchwała Zarządu OSP o złożeniu wniosku");
+  h += card("Podpisy", "",
+    '<div class="grid2">'
+    + field("Prezes OSP", textInput("prezes", d.prezes, "Imię i nazwisko"))
+    + field("Skarbnik OSP", textInput("skarbnik", d.skarbnik, "Imię i nazwisko"))
+    + '</div>');
+  h += customStatementsSection(d);
+  h += footerCard();
+  return h;
+}
+function wniosekDofinBlocks(d){
+  var b = [];
+  var nazwa = trim(d.nazwaOSP) || "Ochotnicza Straż Pożarna w …………………";
+  b.push(bk("place", {text:placeData(d.miejscowosc, d.data)}));
+  var nadawca = [nazwa];
+  if (trim(d.adresOSP)) nadawca.push(trim(d.adresOSP));
+  var idTxt = [trim(d.krs) ? "KRS " + trim(d.krs) : "", trim(d.nip) ? "NIP " + trim(d.nip) : "", trim(d.regon) ? "REGON " + trim(d.regon) : ""].filter(Boolean).join(", ");
+  if (idTxt) nadawca.push(idTxt);
+  var kontakt = [trim(d.telefon) ? "tel. " + trim(d.telefon) : "", trim(d.email) ? "e-mail: " + trim(d.email) : ""].filter(Boolean).join(", ");
+  if (kontakt) nadawca.push(kontakt);
+  b.push(bk("left", {lines:nadawca, bold:true}));
+  if (trim(d.adresat)) b.push(bk("right", {lines:trim(d.adresat).split("\n")}));
+  b.push(bk("head", {title:"Wniosek o dofinansowanie", subject:trim(d.nazwaZadania)}));
+  b.push(bk("p", {text:"Zwracamy się z wnioskiem o przyznanie dofinansowania na realizację zadania: "
+    + (trim(d.nazwaZadania) || "…………………") + "."}));
+  if (trim(d.uzasadnienie)){
+    b.push(bk("h", {text:"Uzasadnienie"}));
+    b.push(bk("rich", {text:d.uzasadnienie}));
+  }
+  var pozycje = (d.pozycje || []).filter(function(x){ return trim(x.pozycja); });
+  var sumaKoszt = 0, maKoszt = false;
+  var rows = pozycje.map(function(x, i){
+    var il = parseNum(x.ilosc), cena = parseNum(x.cena);
+    var wart = (il != null && cena != null) ? il * cena : null;
+    if (wart != null){ sumaKoszt += wart; maKoszt = true; }
+    return [String(i+1)+".", trim(x.pozycja), numCell(x.ilosc),
+      cena != null ? fmtMoney(cena) : trim(x.cena),
+      wart != null ? fmtMoney(wart) : "", trim(x.uwagi)];
+  });
+  b.push(bk("h", {text:"Kosztorys zadania"}));
+  b.push(bk("table", {
+    head:["Lp.", "Pozycja", "Ilość", "Cena jednostkowa", "Wartość", "Uwagi"],
+    widths:[5, 38, 9, 16, 15, 17],
+    rows:rows.length ? rows : [["1.", "", "", "", "", ""]]
+  }));
+  if (maKoszt) b.push(bk("p", {text:"Całkowity koszt zadania: " + fmtMoney(sumaKoszt)
+    + " (słownie: " + kwotaSlownieAuto(String(sumaKoszt)) + ").", bold:true}));
+  var zrodla = (d.zrodla || []).filter(function(x){ return trim(x.zrodlo); });
+  var sumaZrodel = 0, maZrodla = false;
+  var zRows = zrodla.map(function(x, i){
+    var kw = parseNum(x.kwota);
+    if (kw != null){ sumaZrodel += kw; maZrodla = true; }
+    return [String(i+1)+".", trim(x.zrodlo), kw != null ? fmtMoney(kw) : trim(x.kwota)];
+  });
+  b.push(bk("h", {text:"Źródła finansowania"}));
+  b.push(bk("table", {
+    head:["Lp.", "Źródło finansowania", "Kwota"],
+    widths:[7, 63, 30],
+    rows:zRows.length ? zRows : [["1.", "", ""]]
+  }));
+  if (maZrodla) b.push(bk("p", {text:"Razem źródła finansowania: " + fmtMoney(sumaZrodel) + ".", bold:true}));
+  if (trim(d.terminRealizacji)) b.push(bk("p", {text:"Planowany termin zakończenia zadania: " + trim(d.terminRealizacji) + "."}));
+  if (trim(d.osobaOdpowiedzialna))
+    b.push(bk("p", {text:"Osoba odpowiedzialna za realizację zadania: " + trim(d.osobaOdpowiedzialna)
+      + (trim(d.osobaTelefon) ? ", tel. " + trim(d.osobaTelefon) : "")
+      + (trim(d.osobaEmail) ? ", e-mail: " + trim(d.osobaEmail) : "") + "."}));
+  pushB(b, sentencesBlock("Oświadczenia", [
+    [d.oswPrawdziwosc, "Oświadczamy, że dane zawarte we wniosku są prawdziwe"],
+    [d.oswWydatkowanie, "Zobowiązujemy się do wydatkowania przyznanych środków zgodnie z przepisami prawa i przeznaczeniem określonym we wniosku oraz do rozliczenia dotacji w wymaganym terminie"],
+    [d.oswBrakPodwojnego, "Oświadczamy, że zadanie objęte wnioskiem nie jest finansowane z innych środków publicznych w zakresie pokrywającym się z wnioskowanym dofinansowaniem"]
+  ]));
+  var zal = (d.zalaczniki || []).map(function(x){ return trim(x); }).filter(Boolean);
+  if (zal.length){
+    b.push(bk("h", {text:"Załączniki"}));
+    b.push(bk("ol", {items:zal}));
+  }
+  pushB(b, sentencesBlock("", customPairs(d)));
+  b.push(bk("signatures", {cols:2, items:[
+    {label:"Prezes OSP", name:trim(d.prezes), caption:"(podpis)"},
+    {label:"Skarbnik OSP", name:trim(d.skarbnik), caption:"(podpis)"}
   ]}));
   return b;
 }
@@ -7619,6 +9623,26 @@ function blocksToHtml(blocks){
       h += '<ul class="doc-list" data-sec="' + nextSec("list") + '">' + bl.items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
     } else if (bl.t==="dotted"){
       for (var i=0;i<(bl.count||2);i++) h += '<div class="dotted-line"></div>';
+    } else if (bl.t==="karty"){
+      var per = bl.perPage===1 ? 1 : bl.perPage===2 ? 2 : 4;
+      h += '<div class="karty-grid per-' + per + '" data-sec="karty">';
+      (bl.cards || []).forEach(function(c){
+        h += '<div class="karta">'
+          + '<p class="k-unit">' + esc(c.unit || "") + '</p>'
+          + '<p class="k-meeting">' + esc(c.meeting || "") + '</p>'
+          + '<p class="k-title">' + esc(c.title || "KARTA DO GŁOSOWANIA") + '</p>'
+          + '<p class="k-sub">' + esc(c.subtitle || "") + '</p>'
+          + '<p class="k-instr">' + esc(c.instruction || "") + '</p>';
+        var cand = (c.candidates || []).slice();
+        var emptyN = cand.length ? (c.emptyRows || 0) : Math.max(10, c.emptyRows || 0);
+        cand.forEach(function(n){
+          h += '<div class="k-row">' + (c.metoda==="skreslanie" ? '' : '<span class="k-box"></span>') + '<span class="k-name">' + esc(n) + '</span></div>';
+        });
+        for (var ei=0; ei<emptyN; ei++)
+          h += '<div class="k-row">' + (c.metoda==="skreslanie" ? '' : '<span class="k-box"></span>') + '<span class="k-name">&nbsp;</span></div>';
+        h += '<p class="k-stamp">(pieczęć OSP)</p></div>';
+      });
+      h += '</div>';
     } else if (bl.t==="sigs"){
       if (bl.stamp){
         h += '<div class="stamp-row"><div class="stamp-box">' + esc(bl.stamp) + '</div>'
@@ -7638,6 +9662,9 @@ function renderPreview(){
   if (dt) dt.style.display = (WALNE_TABS.indexOf(state.tab)>=0 && state.style[state.tab]===1) ? "" : "none";
   var dtg = document.getElementById("dodatki-toggle");
   if (dtg) dtg.checked = !!state.dodatki;
+  var badge = document.getElementById("preview-style-badge");
+  if (badge) badge.textContent = "Styl: " + styleById(state.style[state.tab]).name
+    + (isDruk() ? " — Druk ZOSP (jak oryginał)" : "");
   a4.innerHTML = state.tab==="uchwala" ? uchwalaDoc(state.uchwala)
     : state.tab==="protokol" ? protokolDoc(state.protokol)
     : blocksToHtml(DOCS[state.tab].blocks(state[state.tab]));
@@ -8007,7 +10034,17 @@ var LIST_DEFAULTS = {
   projekty:function(){ return {nazwa:""}; },
   glosowania:function(){ return {przedmiot:"", za:"", przeciw:"", wstrz:""}; },
   wolneWnioskiWz:function(){ return ""; },
-  druhowieLista:function(){ return {nazwa:"", razy:""}; }
+  druhowieLista:function(){ return {nazwa:"", razy:""}; },
+  zarzad:function(){ return {nazwa:""}; },
+  komisjaRew:function(){ return {nazwa:""}; },
+  uwagiZebrania:function(){ return {tekst:""}; },
+  zmianyPrzyjete:function(){ return {tekst:""}; },
+  zmiany:function(){ return {paragraf:"", dotychczasowe:"", nowe:"", za:"", przeciw:"", wstrz:""}; },
+  osoby:function(){ return {rodzaj:"delegat", imieNazwisko:"", dataUrodzenia:"", funkcjaOSP:"", funkcjaZwiazek:"", stazOSP:"", stazWladze:"", emeryt:"", zatrudnienie:"", funkcjaPubliczna:"", funkcjaInstytucja:"", funkcjaCiag:"", odznaczenia:"", kodMiejscowosc:"", ulica:"", telefon:"", email:""}; },
+  sklad:function(){ return {nazwa:"", funkcja:""}; },
+  podpisyZarzadu:function(){ return {nazwa:"", funkcja:""}; },
+  komCzlonkowie:function(){ return {nazwa:""}; },
+  operacje:function(){ return {data:"", nrDowodu:"", tresc:"", przychod:"", rozchod:""}; }
 };
 var formCol = document.getElementById("form-col");
 
@@ -8082,6 +10119,72 @@ formCol.addEventListener("click", function(e){
     toast("Wypełniono przykładowymi danymi. Zmień je na dane swojej jednostki albo wyczyść formularz.", "Cofnij", function(){
       state[tabDemo] = snapshotDemo; renderForm(); renderPreview(); saveState();
     });
+    return;
+  }
+  var importBtnEl = e.target.closest("[data-import]");
+  if (importBtnEl){
+    var act = importBtnEl.getAttribute("data-import");
+    function namesTo(list){ return (list || []).map(function(x){ return {nazwa:trim(x && x.nazwa)}; }).filter(function(x){ return x.nazwa; }); }
+    function copyIfEmpty(key, val){ if (!trim(doc[key]) && trim(val)) doc[key] = val; }
+    if (act==="uchwala2wybory-z-protokolu"){
+      var wp = state.wzprotokol || {};
+      doc.zarzad = namesTo(wp.skladZarzadu); doc.komisjaRew = namesTo(wp.skladKR);
+      doc.delegaci = namesTo(wp.delegaci); doc.przedstawiciele = namesTo(wp.przedstawiciele);
+      copyIfEmpty("nazwaOSP", wp.nazwaOSP); copyIfEmpty("data", wp.data);
+      toast("Pobrano składy z protokołu walnego zebrania.");
+    } else if (act==="komisja-wyborcza-z-protokolu"){
+      var wp2 = state.wzprotokol || {};
+      function strs(list){ return (list || []).map(function(x){ return trim(x && x.nazwa); }).filter(Boolean); }
+      doc.kandydaciZarzad = strs(wp2.kandydaciZarzad); doc.kandydaciKR = strs(wp2.kandydaciKR);
+      doc.delegaci = strs(wp2.kandydaciDelegaci); doc.przedstawiciele = strs(wp2.kandydaciPrzedstawiciele);
+      copyIfEmpty("nazwaOSP", wp2.nazwaOSP); copyIfEmpty("data", wp2.data);
+      toast("Pobrano kandydatów z protokołu walnego zebrania.");
+    } else if (act==="karty-z-komisji-wyborczej"){
+      var kw = state.wzkomisje || {};
+      function objs(list){ return (list || []).map(function(x){ return {nazwa:trim(typeof x==="string" ? x : x && x.nazwa)}; }).filter(function(x){ return x.nazwa; }); }
+      doc.kandydaciZarzad = objs(kw.kandydaciZarzad); doc.kandydaciKR = objs(kw.kandydaciKR);
+      doc.kandydaciDelegaci = objs(kw.delegaci); doc.kandydaciPrzedstawiciele = objs(kw.przedstawiciele);
+      copyIfEmpty("nazwaOSP", kw.nazwaOSP); copyIfEmpty("data", kw.data);
+      toast("Pobrano kandydatów z protokołu komisji wyborczej.");
+    } else if (act==="kartyewid-z-uchwaly2"){
+      var u2 = state.wzuchwala2wybory || {};
+      var osoby = [];
+      namesTo(u2.delegaci).forEach(function(x){ var o = LIST_DEFAULTS.osoby(); o.rodzaj = "delegat"; o.imieNazwisko = x.nazwa; osoby.push(o); });
+      namesTo(u2.przedstawiciele).forEach(function(x){ var o = LIST_DEFAULTS.osoby(); o.rodzaj = "przedstawiciel"; o.imieNazwisko = x.nazwa; osoby.push(o); });
+      if (osoby.length) doc.osoby = osoby;
+      copyIfEmpty("nazwaOSP", u2.nazwaOSP); copyIfEmpty("dataPodpisania", u2.data);
+      toast(osoby.length ? "Pobrano delegatów i przedstawicieli z uchwały nr 2." : "Uchwała nr 2 nie ma jeszcze delegatów ani przedstawicieli.");
+    } else if (act==="ukonstytuowanie-z-uchwaly2"){
+      var u3 = state.wzuchwala2wybory || {};
+      var src = doc.organ==="kr" ? namesTo(u3.komisjaRew) : namesTo(u3.zarzad);
+      var funkcje = doc.organ==="kr" ? ["Przewodniczący","Wiceprzewodniczący","Sekretarz"]
+        : ["Prezes Zarządu","Wiceprezes – Naczelnik","Wiceprezes","Sekretarz","Skarbnik","Gospodarz","Kronikarz","Zastępca naczelnika"];
+      if (src.length){
+        doc.sklad = src.map(function(x, i){ return {nazwa:x.nazwa, funkcja:funkcje[i] || (doc.organ==="kr" ? "Członek Komisji" : "Członek Zarządu")}; });
+        doc.obecni = src.map(function(x){ return {nazwa:x.nazwa}; });
+      }
+      copyIfEmpty("nazwaOSP", u3.nazwaOSP); copyIfEmpty("dataWyboru", u3.data); copyIfEmpty("data", u3.data);
+      toast(src.length ? "Pobrano skład z uchwały nr 2 i wstępnie przypisano funkcje — sprawdź podział funkcji." : "Uchwała nr 2 nie ma jeszcze składu wybranego.");
+    }
+    renderForm(); renderPreview(); saveState();
+    return;
+  }
+  var sortBtn = e.target.closest("[data-sort-alpha]");
+  if (sortBtn){
+    function sortNames(list){
+      return (list || []).slice().sort(function(a, b){
+        var sa = trim(typeof a==="string" ? a : a && a.nazwa), sb = trim(typeof b==="string" ? b : b && b.nazwa);
+        var la = sa.split(/\s+/).pop(), lb = sb.split(/\s+/).pop();
+        var c = la.localeCompare(lb, "pl");
+        return c !== 0 ? c : sa.localeCompare(sb, "pl");
+      });
+    }
+    doc.kandydaciZarzad = sortNames(doc.kandydaciZarzad);
+    doc.kandydaciKR = sortNames(doc.kandydaciKR);
+    doc.delegaci = sortNames(doc.delegaci);
+    doc.przedstawiciele = sortNames(doc.przedstawiciele);
+    renderForm(); renderPreview(); saveState();
+    toast("Ułożono listy kandydatów alfabetycznie (wg nazwiska).");
     return;
   }
   var addSubBtn = e.target.closest("[data-add-sub]");
@@ -8323,6 +10426,82 @@ function validateDoc(){
       req(trim(d.miejsce), "Brak miejsca walnego zebrania.");
       if (d.wariant==="gosc") req(trim(d.adresatGosc), "Brak adresata zaproszenia.");
       break;
+    case "wzzwolanie":
+      req(trim(d.dataZebrania), "Brak daty walnego zebrania.");
+      req((d.porzadek || []).some(function(x){ return trim(x); }), "Brak porządku obrad.");
+      break;
+    case "wzuchwala2wybory": {
+      req(trim(d.data), "Brak daty walnego zebrania.");
+      req((d.zarzad || []).some(function(x){ return trim(x.nazwa); }), "Brak składu Zarządu OSP wybranego uchwałą nr 2.");
+      req((d.komisjaRew || []).some(function(x){ return trim(x.nazwa); }), "Brak składu Komisji Rewizyjnej wybranego uchwałą nr 2.");
+      break;
+    }
+    case "wzuchwala2statut": {
+      req(trim(d.data), "Brak daty walnego zebrania.");
+      var zm = (d.zmiany || []).filter(function(z){ return trim(z.paragraf) || trim(z.nowe) || trim(z.dotychczasowe); });
+      req(zm.length > 0, "Wykaz zmian jest pusty — wpisz co najmniej jedną zmianę statutu.");
+      var uprS = parseNum(d.uprawnieni), obS2 = parseNum(d.obecni);
+      if (uprS != null && obS2 != null && obS2 * 2 < uprS)
+        w.push("Obecnych jest mniej niż połowa członków zwyczajnych — zmiana statutu wymaga obecności co najmniej połowy członków.");
+      zm.forEach(function(z, i){
+        var sumaZ = (parseNum(z.za)||0) + (parseNum(z.przeciw)||0) + (parseNum(z.wstrz)||0);
+        if (obS2 != null && sumaZ > obS2)
+          w.push("Zmiana " + (i+1) + " (§ " + trim(z.paragraf) + "): suma głosów (" + sumaZ + ") przekracza liczbę obecnych (" + obS2 + ").");
+        if (wzZmianaPrzyjeta(z, d) === false)
+          w.push("Zmiana " + (i+1) + " (§ " + trim(z.paragraf) + ") nie uzyskała większości 2/3 — nie wejdzie w życie.");
+      });
+      break;
+    }
+    case "wzkarty": {
+      req(d.kartyZarzad || d.kartyKR || d.kartyDelegaci || d.kartyPrzedstawiciele, "Nie wybrano żadnego głosowania do wydruku kart.");
+      var lk = parseNum(d.liczbaKart);
+      if (lk != null && lk < 1) w.push("Liczba kart do wydruku musi być większa od zera.");
+      break;
+    }
+    case "wzkartyevid":
+      req((d.osoby || []).some(function(o){ return trim(o.imieNazwisko); }), "Brak osoby na kartach ewidencyjnych.");
+      break;
+    case "wzuchwalafin":
+      req(trim(d.data), "Brak daty walnego zebrania.");
+      req(trim(d.rokObrotowy), "Brak roku obrotowego sprawozdania finansowego.");
+      break;
+    case "wzuchwalaewid":
+      req(trim(d.data), "Brak daty walnego zebrania.");
+      break;
+    case "wzukonstytuowanie": {
+      req(trim(d.data), "Brak daty posiedzenia ukonstytuowania.");
+      var skl = (d.sklad || []).filter(function(x){ return trim(x.nazwa); });
+      req(skl.length > 0, "Brak składu po ukonstytuowaniu.");
+      skl.forEach(function(x, i){
+        if (!trim(x.funkcja)) w.push("Osoba " + (i+1) + " (" + trim(x.nazwa) + ") nie ma przypisanej funkcji.");
+      });
+      break;
+    }
+    case "wzpelnomocnictwo":
+      req(trim(d.mocodawca), "Brak mocodawcy (członka udzielającego pełnomocnictwa).");
+      req(trim(d.pelnomocnik), "Brak pełnomocnika.");
+      req(trim(d.data), "Brak daty walnego zebrania.");
+      if (!trim(d.paragrafStatutu)) w.push("Nie podano paragrafu statutu dopuszczającego głosowanie przez pełnomocnika — sprawdź, czy statut jednostki na to pozwala.");
+      break;
+    case "inwentaryzacja": {
+      req((d.pozycje || []).some(function(x){ return trim(x.nazwa); }), "Arkusz spisu z natury nie ma żadnej pozycji.");
+      break;
+    }
+    case "dowodykasowe":
+      if (d.rodzaj==="raport") req((d.operacje || []).length > 0, "Raport kasowy nie ma operacji.");
+      break;
+    case "umowa":
+      req(trim(d.stronaNazwa), "Brak drugiej strony umowy.");
+      req(trim(d.przedmiotOpis) || trim(d.przedmiotNazwa) || (d.pozycje || []).some(function(x){ return trim(x.nazwa); }), "Brak przedmiotu umowy.");
+      break;
+    case "wniosekdofin": {
+      req(trim(d.adresat), "Brak adresata wniosku o dofinansowanie.");
+      var sumaPoz = (d.pozycje || []).reduce(function(s, x){ var il = parseNum(x.ilosc); return s + (parseNum(x.kwota) || ((il == null ? 1 : il) * (parseNum(x.cena) || 0))); }, 0);
+      var sumaZro = (d.zrodla || []).reduce(function(s, x){ return s + (parseNum(x.kwota) || 0); }, 0);
+      if (sumaPoz > 0 && sumaZro > 0 && Math.abs(sumaPoz - sumaZro) > 0.005)
+        w.push("Kosztorys (" + fmtMoney(sumaPoz) + ") nie zgadza się ze źródłami finansowania (" + fmtMoney(sumaZro) + ").");
+      break;
+    }
   }
   return w;
 }
@@ -8506,7 +10685,7 @@ function exportPdfLoaded(btn){
       foot.textContent = "Strona " + (fp+1) + " z " + pages;
     }
     clone.appendChild(foot);
-    if (drukPdf && fp>0 && runheadLines.length){
+    if (drukPdf && fp>0 && runheadLines.length && !(state.tab==="wzuchwala2statut" && fp>=1)){
       var head = document.createElement("div");
       head.className = "pdf-page-head";
       head.style.top = (fp*PAGE_H + 14) + "px";
@@ -8818,7 +10997,7 @@ function exportDocxLoaded(btn){
     o = o || {};
     var runs = [];
     (parts||[]).forEach(function(p){
-      if (p.x!=null){ if (p.x) runs.push(run(p.x, {bold:!!o.bold||!!p.b, size:o.size, underline:p.u ? "single" : undefined})); }
+      if (p.x!=null){ if (p.x) runs.push(run(p.x, {bold:!!o.bold||!!p.b, italics:!!o.italics||!!p.i, size:o.size, underline:p.u ? "single" : undefined})); }
       else if (p.br){ runs.push(run("", o)); }
       else {
         var w = Math.max(4, Math.round((p.w||120)/7));
@@ -9130,6 +11309,45 @@ function exportDocxLoaded(btn){
       } else if (bl.t==="dotted"){
         for (var i=0;i<(bl.count||2);i++)
           out.push(para(run("………………………………………………………………………………", {color:"777777"}), {after:200}));
+      } else if (bl.t==="karty"){
+        var perD = bl.perPage===1 ? 1 : bl.perPage===2 ? 2 : 4;
+        var colsD = perD===4 ? 2 : 1;
+        var dashB = {style:D.BorderStyle.DASHED, size:8, color:"333333"};
+        function kartaParas(c){
+          var arr = [];
+          arr.push(para(run(c.unit || "", {size:19}), {align:D.AlignmentType.CENTER, after:20}));
+          arr.push(para(run(c.meeting || "", {size:18, color:"444444"}), {align:D.AlignmentType.CENTER, after:120}));
+          arr.push(para(run(c.title || "KARTA DO GŁOSOWANIA", {bold:true, size:26}), {align:D.AlignmentType.CENTER, after:20}));
+          arr.push(para(run(c.subtitle || "", {bold:true, size:21}), {align:D.AlignmentType.CENTER, after:140}));
+          arr.push(para(run(c.instruction || "", {size:17}), {align:both, after:160, line:300}));
+          var candD = (c.candidates || []).slice();
+          var emptyD = candD.length ? (c.emptyRows || 0) : Math.max(10, c.emptyRows || 0);
+          candD.forEach(function(n){
+            arr.push(para(run((c.metoda==="skreslanie" ? "" : "☐  ") + n, {size:21}), {after:90}));
+          });
+          for (var ei2=0; ei2<emptyD; ei2++)
+            arr.push(para(run((c.metoda==="skreslanie" ? "" : "☐  ") + "……………………………………", {size:21, color:"777777"}), {after:90}));
+          arr.push(para(run("(pieczęć OSP)", {size:17, color:"666666"}), {align:D.AlignmentType.RIGHT, before:160, after:0}));
+          return arr;
+        }
+        var rowsD = [];
+        var cardsD = bl.cards || [];
+        for (var ci=0; ci<cardsD.length; ci+=colsD){
+          var cellsD = [];
+          for (var cj=0; cj<colsD && cardsD[ci+cj]; cj++)
+            cellsD.push(new D.TableCell({
+              width:{size:colsD===2?50:100, type:D.WidthType.PERCENTAGE},
+              borders:{top:dashB, bottom:dashB, left:dashB, right:dashB},
+              margins:{top:160, bottom:160, left:220, right:220},
+              children:kartaParas(cardsD[ci+cj])
+            }));
+          rowsD.push(new D.TableRow({cantSplit:true, children:cellsD}));
+        }
+        if (rowsD.length) out.push(new D.Table({
+          width:{size:100, type:D.WidthType.PERCENTAGE},
+          borders:{top:dashB, bottom:dashB, left:dashB, right:dashB, insideHorizontal:dashB, insideVertical:dashB},
+          rows:rowsD
+        }));
       } else if (bl.t==="sigs"){
         if (bl.stamp){
           var noBorder = {style:D.BorderStyle.NONE};
