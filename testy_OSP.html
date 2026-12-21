@@ -186,7 +186,7 @@
   .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
   .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
   body[data-palette="jasna"] .btn-navy{border-color:var(--border-strong)}
-  .btn[disabled]{opacity:.55;cursor:wait}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
   .result h3{margin:0 0 12px;font-size:16px;font-weight:800}
@@ -294,8 +294,116 @@
   body.theme-simple .mode-row button[aria-pressed="true"]{background:#000;color:#fff}
   body.theme-simple .note{background:#fff;border:2px solid #000;color:#000}
   [hidden]{display:none !important}
+
+  /* ---------- elementy tylko mobilne (desktop ich nie pokazuje) ---------- */
+  .test-chooser{display:none}
+  .filter-chips{display:none}
+  .quiz-prev{display:none}
+  .result-print{display:none}
+  /* ---------- telefon: gruntowna poprawa doświadczenia (tylko <=920px) ---------- */
+  @media (max-width:920px){
+    body{font-size:16px}
+    .topbar-inner{padding:16px 16px 14px;gap:12px}
+    .topbar .shield{display:none}
+    .topbar .hamburger{width:52px;height:52px}
+    .topbar h1{font-size:25px}
+    .topbar p{font-size:14.5px}
+    .topbar .active-test{font-size:14.5px}
+    .wrap{padding:14px 12px 44px}
+    .card{padding:18px 16px}
+    .card .lead{font-size:16px}
+    .osp-note{font-size:14.5px}
+    .status{font-size:15px}
+    .osp-credits{font-size:14.5px;overflow-wrap:anywhere}
+    /* wybór testu: duże karty OTWP/KPP (na telefonie przed notką prawną) */
+    main.wrap{display:flex;flex-direction:column}
+    .test-chooser{display:grid;gap:12px;margin:0 0 16px;order:-1}
+    body.test-in-progress .test-chooser{display:none}
+    .test-card{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--border-strong);border-radius:16px;padding:16px;min-height:104px;box-shadow:var(--shadow)}
+    .test-card span{display:block}
+    .test-card .tc-title{font-size:20px;font-weight:800;letter-spacing:-.01em}
+    .test-card .tc-desc{font-size:15px;color:var(--muted);line-height:1.45;margin-top:4px}
+    .test-card .tc-modes{font-size:14.5px;font-weight:700;margin-top:9px;color:var(--link)}
+    .test-card[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--accent-soft)}
+    .test-card:active{transform:scale(.995)}
+    /* ustawienia testu */
+    .field label{font-size:16px}
+    .field .fhint{font-size:14.5px;line-height:1.5}
+    .field input,.field select{font-size:16px;min-height:54px;padding:12px}
+    .mode-row{gap:8px}
+    .mode-row button{flex:1 1 100%;min-height:54px;font-size:16.5px;padding:12px 16px;border-radius:14px;text-align:left}
+    select.has-chips{display:none}
+    .filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+    .filter-chips button{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--panel);font-weight:700;font-size:15.5px;line-height:1.25}
+    .filter-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+    .filter-chips button[disabled]{opacity:.5;cursor:not-allowed}
+    .no-print .btn-row .btn{flex:1 1 auto;min-height:56px;font-size:16.5px}
+    #otwp-start,#kpp-start{flex:1 1 100%}
+    /* pasek postępu przyklejony u góry widoku pytania */
+    #otwp-play,#kpp-play{scroll-margin-top:6px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+    .quiz-head{position:sticky;top:0;z-index:40;background:var(--panel);padding:10px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--border);box-shadow:0 8px 16px -12px rgba(0,0,0,.3)}
+    .quiz-meta{gap:6px;margin-bottom:2px;font-size:14px}
+    .quiz-meta .tag{font-size:13.5px;padding:5px 11px}
+    #otwp-counter,#kpp-counter{font-size:15px;background:var(--ink);color:var(--panel);border-color:var(--ink)}
+    #otwp-timer{font-size:15px;font-variant-numeric:tabular-nums}
+    .quiz-progress{margin:8px 0 2px;height:12px}
+    /* pytanie i odpowiedzi: duże, czytelne bez zoomu */
+    .quiz-q{font-size:21px;line-height:1.4;overflow-wrap:break-word}
+    .quiz-img{max-width:100%;max-height:280px;object-fit:contain}
+    .quiz-answers{gap:12px}
+    .quiz-answers button{min-height:60px;padding:16px;font-size:17px;line-height:1.45;align-items:center;width:100%;transition:background .15s,border-color .15s}
+    .quiz-answers button .letter{width:34px;height:34px;font-size:16px}
+    .quiz-answers button>span:last-child{min-width:0;overflow-wrap:break-word}
+    .quiz-answers button.selected{border-width:2px;box-shadow:inset 0 0 0 2px var(--ink)}
+    .quiz-answers button.correct{border-width:2px}
+    .quiz-answers button.wrong{border-width:2px}
+    .quiz-explain{font-size:16.5px;line-height:1.55;padding:16px;overflow-wrap:break-word}
+    .quiz-explain .qsource{font-size:15px;line-height:1.5}
+    .quiz-explain .qsource a{display:inline-block;padding:6px 2px;margin:-6px -2px}
+    /* nawigacja pytania: przyklejony dolny pasek pod kciukiem */
+    #otwp-play>.btn-row,#kpp-play>.btn-row{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--border-strong);box-shadow:0 -6px 20px rgba(0,0,0,.14);display:flex;gap:10px;flex-wrap:nowrap}
+    #otwp-play>.btn-row .btn,#kpp-play>.btn-row .btn{min-height:56px;font-size:16.5px;line-height:1.2;padding:11px 14px}
+    #otwp-next,#kpp-next{flex:2 1 auto}
+    #otwp-finish,#kpp-finish{flex:1 1 auto;margin-left:auto;max-width:46%}
+    .quiz-prev:not([hidden]){display:inline-flex;flex:1 1 auto}
+    /* wynik: duży i jednoznaczny */
+    .result{padding:18px 16px}
+    .quiz-score{font-size:52px}
+    #otwp-grade,#kpp-grade{font-size:20px}
+    .verdict{font-size:16.5px;padding:14px 16px;line-height:1.5}
+    .quiz-errors{font-size:16px;line-height:1.5;padding-left:22px}
+    .quiz-errors li{margin-bottom:14px;overflow-wrap:anywhere}
+    .result .btn-row .btn{flex:1 1 40%;min-height:56px;font-size:16px}
+    .result-print{display:inline-flex}
+    /* szuflada: safe-area, blokada scrolla tła, płynne pojawienie backdropu */
+    .drawer{height:100vh;height:100dvh;overscroll-behavior:contain}
+    .drawer-head{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+    .drawer-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+    .drawer-foot a{min-height:44px}
+    .drawer .theme-switch button{min-height:48px}
+    .drawer-backdrop{animation:ospFadeIn .25s ease;touch-action:none}
+    body.drawer-open{overscroll-behavior:none}
+    @keyframes ospFadeIn{from{opacity:0}to{opacity:1}}
+  }
+  @media (max-width:520px){
+    .topbar h1{font-size:23px}
+    #otwp-play>.btn-row .btn,#kpp-play>.btn-row .btn{font-size:15.5px;padding:11px 9px}
+  }
+  @media (max-width:360px){
+    .quiz-q{font-size:20px}
+    .quiz-answers button{font-size:16.5px;padding:14px}
+    .quiz-meta .tag{font-size:13px}
+    .test-card{padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .drawer-backdrop{animation:none}
+    .quiz-answers button{transition:none}
+    .test-card:active{transform:none}
+  }
   @media print{
-    .topbar,.toolbar,footer,.btn-row,.no-print,.drawer,.drawer-backdrop,.hamburger{display:none !important}
+    .topbar,.toolbar,footer,.btn-row,.no-print,.drawer,.drawer-backdrop,.hamburger,.test-chooser,.filter-chips{display:none !important}
+    .quiz-head{position:static;box-shadow:none;border-bottom:0}
+    #otwp-play,#kpp-play{padding-bottom:0}
     body{background:#fff;color:#000;font-size:13px;padding-bottom:0;padding-left:0 !important;transition:none !important}
     .wrap{padding:0;max-width:none}
     .card{border:0;box-shadow:none;padding:0}
@@ -394,6 +502,19 @@
     skontaktuj się z nami — materiał usuniemy lub poprawimy. Kontakt: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>.</p>
   </div>
 
+  <div class="test-chooser" role="group" aria-label="Wybór testu">
+    <button class="test-card" type="button" data-test="otwp" aria-pressed="true">
+      <span class="tc-title">Test OTWP</span>
+      <span class="tc-desc">„Młodzież zapobiega pożarom” — 102 pytania z oficjalnych zestawów gov.pl (CC BY-SA 4.0).</span>
+      <span class="tc-modes">Nauka z wyjaśnieniami · Test 20 pytań · Na czas 10 min</span>
+    </button>
+    <button class="test-card" type="button" data-test="kpp" aria-pressed="false">
+      <span class="tc-title">Test KPP</span>
+      <span class="tc-desc">Kwalifikowana pierwsza pomoc — 276 pytań z bazy Centrum Egzaminów Medycznych (wydanie 2026).</span>
+      <span class="tc-modes">Nauka z wyjaśnieniami · Egzamin 30 pytań, zaliczenie od 27/30</span>
+    </button>
+  </div>
+
   <!-- ============ TEST OTWP ============ -->
   <section class="card" id="panel-otwp" role="region" aria-labelledby="panel-otwp-title">
     <h2 id="panel-otwp-title">Test OTWP „Młodzież zapobiega pożarom”</h2>
@@ -441,6 +562,7 @@
 
       <div>
         <div id="otwp-play" hidden>
+          <div class="quiz-head">
           <div class="quiz-meta">
             <span class="tag" id="otwp-counter">Pytanie 1</span>
             <span class="tag" id="otwp-tag-cat"></span>
@@ -449,10 +571,12 @@
             <span id="otwp-points"></span>
           </div>
           <div class="quiz-progress" aria-hidden="true"><i id="otwp-bar"></i></div>
-          <p class="quiz-q" id="otwp-question"></p>
+          </div>
+          <p class="quiz-q" id="otwp-question" tabindex="-1"></p>
           <div class="quiz-answers" id="otwp-answers" role="group" aria-label="Odpowiedzi"></div>
-          <div class="quiz-explain" id="otwp-explain" hidden></div>
+          <div class="quiz-explain" id="otwp-explain" aria-live="polite" hidden></div>
           <div class="btn-row">
+            <button class="btn quiz-prev" id="otwp-prev" type="button" hidden>Poprzednie</button>
             <button class="btn btn-primary" id="otwp-next" type="button" hidden>Następne pytanie</button>
             <button class="btn" id="otwp-finish" type="button">Zakończ test</button>
           </div>
@@ -466,6 +590,7 @@
           <div class="btn-row no-print">
             <button class="btn btn-primary" id="otwp-again" type="button">Jeszcze raz</button>
             <button class="btn" id="otwp-repeat-errors" type="button">Powtórz tylko błędy</button>
+            <button class="btn result-print" id="otwp-result-print" type="button">Drukuj wynik</button>
           </div>
         </div>
         <p class="status" id="otwp-idle">Wybierz tryb i rozpocznij test. W trybie nauki przejdziesz wszystkie pytania z wybranego poziomu i tematu, z wyjaśnieniem po każdej odpowiedzi.</p>
@@ -528,6 +653,7 @@
 
       <div>
         <div id="kpp-play" hidden>
+          <div class="quiz-head">
           <div class="quiz-meta">
             <span class="tag" id="kpp-counter">Pytanie 1</span>
             <span class="tag" id="kpp-tag-cat"></span>
@@ -535,11 +661,13 @@
             <span id="kpp-points"></span>
           </div>
           <div class="quiz-progress" aria-hidden="true"><i id="kpp-bar"></i></div>
-          <p class="quiz-q" id="kpp-question"></p>
+          </div>
+          <p class="quiz-q" id="kpp-question" tabindex="-1"></p>
           <img class="quiz-img" id="kpp-image" alt="Ilustracja do pytania" hidden />
           <div class="quiz-answers" id="kpp-answers" role="group" aria-label="Odpowiedzi"></div>
-          <div class="quiz-explain" id="kpp-explain" hidden></div>
+          <div class="quiz-explain" id="kpp-explain" aria-live="polite" hidden></div>
           <div class="btn-row">
+            <button class="btn quiz-prev" id="kpp-prev" type="button" hidden>Poprzednie</button>
             <button class="btn btn-primary" id="kpp-next" type="button" hidden>Następne pytanie</button>
             <button class="btn" id="kpp-finish" type="button">Zakończ test</button>
           </div>
@@ -553,6 +681,7 @@
           <div class="btn-row no-print">
             <button class="btn btn-primary" id="kpp-again" type="button">Jeszcze raz</button>
             <button class="btn" id="kpp-repeat-errors" type="button">Powtórz tylko błędy</button>
+            <button class="btn result-print" id="kpp-result-print" type="button">Drukuj wynik</button>
           </div>
         </div>
         <p class="status" id="kpp-idle">Wybierz tryb i rozpocznij test. W trybie nauki po każdej odpowiedzi zobaczysz poprawną odpowiedź i krótkie wyjaśnienie z odniesieniem do wytycznych KPP.</p>
@@ -601,6 +730,7 @@ const LETTERS = ["A","B","C","D","E"];
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function fmtTime(s){const m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function pyt(n){return n===1?"pytanie":(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"pytania":"pytań");}
 
 /* ---------- wygląd: paleta kolorów + tryb prosty (wspólne dla stron OSP) ---------- */
 (function(){
@@ -810,6 +940,43 @@ function fmtTime(s){const m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r
 function makeQuiz(cfg){
   const el=id=>document.getElementById(cfg.prefix+"-"+id);
   const state={mode:cfg.modes[0],queue:[],idx:0,answers:[],locked:false,timerId:null,timeLeft:0,errorsOnly:false};
+  const mqMobile=window.matchMedia?window.matchMedia("(max-width: 920px)"):{matches:false};
+  function isMobile(){return !!mqMobile.matches;}
+  function answeredList(){return state.answers.filter(Boolean);}
+  function focusNoScroll(elm){try{elm.focus({preventScroll:true});}catch(e){elm.focus();}}
+  /* Podczas testu ustawienia (tryb, filtry, start) są zablokowane, żeby zmiana
+     trybu w trakcie nie zmieniała zasad bieżącego testu; druk wyniku działa
+     dopiero po pokazaniu wyniku. */
+  function setControls(running){
+    modeRow.querySelectorAll("button").forEach(b=>{b.disabled=running;});
+    cfg.filters.forEach(f=>{document.getElementById(f).disabled=running;});
+    el("start").disabled=running;
+  }
+  function syncPrint(){el("print").disabled=el("result").hidden;}
+  function updateProgress(){
+    const ans=answeredList();
+    const correctSoFar=ans.filter(a=>a.chosen===a.q.correct).length;
+    if(cfg.showPoints(state.mode))el("points").textContent="Poprawne: "+correctSoFar+" / "+ans.length;
+    el("bar").style.width=(state.queue.length?(ans.length/state.queue.length*100):0)+"%";
+  }
+  function showExplain(i,q){
+    const ex=el("explain");
+    ex.innerHTML="<b>"+(i===q.correct?"Dobrze!":"Niepoprawnie — poprawna odpowiedź: "+LETTERS[q.correct])+"</b>"+esc(q.explain||"")+(q.source?'<p class="qsource">Źródło pytania: <a href="'+esc(q.source)+'" target="_blank" rel="noopener">'+esc(cfg.sourceLabel(q))+"</a></p>":"");
+    ex.hidden=false;
+  }
+  function markInstant(i,q){
+    state.locked=true;
+    el("answers").querySelectorAll("button").forEach((b,j)=>{
+      b.disabled=true;
+      if(j===q.correct)b.classList.add("correct");
+      else if(j===i)b.classList.add("wrong");
+    });
+    showExplain(i,q);
+  }
+  function markSelected(i){
+    state.locked=false;
+    el("answers").querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("selected",j===i);});
+  }
   const modeRow=el("mode");
   modeRow.querySelectorAll("button").forEach(b=>{
     b.addEventListener("click",()=>{
@@ -830,14 +997,16 @@ function makeQuiz(cfg){
     state.errorsOnly=!!errorsOnly;
     let qs;
     if(errorsOnly){
-      qs=state.answers.filter(a=>a.chosen!==a.q.correct).map(a=>a.q);
+      qs=state.answers.filter(a=>a&&a.chosen!==a.q.correct).map(a=>a.q);
       if(!qs.length)return;
       qs=shuffle(qs);
     }else{
       qs=cfg.buildQueue(pool(),state.mode);
     }
+    if(!qs.length){el("pool-info").textContent="Brak pytań dla wybranych ustawień — zmień poziom lub temat.";return;}
     state.queue=qs;state.idx=0;state.answers=[];state.locked=false;
-    el("result").hidden=true;el("idle").hidden=true;el("play").hidden=false;
+    setControls(true);
+    el("result").hidden=true;el("idle").hidden=true;el("play").hidden=false;syncPrint();
     if(window.__ospRefreshGuard)window.__ospRefreshGuard();
     if(cfg.timed&&cfg.timed(state.mode)){
       state.timeLeft=cfg.timeLimit;
@@ -858,9 +1027,7 @@ function makeQuiz(cfg){
     state.locked=false;
     el("counter").textContent="Pytanie "+(state.idx+1)+" z "+state.queue.length;
     cfg.renderTags(q,el);
-    const correctSoFar=state.answers.filter(a=>a.chosen===a.q.correct).length;
-    el("points").textContent=cfg.showPoints(state.mode)?("Poprawne: "+correctSoFar+" / "+state.answers.length):"";
-    el("bar").style.width=(state.queue.length?((state.idx)/state.queue.length*100):0)+"%";
+    el("points").textContent=cfg.showPoints(state.mode)?"":"";
     el("question").textContent=q.q;
     if(cfg.hasImage){
       const img=el("image");
@@ -875,49 +1042,60 @@ function makeQuiz(cfg){
     });
     el("explain").hidden=true;el("next").hidden=true;
     el("next").textContent=state.idx+1<state.queue.length?"Następne pytanie":"Zobacz wynik";
+    const prevBtn=el("prev");if(prevBtn)prevBtn.hidden=state.idx===0;
+    /* Powrót do pytania już odpowiedzianego: w nauce pokazujemy wyjaśnienie
+       (odpowiedź zablokowana), w teście/egzaminie zaznaczenie można zmienić. */
+    const prevAns=state.answers[state.idx];
+    if(prevAns){
+      if(cfg.instantFeedback(state.mode))markInstant(prevAns.chosen,q);
+      else markSelected(prevAns.chosen);
+      el("next").hidden=false;
+    }
+    updateProgress();
+    focusNoScroll(el("question"));
+    if(isMobile()&&el("play").scrollIntoView)el("play").scrollIntoView({block:"start"});
   }
   function answer(i,btn){
     if(state.locked)return;
     const q=state.queue[state.idx];
-    state.answers.push({q:q,chosen:i});
-    const instant=cfg.instantFeedback(state.mode);
-    if(instant){
-      state.locked=true;
-      const buttons=el("answers").querySelectorAll("button");
-      buttons.forEach((b,j)=>{
-        b.disabled=true;
-        if(j===q.correct)b.classList.add("correct");
-        else if(j===i)b.classList.add("wrong");
-      });
-      const ex=el("explain");
-      ex.innerHTML="<b>"+(i===q.correct?"Dobrze!":"Niepoprawnie — poprawna odpowiedź: "+LETTERS[q.correct])+"</b>"+esc(q.explain||"")+(q.source?'<p class="qsource">Źródło pytania: <a href="'+esc(q.source)+'" target="_blank" rel="noopener">'+esc(cfg.sourceLabel(q))+"</a></p>":"");
-      ex.hidden=false;
-      el("next").hidden=false;el("next").focus();
-      const correctSoFar=state.answers.filter(a=>a.chosen===a.q.correct).length;
-      el("points").textContent="Poprawne: "+correctSoFar+" / "+state.answers.length;
+    state.answers[state.idx]={q:q,chosen:i};
+    if(cfg.instantFeedback(state.mode)){
+      markInstant(i,q);
+      el("next").hidden=false;focusNoScroll(el("next"));
+      if(isMobile()&&el("explain").scrollIntoView)el("explain").scrollIntoView({block:"nearest"});
     }else{
-      state.locked=true;
-      const buttons=el("answers").querySelectorAll("button");
-      buttons.forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add("selected");});
-      el("next").hidden=false;el("next").focus();
+      markSelected(i);
+      el("next").hidden=false;focusNoScroll(el("next"));
     }
-    el("bar").style.width=((state.idx+1)/state.queue.length*100)+"%";
+    updateProgress();
   }
   function next(){
     if(state.idx+1<state.queue.length){state.idx++;render();}
     else finish(false);
   }
+  function prev(){
+    if(state.idx>0){state.idx--;render();}
+  }
   function finish(timeUp){
     stopTimer();
     el("play").hidden=true;
-    const total=state.answers.length;
-    const correct=state.answers.filter(a=>a.chosen===a.q.correct).length;
+    setControls(false);
+    const answered=answeredList();
+    /* W teście i egzaminie wynik liczymy względem wszystkich pytań testu
+       (nieodpowiedziane = błędne), w nauce względem odpowiedzianych. */
+    const total=cfg.scoreDenominator?cfg.scoreDenominator(state.mode,state.queue.length,answered.length):answered.length;
+    const correct=answered.filter(a=>a.chosen===a.q.correct).length;
     const pct=total?Math.round(correct/total*100):0;
     el("score").textContent=correct+" / "+total+"  ("+pct+"%)";
     const res=cfg.grade(correct,total,pct,state.mode,timeUp);
+    if(answered.length<state.queue.length){
+      res.verdict+=(total===state.queue.length
+        ?" Odpowiedziano na "+answered.length+" z "+state.queue.length+" "+pyt(state.queue.length)+" — nieodpowiedziane policzono jako błędne."
+        :" Test przerwano po "+answered.length+" z "+state.queue.length+" "+pyt(state.queue.length)+" — wynik dotyczy tylko odpowiedzianych pytań.");
+    }
     el("grade").textContent=res.grade;
     const v=el("verdict");v.textContent=res.verdict;v.className="verdict "+res.cls;
-    const errors=state.answers.filter(a=>a.chosen!==a.q.correct);
+    const errors=answered.filter(a=>a.chosen!==a.q.correct);
     const wrap=el("errors-wrap");
     if(errors.length){
       let h="<h3 style='margin:16px 0 8px;font-size:16px'>Pytania z błędną odpowiedzią ("+errors.length+")</h3><ol class='quiz-errors'>";
@@ -930,7 +1108,7 @@ function makeQuiz(cfg){
       wrap.innerHTML="<p style='margin-top:14px'>Brak błędów — wszystkie odpowiedzi poprawne.</p>";
     }
     el("repeat-errors").hidden=!errors.length;
-    el("result").hidden=false;
+    el("result").hidden=false;syncPrint();
     if(window.__ospRefreshGuard)window.__ospRefreshGuard();
     if(el("result").scrollIntoView)el("result").scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -938,8 +1116,11 @@ function makeQuiz(cfg){
   el("again").addEventListener("click",()=>start(false));
   el("repeat-errors").addEventListener("click",()=>start(true));
   el("next").addEventListener("click",next);
+  const prevBtn=el("prev");if(prevBtn)prevBtn.addEventListener("click",prev);
+  const resPrint=el("result-print");if(resPrint)resPrint.addEventListener("click",()=>window.print());
   el("finish").addEventListener("click",()=>finish(false));
   el("print").addEventListener("click",()=>window.print());
+  syncPrint();
   updatePoolInfo();
   return state;
 }
@@ -960,8 +1141,8 @@ makeQuiz({
     });
   },
   poolInfo:function(n,mode){
-    if(mode==="nauka")return "W puli: "+n+" pytań. Tryb nauki przejdzie je wszystkie w losowej kolejności.";
-    return "W puli: "+n+" pytań. Test wylosuje "+Math.min(20,n)+" pytań"+(mode==="czas"?" z limitem 10 minut.":".");
+    if(mode==="nauka")return "W puli: "+n+" "+pyt(n)+". Tryb nauki przejdzie je wszystkie w losowej kolejności.";
+    return "W puli: "+n+" "+pyt(n)+". Test wylosuje "+Math.min(20,n)+" "+pyt(Math.min(20,n))+(mode==="czas"?" z limitem 10 minut.":".");
   },
   buildQueue:function(p,mode){
     const s=shuffle(p);
@@ -969,6 +1150,7 @@ makeQuiz({
   },
   instantFeedback:function(mode){return mode==="nauka";},
   showPoints:function(mode){return mode==="nauka";},
+  scoreDenominator:function(mode,queueLen,answered){return mode==="nauka"?answered:queueLen;},
   timed:function(mode){return mode==="czas";},
   timeLimit:600,
   renderTags:function(q,el){
@@ -1011,8 +1193,8 @@ makeQuiz({
     return DATA.kpp.filter(q=>cat==="wszystkie"||q.category===cat);
   },
   poolInfo:function(n,mode){
-    if(mode==="egzamin")return "Pula egzaminu: "+n+" pytań z bazy CEM (wydanie 2026). Egzamin wylosuje 30 pytań; zaliczenie od 27 poprawnych (90%).";
-    return "W puli: "+n+" pytań. Tryb nauki przejdzie je wszystkie w losowej kolejności, z wyjaśnieniem po każdej odpowiedzi.";
+    if(mode==="egzamin")return "Pula egzaminu: "+n+" "+pyt(n)+" z bazy CEM (wydanie 2026). Egzamin wylosuje 30 pytań; zaliczenie od 27 poprawnych (90%).";
+    return "W puli: "+n+" "+pyt(n)+". Tryb nauki przejdzie je wszystkie w losowej kolejności, z wyjaśnieniem po każdej odpowiedzi.";
   },
   buildQueue:function(p,mode){
     const s=shuffle(p);
@@ -1020,6 +1202,7 @@ makeQuiz({
   },
   instantFeedback:function(mode){return mode==="nauka";},
   showPoints:function(mode){return mode==="nauka";},
+  scoreDenominator:function(mode,queueLen,answered){return mode==="egzamin"?queueLen:answered;},
   timed:function(){return false;},
   renderTags:function(q,el){
     el("tag-cat").textContent=q.category;
@@ -1027,6 +1210,11 @@ makeQuiz({
   },
   sourceLabel:function(){return "baza pytań CEM, wydanie 2026 (KPP2026.pdf)";},
   grade:function(correct,total,pct,mode){
+    if(mode==="egzamin"&&total<30){
+      return {grade:"Powtórka błędów — wynik orientacyjny",
+        verdict:"To była powtórka tylko pytań z błędami ("+total+" "+pyt(total)+"), a nie pełny egzamin z 30 pytań. Pełny egzamin zalicza od 27 poprawnych odpowiedzi (90%).",
+        cls:pct>=90?"ok":"warn"};
+    }
     if(mode==="egzamin"){
       const pass=total>=30&&correct>=27;
       return {
@@ -1042,6 +1230,75 @@ makeQuiz({
     };
   }
 });
+
+/* ---------- telefon: karty wyboru testu i chipsy filtrów OTWP ----------
+   Karty i chipsy są widoczne wyłącznie w media queries <=920px; na desktopie
+   wybór testu nadal odbywa się przez szufladę, a filtry przez selecty.
+   Chipsy synchronizują się z selectami, więc logika puli pytań się nie zmienia. */
+(function(){
+  const mqMobile=window.matchMedia?window.matchMedia("(max-width: 920px)"):{matches:false};
+  /* karty wyboru testu */
+  const cards=[...document.querySelectorAll(".test-card")];
+  function syncCards(){
+    const active=window.OSPTestyDrawer?window.OSPTestyDrawer.getActiveTest():"otwp";
+    cards.forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.test===active)));
+  }
+  cards.forEach(c=>c.addEventListener("click",()=>{
+    if(!window.OSPTestyDrawer)return;
+    if(window.OSPTestyDrawer.selectTest(c.dataset.test,false)){
+      syncCards();
+      if(mqMobile.matches){
+        const panel=document.getElementById("panel-"+c.dataset.test);
+        if(panel&&panel.scrollIntoView)panel.scrollIntoView({block:"start"});
+      }
+    }
+  }));
+  if(window.MutationObserver){
+    const mo=new MutationObserver(syncCards);
+    ["panel-otwp","panel-kpp"].forEach(id=>{
+      const e=document.getElementById(id);
+      if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden"]});
+    });
+  }
+  syncCards();
+  /* chipsy filtrów OTWP (poziom i temat) */
+  const SHORT={wszystkie:null,I:"Poziom I",II:"Poziom II",III:"Poziom III",
+    sprzet:"Sprzęt",pomoc:"Pierwsza pomoc",bezpieczenstwo:"Bezpieczeństwo",
+    historia:"Historia",przepisy:"Przepisy"};
+  function buildChips(selectId){
+    const sel=document.getElementById(selectId);
+    if(!sel)return;
+    sel.classList.add("has-chips");
+    const wrap=document.createElement("div");
+    wrap.className="filter-chips";wrap.setAttribute("role","group");
+    wrap.setAttribute("aria-label",selectId==="otwp-level"?"Poziom (kategoria wiekowa OTWP)":"Temat");
+    const btns=[...sel.options].map(o=>{
+      const b=document.createElement("button");
+      b.type="button";b.dataset.value=o.value;
+      b.textContent=(SHORT[o.value]!==undefined&&SHORT[o.value])?SHORT[o.value]:o.textContent;
+      b.addEventListener("click",()=>{
+        if(sel.disabled)return;
+        sel.value=o.value;
+        sel.dispatchEvent(new Event("change",{bubbles:true}));
+        sync();
+      });
+      wrap.appendChild(b);
+      return b;
+    });
+    function sync(){
+      btns.forEach(b=>{
+        b.setAttribute("aria-pressed",String(b.dataset.value===sel.value));
+        b.disabled=sel.disabled;
+      });
+    }
+    sel.addEventListener("change",sync);
+    if(window.MutationObserver)new MutationObserver(sync).observe(sel,{attributes:true,attributeFilter:["disabled"]});
+    sel.parentNode.insertBefore(wrap,sel.nextSibling);
+    sync();
+  }
+  buildChips("otwp-level");
+  buildChips("otwp-cat");
+})();
 </script>
 </body>
 </html>
