@@ -674,6 +674,18 @@
   .doc-rodo li{margin:0 0 2px;text-align:justify}
   .doc-rodo .rodo-sign-head{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;margin:16px 0 8px}
   .doc-rodo .consents-note{font-weight:700;margin:8px 0 5px}
+  /* Zgody dobrowolne do zaznaczenia długopisem (☐ TAK / ☐ NIE) */
+  .consents-section{border-top:1.5px solid #8a94a3;margin-top:14px;padding-top:2px}
+  .consents-intro{text-align:justify;margin:0 0 10px}
+  .consent-item{margin:0 0 13px;break-inside:avoid}
+  .consent-item .consent-title{font-weight:700;margin:0 0 3px;text-align:left}
+  .consent-item p{text-align:justify;margin:0 0 4px}
+  .consent-item .consent-opt{margin:3px 0 3px 20px;text-align:left;line-height:1.55}
+  .consent-choice{white-space:nowrap;font-weight:700;margin-right:26px}
+  .consent-choice .cbox{font-size:1.35em;line-height:1;vertical-align:-2px;margin-right:5px;font-weight:400}
+  .consent-item .consent-note{font-size:.9em;color:#333;margin:4px 0 0 20px}
+  .consents-withdraw{text-align:justify;margin:2px 0 6px}
+  @media print{.consent-item{break-inside:avoid}}
   .pesel-row{margin:8px 0 12px;break-inside:avoid}
   .pesel-row .fl{display:block;font-weight:700;font-size:.94em;margin:0 0 4px;color:#222}
   .pesel-boxes{display:flex;gap:0;max-width:460px}
@@ -1781,7 +1793,14 @@ function blankZgoda(){
     rodzic:"", pokrewienstwo:"matka", telefonRodzica:"", emailRodzica:"",
     rodzic2:"", telefon2:"", odbior:"",
     zgodaUdzial:true, upowaznienieMedyczne:false, wlasneOswiadczenia:[],
-    wizStrona:false, wizFacebook:false, wizInstagram:false, wizKronika:false, wizDruk:false,
+    /* Zgody dobrowolne na wydruku: informowanie i wizerunek (odpowiedzi
+       TAK/NIE zaznacza długopisem rodzic/opiekun — kreator ich nie
+       wstępnie zaznacza; przełączniki decydują tylko o obecności zgody). */
+    drukInformowanie:true, drukWizerunek:true,
+    /* Wyraźna zgoda na dane o stanie zdrowia dziecka podane w tej zgodzie
+       (art. 9 ust. 2 lit. a RODO) — domyślnie na wydruku, także w starych
+       szkicach bez tego pola (migracja przez Object.assign z blankZgoda). */
+    zgodaZdrowieWyjazd:true,
     oswKlauzula:true, oswZdrowie:true, oswRegulaminStandardy:true, oswInformacje:true, oswOdbior:true,
     choroby:"", alergie:"", alergieReakcja:"", leki:"", lekiInstrukcja:"", lokomocyjna:"nie", inneZdrowie:"",
     forma:"m", miejscowosc:"", data:""
@@ -1804,7 +1823,7 @@ function demoZgoda(){
   d.telefonRodzica="600 111 222"; d.emailRodzica="anna.nowak@przyklad.pl";
   d.rodzic2="Piotr Nowak"; d.telefon2="600 333 444";
   d.odbior="Anna Nowak, Piotr Nowak, babcia Maria Nowak";
-  d.upowaznienieMedyczne=true; d.forma="k"; d.wizStrona=true; d.wizFacebook=true;
+  d.upowaznienieMedyczne=true; d.forma="k";
   d.wlasneOswiadczenia=["Zobowiązuję się do zapewnienia dziecku odpowiedniego stroju i obuwia na czas wydarzenia."];
   d.alergie="pyłki traw"; d.lokomocyjna="nie";
   d.miejscowosc="Przykładów"; d.data=todayIso();
@@ -1820,10 +1839,10 @@ function blankKlauzula(){
     iodKontaktEmail:true, iodKontaktTelefon:false, iodKontaktListownie:true, druzyna:"DDP",
     imieNazwisko:"", dziecko:"", rodzic:"", forma:"m",
     miejscowosc:"", data:"",
-    zgodaWizerunek:true, zgodaKontakt:true,
-    zgodaZdrowieDane:true, zgodaKontaktInfo:true,
-    wizStrona:true, wizFacebook:false, wizInstagram:false,
-    wizKronika:false, wizDruk:false, wizGrupa:false,
+    /* Zgody dobrowolne na wydruku: informowanie i wizerunek (odpowiedzi
+       TAK/NIE zaznacza długopisem osoba podpisująca — kreator ich nie
+       wstępnie zaznacza; przełączniki decydują tylko o obecności zgody). */
+    drukInformowanie:true, drukWizerunek:true,
     wlasneOswiadczenia:[]
   };
 }
@@ -1838,7 +1857,6 @@ function demoKlauzula(){
   d.stronaWWW="https://osp-przyklad.pl/kontakt";
   d.imieNazwisko="Anna Nowak"; d.forma="k";
   d.miejscowosc="Przykładów"; d.data=todayIso();
-  d.zgodaWizerunek=true; d.zgodaKontakt=true;
   d.wlasneOswiadczenia=["Oświadczam, że podane przeze mnie dane kontaktowe są aktualne."];
   return d;
 }
@@ -2112,14 +2130,20 @@ function loadState(){
        "kontaktOsobiscie","kontaktWWW","kontaktOsobiscieInfo","stronaWWW"]
         .forEach(function(k){ delete base.deklaracja[k]; });
     }
-    ["deklaracjaDDP","zgoda"].forEach(function(id){
-      ["dolaczKlauzule","zgodaZdrowieDane","zgodaKontaktInfo","zgodaWizerunek",
-       "wizStrona","wizFacebook","wizInstagram","wizKronika","wizDruk","wizGrupa",
-       "iodWyznaczono","iodKontakt","iodEmail","iodTelefon","iodKontaktEmail",
-       "iodKontaktTelefon","iodKontaktListownie","kontaktEmail","kontaktTelefon",
-       "kontaktListownie","kontaktOsobiscie","kontaktWWW","kontaktOsobiscieInfo","stronaWWW"]
-        .forEach(function(k){ delete base[id][k]; });
-    });
+    ["dolaczKlauzule","zgodaZdrowieDane","zgodaKontaktInfo","zgodaWizerunek",
+     "wizStrona","wizFacebook","wizInstagram","wizKronika","wizDruk","wizGrupa",
+     "iodWyznaczono","iodKontakt","iodEmail","iodTelefon","iodKontaktEmail",
+     "iodKontaktTelefon","iodKontaktListownie","kontaktEmail","kontaktTelefon",
+     "kontaktListownie","kontaktOsobiscie","kontaktWWW","kontaktOsobiscieInfo","stronaWWW"]
+      .forEach(function(k){ delete base.deklaracjaDDP[k]; });
+    /* W zgodzie rodzica przełączniki zgód dobrowolnych (drukInformowanie,
+       drukWizerunek, zgodaZdrowieWyjazd) zostają — usuwamy tylko dawne
+       pola klauzuli dołączanej do zgody. */
+    ["dolaczKlauzule","zgodaZdrowieDane","zgodaKontaktInfo","wizGrupa",
+     "iodWyznaczono","iodKontakt","iodEmail","iodTelefon","iodKontaktEmail",
+     "iodKontaktTelefon","iodKontaktListownie","kontaktEmail","kontaktTelefon",
+     "kontaktListownie","kontaktOsobiscie","kontaktWWW","kontaktOsobiscieInfo","stronaWWW"]
+      .forEach(function(k){ delete base.zgoda[k]; });
     if (saved.zdawczy && !saved.zdawczy.nazwaOSP && saved.zdawczy.przyjNazwa){
       var sz = saved.zdawczy, nz = base.zdawczy;
       nz.nazwaOSP = sz.przyjNazwa || ""; nz.adresOSP = sz.przyjAdres || "";
@@ -2154,10 +2178,65 @@ function loadState(){
     if (!Array.isArray(base.zdawczy.zalaczniki)) base.zdawczy.zalaczniki = [];
     if (saved.zgoda){
       if (saved.zgoda.zgodaWyjazdy) base.zgoda.zgodaUdzial = true;
-      if (saved.zgoda.zgodaWizerunek) base.zgoda.zgodaWizerunek = true;
       if (saved.zgoda.oswZdrowie) base.zgoda.oswZdrowie = true;
       if (saved.zgoda.oswRegulamin) base.zgoda.oswRegulaminStandardy = true;
       if (saved.zgoda.oswInformacje) base.zgoda.oswInformacje = true;
+      /* Migracja zgód dobrowolnych na proste przełączniki wydruku
+         (informowanie / wizerunek): dawne kanały i zakresy oraz starsze
+         zaznaczenia mapowane na drukInformowanie / drukWizerunek.
+         Odpowiedzi TAK/NIE zaznacza długopisem rodzic/opiekun. */
+      if (saved.zgoda.drukInformowanie===undefined
+          && (saved.zgoda.powTel!==undefined || saved.zgoda.powEmail!==undefined))
+        base.zgoda.drukInformowanie = !!(saved.zgoda.powTel || saved.zgoda.powEmail);
+      if (saved.zgoda.drukWizerunek===undefined){
+        if (saved.zgoda.wizStrona!==undefined || saved.zgoda.wizSocial!==undefined
+            || saved.zgoda.wizDruk!==undefined || saved.zgoda.wizKronika!==undefined)
+          base.zgoda.drukWizerunek = !!(saved.zgoda.wizStrona || saved.zgoda.wizSocial
+            || saved.zgoda.wizDruk || saved.zgoda.wizKronika);
+        else if ("wizFacebook" in saved.zgoda || "wizInstagram" in saved.zgoda)
+          base.zgoda.drukWizerunek = !!(saved.zgoda.wizFacebook || saved.zgoda.wizInstagram);
+        else if (saved.zgoda.zgodaWizerunek!==undefined)
+          base.zgoda.drukWizerunek = !!saved.zgoda.zgodaWizerunek;
+      }
+      delete base.zgoda.wizFacebook; delete base.zgoda.wizInstagram;
+      delete base.zgoda.zgodaWizerunek;
+      delete base.zgoda.powTel; delete base.zgoda.powEmail;
+      delete base.zgoda.wizStrona; delete base.zgoda.wizSocial;
+      delete base.zgoda.wizDruk; delete base.zgoda.wizKronika;
+      delete base.zgoda.parafkaPrzyZgodach;
+    }
+    if (saved.klauzula){
+      /* Migracja zgód klauzuli RODO na proste przełączniki wydruku
+         (informowanie / wizerunek): dawne kanały, zakresy i starsze
+         zaznaczenia mapowane na drukInformowanie / drukWizerunek.
+         Dawna zgoda zdrowotna w klauzuli DDP/MDP usunięta — zostaje
+         tylko w zgodzie rodzica na wyjazd. Odpowiedzi TAK/NIE zaznacza
+         długopisem osoba podpisująca. */
+      var sk = saved.klauzula, kl = base.klauzula;
+      if (sk.drukInformowanie===undefined){
+        if (sk.powTel!==undefined || sk.powEmail!==undefined)
+          kl.drukInformowanie = !!(sk.powTel || sk.powEmail);
+        else {
+          var oldPow = sk.wariant==="ddp" ? sk.zgodaKontaktInfo : sk.zgodaKontakt;
+          if (oldPow!==undefined) kl.drukInformowanie = !!oldPow;
+        }
+      }
+      if (sk.drukWizerunek===undefined){
+        if (sk.wizStrona!==undefined || sk.wizSocial!==undefined || sk.wizDruk!==undefined
+            || sk.wizKronika!==undefined || sk.wizGrupa!==undefined)
+          kl.drukWizerunek = !!(sk.wizStrona || sk.wizSocial || sk.wizDruk
+            || sk.wizKronika || sk.wizGrupa);
+        else if ("wizFacebook" in sk || "wizInstagram" in sk)
+          kl.drukWizerunek = !!(sk.wizFacebook || sk.wizInstagram);
+        else if (sk.zgodaWizerunek!==undefined)
+          kl.drukWizerunek = !!sk.zgodaWizerunek;
+      }
+      delete kl.zgodaWizerunek; delete kl.zgodaKontakt; delete kl.zgodaKontaktInfo;
+      delete kl.wizFacebook; delete kl.wizInstagram;
+      delete kl.powTel; delete kl.powEmail;
+      delete kl.wizStrona; delete kl.wizSocial; delete kl.wizDruk;
+      delete kl.wizKronika; delete kl.wizGrupa;
+      delete kl.zgodaZdrowieDane; delete kl.parafkaPrzyZgodach;
     }
     if (!Array.isArray(base.uchwala.paragrafy) || !base.uchwala.paragrafy.length)
       base.uchwala.paragrafy = [blankPara()];
@@ -3276,16 +3355,15 @@ function zgodaForm(d){
         "Opiekun odnotuje każde podanie leku; podawane mogą być wyłącznie leki przepisane i przekazane przez rodzica/opiekuna.")
     + field("Choroba lokomocyjna", selectInput("lokomocyjna", d.lokomocyjna, [["nie","Nie"],["tak","Tak"]]))
     + field(opt("Inne ważne informacje"), TA("inneZdrowie", d.inneZdrowie, 2, "")));
-  h += card("Zgoda na wizerunek (dobrowolna, osobno na każdy kanał)", "Zaznaczone kanały pokażą się w dokumencie jako zdanie zgody; niezaznaczone znikną.",
-    CHK("wizStrona", d.wizStrona, "Strona internetowa OSP", true)
-    + CHK("wizFacebook", d.wizFacebook, "Facebook (profil OSP)", true)
-    + CHK("wizInstagram", d.wizInstagram, "Instagram (profil OSP)", true)
-    + CHK("wizKronika", d.wizKronika, "Kronika OSP", true)
-    + CHK("wizDruk", d.wizDruk, "Materiały drukowane OSP", true));
   h += card("Zgody i upoważnienie",
-    "Zgoda na udział i upoważnienie medyczne pojawią się w dokumencie jako zdania. Zgody dobrowolne RODO (dane o zdrowiu, wizerunek, kontakt informacyjny) znajdują się wyłącznie w osobnej klauzuli informacyjnej RODO — utworzysz ją w zakładce „Klauzula RODO”.",
+    "Zgoda na udział i upoważnienie medyczne pojawią się w dokumencie jako zdania. Zgody dobrowolne dotyczące tego wydarzenia (powiadomienia, wizerunek oraz dane o stanie zdrowia dziecka podane w tej zgodzie) znajdują się poniżej, w sekcji „Zgody (dobrowolne)” — do zaznaczenia długopisem. Zgody dotyczące członkostwa w drużynie znajdują się w osobnej klauzuli informacyjnej RODO — utworzysz ją w zakładce „Klauzula RODO”.",
     CHK("zgodaUdzial", d.zgodaUdzial, ZGODA_WYJAZD[0])
     + CHK("upowaznienieMedyczne", d.upowaznienieMedyczne, ZGODA_WYJAZD[2]));
+  h += card("Zgody (dobrowolne) — zakres na wydruku",
+    "Zgody dotyczące tego wydarzenia drukują się puste, do zaznaczenia długopisem (☐ TAK / ☐ NIE) przez rodzica/opiekuna — w kreatorze nie zaznaczasz odpowiedzi. Poniższe przełączniki decydują tylko, które zgody pojawią się na wydruku.",
+    CHK("drukInformowanie", d.drukInformowanie, "Na wydruku: zgoda na informowanie", true)
+    + CHK("drukWizerunek", d.drukWizerunek, "Na wydruku: zgoda na wizerunek dziecka", true)
+    + CHK("zgodaZdrowieWyjazd", d.zgodaZdrowieWyjazd, "Na wydruku: wyraźna zgoda na przetwarzanie danych o stanie zdrowia dziecka", true));
   h += card("Oświadczenia", OSW_HINT_TEKST,
     CHK("oswKlauzula", d.oswKlauzula, "Oświadczam, że zapoznałem(-am) się z klauzulą informacyjną dotyczącą przetwarzania danych osobowych moich oraz mojego dziecka w OSP i przyjmuję jej treść do wiadomości.")
     + CHK("oswZdrowie", d.oswZdrowie, OSW_WYJAZD[0])
@@ -3322,9 +3400,9 @@ function klauzulaForm(d){
       + field("Miejscowość", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
       + field("Data", textInput("data", d.data, "", "date"))
       + '</div>');
-    h += card("Zgody dobrowolne", "Zaznaczone zgody pojawią się w dokumencie jako zdania; niezaznaczone zostaną pominięte.",
-      CHK("zgodaWizerunek", d.zgodaWizerunek, "Zgoda: utrwalanie i publikacja mojego wizerunku (strona internetowa, media społecznościowe, materiały promocyjne)")
-      + CHK("zgodaKontakt", d.zgodaKontakt, "Zgoda: kontakt informacyjny (e-mail, SMS, komunikatory) poza działaniami operacyjnymi OSP"));
+    h += card("Zgody (dobrowolne) — zakres na wydruku", "Zgody drukują się puste, do zaznaczenia długopisem (☐ TAK / ☐ NIE) przez osobę podpisującą — w kreatorze nie zaznaczasz odpowiedzi. Poniższe przełączniki decydują tylko, które zgody pojawią się na wydruku.",
+      CHK("drukInformowanie", d.drukInformowanie, "Na wydruku: zgoda na informowanie")
+      + CHK("drukWizerunek", d.drukWizerunek, "Na wydruku: zgoda na wizerunek"));
   } else {
     h += card("Dziecko i rodzic/opiekun", "",
       field("Drużyna", SELR("druzyna", d.druzyna, [
@@ -3339,16 +3417,9 @@ function klauzulaForm(d){
       + field("Miejscowość", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
       + field("Data", textInput("data", d.data, "", "date"))
       + '</div>');
-    h += card("Zgody dobrowolne", "Zaznaczone zgody pojawią się w dokumencie jako zdania; niezaznaczone zostaną pominięte. Brak zgody nie wpływa na członkostwo w drużynie, a każdą zgodę można cofnąć.",
-      CHK("zgodaZdrowieDane", d.zgodaZdrowieDane, "Linia zgody: wyraźna zgoda na przetwarzanie danych o stanie zdrowia dziecka (art. 9 ust. 2 lit. a RODO)")
-      + '<p class="hint">Linia zgody na publikację wizerunku dziecka — osobno dla każdego kanału; wybrane kanały pojawią się w jednej linii zgody.</p>'
-      + CHK("wizStrona", d.wizStrona, "Strona internetowa OSP")
-      + CHK("wizFacebook", d.wizFacebook, "Facebook (profil OSP) — publikacja wiąże się z przekazaniem danych do Meta i możliwym transferem poza EOG")
-      + CHK("wizInstagram", d.wizInstagram, "Instagram (profil OSP) — publikacja wiąże się z przekazaniem danych do Meta i możliwym transferem poza EOG")
-      + CHK("wizKronika", d.wizKronika, "Kronika OSP")
-      + CHK("wizDruk", d.wizDruk, "Materiały drukowane OSP")
-      + CHK("wizGrupa", d.wizGrupa, "Zamknięta grupa rodziców")
-      + CHK("zgodaKontaktInfo", d.zgodaKontaktInfo, "Linia zgody: dodatkowy kontakt informacyjny (e-mail, SMS, komunikatory) poza organizacją zbiórek drużyny"));
+    h += card("Zgody (dobrowolne) — zakres na wydruku", "Zgody drukują się puste, do zaznaczenia długopisem (☐ TAK / ☐ NIE) przez osobę podpisującą — w kreatorze nie zaznaczasz odpowiedzi. Poniższe przełączniki decydują tylko, które zgody pojawią się na wydruku. Brak zgody nie wpływa na członkostwo dziecka w drużynie, a każdą zgodę można wycofać.",
+      CHK("drukInformowanie", d.drukInformowanie, "Na wydruku: zgoda na informowanie")
+      + CHK("drukWizerunek", d.drukWizerunek, "Na wydruku: zgoda na wizerunek dziecka"));
   }
   h += customStatementsSection(d);
   h += footerCard();
@@ -4070,7 +4141,7 @@ function rodoAdultBlock(o){
     intro:rodoIntroText(), sections:sections,
     statement: o.statement ? formaTekst("Oświadczam, że zapoznałem(-am) się z klauzulą informacyjną dotyczącą przetwarzania moich danych osobowych przez " + ospGen(nazwa) + " i przyjmuję jej treść do wiadomości.", o.forma || "m") : "",
     custom:o.custom || [],
-    consents:o.consents || [],
+    consents:o.consents || null,
     sign: o.statement ? {place:o.signPlace || "", name:o.signName || "", caption:"(czytelny podpis)"} : null
   });
 }
@@ -4110,23 +4181,57 @@ function rodoChildBlock(o){
     childName:o.childName || "",
     statement: formaTekst("Oświadczam, że zapoznałem(-am) się z klauzulą informacyjną dotyczącą przetwarzania danych osobowych moich oraz mojego dziecka przez " + ospGen(nazwa) + " i przyjmuję jej treść do wiadomości.", o.forma || "m"),
     custom:o.custom || [],
-    consents:o.consents || [],
-    consentsNote:"(Zgodę można cofnąć w dowolnym momencie. Cofnięcie zgody nie wpływa na zgodność z prawem przetwarzania dokonanego przed jej cofnięciem.)",
-    sign:{place:o.signPlace || "", name:o.signName || "", caption:"(czytelny podpis rodzica / opiekuna)"}
+    consents:o.consents || null,
+    sign:{place:o.signPlace || "", name:o.signName || "", caption:"(czytelny podpis rodzica / opiekuna prawnego)"}
   });
 }
-var ZGODA_WIZERUNEK_LINIA = "Wyrażam zgodę na utrwalanie i publikację mojego wizerunku (np. zdjęcia, nagrania) w związku z działalnością OSP (strona internetowa, media społecznościowe, materiały promocyjne).";
-var ZGODA_KONTAKT_LINIA = "Wyrażam zgodę na kontakt informacyjny (np. e-mail, SMS, komunikatory) w sprawach niezwiązanych bezpośrednio z działaniami operacyjnymi OSP (np. wydarzenia, inicjatywy, informacje organizacyjne).";
-function zgodaZdrowieLinia(nazwaOSP, zakres){
-  return "Wyrażam wyraźną zgodę na przetwarzanie przez " + ospGen(rodoAdminName(nazwaOSP))
-    + " danych dotyczących stanu zdrowia mojego dziecka (w szczególności informacji o alergiach, chorobach przewlekłych, przyjmowanych lekach i innych istotnych ograniczeniach zdrowotnych), wyłącznie w celu zapewnienia bezpieczeństwa dziecka " + zakres + ".";
+/* Zgody dobrowolne do zaznaczenia długopisem: dokładnie dwie zgody —
+   informowanie i wizerunek (jak we wzorach OSP Białogrady), każda z jednym
+   „☐ TAK ☐ NIE”. Kanały i zakresy wymienione są w treści zgody, bez
+   osobnych zaznaczeń. Kreator nie wstępnie zaznacza odpowiedzi —
+   przełączniki w formularzu decydują tylko o obecności zgody na wydruku. */
+function zgodaItem(on, title, text, note){
+  return on ? {title:title, text:text, note:note || ""} : null;
 }
-function zgodaWizerunekDzieckoLinia(zakres, kanaly){
-  return "Wyrażam zgodę na utrwalanie i publikację wizerunku mojego dziecka (np. zdjęcia, nagrania) " + zakres
-    + (kanaly ? " w następujących kanałach: " + kanaly : " (strona internetowa OSP, media społecznościowe, materiały promocyjne)") + ".";
+function zgodyDobrowolneSection(items, intro, withdraw){
+  items = (items || []).filter(Boolean);
+  if (!items.length) return null;
+  return {intro:intro, items:items, withdraw:withdraw};
 }
-function zgodaKontaktDzieckoLinia(zakres){
-  return "Wyrażam zgodę na dodatkowy kontakt informacyjny (np. e-mail, SMS, komunikatory) w sprawach niezwiązanych bezpośrednio z " + zakres + " (np. inne inicjatywy społeczne OSP).";
+function zgodyKlauzulaDorosly(d){
+  return zgodyDobrowolneSection([
+    zgodaItem(d.drukInformowanie, "Informowanie",
+      "Wyrażam zgodę na kontakt informacyjny (np. telefon, SMS, e-mail, komunikatory) w sprawach niezwiązanych bezpośrednio z działaniami operacyjnymi OSP (np. zbiórki, szkolenia, wydarzenia, inicjatywy, informacje organizacyjne).",
+      "Alarmowanie do działań ratowniczo-gaśniczych odbywa się na innej podstawie prawnej i nie zależy od tej zgody."),
+    zgodaItem(d.drukWizerunek, "Wizerunek",
+      "Wyrażam zgodę na utrwalanie i publikację mojego wizerunku (np. zdjęcia, nagrania) w związku z działalnością OSP (strona internetowa OSP, media społecznościowe OSP, materiały promocyjne jednostki).")
+  ],
+  "Poniższe zgody są dobrowolne i niezależne od siebie oraz od oświadczenia powyżej. Przy każdej zgodzie proszę zaznaczyć długopisem jedną odpowiedź — TAK albo NIE. Zaznaczenie NIE (brak zgody) nie wpływa na członkostwo w OSP ani na udział w działalności jednostki.",
+  "Każdą z powyższych zgód mogę wycofać w każdej chwili (np. pisemnie lub e-mailem do OSP), bez wpływu na członkostwo w OSP oraz bez wpływu na zgodność z prawem przetwarzania dokonanego przed wycofaniem zgody.");
+}
+function zgodyKlauzulaDziecko(d){
+  return zgodyDobrowolneSection([
+    zgodaItem(d.drukInformowanie, "Informowanie",
+      "Wyrażam zgodę na dodatkowy kontakt informacyjny (np. telefon, SMS, e-mail, komunikatory) w sprawach niezwiązanych bezpośrednio z organizacją samych zbiórek drużyny (np. szkolenia, wydarzenia, inne inicjatywy społeczne OSP)."),
+    zgodaItem(d.drukWizerunek, "Wizerunek dziecka",
+      "Wyrażam zgodę na utrwalanie i publikację wizerunku mojego dziecka (np. zdjęcia, nagrania) w związku z działalnością drużyny i OSP (strona internetowa OSP, media społecznościowe OSP, materiały promocyjne jednostki).")
+  ],
+  "Poniższe zgody są dobrowolne i niezależne od siebie oraz od oświadczenia powyżej. Przy każdej zgodzie proszę zaznaczyć długopisem jedną odpowiedź — TAK albo NIE. Zaznaczenie NIE (brak zgody) nie wpływa na członkostwo dziecka w drużynie ani na udział dziecka w zajęciach.",
+  "Każdą z powyższych zgód mogę wycofać w każdej chwili (np. pisemnie lub e-mailem do OSP), bez wpływu na członkostwo dziecka w drużynie oraz bez wpływu na zgodność z prawem przetwarzania dokonanego przed wycofaniem zgody.");
+}
+function zgodyZgodaRodzica(d){
+  return zgodyDobrowolneSection([
+    zgodaItem(d.drukInformowanie, "Informowanie",
+      "Wyrażam zgodę na kontakt informacyjny (np. telefon, SMS, e-mail, komunikatory) w sprawach organizacyjnych dotyczących wydarzenia opisanego powyżej."),
+    zgodaItem(d.drukWizerunek, "Wizerunek dziecka",
+      "Wyrażam zgodę na utrwalanie i publikację wizerunku mojego dziecka (np. zdjęcia, nagrania z wydarzenia opisanego powyżej) w związku z działalnością drużyny i OSP (strona internetowa OSP, media społecznościowe OSP, materiały promocyjne jednostki)."),
+    zgodaItem(d.zgodaZdrowieWyjazd, "Dane o stanie zdrowia dziecka",
+      "Wyrażam wyraźną zgodę na przetwarzanie przez " + ospGen(rodoAdminName(d.nazwaOSP))
+        + " danych dotyczących stanu zdrowia mojego dziecka podanych w tej zgodzie (w szczególności informacji o alergiach, chorobach przewlekłych, przyjmowanych lekach i innych istotnych ograniczeniach zdrowotnych), wyłącznie w celu zapewnienia bezpieczeństwa dziecka podczas wydarzenia opisanego powyżej (art. 9 ust. 2 lit. a RODO).",
+      "Zgodę mogę wycofać w każdej chwili, bez wpływu na udział dziecka w wydarzeniu. Bez tej zgody opiekunowie nie mogą przetwarzać informacji zdrowotnych podanych w tej zgodzie.")
+  ],
+  "Poniższe zgody są dobrowolne i niezależne od siebie oraz od zgody na udział dziecka w wydarzeniu. Przy każdej zgodzie proszę zaznaczyć długopisem jedną odpowiedź — TAK albo NIE. Zaznaczenie NIE (brak zgody) nie wpływa na udział dziecka w wydarzeniu.",
+  "Każdą z powyższych zgód mogę wycofać w każdej chwili (np. pisemnie lub e-mailem do OSP), bez wpływu na udział dziecka w wydarzeniu oraz bez wpływu na zgodność z prawem przetwarzania dokonanego przed wycofaniem zgody.");
 }
 function sentencesBlock(heading, pairs){
   /* Oświadczenia/zgody: tylko zaznaczone, jako kolejne zdania w płynnym akapicie. */
@@ -4635,15 +4740,12 @@ function zgodaBlocks(d){
   b.push(bk("p", {text:zdrowieZdania.join(" ")}));
   if (trim(d.lekiInstrukcja))
     b.push(bk("p", {text:"Leki podawane dziecku podczas wydarzenia to wyłącznie leki przepisane i przekazane przez rodzica/opiekuna zgodnie z instrukcją powyżej; opiekun odnotuje każde podanie leku."}));
-  var kanalyW = [
-    [d.wizStrona, "strona internetowa OSP"], [d.wizFacebook, "Facebook (profil OSP)"],
-    [d.wizInstagram, "Instagram (profil OSP)"], [d.wizKronika, "kronika OSP"], [d.wizDruk, "materiały drukowane OSP"]
-  ].filter(function(x){ return x[0]; }).map(function(x){ return x[1]; });
   pushB(b, sentencesBlock("Zgoda i upoważnienie", [
     [!!d.zgodaUdzial, formaTekst(ZGODA_WYJAZD[0], forma)],
-    [!!d.upowaznienieMedyczne, formaTekst(ZGODA_WYJAZD[2], forma)],
-    [kanalyW.length > 0, "Wyrażam zgodę na utrwalanie i publikację wizerunku mojego dziecka (zdjęcia, nagrania) z wydarzenia w następujących kanałach: " + kanalyW.join(", ") + ". Zgoda jest dobrowolna i może zostać cofnięta w każdej chwili."]
+    [!!d.upowaznienieMedyczne, formaTekst(ZGODA_WYJAZD[2], forma)]
   ]));
+  var zgodyDobrowolne = zgodyZgodaRodzica(d);
+  if (zgodyDobrowolne) b.push(bk("consents", zgodyDobrowolne));
   if (d.wydarzenieRodzaj==="obóz" || d.wydarzenieRodzaj==="biwak")
     b.push(bk("small", {text:"Uwaga: niniejsza zgoda nie zastępuje karty kwalifikacyjnej uczestnika wypoczynku wymaganej przepisami o organizacji wypoczynku dzieci i młodzieży (rozporządzenie MEN w sprawie wypoczynku) — kartę należy wypełnić i przekazać organizatorowi obozu/kolonii."}));
   pushB(b, sentencesBlock("Oświadczenia", [
@@ -4664,29 +4766,17 @@ function klauzulaBlocks(d){
   var b = [];
   var forma = d.forma==="k" ? "k" : "m";
   if (d.wariant==="ddp"){
-    var kanaly = [
-      [d.wizStrona, "strona internetowa OSP"], [d.wizFacebook, "Facebook (profil OSP)"],
-      [d.wizInstagram, "Instagram (profil OSP)"], [d.wizKronika, "kronika OSP"],
-      [d.wizDruk, "materiały drukowane OSP"], [d.wizGrupa, "zamknięta grupa rodziców"]
-    ].filter(function(x){ return x[0]; }).map(function(x){ return x[1]; });
-    var zgody = [];
-    if (d.zgodaZdrowieDane) zgody.push(zgodaZdrowieLinia(d.nazwaOSP, "podczas udziału w działalności " + d.druzyna));
-    if (kanaly.length) zgody.push(zgodaWizerunekDzieckoLinia("w związku z działalnością " + d.druzyna, kanaly.join(", ")));
-    if (d.zgodaKontaktInfo) zgody.push(zgodaKontaktDzieckoLinia("organizacją samych zbiórek " + d.druzyna));
     b.push(rodoChildBlock({
       nazwaOSP:d.nazwaOSP, adresOSP:d.adresOSP, emailOSP:d.emailOSP, kontakt:d,
       iodWyznaczono:!!d.iodWyznaczono, iodKontakt:d.iodKontakt,
       druzyna:d.druzyna, forma:forma, childName:d.dziecko,
-      custom:customItems(d), consents:zgody,
+      custom:customItems(d), consents:zgodyKlauzulaDziecko(d),
       signPlace:placeData(d.miejscowosc, d.data), signName:trim(d.rodzic)
     }));
   } else {
-    var zgodyD = [];
-    if (d.zgodaWizerunek) zgodyD.push(ZGODA_WIZERUNEK_LINIA);
-    if (d.zgodaKontakt) zgodyD.push(ZGODA_KONTAKT_LINIA);
     b.push(rodoAdultBlock({
       nazwaOSP:d.nazwaOSP, adresOSP:d.adresOSP, emailOSP:d.emailOSP, kontakt:d, forma:forma,
-      statement:true, custom:customItems(d), consents:zgodyD,
+      statement:true, custom:customItems(d), consents:zgodyKlauzulaDorosly(d),
       signPlace:placeData(d.miejscowosc, d.data), signName:trim(d.imieNazwisko)
     }));
   }
@@ -9398,6 +9488,28 @@ function wniosekDofinBlocks(d){
 }
 
 /* ---------------- Render bloków do HTML (podgląd i PDF) ---------------- */
+function consentsHtml(sec, headingTag){
+  /* Sekcja „Zgody (dobrowolne)”: każda zgoda osobno, z jednym pustym
+     „☐ TAK ☐ NIE” do zaznaczenia długopisem. */
+  if (!sec || !sec.items || !sec.items.length) return "";
+  var tag = headingTag || "h2";
+  var h = '<div class="consents-section" data-sec="consents">'
+    + '<' + tag + (tag==="h2" ? ' class="doc-h"' : '') + '>Zgody (dobrowolne)</' + tag + '>';
+  if (sec.intro) h += '<p class="consents-intro">' + esc(sec.intro) + '</p>';
+  sec.items.forEach(function(it, i){
+    h += '<div class="consent-item"><p class="consent-title">' + (i+1) + '. ' + esc(it.title) + '</p>'
+      + '<p>' + esc(it.text) + '</p>';
+    h += '<p class="consent-opt">'
+      + '<span class="consent-choice"><span class="cbox">☐</span>TAK</span>'
+      + '<span class="consent-choice"><span class="cbox">☐</span>NIE</span>'
+      + '</p>';
+    if (it.note) h += '<p class="consent-note">' + esc(it.note) + '</p>';
+    h += '</div>';
+  });
+  if (sec.withdraw) h += '<p class="consents-withdraw">' + esc(sec.withdraw) + '</p>';
+  h += '</div>';
+  return h;
+}
 function blocksToHtml(blocks){
   var h = "";
   var secN = {};
@@ -9525,14 +9637,10 @@ function blocksToHtml(blocks){
       if (bl.childName !== undefined && bl.childName !== null)
         h += '<div class="doc-field wide" style="margin-top:10px"><span class="fl">Imię i nazwisko dziecka:</span><span class="fv' + (trim(bl.childName) ? '' : ' empty') + '">' + (trim(bl.childName) ? esc(trim(bl.childName)) : '&nbsp;') + '</span><span class="fc">(imię i nazwisko dziecka)</span></div>';
       if (bl.statement){
-        h += '<div class="rodo-sign-head">Oświadczenie i zgody</div><h3>Oświadczenie</h3><p>' + esc(bl.statement) + '</p>';
+        h += '<div class="rodo-sign-head">' + (bl.consents ? 'Oświadczenie i zgody' : 'Oświadczenie') + '</div><h3>Oświadczenie</h3><p>' + esc(bl.statement) + '</p>';
       }
       if (bl.custom && bl.custom.length) h += '<p>' + bl.custom.map(esc).join(" ") + '</p>';
-      if (bl.consents && bl.consents.length){
-        h += '<h3>Zgody dobrowolne</h3>';
-        h += '<p>' + bl.consents.map(esc).join(" ") + '</p>';
-        if (bl.consentsNote) h += '<p>' + esc(bl.consentsNote) + '</p>';
-      }
+      if (bl.consents) h += consentsHtml(bl.consents, "h3");
       if (bl.sign){
         h += '<div class="signatures"><div class="sig-grid cols2">'
           + '<div class="sig-item"><div class="sig-line">' + (trim(bl.sign.place) ? esc(trim(bl.sign.place)) : '&nbsp;') + '</div><div class="sig-cap">(data i miejscowość)</div></div>'
@@ -9590,6 +9698,8 @@ function blocksToHtml(blocks){
         h += '</tr>';
       });
       h += '</tbody></table>';
+    } else if (bl.t==="consents"){
+      h += consentsHtml(bl, "h2");
     } else if (bl.t==="sentences"){
       if (bl.heading) h += '<h2 class="doc-h" data-sec="sentences" data-sec-name="' + normTxt(bl.heading) + '">' + esc(bl.heading) + '</h2>';
       h += '<p class="doc-sentences"' + (bl.heading ? '' : ' data-sec="sentences"') + '>' + bl.items.map(esc).join(" ") + '</p>';
@@ -10318,12 +10428,18 @@ function validateDoc(){
       if (d.zdrowieStatus==="tak" && !d.zgodaZdrowieDDP)
         w.push("W deklaracji podano informacje o zdrowiu dziecka, ale wyłączono zdanie wyraźnej zgody na przetwarzanie danych o zdrowiu (art. 9 ust. 2 lit. a RODO) — włącz je w sekcji „3. Oświadczenie i zgoda rodzica” albo usuń informacje zdrowotne.");
       break;
-    case "zgoda":
+    case "zgoda": {
       req(trim(d.dziecko), "Brak imienia i nazwiska dziecka.");
       req(trim(d.wydarzenieNazwa), "Brak nazwy wydarzenia (wyjazd / zawody / obóz).");
       req(trim(d.rodzic), "Brak imienia i nazwiska rodzica / opiekuna.");
       pesel(d.peselDziecka, "Zgoda rodzica");
+      var maInformacjeZdrowotne = [d.alergie, d.alergieReakcja, d.choroby, d.leki,
+        d.lekiInstrukcja, d.inneZdrowie].some(function(x){ return trim(x); })
+        || d.lokomocyjna==="tak";
+      if (maInformacjeZdrowotne && !d.zgodaZdrowieWyjazd)
+        w.push("W zgodzie podano informacje o stanie zdrowia dziecka (alergie, choroby, leki lub inne), ale wyłączono z wydruku wyraźną zgodę na przetwarzanie danych o stanie zdrowia dziecka (art. 9 ust. 2 lit. a RODO) — włącz ją w sekcji „Zgody (dobrowolne) — zakres na wydruku” albo usuń informacje zdrowotne.");
       break;
+    }
     case "klauzula":
       req(trim(d.adresOSP), "Brak adresu OSP (siedziby administratora) w klauzuli.");
       break;
@@ -10761,7 +10877,7 @@ function exportDocxLoaded(btn){
       spacing: {before: o.before||0, after: o.after==null?110:o.after, line: o.line||320},
       shading: o.shading ? {type: D.ShadingType.CLEAR, fill: o.shading} : undefined,
       indent: o.indent,
-      border: o.borderBottom ? {bottom:{style:D.BorderStyle.SINGLE, size:10, color:st.accent, space:6}} : undefined,
+      border: o.borderTop ? {top:o.borderTop} : (o.borderBottom ? {bottom:{style:D.BorderStyle.SINGLE, size:10, color:st.accent, space:6}} : undefined),
       children: Array.isArray(children) ? children : [children]
     });
   }
@@ -10878,6 +10994,29 @@ function exportDocxLoaded(btn){
     else arr.push(para(run(""), {after:20, line:200}));
     return arr;
   }
+  function consentsDocx(sec, size){
+    /* Sekcja „Zgody (dobrowolne)” w Wordzie: jedno puste „☐ TAK ☐ NIE”
+       przy każdej zgodzie, do zaznaczenia długopisem. */
+    var out = [];
+    if (!sec || !sec.items || !sec.items.length) return out;
+    var sz = size || 21;
+    out.push(para(run("Zgody (dobrowolne)", {bold:true, size:sz+2, color:st.accent}),
+      {before:200, after:60, keepNext:true,
+       borderTop:{style:D.BorderStyle.SINGLE, size:8, color:"8A94A3", space:6}}));
+    if (sec.intro) out.push(para(run(sec.intro, {size:sz}), {align:both, after:100, line:310}));
+    sec.items.forEach(function(it, i){
+      out.push(para(run((i+1) + ". " + it.title, {bold:true, size:sz}),
+        {before:120, after:40, line:310, keepNext:true}));
+      out.push(para(run(it.text, {size:sz}), {align:both, after:50, line:310, keepNext:true}));
+      out.push(para(run("☐ TAK        ☐ NIE", {bold:true, size:sz+1}),
+        {after:50, line:320, indent:{left:420}, keepNext:true}));
+      if (it.note) out.push(para(run(it.note, {size:sz-2, italics:true}),
+        {align:both, after:50, line:300, indent:{left:420}}));
+    });
+    if (sec.withdraw) out.push(para(run(sec.withdraw, {size:sz}),
+      {align:both, before:100, after:80, line:310}));
+    return out;
+  }
   function rodoDocx(bl){
     var out = [];
     out.push(para(run(bl.title, {bold:true, size:27, caps:true}), {align:D.AlignmentType.CENTER, before:240, after:120, keepNext:true}));
@@ -10903,17 +11042,13 @@ function exportDocxLoaded(btn){
       out.push(para(run("(imię i nazwisko dziecka)", {size:17, color:"666666"}), {after:60, line:280}));
     }
     if (bl.statement){
-      out.push(para(run("OŚWIADCZENIE I ZGODY", {bold:true, size:22, caps:true}), {align:D.AlignmentType.CENTER, before:220, after:90, keepNext:true}));
+      out.push(para(run(bl.consents ? "OŚWIADCZENIE I ZGODY" : "OŚWIADCZENIE", {bold:true, size:22, caps:true}), {align:D.AlignmentType.CENTER, before:220, after:90, keepNext:true}));
       out.push(para(run("Oświadczenie", {bold:true, size:19, color:st.accent}), {before:120, after:40, keepNext:true}));
       out.push(para(run(bl.statement, {size:19}), {align:both, after:80, line:310}));
     }
     if (bl.custom && bl.custom.length)
       out.push(para(run(bl.custom.join(" "), {size:19}), {align:both, after:80, line:310}));
-    if (bl.consents && bl.consents.length){
-      out.push(para(run("Zgody dobrowolne", {bold:true, size:19, color:st.accent}), {before:140, after:50, keepNext:true}));
-      out.push(para(run(bl.consents.join(" "), {size:19}), {align:both, after:70, line:310}));
-      if (bl.consentsNote) out.push(para(run(bl.consentsNote, {size:18}), {align:both, after:60, line:300}));
-    }
+    if (bl.consents) out = out.concat(consentsDocx(bl.consents, 19));
     if (bl.sign){
       var noB2 = {style:D.BorderStyle.NONE};
       function signCell(name, caption){
@@ -11233,6 +11368,8 @@ function exportDocxLoaded(btn){
       } else if (bl.t==="table"){
         out.push(docxTable(bl));
         out.push(para(run(""), {after:80}));
+      } else if (bl.t==="consents"){
+        out = out.concat(consentsDocx(bl, 21));
       } else if (bl.t==="sentences"){
         if (bl.heading) out.push(heading(bl.heading));
         out.push(para(run(bl.items.join(" ")), {align:both, after:140}));
