@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#14335f" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314335f'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#262b33" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262b33'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
 <title>Narzędzia OSP — mapa hydrantów i kalkulatory | OSP Białogrady</title>
 <meta name="description" content="Darmowe narzędzia dla jednostek OSP działające w przeglądarce: mapa hydrantów z OpenStreetMap, kalkulator strat ciśnienia i kalkulator ekwiwalentu. Bez kont, dane zostają w przeglądarce użytkownika." />
 <link rel="canonical" href="https://ospbialogrady.github.io/narzedzia_OSP" />
@@ -23,17 +23,43 @@
 <style>
   :root{
     color-scheme: light dark;
-    --bg:#edf0f4; --panel:#ffffff; --panel-2:#f6f8fa; --ink:#17202b; --muted:#5b6b7c;
-    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#14335f; --navy-ink:#ffffff;
+    /* Paleta domyślna „Strażacka” — wspólna dla generatora, narzędzi i testów OSP */
+    --bg:#faf7f2; --panel:#ffffff; --panel-2:#f6f1e8; --ink:#1d2126; --muted:#5f646b;
+    --border:#e3ddd0; --border-strong:#c9c0ab; --navy:#262b33; --navy-ink:#ffffff;
+    --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.1);
     --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --ok:#157347; --warn:#9a6700; --warn-bg:#fff6e0;
-    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    --link:#a30d26; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --bad-ink:#a30d26;
+    --shadow:0 1px 2px rgba(38,34,24,.06),0 8px 28px rgba(38,34,24,.08);
     --radius:14px;
   }
+  body[data-palette="granatowa"]{
+    --bg:#edf0f4; --panel:#ffffff; --panel-2:#f2f5f9; --ink:#17202b; --muted:#5b6b7c;
+    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#173a6b; --navy-ink:#ffffff;
+    --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
+    --red:#2563eb; --red-dark:#1d4ed8; --accent-soft:#e8effc; --link:#173a6b; --bad-ink:#1d4ed8;
+    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+  }
+  body[data-palette="jasna"]{
+    color-scheme: light;
+    --bg:#fafafa; --panel:#ffffff; --panel-2:#f5f5f4; --ink:#1c1c1e; --muted:#5f6368;
+    --border:#e4e4e2; --border-strong:#c9c9c6; --navy:#f1f1ef; --navy-ink:#1c1c1e;
+    --topbar-ink:#1c1c1e; --topbar-ink-soft:#4b4f55; --shield-bg:rgba(28,28,30,.06);
+    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26; --bad-ink:#a30d26;
+    --shadow:0 1px 2px rgba(28,28,30,.05),0 8px 28px rgba(28,28,30,.07);
+  }
   @media (prefers-color-scheme: dark){
-    :root{
+    body[data-palette="strazacka"]{
+      --bg:#17181c; --panel:#212329; --panel-2:#262931; --ink:#eceae4; --muted:#a7a49b;
+      --border:#383c45; --border-strong:#4c515c; --navy:#101216; --accent-soft:#3a1d24;
+      --warn:#e3b341; --warn-bg:#2c2410; --link:#ff9db0;
+      --ok-bg:#123324; --ok-ink:#7bd8a8; --bad-ink:#ff9db0;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+    body[data-palette="granatowa"]{
       --bg:#0e1319; --panel:#171f29; --panel-2:#1d2733; --ink:#e9eff6; --muted:#9db0c3;
-      --border:#2b3948; --border-strong:#3d5066; --navy:#1d4476; --accent-soft:#3a1d24;
-      --warn:#e3b341; --warn-bg:#2c2410;
+      --border:#2b3948; --border-strong:#3d5066; --navy:#12283f; --red:#3b82f6; --red-dark:#2563eb;
+      --accent-soft:#1d2c47; --warn:#e3b341; --warn-bg:#2c2410; --link:#8db8ec;
+      --ok-bg:#123324; --ok-ink:#7bd8a8; --bad-ink:#93c5fd;
       --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -47,17 +73,31 @@
   }
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
-  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px;border-radius:6px}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px;border-radius:6px}
 
-  .topbar{background:var(--navy);color:var(--navy-ink);border-bottom:4px solid var(--red)}
+  .topbar{background:var(--navy);color:var(--topbar-ink);border-bottom:4px solid var(--red)}
   .topbar-inner{max-width:1200px;margin:0 auto;padding:24px 24px 20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
   .topbar h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-  .topbar p{margin:8px 0 0;max-width:760px;color:rgba(255,255,255,.86);font-size:15px}
-  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-top:2px}
+  .topbar p{margin:8px 0 0;max-width:760px;color:var(--topbar-ink-soft);font-size:15px}
+  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:var(--shield-bg);display:grid;place-items:center;margin-top:2px}
   .topbar .shield svg{width:30px;height:30px}
   .topbar nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
-  .topbar .back-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82);text-decoration:none}
-  .topbar .back-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .topbar .back-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;font-size:13.5px;font-weight:600;color:var(--topbar-ink-soft);text-decoration:none}
+  .topbar .back-link:hover{color:var(--topbar-ink);text-decoration:underline;text-underline-offset:3px}
+  .topbar .back-link[aria-current="page"]{color:var(--topbar-ink);font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red);text-decoration-thickness:3px}
+  .header-main{flex:1 1 420px;min-width:0}
+  .header-controls{display:flex;flex-direction:column;gap:10px;align-items:flex-end;margin-left:auto}
+  .header-switch{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--shield-bg);border:1px solid color-mix(in srgb,var(--topbar-ink) 28%,transparent);border-radius:999px;padding:4px}
+  .header-switch>span{font-size:13px;font-weight:700;color:var(--topbar-ink-soft);padding:0 4px 0 10px}
+  .header-switch button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--topbar-ink-soft);min-height:40px}
+  .header-switch button:hover{color:var(--topbar-ink)}
+  .header-switch button[aria-pressed="true"]{background:var(--red);color:#fff}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-strong);margin-right:7px;vertical-align:-2px}
+  .sw-strazacka{background:linear-gradient(135deg,#262b33 50%,#c8102e 50%)}
+  .sw-granatowa{background:linear-gradient(135deg,#173a6b 50%,#2563eb 50%)}
+  .sw-jasna{background:linear-gradient(135deg,#fafafa 50%,#c8102e 50%)}
+  @media (max-width:860px){.header-controls{align-items:flex-start;margin-left:0;width:100%}.header-switch{border-radius:18px}
+    .topbar-inner{padding:16px 16px 18px;gap:12px}.topbar nav{gap:4px 16px}.topbar .shield{width:40px;height:40px}}
 
   .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 56px}
   .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -65,10 +105,6 @@
   .tabs button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted);min-height:44px;transition:background .15s,color .15s}
   .tabs button[aria-selected="true"]{background:var(--red);color:#fff}
   .toolbar .spacer{flex:1}
-  .theme-switch{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
-  .theme-switch span{font-size:13px;font-weight:600;color:var(--muted);padding-left:10px}
-  .theme-switch button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:40px}
-  .theme-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
 
   .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
   .card h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
@@ -88,7 +124,8 @@
   .btn:hover{border-color:var(--muted)}
   .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
   .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
-  .btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+  body[data-palette="jasna"] .btn-navy{border-color:var(--border-strong)}
   .btn[disabled]{opacity:.55;cursor:wait}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
@@ -98,21 +135,18 @@
   .result dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
   .result .big{font-size:26px;color:var(--red)}
   .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:14.5px}
-  .verdict.ok{background:#e6f4ec;color:#0d5c36}
-  .verdict.bad{background:var(--accent-soft);color:var(--red-dark)}
+  .verdict.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .verdict.bad{background:var(--accent-soft);color:var(--bad-ink)}
   .verdict.warn{background:var(--warn-bg);color:var(--warn)}
-  @media (prefers-color-scheme: dark){.verdict.ok{background:#123324;color:#7bd8a8}.verdict.bad{color:#ff9db0}}
   .note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
   .sources{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
   .sources h3{font-size:14px;color:var(--ink);margin:0 0 8px}
   .sources ul{margin:0;padding-left:18px}
   .sources li{margin-bottom:5px}
-  .sources a{color:var(--navy);font-weight:600}
-  @media (prefers-color-scheme: dark){.sources a{color:#8db8ec}}
+  .sources a{color:var(--link);font-weight:600}
   .osp-credits{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13px;color:var(--muted);line-height:1.55}
   .osp-credits p{margin:0 0 8px}
-  .osp-credits a{color:var(--navy);font-weight:600}
-  @media (prefers-color-scheme: dark){.osp-credits a{color:#8db8ec}}
+  .osp-credits a{color:var(--link);font-weight:600}
   .osp-note{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0}
   footer.osp-credits{border-top:0;margin-top:0}
   body.theme-simple .osp-credits,body.theme-simple .osp-note{font-size:16px;color:#1a1a1a}
@@ -132,9 +166,9 @@
   .search-results li button:hover{background:var(--panel-2)}
   .radius-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
   .radius-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
-  .radius-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .radius-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
   .status{font-size:14px;color:var(--muted);margin:10px 0}
-  .status.error{color:var(--red-dark);font-weight:700}
+  .status.error{color:var(--bad-ink);font-weight:700}
   .hydrant-list{list-style:none;margin:0;padding:0;max-height:460px;overflow:auto}
   .hydrant-list li{border-bottom:1px solid var(--border)}
   .hydrant-list button{width:100%;text-align:left;background:transparent;border:0;padding:11px 6px;min-height:46px;display:flex;gap:10px;align-items:baseline}
@@ -176,16 +210,17 @@
 
   /* Motyw prosty — duże litery, wysoki kontrast (jak w generatorze dokumentów) */
   body.theme-simple{font-size:18px;background:#ffffff;color:#000}
-  body.theme-simple .topbar{background:#000;border-bottom:6px solid #b00020}
+  body.theme-simple .topbar{background:#000;color:#fff;border-bottom:6px solid #b00020}
   body.theme-simple .topbar p{color:#fff;font-size:18px}
   body.theme-simple .topbar .shield{display:none}
   body.theme-simple .topbar .back-link{color:#fff;font-size:17px;text-decoration:underline;text-underline-offset:3px}
-  body.theme-simple .tabs,body.theme-simple .card,body.theme-simple .theme-switch,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
+  body.theme-simple .tabs,body.theme-simple .card,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
   body.theme-simple .tabs button{font-size:18px;min-height:56px;padding:12px 18px;color:#000}
   body.theme-simple .tabs button[aria-selected="true"]{background:#b00020;color:#fff}
-  body.theme-simple .theme-switch span{font-size:17px;color:#000}
-  body.theme-simple .theme-switch button{font-size:17px;min-height:52px;color:#000;border:2px solid #000}
-  body.theme-simple .theme-switch button[aria-pressed="true"]{background:#000;color:#fff}
+  body.theme-simple .header-switch{background:#fff;border:2px solid #fff;border-radius:10px}
+  body.theme-simple .header-switch>span{font-size:17px;color:#000}
+  body.theme-simple .header-switch button{font-size:17px;min-height:52px;color:#000;border:2px solid #000;border-radius:6px}
+  body.theme-simple .header-switch button[aria-pressed="true"]{background:#b00020;border-color:#b00020;color:#fff}
   body.theme-simple .btn{font-size:18px;min-height:58px;padding:14px 22px;border:2px solid #000;box-shadow:none;border-radius:6px;background:#fff;color:#000}
   body.theme-simple .btn-primary{background:#b00020;border-color:#b00020;color:#fff}
   body.theme-simple .btn-navy{background:#000;border-color:#000;color:#fff}
@@ -221,44 +256,183 @@
     table.ekw input{border:0;padding:2px;min-height:0}
     .row-del{display:none}
   }
+
+  /* ============ Wysuwany panel z lewej (szuflada) — wzorzec wspólny stron OSP ============ */
+  .page{margin-left:280px;transition:margin-left .26s ease;min-width:0}
+  body.drawer-rail .page{margin-left:72px}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:1100;background:var(--navy);color:var(--topbar-ink);
+    display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+    transition:transform .26s ease,width .26s ease,visibility .26s ease;
+    box-shadow:2px 0 18px rgba(0,0,0,.22);border-right:4px solid var(--red)}
+  body.drawer-rail .drawer{width:72px}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(10,10,12,.52);z-index:1050}
+  .drawer-backdrop[hidden]{display:none !important}
+  .drawer-head{display:flex;align-items:flex-start;gap:10px;padding:18px 16px 12px}
+  .drawer-head .shield{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:var(--shield-bg);display:grid;place-items:center}
+  .drawer-head .shield svg{width:24px;height:24px}
+  .drawer-title{font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+  .drawer-subtitle{font-size:13px;color:var(--topbar-ink-soft);margin-top:2px}
+  .drawer-subtitle a{color:inherit;text-decoration:none}
+  .drawer-subtitle a:hover{text-decoration:underline;text-underline-offset:3px}
+  .drawer-close{margin-left:auto;flex:0 0 auto;width:44px;height:44px;border:1px solid color-mix(in srgb,var(--topbar-ink) 30%,transparent);
+    background:var(--shield-bg);color:var(--topbar-ink);border-radius:10px;display:grid;place-items:center}
+  .drawer-close svg{width:20px;height:20px}
+  .drawer nav{padding:2px 12px 8px;display:flex;flex-direction:column;gap:2px}
+  .drawer-section{margin-top:14px}
+  .drawer-section:first-child{margin-top:4px}
+  .drawer-section-title{margin:0 4px 6px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--topbar-ink-soft)}
+  .drawer-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:10px;
+    background:transparent;color:var(--topbar-ink-soft);font-weight:700;font-size:15px;text-decoration:none;min-height:46px}
+  .drawer-item:hover{background:var(--shield-bg);color:var(--topbar-ink)}
+  .drawer-item svg{width:22px;height:22px;flex:0 0 auto}
+  .drawer-item[aria-current]{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--topbar-ink);box-shadow:inset 4px 0 0 var(--red)}
+  body[data-palette="jasna"] .drawer-item[aria-current]{background:var(--accent-soft)}
+  .drawer-settings{padding:0 12px}
+  .drawer-group{margin-top:10px}
+  .drawer-group-label{margin:0 4px 6px;font-size:13px;font-weight:700;color:var(--topbar-ink-soft);display:flex;align-items:center;gap:8px}
+  .drawer-group-label svg{width:18px;height:18px}
+  .drawer-choice-row{display:flex;flex-wrap:wrap;gap:6px}
+  .drawer-choice{border:1px solid color-mix(in srgb,var(--topbar-ink) 30%,transparent);background:var(--shield-bg);color:var(--topbar-ink-soft);
+    border-radius:999px;padding:8px 12px;font-weight:700;font-size:13.5px;min-height:42px}
+  .drawer-choice:hover{color:var(--topbar-ink)}
+  .drawer-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .drawer-foot{margin-top:auto;padding:16px;border-top:1px solid color-mix(in srgb,var(--topbar-ink) 18%,transparent);font-size:12.5px;color:var(--topbar-ink-soft)}
+  .drawer-foot a{color:var(--topbar-ink);font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+  .drawer-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+  .drawer-foot a svg{width:18px;height:18px;flex:0 0 auto}
+  .drawer-foot p{margin:4px 0 0;line-height:1.5}
+  .rail-settings-btn{display:none}
+  /* Rail (desktop zwinięta): tylko ikony */
+  body.drawer-rail .drawer-head{padding:14px 10px 8px;justify-content:center}
+  body.drawer-rail .drawer-head .shield,body.drawer-rail .drawer-title-wrap,body.drawer-rail .drawer-close,
+  body.drawer-rail .drawer-section-title,body.drawer-rail .drawer-label,body.drawer-rail .drawer-group-label,
+  body.drawer-rail .drawer-choice-row,body.drawer-rail .drawer-foot p,body.drawer-rail .drawer-foot .drawer-label{display:none}
+  body.drawer-rail .drawer-item{justify-content:center;padding:11px 0}
+  body.drawer-rail .drawer nav,body.drawer-rail .drawer-settings{padding-left:8px;padding-right:8px}
+  body.drawer-rail .drawer-foot{padding:10px 8px;text-align:center}
+  body.drawer-rail .drawer-foot a{justify-content:center}
+  body.drawer-rail .rail-settings-btn{display:flex}
+  /* Topbar po przeniesieniu nawigacji do szuflady */
+  .topbar{position:sticky;top:0;z-index:900}
+  .topbar-inner{max-width:1200px;padding:14px 24px 14px;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+  .drawer-toggle{margin-top:1px}
+  .topbar .shield{margin-top:1px}
+  .topbar h1{font-size:clamp(22px,3vw,30px)}
+  .topbar p{margin-top:4px}
+  .drawer-toggle{flex:0 0 auto;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--topbar-ink) 30%,transparent);
+    background:var(--shield-bg);color:var(--topbar-ink);border-radius:10px;display:grid;place-items:center}
+  .drawer-toggle svg{width:24px;height:24px}
+  .active-tool{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--topbar-ink)}
+  .active-tool::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);flex:0 0 auto}
+  /* Telefon / wąski ekran: nakładka z backdropem */
+  @media (max-width:1023px){
+    .page,body.drawer-rail .page{margin-left:0}
+    .drawer{width:min(320px,86vw);transform:translateX(-105%);visibility:hidden}
+    body.drawer-open .drawer{transform:none;visibility:visible}
+    .topbar-inner{padding:12px 14px;gap:10px}
+    .topbar .shield{display:none}
+    .topbar p{display:none}
+  }
+  @media (min-width:1024px){ .drawer-backdrop{display:none !important} }
+  @media (prefers-reduced-motion: reduce){
+    .drawer,.page{transition:none}
+    html{scroll-behavior:auto}
+  }
+  /* Motyw prosty — szuflada */
+  body.theme-simple .drawer{background:#000;color:#fff;border-right:6px solid #b00020}
+  body.theme-simple .drawer-subtitle,body.theme-simple .drawer-section-title,body.theme-simple .drawer-group-label,body.theme-simple .drawer-foot{color:#fff;font-size:16px}
+  body.theme-simple .drawer-title{font-size:22px}
+  body.theme-simple .drawer-item{color:#fff;font-size:18px;min-height:56px;border:2px solid transparent;border-radius:6px}
+  body.theme-simple .drawer-item:hover{border-color:#fff;background:#000}
+  body.theme-simple .drawer-item[aria-current]{background:#b00020;color:#fff;box-shadow:inset 6px 0 0 #fff}
+  body.theme-simple .drawer-close,body.theme-simple .drawer-toggle{background:#fff;color:#000;border:2px solid #000;border-radius:6px;width:56px;height:56px}
+  body.theme-simple .drawer-choice{background:#fff;color:#000;border:2px solid #fff;border-radius:6px;font-size:16px;min-height:50px}
+  body.theme-simple .drawer-choice[aria-pressed="true"]{background:#b00020;border-color:#b00020;color:#fff}
+  body.theme-simple .drawer-foot a{color:#fff;font-size:17px;text-decoration:underline}
+  @media print{
+    .drawer,.drawer-backdrop,.drawer-toggle{display:none !important}
+    .page{margin-left:0 !important}
+  }
 </style>
 </head>
-<body>
+<body data-palette="strazacka">
+<script>
+/* Wspólny wybór kolorów i dużych liter dla stron OSP Białogrady (ta sama domena) */
+(function(){
+  try{
+    var p = localStorage.getItem("osp-kolory") || localStorage.getItem("generator-osp-kolory");
+    if (["strazacka","granatowa","jasna"].indexOf(p) >= 0) document.body.setAttribute("data-palette", p);
+    if (localStorage.getItem("osp-duze-litery") === "1") document.body.classList.add("theme-simple");
+  }catch(e){}
+})();
+</script>
+<aside class="drawer" id="osp-drawer" aria-label="Menu Narzędzi OSP">
+  <div class="drawer-head">
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg></div>
+    <div class="drawer-title-wrap">
+      <div class="drawer-title">Narzędzia OSP</div>
+      <div class="drawer-subtitle"><a href="https://ospbialogrady.github.io/">OSP Białogrady</a></div>
+    </div>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Zamknij menu" title="Zamknij menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Nawigacja Narzędzi OSP">
+    <div class="drawer-section">
+      <p class="drawer-section-title" id="drawer-pages-title">Strony OSP</p>
+      <a class="drawer-item" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="drawer-label">Generator dokumentów</span></a>
+      <a class="drawer-item" href="narzedzia_OSP" aria-current="page" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1.4a4 4 0 0 1-5 4.4L8 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span class="drawer-label">Narzędzia OSP</span></a>
+      <a class="drawer-item" href="testy_OSP" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 14 2 2 3.5-4"/></svg><span class="drawer-label">Testy OSP</span></a>
+    </div>
+    <div class="drawer-section">
+      <p class="drawer-section-title">Narzędzia</p>
+      <button type="button" class="drawer-item" data-tool="mapa" aria-controls="panel-mapa" aria-current="true" title="Mapa hydrantów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="drawer-label">Mapa hydrantów</span></button>
+      <button type="button" class="drawer-item" data-tool="cisnienie" aria-controls="panel-cisnienie" title="Straty ciśnienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><path d="M2.5 18h19"/></svg><span class="drawer-label">Straty ciśnienia</span></button>
+      <button type="button" class="drawer-item" data-tool="ekwiwalent" aria-controls="panel-ekwiwalent" title="Ekwiwalent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5A6 6 0 1 1 9 21"/><path d="M9 6v6M6.8 7.6h4.4M6.8 10.4h4.4"/></svg><span class="drawer-label">Ekwiwalent</span></button>
+    </div>
+  </nav>
+  <div class="drawer-settings">
+    <div class="drawer-section">
+      <p class="drawer-section-title">Ustawienia</p>
+      <button type="button" class="drawer-item rail-settings-btn" id="rail-settings" aria-label="Ustawienia — rozwiń menu" title="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="drawer-label">Ustawienia</span></button>
+      <div class="drawer-group" role="group" aria-label="Kolory panelu">
+        <p class="drawer-group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-.9 1.7-1.8 0-.8-.6-1.3-.6-2.2 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/></svg>Kolory</p>
+        <div class="drawer-choice-row">
+          <button type="button" class="drawer-choice" data-palette-btn="strazacka" aria-pressed="true"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
+          <button type="button" class="drawer-choice" data-palette-btn="granatowa" aria-pressed="false"><span class="swatch sw-granatowa" aria-hidden="true"></span>Granatowa</button>
+          <button type="button" class="drawer-choice" data-palette-btn="jasna" aria-pressed="false"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
+        </div>
+      </div>
+      <div class="drawer-group" role="group" aria-label="Wygląd panelu">
+        <p class="drawer-group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6V4h16v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>Duże litery</p>
+        <div class="drawer-choice-row">
+          <button type="button" class="drawer-choice" id="theme-modern" aria-pressed="true">Nowoczesny</button>
+          <button type="button" class="drawer-choice" id="theme-simple" aria-pressed="false">Prosty, duże litery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <a href="#stopka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/></svg><span class="drawer-label">Źródła i licencje</span></a>
+    <p>Mapa: OpenStreetMap (ODbL 1.0). Ekwiwalent: dane GUS.</p>
+  </div>
+</aside>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden aria-hidden="true"></div>
+<div class="page" id="page">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="shield" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
-    </div>
-    <div>
-      <nav>
-        <a class="back-link" href="https://ospbialogrady.github.io/">← Strona OSP Białogrady</a>
-        <a class="back-link" href="https://ospbialogrady.github.io/generator_dokumentow_OSP">Generator dokumentów OSP →</a>
-        <a class="back-link" href="https://ospbialogrady.github.io/testy_OSP">Testy OSP: OTWP i KPP →</a>
-      </nav>
+    <button type="button" class="drawer-toggle" id="drawer-toggle" aria-expanded="true" aria-controls="osp-drawer" aria-label="Zwiń menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg></div>
+    <div class="header-main">
       <h1>Narzędzia OSP</h1>
+      <span class="active-tool" id="active-tool-label">Mapa hydrantów</span>
       <p>Darmowe narzędzia dla jednostek OSP do pracy w remizie i przy planowaniu: mapa hydrantów, kalkulator strat ciśnienia i kalkulator ekwiwalentu. Bez kont i bez zapisywania danych przez tę stronę — narzędzia działają w całości w przeglądarce, a mapa wysyła zapytanie o wybrany punkt do OpenStreetMap, żeby pobrać hydranty.</p>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="Wybór narzędzia">
-      <button role="tab" id="tab-mapa" aria-selected="true" aria-controls="panel-mapa">Mapa hydrantów</button>
-      <button role="tab" id="tab-cisnienie" aria-selected="false" aria-controls="panel-cisnienie" tabindex="-1">Straty ciśnienia</button>
-      <button role="tab" id="tab-ekwiwalent" aria-selected="false" aria-controls="panel-ekwiwalent" tabindex="-1">Ekwiwalent</button>
-                            </div>
-    <div class="spacer"></div>
-    <div class="theme-switch" aria-label="Wygląd panelu">
-      <span>Wygląd:</span>
-      <button id="theme-modern" aria-pressed="true">Nowoczesny</button>
-      <button id="theme-simple" aria-pressed="false">Prosty, duże litery</button>
-    </div>
-  </div>
-
   <!-- ============ MAPA HYDRANTÓW ============ -->
-  <section class="card" id="panel-mapa" role="tabpanel" aria-labelledby="tab-mapa">
-    <h2>Mapa hydrantów i punktów czerpania wody</h2>
+  <section class="card" id="panel-mapa" role="region" aria-labelledby="heading-mapa">
+    <h2 id="heading-mapa" tabindex="-1">Mapa hydrantów i punktów czerpania wody</h2>
     <p class="lead">Wyszukaj miejscowość lub adres, użyj swojej lokalizacji albo kliknij punkt na mapie. Narzędzie pobierze z OpenStreetMap hydranty, punkty ssawne, zbiorniki ppoż. i stawy przeciwpożarowe w wybranym promieniu i ułoży je od najbliższego.</p>
 
     <div class="field no-print">
@@ -328,8 +502,8 @@
   </section>
 
   <!-- ============ STRATY CIŚNIENIA ============ -->
-  <section class="card" id="panel-cisnienie" role="tabpanel" aria-labelledby="tab-cisnienie" hidden>
-    <h2>Kalkulator strat ciśnienia w linii wężowej</h2>
+  <section class="card" id="panel-cisnienie" role="region" aria-labelledby="heading-cisnienie" hidden>
+    <h2 id="heading-cisnienie" tabindex="-1">Kalkulator strat ciśnienia w linii wężowej</h2>
     <p class="lead">Sprawdź, czy linia „dociągnie”: ile ciśnienia zje tarcie w wężach i różnica wysokości oraz jakie ciśnienie zostanie na prądownicy albo jakie trzeba ustawić na pompie. Do tego czas pracy na zapasie wody i ilość środka pianotwórczego.</p>
 
     <div class="grid">
@@ -461,8 +635,8 @@
   </section>
 
   <!-- ============ EKWIWALENT ============ -->
-  <section class="card" id="panel-ekwiwalent" role="tabpanel" aria-labelledby="tab-ekwiwalent" hidden>
-    <h2>Kalkulator ekwiwalentu pieniężnego</h2>
+  <section class="card" id="panel-ekwiwalent" role="region" aria-labelledby="heading-ekwiwalent" hidden>
+    <h2 id="heading-ekwiwalent" tabindex="-1">Kalkulator ekwiwalentu pieniężnego</h2>
     <p class="lead">Wpisz stawkę z uchwały rady gminy i listę druhów z godzinami działań oraz szkoleń. Ekwiwalent przysługuje też kandydatowi na strażaka ratownika (za szkolenie) oraz za zabezpieczenie obszaru chronionego — stosownie do środków gminy. Kalkulator policzy kwoty na osobę i razem, a gotową listę do wypłaty pobierzesz jako CSV albo wydrukujesz z miejscem na podpisy. Dane zostają tylko w tej karcie przeglądarki.</p>
 
     <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -559,18 +733,19 @@
 
 </main>
 
-<footer class="osp-credits">
+<footer class="osp-credits" id="stopka">
   <p>Narzędzia OSP Białogrady — bezpłatne, niekomercyjne narzędzia edukacyjne i pomocnicze
   Ochotniczej Straży Pożarnej w Białogradach. Narzędzia działają w przeglądarce użytkownika;
   strona nie zbiera danych osobowych i nie wymaga zakładania konta.
-  Zobacz też <a href="https://ospbialogrady.github.io/generator_dokumentow_OSP">generator dokumentów OSP</a>
-  oraz <a href="https://ospbialogrady.github.io/testy_OSP">testy OSP: OTWP i KPP</a>.</p>
+  Zobacz też <a href="generator_dokumentow_OSP">generator dokumentów OSP</a>
+  oraz <a href="testy_OSP">testy OSP: OTWP i KPP</a>.</p>
   <p>Źródła danych i licencje: OpenStreetMap (ODbL 1.0), Leaflet (BSD-2-Clause), materiały PSP i ZOSP RP,
   dane GUS, baza pytań CEM — szczegóły przy poszczególnych narzędziach.
   Wyniki obliczeń i testów mają charakter orientacyjny i szkoleniowy.</p>
   <p>Zgłoszenia dotyczące treści i praw autorskich: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>
   · Ostatnia aktualizacja źródeł: 21.12.2026 r.</p>
 </footer>
+</div><!-- /.page -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
@@ -738,35 +913,164 @@ window.OSPTools = {
   escHtml: escHtml, fmtDist: fmtDist, pointDetails: pointDetails
 };
 
-/* ================= UI: zakładki i motyw ================= */
+/* ================= UI: szuflada, nawigacja narzędzi i motyw ================= */
 function $(id) { return document.getElementById(id); }
-var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-function selectTab(tab, focus) {
-  tabs.forEach(function (t) {
-    var on = t === tab;
-    t.setAttribute("aria-selected", on ? "true" : "false");
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute("aria-controls")).hidden = !on;
-  });
-  if (focus) tab.focus();
-  if (tab.id === "tab-mapa" && window.__map) setTimeout(function () { window.__map.invalidateSize(); }, 50);
+function refreshMap(delay) {
+  var m = window.__map || (typeof map !== "undefined" ? map : null);
+  if (m && typeof m.invalidateSize === "function") {
+    setTimeout(function () { try { m.invalidateSize(); } catch (e) {} }, delay == null ? 260 : delay);
+  }
 }
-tabs.forEach(function (tab, i) {
-  tab.addEventListener("click", function () { selectTab(tab, false); });
-  tab.addEventListener("keydown", function (e) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-    selectTab(tabs[n], true);
+var TOOLS = {
+  mapa: { panel: "panel-mapa", label: "Mapa hydrantów" },
+  cisnienie: { panel: "panel-cisnienie", label: "Straty ciśnienia" },
+  ekwiwalent: { panel: "panel-ekwiwalent", label: "Ekwiwalent" }
+};
+var toolButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tool]"));
+function selectTool(name) {
+  if (!TOOLS[name]) name = "mapa";
+  Object.keys(TOOLS).forEach(function (key) {
+    $(TOOLS[key].panel).hidden = key !== name;
+  });
+  toolButtons.forEach(function (btn) {
+    if (btn.getAttribute("data-tool") === name) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  });
+  var lbl = $("active-tool-label");
+  if (lbl) lbl.textContent = TOOLS[name].label;
+  if (name === "mapa") refreshMap(260);
+}
+
+/* Szuflada: desktop przypięta / rail, telefon nakładka z backdropem */
+var drawerEl = $("osp-drawer"), backdropEl = $("drawer-backdrop"),
+    toggleBtn = $("drawer-toggle"), closeBtn = $("drawer-close");
+var desktopMq = window.matchMedia("(min-width: 1024px)");
+var drawerRail = false, drawerMobileOpen = false;
+function drawerFocusable() {
+  return Array.prototype.slice.call(drawerEl.querySelectorAll(
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+    .filter(function (el) {
+      if (el.hidden) return false;
+      var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      return !st || (st.display !== "none" && st.visibility !== "hidden");
+    });
+}
+function applyDrawerState() {
+  var desktop = desktopMq.matches;
+  document.body.classList.toggle("drawer-rail", desktop && drawerRail);
+  document.body.classList.toggle("drawer-open", !desktop && drawerMobileOpen);
+  backdropEl.hidden = desktop || !drawerMobileOpen;
+  var expanded = desktop ? !drawerRail : drawerMobileOpen;
+  toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+  toggleBtn.setAttribute("aria-label", desktop
+    ? (drawerRail ? "Rozwiń menu" : "Zwiń menu")
+    : (drawerMobileOpen ? "Zamknij menu" : "Otwórz menu"));
+}
+function openMobileDrawer() {
+  drawerMobileOpen = true;
+  applyDrawerState();
+  refreshMap(260);
+  setTimeout(function () { closeBtn.focus(); }, 120);
+}
+function closeMobileDrawer(returnFocus) {
+  drawerMobileOpen = false;
+  applyDrawerState();
+  refreshMap(260);
+  if (returnFocus !== false) toggleBtn.focus();
+}
+function toggleDrawer() {
+  if (desktopMq.matches) {
+    drawerRail = !drawerRail;
+    applyDrawerState();
+    refreshMap(260);
+  } else if (drawerMobileOpen) {
+    closeMobileDrawer(true);
+  } else {
+    openMobileDrawer();
+  }
+}
+toggleBtn.addEventListener("click", toggleDrawer);
+closeBtn.addEventListener("click", function () {
+  if (desktopMq.matches) { drawerRail = true; applyDrawerState(); refreshMap(260); toggleBtn.focus(); }
+  else closeMobileDrawer(true);
+});
+backdropEl.addEventListener("click", function () { closeMobileDrawer(true); });
+document.addEventListener("keydown", function (e) {
+  if (desktopMq.matches || !drawerMobileOpen) return;
+  if (e.key === "Escape") { e.preventDefault(); closeMobileDrawer(true); return; }
+  if (e.key !== "Tab") return;
+  var f = drawerFocusable();
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (f.indexOf(document.activeElement) < 0) { e.preventDefault(); first.focus(); }
+});
+drawerEl.querySelectorAll('a[href]').forEach(function (a) {
+  a.addEventListener("click", function () {
+    if (!desktopMq.matches && drawerMobileOpen) closeMobileDrawer(true);
   });
 });
-function setTheme(simple) {
+$("rail-settings").addEventListener("click", function () {
+  drawerRail = false;
+  applyDrawerState();
+  refreshMap(260);
+  var first = drawerEl.querySelector("[data-palette-btn]");
+  if (first) first.focus();
+});
+toolButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    selectTool(btn.getAttribute("data-tool"));
+    if (!desktopMq.matches && drawerMobileOpen) closeMobileDrawer(true);
+  });
+});
+function onBreakpointChange() {
+  drawerMobileOpen = false;
+  applyDrawerState();
+  refreshMap(260);
+}
+if (desktopMq.addEventListener) desktopMq.addEventListener("change", onBreakpointChange);
+else if (desktopMq.addListener) desktopMq.addListener(onBreakpointChange);
+var resizeTimer = null;
+window.addEventListener("resize", function () {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () { refreshMap(0); }, 260);
+});
+applyDrawerState();
+selectTool("mapa");
+
+function setTheme(simple, save) {
   document.body.classList.toggle("theme-simple", simple);
   $("theme-simple").setAttribute("aria-pressed", simple ? "true" : "false");
   $("theme-modern").setAttribute("aria-pressed", simple ? "false" : "true");
-  if (window.__map) setTimeout(function () { window.__map.invalidateSize(); }, 50);
+  if (save) { try { localStorage.setItem("osp-duze-litery", simple ? "1" : "0"); } catch (e) {} }
+  refreshMap(260);
 }
-$("theme-simple").addEventListener("click", function () { setTheme(true); });
-$("theme-modern").addEventListener("click", function () { setTheme(false); });
+$("theme-simple").addEventListener("click", function () { setTheme(true, true); });
+$("theme-modern").addEventListener("click", function () { setTheme(false, true); });
+setTheme(document.body.classList.contains("theme-simple"), false);
+
+/* Palety kolorów — wspólne dla generatora, narzędzi i testów OSP */
+var PALETTE_META = { strazacka: "#262b33", granatowa: "#173a6b", jasna: "#fafafa" };
+function applyPalette(palette, save) {
+  if (["strazacka", "granatowa", "jasna"].indexOf(palette) < 0) palette = "strazacka";
+  document.body.setAttribute("data-palette", palette);
+  document.querySelectorAll("[data-palette-btn]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-palette-btn") === palette ? "true" : "false");
+  });
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", PALETTE_META[palette]);
+  if (save) {
+    try {
+      localStorage.setItem("osp-kolory", palette);
+      localStorage.setItem("generator-osp-kolory", palette);
+    } catch (e) {}
+  }
+}
+document.querySelectorAll("[data-palette-btn]").forEach(function (btn) {
+  btn.addEventListener("click", function () { applyPalette(btn.getAttribute("data-palette-btn"), true); });
+});
+applyPalette(document.body.getAttribute("data-palette") || "strazacka", false);
 
 function downloadCsv(filename, text) {
   var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
@@ -1195,6 +1499,7 @@ addRow("", 0, 0); addRow("", 0, 0); addRow("", 0, 0);
 updatePressure();
 updateEkwiwalent();
 initMap();
+refreshMap(300);
 
 </script>
 </body>
