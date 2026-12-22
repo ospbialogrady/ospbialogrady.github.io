@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f2f3f5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101418'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<title>OSPodRęką | OSP Białogrądy</title>
+<meta name="description" content="OSPodRęką — darmowe narzędzia dla jednostek OSP: generator dokumentów na podstawie druków ZOSP RP, mapa hydrantów, kalkulatory oraz testy OTWP i KPP z oficjalnych źródeł. Bez konta — dane zostają w przeglądarce." />
+<link rel="canonical" href="https://ospbialogrady.github.io/OSPodReka" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OSPodRęką | OSP Białogrądy" />
+<meta property="og:url" content="https://ospbialogrady.github.io/OSPodReka" />
+<meta property="og:description" content="OSPodRęką: dokumenty, narzędzia i testy dla OSP — wszystko pod ręką, za darmo i bez konta. Dane zostają w Twojej przeglądarce." />
+<meta property="og:locale" content="pl_PL" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ===== Palety (wspólne klucze localStorage ze stronami OSP Białogrądy) ===== */
+  :root, body[data-palette="jasna"]{
+    color-scheme: light;
+    /* „Jasna” — chłodna jasna szarość w stylu strony głównej OSP Białogrądy */
+    --bg:#f2f3f5; --bg-alt:#ffffff; --footer-bg:#eceef1;
+    --panel:#ffffff; --panel-2:#eef0f3;
+    --ink:#101418; --muted:#47525f;
+    --border:#dde1e7; --border-strong:#c3cad3;
+    --red:#c8102e; --red-dark:#a30d26; --red-soft:#fbe9ec; --icon-soft:#f6d9de;
+    --dark-card:#101418; --dark-card-ink:#ffffff; --dark-card-muted:#c9d1da; --dark-card-accent:#ff6b81;
+    --header-bg:rgba(242,243,245,.92);
+    --shadow:0 1px 2px rgba(16,20,24,.04),0 14px 34px rgba(16,20,24,.06);
+  }
+  body[data-palette="strazacka"]{
+    color-scheme: dark;
+    /* „Strażacka” — grafit */
+    --bg:#17181c; --bg-alt:#1c1e24; --footer-bg:#101216;
+    --panel:#212329; --panel-2:#262931;
+    --ink:#f2f0ea; --muted:#b8b5ac;
+    --border:#343842; --border-strong:#4a4f5c;
+    --red:#ff7a8c; --red-dark:#ff9dab; --red-soft:#3a1d24; --icon-soft:#3a1d24;
+    --dark-card:#0b0d10; --dark-card-ink:#ffffff; --dark-card-muted:#c9d1da; --dark-card-accent:#ff6b81;
+    --header-bg:rgba(23,24,28,.92);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35);
+  }
+  body[data-palette="granatowa"]{
+    color-scheme: dark;
+    /* „Granatowa” — ciemny granat */
+    --bg:#0d1b2e; --bg-alt:#11243c; --footer-bg:#0a1524;
+    --panel:#152a44; --panel-2:#1a3352;
+    --ink:#eef3fa; --muted:#b3c4da;
+    --border:#274264; --border-strong:#3a5a85;
+    --red:#7db4ff; --red-dark:#a5c9ff; --red-soft:#1d3a5f; --icon-soft:#1d3a5f;
+    --dark-card:#081222; --dark-card-ink:#ffffff; --dark-card-muted:#c2d2e6; --dark-card-accent:#7db4ff;
+    --header-bg:rgba(13,27,46,.92);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:16px}
+  body.theme-simple{font-size:19px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1rem;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+    -webkit-text-size-adjust:100%;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--red)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  @media (max-width:640px){.wrap{padding:0 16px}}
+
+  /* ===== Górny pasek (bez szuflady) ===== */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .topbar-inner{max-width:1260px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+  .logo{display:inline-flex;align-items:center;min-height:44px;font-size:1.28rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .logo .logo-red{color:var(--red)}
+  .logo .logo-author{font-size:.72rem;font-weight:600;color:var(--muted);margin-left:.7em;letter-spacing:.02em}
+  @media (max-width:640px){.logo .logo-author{display:none}}
+  .topbar nav{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;margin-left:auto}
+  .topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 7px;border-radius:999px;color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap}
+  .topbar nav a:hover{background:var(--panel-2);color:var(--red)}
+  .support-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 15px;border-radius:999px;background:#c8102e;color:#fff;font-weight:800;font-size:.93rem;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(200,16,46,.28);transition:background .18s ease,transform .18s ease}
+  .support-btn:hover{background:#a30d26;color:#fff;transform:translateY(-1px)}
+  .support-btn .heart{font-size:1.05em;line-height:1}
+  .support-btn .label-short{display:none}
+  .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .controls .group{display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:3px}
+  .controls button{border:0;background:transparent;border-radius:999px;padding:8px 8px;min-height:44px;font-weight:700;font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .controls button:hover{color:var(--ink)}
+  .controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .swatch{width:13px;height:13px;border-radius:50%;border:1px solid var(--border-strong);flex:0 0 auto}
+  .sw-jasna{background:linear-gradient(135deg,#f2f3f5 50%,#c8102e 50%)}
+  .sw-strazacka{background:linear-gradient(135deg,#262b33 50%,#c8102e 50%)}
+  .sw-granatowa{background:linear-gradient(135deg,#173a6b 50%,#2563eb 50%)}
+  @media (max-width:1180px) and (min-width:901px){
+    .controls{order:5;width:100%;justify-content:flex-end}
+  }
+  @media (max-width:900px){
+    .topbar{position:static}
+    .topbar-inner{padding:8px 16px 10px;gap:4px 12px}
+    .topbar nav{order:4;width:100%;margin-left:0}
+    .topbar nav a{padding:8px 10px;font-size:.92rem}
+    .support-btn{margin-left:auto}
+    .controls{order:3;width:100%}
+  }
+  @media (max-width:640px){
+    .support-btn{padding:10px 15px}
+    .support-btn .label-full{display:none}
+    .support-btn .label-short{display:inline}
+  }
+  @media (max-width:480px){
+    .controls .group{border-radius:18px;flex-wrap:wrap}
+    .controls button{padding:8px 9px;font-size:.8rem}
+    .logo{font-size:1.2rem}
+  }
+
+  /* ===== Sekcje i nagłówki w stylu strony głównej ===== */
+  section{padding:72px 0}
+  section.alt{background:var(--bg-alt)}
+  @media (max-width:640px){section{padding:48px 0}}
+  .eyebrow{margin:0 0 18px;color:var(--red);font-weight:700;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase}
+  h1,h2{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.04;color:var(--ink)}
+  h1{font-size:clamp(2.4rem,6.2vw,4.4rem)}
+  h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+  h1 .accent,h2 .accent{color:var(--red)}
+  .lead{margin:24px 0 0;max-width:680px;color:var(--muted);font-size:1.12rem;line-height:1.6}
+
+  /* ===== Hero ===== */
+  .hero{padding:76px 0 30px}
+  @media (max-width:640px){.hero{padding:48px 0 22px}}
+  .trust{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .trust li{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:9px 16px 9px 12px;font-size:.92rem;font-weight:600;color:var(--ink)}
+  .trust svg{width:17px;height:17px;color:var(--red);flex:0 0 auto}
+
+  /* ===== Karty wyboru ===== */
+  .choices{padding:26px 0 30px}
+  @media (max-width:640px){.choices{padding:18px 0 24px}}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  @media (max-width:960px){.cards{grid-template-columns:1fr;max-width:560px}}
+  .choice{
+    display:flex;flex-direction:column;background:var(--panel);color:var(--ink);
+    border:1px solid var(--border);border-radius:24px;padding:34px 32px 30px;
+    text-decoration:none;box-shadow:var(--shadow);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .choice:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+  .choice .num{font-weight:800;font-size:.85rem;letter-spacing:.08em;color:var(--red)}
+  .choice .icon{margin:30px 0 22px;color:var(--red)}
+  .choice .icon svg{width:44px;height:44px;display:block}
+  .choice h3{margin:0 0 12px;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .choice p{margin:0;color:var(--muted);font-size:1rem;line-height:1.6}
+  .choice .meta{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .choice .meta li{font-size:.82rem;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:5px 11px;color:var(--muted)}
+  .choice .action{margin-top:auto;padding-top:30px}
+  .choice .action-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:20px;color:var(--red);font-weight:700;font-size:.95rem}
+  .choice .action svg{width:19px;height:19px;flex:0 0 auto;transition:transform .18s ease}
+  .choice:hover .action svg{transform:translateX(4px)}
+  .choice.dark{background:var(--dark-card);border-color:var(--dark-card);color:var(--dark-card-ink)}
+  .choice.dark p{color:var(--dark-card-muted)}
+  .choice.dark .num,.choice.dark .icon,.choice.dark .action-inner{color:var(--dark-card-accent)}
+  .choice.dark .meta li{border-color:rgba(255,255,255,.28);color:var(--dark-card-muted)}
+  .choice.dark .action-inner{border-top-color:rgba(255,255,255,.18)}
+
+  /* ===== Kto to stworzył / kontakt ===== */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:34px}}
+  .about-grid .lead{font-size:1.05rem}
+  .contact-cards{display:grid;gap:16px}
+  .contact-card{display:flex;align-items:center;gap:18px;background:var(--panel-2);border:1px solid var(--border);border-radius:20px;padding:22px 24px;color:var(--ink);text-decoration:none;min-height:44px;overflow-wrap:anywhere}
+  a.contact-card:hover{border-color:var(--border-strong)}
+  a.contact-card:hover .contact-main{color:var(--red)}
+  .contact-icon{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--icon-soft);display:grid;place-items:center;color:var(--red)}
+  .contact-icon svg{width:22px;height:22px}
+  .contact-main{font-weight:600;font-size:1.02rem;line-height:1.45}
+  .contact-sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+
+  /* ===== Wsparcie (ciemna karta akcentowa pod kartami wyboru) ===== */
+  #wsparcie{scroll-margin-top:110px;padding:0 0 84px}
+  @media (max-width:900px){#wsparcie{scroll-margin-top:16px}}
+  @media (max-width:640px){#wsparcie{padding:0 0 56px}}
+  .support-panel{position:relative;overflow:hidden;background:var(--dark-card);color:var(--dark-card-ink);border:1px solid var(--dark-card);border-radius:32px;padding:52px;box-shadow:var(--shadow)}
+  .support-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 88% -10%,rgba(200,16,46,.34),transparent 65%);pointer-events:none}
+  .support-panel>*{position:relative}
+  .support-panel .eyebrow{color:var(--dark-card-accent)}
+  .support-panel h2{color:var(--dark-card-ink);max-width:820px}
+  .support-panel h2 .accent{color:var(--dark-card-accent)}
+  .support-panel .lead{color:var(--dark-card-muted);max-width:760px}
+  .support-panel :focus-visible{outline-color:var(--dark-card-accent)}
+  @media (max-width:640px){.support-panel{padding:32px 22px;border-radius:24px}}
+  .support-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+  @media (max-width:820px){.support-cards{grid-template-columns:1fr}}
+  .support-card{display:flex;flex-direction:column;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:32px;text-decoration:none;color:var(--dark-card-ink);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+  .support-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.085)}
+  .support-card h3{margin:0 0 10px;font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+  .support-card p{margin:0;color:var(--dark-card-muted);line-height:1.6}
+  .support-badge{align-self:flex-start;margin:0 0 16px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#c8102e;border-radius:999px;padding:6px 12px}
+  .support-card .action{margin-top:auto;padding-top:26px}
+  .support-card .action-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;color:var(--dark-card-accent);font-weight:700;font-size:.95rem}
+  .support-card .action svg{width:19px;height:19px;flex:0 0 auto}
+  @media (max-width:640px){.support-card{padding:26px 22px}}
+  .konto-box{margin-top:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:28px 32px}
+  @media (max-width:640px){.konto-box{padding:24px 22px}}
+  .konto-box h3{margin:0 0 8px;font-size:1.2rem;font-weight:800}
+  .konto-box p{margin:0;color:var(--dark-card-muted)}
+  .copy-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  @media (max-width:820px){.copy-grid{grid-template-columns:1fr}}
+  .copy-row{display:block;width:100%;text-align:left;margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 20px;cursor:pointer;font:inherit;color:var(--dark-card-ink);min-height:44px;transition:border-color .18s ease,background .18s ease}
+  .copy-row:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1)}
+  .copy-row .copy-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-card-accent)}
+  .copy-row .copy-label svg{width:15px;height:15px;flex:0 0 auto}
+  .copy-row .copy-hint{color:var(--dark-card-muted)}
+  .copy-row .copy-value{display:block;margin-top:6px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;overflow-wrap:anywhere}
+  .copy-row .copy-state{display:block;margin-top:4px;font-size:.85rem;font-weight:700;color:#4ade80;min-height:1.2em}
+
+  /* ===== Stopka ===== */
+  footer{background:var(--footer-bg);border-top:1px solid var(--border);padding:64px 0 44px;text-align:center}
+  .footer-logo{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-block;min-height:44px}
+  .footer-logo .logo-red{color:var(--red);margin-left:.3em}
+  .slogan{margin:14px 0 0;color:var(--muted);font-size:1.02rem}
+  .footer-links{margin:30px 0 0;display:flex;justify-content:center;gap:6px 10px;flex-wrap:wrap}
+  .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;color:var(--ink);font-weight:600;font-size:.93rem;text-decoration:none}
+  .footer-links a:hover{background:var(--panel-2);color:var(--red)}
+  .footer-note{max-width:760px;margin:34px auto 0;color:var(--muted);font-size:.88rem;line-height:1.65;text-align:left}
+  .footer-note summary{cursor:pointer;font-weight:700;color:var(--ink);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px}
+  .footer-note summary:hover{color:var(--red)}
+  .footer-note p{margin:12px 0 0}
+  .footer-sources{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:.85rem;line-height:1.65}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .choice,.support-card,.support-btn,.copy-row,.choice .action svg{transition:none}
+    .choice:hover,.support-card:hover,.support-btn:hover{transform:none}
+  }
+</style>
+</head>
+<body data-palette="jasna">
+<script>
+/* Wspólny wybór kolorów i dużych liter dla stron OSP Białogrądy (ta sama domena) */
+(function(){
+  try{
+    var p = localStorage.getItem("osp-kolory") || localStorage.getItem("generator-osp-kolory");
+    var explicit = localStorage.getItem("osp-kolory-wybor-v2") === "1";
+    /* Stara „strazacka” bez znacznika mogła zostać zapisana automatycznie jako domyślna,
+       dlatego migruje na jasną; granatowa/jasna były wyborem ręcznym. */
+    if ((explicit && ["strazacka","granatowa","jasna"].indexOf(p) >= 0) || p === "granatowa" || p === "jasna") document.body.setAttribute("data-palette", p);
+    else document.body.setAttribute("data-palette", "jasna");
+    if (localStorage.getItem("osp-duze-litery") === "1") document.body.classList.add("theme-simple");
+  }catch(e){}
+})();
+</script>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="OSPodReka" aria-label="OSPodRęką — strona startowa narzędzi OSP Białogrądy">OSPod<span class="logo-red">Ręką</span><span class="logo-author">OSP Białogrądy</span></a>
+    <nav aria-label="Strony OSP">
+      <a href="generator_dokumentow_OSP">Generator dokumentów</a>
+      <a href="narzedzia_OSP">Narzędzia OSP</a>
+      <a href="testy_OSP">Testy OSP</a>
+      <a href="mailto:osp.bialogrady@gmail.com">Kontakt</a>
+    </nav>
+    <a class="support-btn" href="#wsparcie" aria-label="Wesprzyj nas — przejdź do sekcji wsparcia OSP Białogrądy"><span class="heart" aria-hidden="true">♥</span><span class="label-full">Wesprzyj nas</span><span class="label-short">Wesprzyj</span></a>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Kolorystyka strony">
+        <button type="button" data-palette-btn="jasna" aria-pressed="true"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
+        <button type="button" data-palette-btn="strazacka" aria-pressed="false"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
+        <button type="button" data-palette-btn="granatowa" aria-pressed="false"><span class="swatch sw-granatowa" aria-hidden="true"></span>Granatowa</button>
+      </div>
+      <div class="group">
+        <button type="button" id="big-letters-btn" aria-pressed="false" title="Duże litery — większy tekst na stronie">Duże litery</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Darmowe narzędzia dla jednostek OSP</p>
+      <h1>OSPodRęką.<br />Dokumenty, narzędzia i testy. <span class="accent">Za darmo.</span></h1>
+      <p class="lead">Dokumenty, narzędzia i testy dla OSP — wszystko pod ręką, za darmo i bez konta. Trzy proste strony, które pomagają w papierologii, pracy w remizie i przygotowaniu do konkursów oraz egzaminów. Wybierz, czego potrzebujesz — wszystko działa od razu w przeglądarce, także na telefonie.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Za darmo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Bez konta i logowania</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Dane zostają w Twojej przeglądarce</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Dokumenty na podstawie druków ZOSP RP</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Pytania z oficjalnych źródeł (gov.pl, CEM)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="choices" aria-label="Wybierz narzędzie">
+    <div class="wrap">
+      <div class="cards">
+        <a class="choice dark" href="generator_dokumentow_OSP">
+          <span class="num">01</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+          <h3>Generator dokumentów</h3>
+          <p>Wypełnij formularz, zobacz podgląd A4 na żywo i pobierz gotowy dokument. Uchwały, protokoły walnego zebrania, deklaracje i klauzule RODO.</p>
+          <ul class="meta"><li>32 dokumenty</li><li>Druki ZOSP</li><li>PDF i Word</li></ul>
+          <span class="action"><span class="action-inner">Otwórz generator<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+
+        <a class="choice" href="narzedzia_OSP">
+          <span class="num">02</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6l-3 3-2.5-.5L11.7 9.3l3-3z"/></svg></span>
+          <h3>Narzędzia OSP</h3>
+          <p>Praktyczne pomoce do pracy w remizie i na szkoleniach: mapa hydrantów z OpenStreetMap oraz kalkulatory strat ciśnienia i ekwiwalentu.</p>
+          <ul class="meta"><li>Mapa hydrantów</li><li>Kalkulator ciśnienia</li><li>Kalkulator ekwiwalentu</li></ul>
+          <span class="action"><span class="action-inner">Otwórz narzędzia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+
+        <a class="choice" href="testy_OSP">
+          <span class="num">03</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01"/></svg></span>
+          <h3>Testy OSP</h3>
+          <p>Przygotuj się do Ogólnopolskiego Turnieju Wiedzy Pożarniczej i egzaminu z kwalifikowanej pierwszej pomocy na pytaniach z oficjalnych baz.</p>
+          <ul class="meta"><li>OTWP — 102 pytania</li><li>KPP — 276 pytań</li><li>Próg 27/30</li></ul>
+          <span class="action"><span class="action-inner">Rozwiąż test<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="wsparcie-title" id="wsparcie">
+    <div class="wrap">
+      <div class="support-panel">
+        <p class="eyebrow">Wsparcie jednostki</p>
+        <h2 id="wsparcie-title">Korzystasz za darmo? <span class="accent">Wesprzyj OSP Białogrądy.</span></h2>
+        <p class="lead">Narzędzia są i będą darmowe dla wszystkich jednostek OSP. Jeśli pomogły Tobie lub Twojej jednostce, możesz odwdzięczyć się wsparciem — każda złotówka idzie na doposażenie OSP Białogrądy.</p>
+        <div class="support-cards">
+          <a class="support-card" data-support="fanimani" href="https://fanimani.pl/ochotnicza-straz-pozarna-w-bialogradach/" target="_blank" rel="noopener noreferrer">
+            <span class="support-badge">Bez dodatkowych kosztów</span>
+            <h3>FaniMani</h3>
+            <p>Wspieraj przy zakupach online bez dodatkowych kosztów — sklep przekazuje część wartości Twoich zakupów na naszą jednostkę. Ty płacisz tyle samo.</p>
+            <span class="action"><span class="action-inner">Wesprzyj przez FaniMani<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <a class="support-card" data-support="siepomaga" href="https://www.siepomaga.pl/ospbialogrady" target="_blank" rel="noopener noreferrer">
+            <span class="support-badge">Darowizna online</span>
+            <h3>Siepomaga</h3>
+            <p>Przekaż darowiznę na sprzęt dla OSP Białogrądy przez zweryfikowany profil jednostki na Siepomaga.pl.</p>
+            <span class="action"><span class="action-inner">Wesprzyj na Siepomaga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+        </div>
+        <div class="konto-box" id="konto-box" hidden>
+          <h3>Przelew na konto jednostki</h3>
+          <p>Ochotnicza Straż Pożarna w Białogrądach</p>
+          <div class="copy-grid">
+            <button type="button" class="copy-row" id="copy-konto" aria-label="Kopiuj numer konta bankowego">
+              <span class="copy-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Numer konta bankowego <span class="copy-hint">· kliknij aby skopiować</span></span>
+              <span class="copy-value" id="konto-nr"></span>
+              <span class="copy-state" aria-live="polite"></span>
+            </button>
+            <button type="button" class="copy-row" id="copy-tytul" aria-label="Kopiuj wymagany tytuł przelewu">
+              <span class="copy-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Wymagany tytuł przelewu <span class="copy-hint">· kliknij aby skopiować</span></span>
+              <span class="copy-value" id="konto-tytul"></span>
+              <span class="copy-state" aria-live="polite"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="kto-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">Kto to stworzył</p>
+          <h2 id="kto-title">Zrobione w Białogrądach. <span class="accent">Dla wszystkich OSP.</span></h2>
+          <p class="lead">Te narzędzia przygotował prezes Ochotniczej Straży Pożarnej w Białogrądach — najpierw dla własnej jednostki, żeby ułatwić jej codzienną papierologię i szkolenia. Skoro działają u nas, udostępniamy je innym jednostkom OSP całkowicie za darmo.</p>
+          <p class="lead">Znalazłeś błąd, masz pomysł na kolejne narzędzie albo dokument, którego brakuje? Napisz do nas — chętnie poprawimy.</p>
+        </div>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+            <span>
+              <span class="contact-main">Białogrądy 44<br />19-200 Grajewo</span>
+              <span class="contact-sub" style="display:block">Województwo podlaskie</span>
+            </span>
+          </div>
+          <a class="contact-card" href="mailto:osp.bialogrady@gmail.com">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4z"/></svg></span>
+            <span>
+              <span class="contact-main">osp.bialogrady@gmail.com</span>
+              <span class="contact-sub" style="display:block">Napisz w sprawie narzędzi</span>
+            </span>
+          </a>
+          <a class="contact-card" href="https://ospbialogrady.github.io/">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>
+            <span>
+              <span class="contact-main">Strona OSP Białogrądy</span>
+              <span class="contact-sub" style="display:block">Poznaj naszą jednostkę</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="footer-logo" href="https://ospbialogrady.github.io/">OSP<span class="logo-red">Białogrądy</span></a>
+    <p class="slogan">Tworzymy bezpieczeństwo. Razem.</p>
+    <nav class="footer-links" aria-label="Linki w stopce">
+      <a href="https://ospbialogrady.github.io/">Strona OSP Białogrądy</a>
+      <a href="generator_dokumentow_OSP">Generator dokumentów</a>
+      <a href="narzedzia_OSP">Narzędzia OSP</a>
+      <a href="testy_OSP">Testy OSP</a>
+      <a href="mailto:osp.bialogrady@gmail.com">Kontakt</a>
+    </nav>
+    <details class="footer-note">
+      <summary>Prywatność</summary>
+      <p>Ta strona nie używa plików cookies śledzących ani analityki i nie zbiera danych osobowych. Wybrana kolorystyka i ustawienie dużych liter zapisują się wyłącznie w pamięci Twojej przeglądarki (localStorage) — tak samo jak szkice dokumentów i wyniki testów na pozostałych stronach. Nic nie jest wysyłane na żaden serwer.</p>
+      <p>Strona jest hostowana na GitHub Pages, który — jak każdy hosting — może rejestrować adres IP odwiedzających w logach serwera. Kontakt e-mailowy odbywa się dobrowolnie, na adres osp.bialogrady@gmail.com.</p>
+    </details>
+    <p class="footer-sources">Źródła i licencje: dokumenty na podstawie druków Związku OSP RP; pytania OTWP z serwisu gov.pl (licencja CC BY-SA 4.0); pytania KPP z oficjalnej bazy Centrum Egzaminów Medycznych; mapa hydrantów © autorzy OpenStreetMap (ODbL). Narzędzia mają charakter pomocniczy — przed złożeniem dokumentu sprawdź jego treść.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===== Wsparcie jednostki =====
+   Linki zweryfikowane 22.12.2026; numer konta i tytuł przelewu podane przez jednostkę.
+   Puste pole = pozycja ukryta. */
+const SUPPORT_LINKS = {
+  siepomaga: "https://www.siepomaga.pl/ospbialogrady",
+  fanimani: "https://fanimani.pl/ochotnicza-straz-pozarna-w-bialogradach/",
+  konto: "56 8768 1013 1303 3268 2000 0010",
+  tytul: "Darowizna na cele statutowe dla OSP Białogrady"
+};
+(function(){
+  document.querySelectorAll("[data-support]").forEach(function(el){
+    var url = (SUPPORT_LINKS[el.getAttribute("data-support")] || "").trim();
+    if (url) el.setAttribute("href", url);
+    else el.hidden = true;
+  });
+  var konto = (SUPPORT_LINKS.konto || "").trim();
+  var tytul = (SUPPORT_LINKS.tytul || "").trim();
+  if (konto) {
+    document.getElementById("konto-nr").textContent = konto;
+    document.getElementById("konto-tytul").textContent = tytul;
+    document.getElementById("konto-box").hidden = false;
+  }
+  function copyText(text, stateEl){
+    function done(){ stateEl.textContent = "Skopiowano ✓"; setTimeout(function(){ stateEl.textContent = ""; }, 2500); }
+    function fail(){ stateEl.textContent = "Nie udało się skopiować — zaznacz i skopiuj ręcznie."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  }
+  [["copy-konto", konto], ["copy-tytul", tytul]].forEach(function(pair){
+    var btn = document.getElementById(pair[0]);
+    if (btn && pair[1]) btn.addEventListener("click", function(){
+      copyText(pair[1], btn.querySelector(".copy-state"));
+    });
+  });
+})();
+
+/* ===== Kolorystyka i duże litery (wspólne ustawienia stron OSP) ===== */
+(function(){
+  var paletteBtns = Array.prototype.slice.call(document.querySelectorAll("[data-palette-btn]"));
+  function syncPalette(){
+    var current = document.body.getAttribute("data-palette") || "jasna";
+    paletteBtns.forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-palette-btn") === current ? "true" : "false");
+    });
+  }
+  paletteBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var palette = btn.getAttribute("data-palette-btn");
+      document.body.setAttribute("data-palette", palette);
+      try{
+        localStorage.setItem("osp-kolory", palette);
+        localStorage.setItem("generator-osp-kolory", palette);
+        localStorage.setItem("osp-kolory-wybor-v2", "1");
+      }catch(e){}
+      syncPalette();
+    });
+  });
+  syncPalette();
+
+  var bigBtn = document.getElementById("big-letters-btn");
+  function syncBig(){
+    bigBtn.setAttribute("aria-pressed", document.body.classList.contains("theme-simple") ? "true" : "false");
+  }
+  bigBtn.addEventListener("click", function(){
+    var on = document.body.classList.toggle("theme-simple");
+    try{ localStorage.setItem("osp-duze-litery", on ? "1" : "0"); }catch(e){}
+    syncBig();
+  });
+  syncBig();
+})();
+</script>
+</body>
+</html>
