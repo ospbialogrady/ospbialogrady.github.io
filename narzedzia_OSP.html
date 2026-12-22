@@ -706,7 +706,7 @@
   <nav aria-label="Nawigacja Narzędzi OSP">
     <div class="drawer-section">
       <p class="drawer-section-title" id="drawer-pages-title">Strony OSP</p>
-      <a class="drawer-item" href="OSPodReka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">OSPodRęką</span></a>
+      <a class="drawer-item" href="osppodreka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">OSPodRęką</span></a>
       <a class="drawer-item" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="drawer-label">Generator dokumentów</span></a>
       <a class="drawer-item" href="narzedzia_OSP" aria-current="page" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1.4a4 4 0 0 1-5 4.4L8 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span class="drawer-label">Narzędzia OSP</span></a>
       <a class="drawer-item" href="testy_OSP" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 14 2 2 3.5-4"/></svg><span class="drawer-label">Testy OSP</span></a>
@@ -1197,8 +1197,9 @@ function pressureCalc(o) {
 
 function ekwiwalentCalc(rows, rateAction, rateTraining) {
   var out = rows.map(function (r) {
-    var a = Math.max(0, Math.round(r.hoursAction || 0));
-    var t = Math.max(0, Math.round(r.hoursTraining || 0));
+    /* Ekwiwalent nalicza się za każdą rozpoczętą godzinę — ułamki zaokrąglamy w górę. */
+    var a = Math.max(0, Math.ceil(r.hoursAction || 0));
+    var t = Math.max(0, Math.ceil(r.hoursTraining || 0));
     return { name: r.name || "", hoursAction: a, hoursTraining: t,
              amount: Math.round((a * rateAction + t * rateTraining) * 100) / 100 };
   });
@@ -1210,6 +1211,9 @@ function ekwiwalentCalc(rows, rateAction, rateTraining) {
 
 function csvCell(v) {
   var s = String(v == null ? "" : v);
+  /* Ochrona przed wstrzyknięciem formuły do arkusza (nazwisko/dane z OSM zaczynające się
+     od = + - @); zwykłe liczby (też ujemne) zostają bez zmian. */
+  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) s = "'" + s;
   return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 function buildCsv(headers, rows, comments) {
@@ -1577,7 +1581,8 @@ function popupHtml(p) {
     ' · <a href="' + editUrl + '" target="_blank" rel="noopener">Edytuj (iD)</a>';
 }
 function renderPoints() {
-  if (mapState.layer) {
+  var hasMap = typeof L !== "undefined" && !!mapState.layer;
+  if (hasMap) {
     mapState.layer.clearLayers();
     L.circle([mapState.lat, mapState.lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
       .addTo(mapState.layer);
@@ -1597,9 +1602,12 @@ function renderPoints() {
   }
   syncSheetVar();
   mapState.points.forEach(function (p, i) {
-    var marker = L.marker([p.lat, p.lon], { icon: pinIcon(p.potential ? "water" : "", p.potential ? "~" : "H") })
-      .bindPopup(popupHtml(p));
-    marker.addTo(mapState.layer);
+    var marker = null;
+    if (hasMap) {
+      marker = L.marker([p.lat, p.lon], { icon: pinIcon(p.potential ? "water" : "", p.potential ? "~" : "H") })
+        .bindPopup(popupHtml(p));
+      marker.addTo(mapState.layer);
+    }
     p._marker = marker;
     var li = document.createElement("li");
     var btn = document.createElement("button");
@@ -1608,6 +1616,7 @@ function renderPoints() {
     btn.innerHTML = '<span class="dist">' + fmtDist(p.distance) + '</span><span class="what">' +
       escHtml(p.label) + (details ? "<small>" + escHtml(details) + "</small>" : "") + "</span>";
     btn.addEventListener("click", function () {
+      if (!map || !marker) return;
       map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16));
       marker.openPopup();
       if (mobileMq.matches) setSheetOpen(false);
@@ -1625,13 +1634,22 @@ function setStatus(msg, isError) {
   s.textContent = msg;
   s.className = "status" + (isError ? " error" : "");
 }
+function fetchWithTimeout(url, options, ms) {
+  if (typeof AbortController === "undefined") return fetch(url, options);
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, ms);
+  options = options || {};
+  options.signal = ctrl.signal;
+  return fetch(url, options).then(function (r) { clearTimeout(timer); return r; },
+    function (e) { clearTimeout(timer); throw e; });
+}
 function fetchOverpass(query, idx) {
   idx = idx || 0;
-  return fetch(OVERPASS_ENDPOINTS[idx], {
+  return fetchWithTimeout(OVERPASS_ENDPOINTS[idx], {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: "data=" + encodeURIComponent(query)
-  }).then(function (resp) {
+  }, 30000).then(function (resp) {
     if (!resp.ok) {
       var err = new Error("HTTP " + resp.status);
       err.status = resp.status;
@@ -1650,16 +1668,22 @@ function fetchOverpass(query, idx) {
     throw err;
   });
 }
+var mapReloadPending = false;
 function loadHydrants() {
-  if (mapState.loading) return;
+  if (typeof L === "undefined" || !map) {
+    setStatus("Nie udało się wczytać biblioteki mapy (Leaflet). Sprawdź połączenie z internetem i odśwież stronę.", true);
+    return;
+  }
+  if (mapState.loading) { mapReloadPending = true; return; }
   mapState.loading = true;
   setStatus("Pobieram hydranty z OpenStreetMap…");
-  var query = overpassQuery(mapState.lat, mapState.lon, mapState.radius, $("map-potential").checked);
+  var qLat = mapState.lat, qLon = mapState.lon, qRadius = mapState.radius;
+  var query = overpassQuery(qLat, qLon, qRadius, $("map-potential").checked);
   fetchOverpass(query).then(function (json) {
-    mapState.points = parseOverpass(json, mapState.lat, mapState.lon);
+    mapState.points = parseOverpass(json, qLat, qLon);
     renderPoints();
     setStatus("Pobrano punktów: " + mapState.points.length + " w promieniu " +
-      fmtDist(mapState.radius) + " od wybranego miejsca. Lista jest ułożona od najbliższego.");
+      fmtDist(qRadius) + " od wybranego miejsca. Lista jest ułożona od najbliższego.");
   }).catch(function (err) {
     mapState.points = [];
     renderPoints();
@@ -1670,13 +1694,18 @@ function loadHydrants() {
     } else {
       setStatus("Nie udało się pobrać danych z OpenStreetMap (wszystkie serwery zapasowe też nie odpowiedziały). Sprawdź połączenie z internetem i spróbuj ponownie.", true);
     }
-  }).then(function () { mapState.loading = false; });
+  }).then(function () {
+    mapState.loading = false;
+    if (mapReloadPending) { mapReloadPending = false; loadHydrants(); }
+  });
 }
 function setCenter(lat, lon, label) {
   mapState.lat = lat; mapState.lon = lon;
-  if (mapState.centerMarker) mapState.centerMarker.setLatLng([lat, lon]);
-  else mapState.centerMarker = L.marker([lat, lon], { icon: pinIcon("center", "●") }).addTo(map);
-  mapState.centerMarker.bindPopup("<b>Wybrany punkt</b>" + (label ? "<br>" + escHtml(label) : ""));
+  if (map && typeof L !== "undefined") {
+    if (mapState.centerMarker) mapState.centerMarker.setLatLng([lat, lon]);
+    else mapState.centerMarker = L.marker([lat, lon], { icon: pinIcon("center", "●") }).addTo(map);
+    mapState.centerMarker.bindPopup("<b>Wybrany punkt</b>" + (label ? "<br>" + escHtml(label) : ""));
+  }
   $("map-edit-link").href = "https://www.openstreetmap.org/edit?editor=id&lat=" +
     lat.toFixed(6) + "&lon=" + lon.toFixed(6) + "&zoom=18";
   loadHydrants();
@@ -1710,7 +1739,7 @@ $("map-radius").addEventListener("click", function (e) {
     b.setAttribute("aria-pressed", b === btn ? "true" : "false");
   });
   mapState.radius = Number(btn.getAttribute("data-radius"));
-  if (map) {
+  if (map && mapState.layer) {
     mapState.layer.clearLayers();
     L.circle([mapState.lat, mapState.lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 })
       .addTo(mapState.layer);
@@ -1725,7 +1754,7 @@ function searchPlace() {
   setStatus("Szukam: " + q + "…");
   var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=pl&accept-language=pl&q=" +
     encodeURIComponent(q);
-  fetch(url).then(function (r) {
+  fetchWithTimeout(url, {}, 15000).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function (results) {
@@ -1744,9 +1773,11 @@ function searchPlace() {
       btn.addEventListener("click", function () {
         ul.hidden = true;
         var lat = parseFloat(res.lat), lon = parseFloat(res.lon);
-        map.setView([lat, lon], 15);
-        mapState.layer.clearLayers();
-        L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+        if (map && mapState.layer) {
+          map.setView([lat, lon], 15);
+          mapState.layer.clearLayers();
+          L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+        }
         setCenter(lat, lon, res.display_name);
       });
       li.appendChild(btn);
@@ -1765,9 +1796,11 @@ $("map-geo-btn").addEventListener("click", function () {
   setStatus("Ustalam Twoją lokalizację…");
   navigator.geolocation.getCurrentPosition(function (pos) {
     var lat = pos.coords.latitude, lon = pos.coords.longitude;
-    map.setView([lat, lon], 15);
-    mapState.layer.clearLayers();
-    L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+    if (map && mapState.layer) {
+      map.setView([lat, lon], 15);
+      mapState.layer.clearLayers();
+      L.circle([lat, lon], { radius: mapState.radius, color: "#c8102e", weight: 1.5, fillOpacity: 0.05 }).addTo(mapState.layer);
+    }
     setCenter(lat, lon, "Twoja lokalizacja");
   }, function () {
     setStatus("Nie udało się ustalić lokalizacji (brak zgody albo sygnału GPS). Wyszukaj miejscowość albo kliknij mapę.", true);
@@ -1910,8 +1943,8 @@ function readRows() {
   return Array.prototype.map.call(eBody.querySelectorAll("tr"), function (tr) {
     return {
       name: tr.querySelector(".e-name").value.trim(),
-      hoursAction: Math.min(744, Math.max(0, Math.round(num(tr.querySelector(".e-ha"), 0)))),
-      hoursTraining: Math.min(744, Math.max(0, Math.round(num(tr.querySelector(".e-ht"), 0))))
+      hoursAction: Math.min(744, Math.max(0, num(tr.querySelector(".e-ha"), 0))),
+      hoursTraining: Math.min(744, Math.max(0, num(tr.querySelector(".e-ht"), 0)))
     };
   });
 }
