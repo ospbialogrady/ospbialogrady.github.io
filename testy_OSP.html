@@ -9,15 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262b33'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
-<title>Testy OSP — test OTWP „Młodzież zapobiega pożarom” i test KPP | OSP Białogrady</title>
-<meta name="description" content="Darmowe, nieoficjalne testy edukacyjne OSP Białogrady: test wiedzy pożarniczej OTWP „Młodzież zapobiega pożarom” (102 pytania, tryby nauki, testu i na czas) oraz test kwalifikowanej pierwszej pomocy KPP na bazie pytań Centrum Egzaminów Medycznych (276 pytań, egzamin 30 pytań, próg 90%). Bez kont — wszystko działa w przeglądarce." />
+<title>Testy OSP — test OTWP „Młodzież zapobiega pożarom” i test KPP | OSP Białogrądy</title>
+<meta name="description" content="Darmowe, nieoficjalne testy edukacyjne OSP Białogrądy: test wiedzy pożarniczej OTWP „Młodzież zapobiega pożarom” (102 pytania, tryby nauki, testu i na czas) oraz test kwalifikowanej pierwszej pomocy KPP na bazie pytań Centrum Egzaminów Medycznych (276 pytań, egzamin 30 pytań, próg 90%). Bez kont — wszystko działa w przeglądarce." />
 <link rel="canonical" href="https://ospbialogrady.github.io/testy_OSP" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Testy OSP — OTWP i KPP | OSP Białogrady" />
+<meta property="og:title" content="Testy OSP — OTWP i KPP | OSP Białogrądy" />
 <meta property="og:url" content="https://ospbialogrady.github.io/testy_OSP" />
 <meta property="og:description" content="Test OTWP „Młodzież zapobiega pożarom” i test KPP z bazy pytań Centrum Egzaminów Medycznych. Nauka, test i egzamin próbny — za darmo, bez kont, w przeglądarce." />
 <meta property="og:locale" content="pl_PL" />
-<meta name="twitter:title" content="Testy OSP — OTWP i KPP | OSP Białogrady" />
+<meta name="twitter:title" content="Testy OSP — OTWP i KPP | OSP Białogrądy" />
 <meta name="twitter:url" content="https://ospbialogrady.github.io/testy_OSP" />
 <style>
   :root{
@@ -42,7 +42,7 @@
   }
   body[data-palette="jasna"]{
     color-scheme: light;
-    /* Domyślna paleta „Jasna” — styl strony głównej OSP Białogrady: chłodne jasnoszare tło,
+    /* Domyślna paleta „Jasna” — styl strony głównej OSP Białogrądy: chłodne jasnoszare tło,
        białe karty, prawie czarne nagłówki, czerwień tylko jako akcent. */
     --bg:#eef0f3; --panel:#ffffff; --panel-2:#e7eaee; --ink:#101418; --muted:#525b66;
     --border:#d9dee5; --border-strong:#bcc5d1; --navy:#e9edf1; --navy-ink:#101418;
@@ -220,6 +220,7 @@
   .quiz-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
   .quiz-meta .tag{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;color:var(--muted);background:var(--panel-2)}
   .quiz-meta .tag.timer-low{border-color:var(--danger);color:var(--danger-ink);background:var(--danger-soft)}
+  #otwp-tag-cat::first-letter{text-transform:uppercase}
   .quiz-q{font-size:20px;font-weight:800;line-height:1.4;margin:8px 0 18px}
   .quiz-img{max-width:300px;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:0 0 14px;background:#fff}
   .quiz-answers{display:grid;gap:12px}
@@ -464,6 +465,10 @@
   .eyebrow,.topbar p.eyebrow,.card p.eyebrow,.styles-panel p.eyebrow{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);line-height:1.4}
   body.theme-simple .eyebrow,body.theme-simple .topbar p.eyebrow,body.theme-simple .card p.eyebrow,body.theme-simple .styles-panel p.eyebrow{font-size:15px;color:#b00020}
   body.theme-simple:not([data-palette="jasna"]) .topbar p.eyebrow{color:#ffb3c0}
+  body.theme-simple[data-palette="granatowa"] .topbar p.eyebrow{color:#a8c8f8}
+  @media (prefers-color-scheme: dark){
+    body[data-palette="strazacka"]:not(.theme-simple) .eyebrow{color:#ff9db0}
+  }
 
   /* Styl strony głównej w palecie Jasna: spokojny nagłówek, okrągła jasnoczerwona ikona, mocno zaokrąglone karty. */
   body[data-palette="jasna"]:not(.theme-simple) .topbar{border-bottom:1px solid var(--border)}
@@ -522,6 +527,7 @@
   body.theme-simple[data-palette="jasna"] .drawer .export .btn:not(.btn-primary){background:#ffffff;border:2px solid #000000;color:#000000}
   body.theme-simple[data-palette="jasna"] .rail-btn{background:#ffffff;color:#000000;border-color:#000000}
   body.theme-simple[data-palette="jasna"] .rail-btn.has-active{background:#b00020;border-color:#b00020;color:#ffffff}
+  body.theme-simple[data-palette="jasna"] .topbar p.eyebrow{color:#b00020}
 
   /* ---------- wsparcie jednostki: przycisk w nagłówku + panel (modal) ----------
      Przycisk jest w nagłówku strony, który NIE jest sticky — dzięki temu nigdy
@@ -625,17 +631,17 @@
       <span class="drawer-shield" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg></span>
       <span class="drawer-brand-text">
         <span class="drawer-title">Testy OSP</span><br />
-        <span class="drawer-subtitle">OSP Białogrady</span>
+        <span class="drawer-subtitle">OSP Białogrądy</span>
       </span>
     </div>
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Zamknij menu nawigacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="drawer-lock-note" id="drawer-lock-note" role="status" hidden>Test w toku — zakończ bieżący test, aby zmienić widok</p>
-  <nav class="drawer-nav" aria-label="Nawigacja OSP Białogrady">
+  <nav class="drawer-nav" aria-label="Nawigacja OSP Białogrądy">
     <div class="drawer-section">
       <h2 class="drawer-section-title">Strony OSP</h2>
       <ul class="drawer-list">
-        <li><a class="drawer-link drawer-page-link" href="OSPodReka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">OSPodRęką</span></a></li>
+        <li><a class="drawer-link drawer-page-link" href="osppodreka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">OSPodRęką</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="drawer-label">Generator dokumentów</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="narzedzia_OSP" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span class="drawer-label">Narzędzia OSP</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="testy_OSP" aria-current="page" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 13l2 2 4-4"/></svg><span class="drawer-label">Testy OSP</span></a></li>
@@ -681,10 +687,10 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
     </div>
     <div class="topbar-text">
-      <p class="eyebrow">OSP Białogrady · Testy</p>
+      <p class="eyebrow">OSP Białogrądy · Testy</p>
       <h1>Testy OSP</h1>
       <p class="active-test"><span class="dot" aria-hidden="true"></span>Aktywny test: <strong id="active-test-label">Test OTWP</strong></p>
-      <p>Nieoficjalne, darmowe testy OSP Białogrady: OTWP i KPP. Bez konta — wszystko działa w przeglądarce.</p>
+      <p>Nieoficjalne, darmowe testy OSP Białogrądy: OTWP i KPP. Bez konta — wszystko działa w przeglądarce.</p>
     </div>
     <button class="support-btn" id="support-open" type="button" aria-haspopup="dialog" aria-controls="support-dialog" aria-label="♥ Wesprzyj OSP Białogrądy"><span class="sb-heart" aria-hidden="true">♥</span> <span class="sb-long">Wesprzyj OSP Białogrądy</span><span class="sb-short" aria-hidden="true">Wesprzyj</span></button>
   </div>
@@ -709,7 +715,7 @@
     <div class="howto-body">
         <div class="osp-note" role="note">
           <p><strong>Informacja:</strong> Testy na tej stronie są nieoficjalnym, bezpłatnym narzędziem edukacyjnym
-          OSP Białogrady służącym przygotowaniu młodzieży i druhów do turnieju OTWP oraz egzaminu z kwalifikowanej
+          OSP Białogrądy służącym przygotowaniu młodzieży i druhów do turnieju OTWP oraz egzaminu z kwalifikowanej
           pierwszej pomocy. Nie są egzaminem państwowym ani jego częścią, nie zastępują kursu KPP, recertyfikacji
           ani szkolenia podstawowego strażaków ratowników OSP. W razie rozbieżności rozstrzygają materiały oficjalne:
           regulamin i zestawy organizatorów OTWP (ZOSP RP/PSP) oraz aktualna baza pytań Centrum Egzaminów Medycznych.
@@ -811,22 +817,22 @@
       <div class="osp-credits">
         <p><strong>Źródła pytań OTWP:</strong> Ogólnopolski Turniej Wiedzy Pożarniczej „Młodzież Zapobiega Pożarom” —
         zestawy eliminacji powiatowych XLVII OTWP 2025 (grupy I–III) oraz baza pytań OTWP 2026, opublikowane przez Państwową Straż Pożarną
-        w serwisie <a href="https://www.gov.pl" target="_blank" rel="noopener">gov.pl</a>:
-        <a href="https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420" target="_blank" rel="noopener">grupa I</a>,
-        <a href="https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0" target="_blank" rel="noopener">grupa II</a>,
-        <a href="https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c" target="_blank" rel="noopener">grupa III</a>
+        w serwisie <a href="https://www.gov.pl" target="_blank" rel="noopener noreferrer">gov.pl</a>:
+        <a href="https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420" target="_blank" rel="noopener noreferrer">grupa I</a>,
+        <a href="https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0" target="_blank" rel="noopener noreferrer">grupa II</a>,
+        <a href="https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c" target="_blank" rel="noopener noreferrer">grupa III</a>
         oraz baza pytań OTWP 2026 Komendy Miejskiej PSP w Jeleniej Górze (Powiat Karkonoski):
-        <a href="https://www.gov.pl/attachment/41769c48-4040-4be2-b691-91fc9ef0faa8" target="_blank" rel="noopener">I grupa</a>,
-        <a href="https://www.gov.pl/attachment/176c806c-26c8-4f7f-8418-03dfed9a22ec" target="_blank" rel="noopener">II grupa</a>,
-        <a href="https://www.gov.pl/attachment/4517b589-5011-4593-b0ac-d893921d03be" target="_blank" rel="noopener">III grupa</a>
-        (strona źródłowa: <a href="https://www.gov.pl/web/kmpsp-jeleniagora/turniej-wiedzy-pozarniczej-mlodziez-zapobiega-pozarom2026" target="_blank" rel="noopener">KM PSP w Jeleniej Górze</a>).
+        <a href="https://www.gov.pl/attachment/41769c48-4040-4be2-b691-91fc9ef0faa8" target="_blank" rel="noopener noreferrer">I grupa</a>,
+        <a href="https://www.gov.pl/attachment/176c806c-26c8-4f7f-8418-03dfed9a22ec" target="_blank" rel="noopener noreferrer">II grupa</a>,
+        <a href="https://www.gov.pl/attachment/4517b589-5011-4593-b0ac-d893921d03be" target="_blank" rel="noopener noreferrer">III grupa</a>
+        (strona źródłowa: <a href="https://www.gov.pl/web/kmpsp-jeleniagora/turniej-wiedzy-pozarniczej-mlodziez-zapobiega-pozarom2026" target="_blank" rel="noopener noreferrer">KM PSP w Jeleniej Górze</a>).
         Organizator turnieju: Związek Ochotniczych Straży Pożarnych RP przy współpracy Państwowej Straży Pożarnej.
-        Regulamin turnieju: <a href="https://zosp.ostrow-wlkp.pl/wp-content/uploads/2026/08/Regulamin-OTWP_2022.pdf" target="_blank" rel="noopener">Regulamin OTWP (uchwała Prezydium ZG ZOSP RP nr 241/58/2022)</a> — grupy wiekowe: I (klasy I–IV), II (klasy V–VIII), III (szkoły ponadpodstawowe).</p>
+        Regulamin turnieju: <a href="https://zosp.ostrow-wlkp.pl/wp-content/uploads/2026/08/Regulamin-OTWP_2022.pdf" target="_blank" rel="noopener noreferrer">Regulamin OTWP (uchwała Prezydium ZG ZOSP RP nr 241/58/2022)</a> — grupy wiekowe: I (klasy I–IV), II (klasy V–VIII), III (szkoły ponadpodstawowe).</p>
         <p>Treści tekstowe z serwisu gov.pl są udostępniane na licencji
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 (CC BY-SA 4.0)</a>;
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener noreferrer">Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 (CC BY-SA 4.0)</a>;
         pula pytań w tym quizie jest udostępniana na tej samej licencji.
         <strong>Zmiany względem oryginałów:</strong> do pytań OTWP dodano czwartą, fałszywą odpowiedź (oryginały mają trzy odpowiedzi);
-        treść pytań i poprawne odpowiedzi są zgodne z kluczami organizatorów. Wyjaśnienia odpowiedzi opracowała OSP Białogrady. Zgłoszenia dotyczące praw do materiałów: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>. — na żądanie uprawnionego materiał usuniemy.</p>
+        treść pytań i poprawne odpowiedzi są zgodne z kluczami organizatorów. Wyjaśnienia odpowiedzi opracowała OSP Białogrądy. Zgłoszenia dotyczące praw do materiałów: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>. — na żądanie uprawnionego materiał usuniemy.</p>
         <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test OTWP na tej stronie służy wyłącznie nauce i przygotowaniu do turnieju.
         Nie zastępuje regulaminu ani zestawów organizatorów eliminacji, a pytania odpowiadają stanowi na dzień publikacji zestawów źródłowych (2025 r.).
         Na eliminacjach obowiązują pytania przygotowane przez właściwy komitet organizacyjny.</p>
@@ -910,22 +916,22 @@
       <div class="osp-credits">
         <!-- AKTUALIZUJ przy każdej nowej edycji bazy CEM: rok wydania i liczba pytań -->
         <p><strong>Źródło pytań KPP:</strong> baza pytań testowych z zakresu kwalifikowanej pierwszej pomocy
-        opublikowana przez <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>
+        opublikowana przez <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener noreferrer">Centrum Egzaminów Medycznych</a>
         (wydanie 2026, 278 pytań; plik bazy:
-        <a href="https://www.cem.edu.pl/pliki/KPP2026.pdf" target="_blank" rel="noopener">KPP2026.pdf</a>).
-        Jest to nieoficjalne narzędzie edukacyjne OSP Białogrady — Centrum Egzaminów Medycznych nie jest jego współautorem ani nie firmuje tego testu.
-        CEM publikuje pytania bez klucza odpowiedzi; poprawne odpowiedzi i wyjaśnienia w tym teście opracowała OSP Białogrady
+        <a href="https://www.cem.edu.pl/pliki/KPP2026.pdf" target="_blank" rel="noopener noreferrer">KPP2026.pdf</a>).
+        Jest to nieoficjalne narzędzie edukacyjne OSP Białogrądy — Centrum Egzaminów Medycznych nie jest jego współautorem ani nie firmuje tego testu.
+        CEM publikuje pytania bez klucza odpowiedzi; poprawne odpowiedzi i wyjaśnienia w tym teście opracowała OSP Białogrądy
         na podstawie aktualnych wytycznych ratowniczych (wytyczne ERC, procedury KPP w KSRG, ustawa o Państwowym Ratownictwie Medycznym).
         Z puli wyłączono 2 pytania bazy jako wadliwe: nr 235 (kilka poprawnych odpowiedzi bez wariantu łączącego) i nr 259 (brak fałszywego stwierdzenia — por. pyt. 74);
         pytania nr 13 i 218 nie występują w numeracji wydania 2026.</p>
         <p><strong>Format egzaminu KPP:</strong> część teoretyczna to test z 30 pytań wybranych przez komisję egzaminacyjną spośród pytań
         opracowanych przez Centrum Egzaminów Medycznych; zaliczenie wymaga co najmniej 90% prawidłowych odpowiedzi (27 z 30) i jest warunkiem dopuszczenia
         do części praktycznej (dwa zadania praktyczne oraz RKO na fantomie). Podstawa: rozporządzenie Ministra Zdrowia w sprawie kursu w zakresie kwalifikowanej
-        pierwszej pomocy oraz <a href="https://www.gov.pl/attachment/5de04233-f1f3-44cd-8eff-41909d783f2d" target="_blank" rel="noopener">Program szkolenia KPP MSWiA dla PSP (2025)</a>.
+        pierwszej pomocy oraz <a href="https://www.gov.pl/attachment/5de04233-f1f3-44cd-8eff-41909d783f2d" target="_blank" rel="noopener noreferrer">Program szkolenia KPP MSWiA dla PSP (2025)</a>.
         Kurs KPP trwa co najmniej 66 godzin (min. 25 godz. teorii i 41 godz. praktyki) i prowadzi go podmiot, którego program zatwierdził wojewoda.</p>
         <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test KPP na tej stronie służy wyłącznie nauce i powtórkom. Nie zastępuje kursu KPP,
         zajęć praktycznych ani egzaminu przed komisją, a pozytywny wynik testu próbnego nie daje tytułu ratownika. Pytania odpowiadają bazie CEM
-        w wydaniu 2026; przed egzaminem sprawdź aktualność bazy na stronie <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>.
+        w wydaniu 2026; przed egzaminem sprawdź aktualność bazy na stronie <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener noreferrer">Centrum Egzaminów Medycznych</a>.
         W razie rozbieżności między wyjaśnieniem a aktualnymi wytycznymi rozstrzygają wytyczne i materiały ośrodka szkolącego.</p>
       </div>
       </div>
@@ -934,8 +940,8 @@
 </main>
 
 <footer class="osp-credits" id="stopka">
-  <p>Narzędzia OSP Białogrady — bezpłatne, niekomercyjne narzędzia edukacyjne i pomocnicze
-  Ochotniczej Straży Pożarnej w Białogradach. Narzędzia działają w przeglądarce użytkownika;
+  <p>Narzędzia OSP Białogrądy — bezpłatne, niekomercyjne narzędzia edukacyjne i pomocnicze
+  Ochotniczej Straży Pożarnej w Białogrądach. Narzędzia działają w przeglądarce użytkownika;
   strona nie zbiera danych osobowych i nie wymaga zakładania konta.</p>
   <p>Źródła danych i licencje: zestawy OTWP organizatorów turnieju (gov.pl — CC BY-SA 4.0),
   baza pytań Centrum Egzaminów Medycznych — szczegóły przy poszczególnych testach.
@@ -1309,7 +1315,7 @@ function makeQuiz(cfg){
   }
   function showExplain(i,q){
     const ex=el("explain");
-    ex.innerHTML="<b>"+(i===q.correct?"Dobrze!":"Niepoprawnie — poprawna odpowiedź: "+LETTERS[q.correct])+"</b>"+esc(q.explain||"")+(q.source?'<p class="qsource">Źródło pytania: <a href="'+esc(q.source)+'" target="_blank" rel="noopener">'+esc(cfg.sourceLabel(q))+"</a></p>":"");
+    ex.innerHTML="<b>"+(i===q.correct?"Dobrze!":"Niepoprawnie — poprawna odpowiedź: "+LETTERS[q.correct])+"</b>"+esc(q.explain||"")+(q.source?'<p class="qsource">Źródło pytania: <a href="'+esc(q.source)+'" target="_blank" rel="noopener noreferrer">'+esc(cfg.sourceLabel(q))+"</a></p>":"");
     ex.hidden=false;
   }
   function markInstant(i,q){
@@ -1437,9 +1443,15 @@ function makeQuiz(cfg){
     el("score").textContent=correct+" / "+total+"  ("+pct+"%)";
     const res=cfg.grade(correct,total,pct,state.mode,timeUp);
     if(answered.length<state.queue.length){
+      const zPytan=state.queue.length===1?"pytania":"pytań";
       res.verdict+=(total===state.queue.length
-        ?" Odpowiedziano na "+answered.length+" z "+state.queue.length+" "+pyt(state.queue.length)+" — nieodpowiedziane policzono jako błędne."
-        :" Test przerwano po "+answered.length+" z "+state.queue.length+" "+pyt(state.queue.length)+" — wynik dotyczy tylko odpowiedzianych pytań.");
+        ?" Odpowiedziano na "+answered.length+" z "+state.queue.length+" "+zPytan+" — nieodpowiedziane policzono jako błędne."
+        :" Test przerwano po "+answered.length+" z "+state.queue.length+" "+zPytan+" — wynik dotyczy tylko odpowiedzianych pytań.");
+    }
+    if(total===0){
+      res.grade="Brak odpowiedzi";
+      res.verdict="Nie udzielono żadnej odpowiedzi, więc wynik nie został policzony. Rozpocznij test jeszcze raz i odpowiedz na co najmniej jedno pytanie.";
+      res.cls="warn";
     }
     el("grade").textContent=res.grade;
     const v=el("verdict");v.textContent=res.verdict;v.className="verdict "+res.cls;
@@ -1451,7 +1463,16 @@ function makeQuiz(cfg){
         h+="<li>"+esc(a.q.q)+"<br>Twoja odpowiedź: "+LETTERS[a.chosen]+". "+esc(a.q.answers[a.chosen])+"<br><span class='right'>Poprawna: "+LETTERS[a.q.correct]+". "+esc(a.q.answers[a.q.correct])+"</span>"+(a.q.explain?"<br>"+esc(a.q.explain):"")+"</li>";
       });
       h+="</ol>";
+      const bezOdpowiedzi=state.queue.length-answered.length;
+      if(bezOdpowiedzi>0&&total===state.queue.length)
+        h+="<p style='margin-top:10px'>Bez odpowiedzi: "+bezOdpowiedzi+" "+pyt(bezOdpowiedzi)+" — policzono je jako błędne, dlatego nie ma ich na liście powyżej.</p>";
       wrap.innerHTML=h;
+    }else if(total===0){
+      wrap.innerHTML="<p style='margin-top:14px'>Brak odpowiedzi do sprawdzenia.</p>";
+    }else if(answered.length<state.queue.length){
+      wrap.innerHTML=total===state.queue.length
+        ?"<p style='margin-top:14px'>Wszystkie udzielone odpowiedzi były poprawne, ale "+(state.queue.length-answered.length)+" "+pyt(state.queue.length-answered.length)+" pozostało bez odpowiedzi i policzono je jako błędne.</p>"
+        :"<p style='margin-top:14px'>Brak błędów wśród odpowiedzianych pytań.</p>";
     }else{
       wrap.innerHTML="<p style='margin-top:14px'>Brak błędów — wszystkie odpowiedzi poprawne.</p>";
     }
@@ -1567,7 +1588,7 @@ makeQuiz({
       const pass=total>=30&&correct>=27;
       return {
         grade:pass?"Egzamin próbny ZALICZONY":"Egzamin próbny NIEZALICZONY",
-        verdict:pass?"Uzyskałeś co najmniej 27 poprawnych odpowiedzi (90%) — taki wynik zalicza część teoretyczną prawdziwego egzaminu KPP. Pamiętaj o części praktycznej i powtórkach przed egzaminem.":"Do zaliczenia potrzeba co najmniej 27 poprawnych odpowiedzi z 30 (90%). Brakuje Ci "+Math.max(27-correct,0)+" poprawnych odpowiedzi — powtórz błędy w trybie nauki i spróbuj ponownie.",
+        verdict:pass?"Uzyskałeś co najmniej 27 poprawnych odpowiedzi (90%) — taki wynik zalicza część teoretyczną prawdziwego egzaminu KPP. Pamiętaj o części praktycznej i powtórkach przed egzaminem.":"Do zaliczenia potrzeba co najmniej 27 poprawnych odpowiedzi z 30 (90%). Brakuje Ci "+(27-correct===1?"1 poprawnej odpowiedzi":Math.max(27-correct,0)+" poprawnych odpowiedzi")+" — powtórz błędy w trybie nauki i spróbuj ponownie.",
         cls:pass?"ok":"bad"
       };
     }
