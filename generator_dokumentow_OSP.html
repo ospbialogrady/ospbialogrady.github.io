@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#262b33" />
+<meta name="theme-color" content="#eef0f3" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262b33'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
 <title>Generator dokumentów OSP | OSP Białogrady</title>
-<meta name="description" content="Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP, deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy DDP/MDP, klauzula informacyjna RODO, lista obecności i protokół przyjęcia na stan sprzętu. Formularz po lewej, podgląd A4 po prawej, 10 stylów, eksport PDF i Word. Dane zostają w przeglądarce użytkownika." />
+<meta name="description" content="Darmowy generator dokumentów OSP: wybierz dokument, wpisz dane i pobierz PDF albo Word. Bez konta — dane zostają w Twojej przeglądarce." />
 <link rel="canonical" href="https://ospbialogrady.github.io/generator_dokumentow_OSP" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Generator dokumentów OSP | OSP Białogrady" />
@@ -22,28 +22,33 @@
 <style>
   :root{
     color-scheme: light dark;
-    /* Paleta domyślna „Strażacka” — wspólna dla generatora, narzędzi i testów OSP */
-    --bg:#faf7f2; --panel:#ffffff; --panel-2:#f6f1e8; --ink:#1d2126; --muted:#5f646b;
-    --border:#e3ddd0; --border-strong:#c9c0ab; --navy:#262b33; --navy-ink:#ffffff;
+    /* Paleta bazowa „Strażacka” (domyślna jest „Jasna”) — wspólna dla generatora, narzędzi i testów OSP */
+    --bg:#f8f6f1; --panel:#ffffff; --panel-2:#f7f3ea; --ink:#1d2126; --muted:#646a72;
+    --border:#eae4d7; --border-strong:#d6cdb8; --navy:#262b33; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
     --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --ok:#157347;
-    --shadow:0 1px 2px rgba(38,34,24,.06),0 8px 28px rgba(38,34,24,.09);
-    --radius:14px;
+    --shadow:0 1px 2px rgba(38,34,24,.04),0 10px 30px rgba(38,34,24,.06);
+    --radius:16px;
   }
   body[data-palette="granatowa"]{
     --bg:#edf0f4; --panel:#ffffff; --panel-2:#f2f5f9; --ink:#17202b; --muted:#5b6b7c;
-    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#173a6b; --navy-ink:#ffffff;
+    --border:#e0e7ef; --border-strong:#c3d0de; --navy:#173a6b; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
     --red:#2563eb; --red-dark:#1d4ed8; --accent-soft:#e8effc;
-    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    --shadow:0 1px 2px rgba(20,35,55,.04),0 10px 30px rgba(20,35,55,.06);
   }
   body[data-palette="jasna"]{
     color-scheme: light;
-    --bg:#fafafa; --panel:#ffffff; --panel-2:#f5f5f4; --ink:#1c1c1e; --muted:#5f6368;
-    --border:#e4e4e2; --border-strong:#c9c9c6; --navy:#f1f1ef; --navy-ink:#1c1c1e;
-    --topbar-ink:#1c1c1e; --topbar-ink-soft:#4b4f55; --shield-bg:rgba(28,28,30,.06);
-    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0;
-    --shadow:0 1px 2px rgba(28,28,30,.05),0 8px 28px rgba(28,28,30,.07);
+    /* Domyślna paleta „Jasna” — styl strony głównej OSP Białogrady: chłodne jasnoszare tło,
+       białe karty, prawie czarne nagłówki, czerwień tylko jako akcent. */
+    --bg:#eef0f3; --panel:#ffffff; --panel-2:#e7eaee; --ink:#101418; --muted:#525b66;
+    --border:#d9dee5; --border-strong:#bcc5d1; --navy:#e9edf1; --navy-ink:#101418;
+    --topbar-ink:#101418; --topbar-ink-soft:#525b66; --shield-bg:#f9dde1;
+    --red:#c8102e; --red-dark:#9e0c24; --accent-soft:#fbe7ea; --link:#9e0c24; --bad-ink:#9e0c24;
+    --danger:#c8102e; --danger-soft:#fbe7ea; --danger-ink:#9e0c24;
+    --ok:#157347; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --warn:#8a5a00; --warn-bg:#fff6e0;
+    --shadow:0 1px 2px rgba(16,20,24,.04),0 10px 30px rgba(16,20,24,.06);
+    --radius:24px;
   }
   @media (prefers-color-scheme: dark){
     body[data-palette="strazacka"]{
@@ -587,7 +592,7 @@
   .palette-switch button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
   .sw-strazacka{background:linear-gradient(135deg,#262b33 55%,#c8102e 55%)}
   .sw-granatowa{background:linear-gradient(135deg,#173a6b 55%,#3b82f6 55%)}
-  .sw-jasna{background:linear-gradient(135deg,#ffffff 55%,#c8102e 55%)}
+  .sw-jasna{background:linear-gradient(135deg,#e7eaee 55%,#c8102e 55%)}
   body.theme-simple .tab-group{border:2px solid #000;background:#fff;border-radius:6px}
   body.theme-simple .tab-group.has-active{border-color:#b00020}
   body.theme-simple .tab-group-head{font-size:19px;min-height:60px;color:#000;padding:14px 16px}
@@ -1181,17 +1186,7 @@
     .mobile-export .btn svg{width:19px;height:19px}
     .toast{bottom:calc(var(--mobile-bar-h) + 16px + env(safe-area-inset-bottom,0px))}
     /* Opis kreatora: zwinięty, rozwijany przyciskiem (formularz od razu pod ręką) */
-    .form-col .intro-note{
-      max-height:5.6em;overflow:hidden;margin-bottom:8px;
-      -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);
-      mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);
-    }
-    .form-col.intro-open .intro-note{max-height:none;-webkit-mask-image:none;mask-image:none}
-    .intro-toggle{
-      display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;padding:10px 14px;
-      border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);
-      font-weight:700;font-size:14px;color:var(--ink);
-    }
+    .intro-toggle{min-height:44px;padding:10px 14px;font-size:14.5px}
     /* Formularz: pola ≥16 px (bez auto-zoomu iOS) i cele dotykowe ≥44 px */
     .field label{font-size:14px}
     .field .fhint{font-size:13px}
@@ -1255,11 +1250,127 @@
     .app-main .wrap{padding-top:8px}
   }
 
+
+  /* ---------- Odciążenie UI (22.12.2026): więcej powietrza, miększe karty ----------
+     Tylko panel/formularz/podgląd — style dokumentów (.a4, .doc-*) bez zmian. */
+  body:not(.theme-simple) .topbar{border-bottom-width:3px}
+  .intro-note{font-size:15px;line-height:1.55;max-width:660px;color:var(--muted)}
+  .form-col .intro-note{margin:2px 0 8px}
+  .intro-toggle{
+    display:inline-flex;align-items:center;min-height:40px;margin:0 0 14px;padding:8px 14px;
+    border:1px solid var(--border);border-radius:999px;background:var(--panel);
+    font-weight:700;font-size:13.5px;color:var(--muted);
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .intro-toggle:hover{border-color:var(--border-strong);color:var(--ink);background:var(--panel-2)}
+  .intro-more{
+    display:none;max-width:660px;margin:-4px 0 16px;padding:14px 18px 8px;
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);color:var(--muted);font-size:14px;line-height:1.55;
+  }
+  .form-col.intro-open .intro-more{display:block}
+  .intro-more ul{margin:0;padding-left:18px}
+  .intro-more li{margin:0 0 8px}
+  .intro-more strong{color:var(--ink)}
+  body.theme-simple .intro-note{font-size:17px;color:#1a1a1a}
+  body.theme-simple .intro-toggle{border:2px solid #000;border-radius:6px;background:#fff;color:#000;font-size:17px;min-height:52px;padding:10px 16px}
+  body.theme-simple .intro-more{border:2px solid #000;border-radius:6px;box-shadow:none;color:#1a1a1a;font-size:16.5px;max-width:none}
+  body.theme-simple .intro-more strong{color:#000}
+
+  body:not(.theme-simple) .layout{gap:24px}
+  body:not(.theme-simple) .card{padding:20px 20px 18px;margin-bottom:18px}
+  .card h2,.styles-panel h2{font-size:17px;margin-bottom:6px}
+  .card .hint,.styles-panel .hint{font-size:13.5px;line-height:1.5;margin-bottom:14px}
+  body:not(.theme-simple) .field{margin-bottom:14px}
+  body:not(.theme-simple) .field label{font-size:13.5px;margin-bottom:6px}
+  .field .fhint{line-height:1.45;margin-top:5px}
+  body:not(.theme-simple) .field input[type="text"],body:not(.theme-simple) .field input[type="number"],
+  body:not(.theme-simple) .field input[type="date"],body:not(.theme-simple) .field input[type="time"],
+  body:not(.theme-simple) .field input[type="email"],body:not(.theme-simple) .field input[type="tel"],
+  body:not(.theme-simple) .field input[type="url"],body:not(.theme-simple) .field input[type="file"],
+  body:not(.theme-simple) .field select,body:not(.theme-simple) .field textarea,
+  body:not(.theme-simple) .list-item input,body:not(.theme-simple) .list-item textarea,
+  body:not(.theme-simple) .para-item textarea,body:not(.theme-simple) .sub-row input{
+    border-width:1px;border-radius:10px;padding:11px 13px;
+  }
+  body:not(.theme-simple) .list-item,body:not(.theme-simple) .para-item,body:not(.theme-simple) .check-field{
+    background:color-mix(in srgb,var(--panel-2) 55%,var(--panel));
+    border-radius:12px;padding:12px;margin-bottom:10px;
+  }
+  body:not(.theme-simple) .check-field{padding:12px 14px}
+  body:not(.theme-simple) .btn{box-shadow:none;border-radius:11px}
+  body:not(.theme-simple) .btn:hover{background:var(--panel-2)}
+  body:not(.theme-simple) .btn-primary{box-shadow:0 6px 16px color-mix(in srgb,var(--red) 28%,transparent)}
+  body:not(.theme-simple) .btn-primary:hover{background:var(--red-dark)}
+  body:not(.theme-simple) .btn-danger-ghost:hover{background:var(--accent-soft)}
+  .preview-head h2{font-size:17px}
+  body:not(.theme-simple) .preview-scroll{background:var(--panel-2);padding:28px 20px}
+  .drawer-inner{padding:18px 16px 24px}
+  .drawer-section{margin-bottom:22px}
+  @media (max-width:920px){
+    body:not(.theme-simple) .card{padding:18px 16px;margin-bottom:16px}
+    body:not(.theme-simple) .preview-scroll{padding:16px 10px}
+    body:not(.theme-simple) .field label{font-size:14px}
+    .intro-toggle{min-height:44px}
+    .intro-more{max-width:none}
+    .drawer-inner{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-width:560px){
+    body:not(.theme-simple) .card{padding:16px 14px}
+  }
+
+
+  /* ---------- Profil jednostki (Moja jednostka) w szufladzie ---------- */
+  .profil-group .tg-inner{padding:2px 12px 14px;gap:0}
+  .profil-note{color:var(--topbar-ink-soft);font-size:13.5px;line-height:1.55;margin:2px 0 14px}
+  .profil-note strong{color:var(--topbar-ink)}
+  .profil-field{margin-bottom:10px}
+  .profil-field label{display:block;font-size:13.5px;font-weight:700;color:var(--topbar-ink);margin-bottom:5px}
+  .profil-field input,.profil-field select{
+    width:100%;min-height:48px;font-size:16px;padding:11px 12px;border-radius:10px;
+    border:1.5px solid color-mix(in srgb,var(--topbar-ink) 30%,transparent);
+    background:var(--panel);color:var(--ink);
+  }
+  .profil-field input:focus,.profil-field select:focus{
+    border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 35%,transparent);
+  }
+  .profil-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .profil-actions .btn{width:100%;justify-content:center;min-height:48px;font-size:15px;white-space:normal;text-align:center;box-shadow:none}
+  .drawer .profil-actions .btn:not(.btn-primary){
+    background:var(--shield-bg);border-color:color-mix(in srgb,var(--topbar-ink) 30%,transparent);color:var(--topbar-ink);
+  }
+  .drawer .profil-actions .btn:not(.btn-primary):hover{border-color:var(--topbar-ink-soft)}
+  .drawer .profil-actions .btn-danger-ghost{color:var(--topbar-ink)}
+  .profil-status{color:var(--topbar-ink-soft);font-size:13.5px;line-height:1.5;margin:10px 0 0;min-height:1.4em}
+  .profil-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+  body.theme-simple .profil-note,body.theme-simple .profil-status{color:#ffffff;font-size:16px}
+  body.theme-simple .profil-note strong{color:#ffffff}
+  body.theme-simple .profil-field label{color:#ffffff;font-size:16px}
+  body.theme-simple .profil-field input,body.theme-simple .profil-field select{
+    background:#ffffff;color:#000000;border:2px solid #000000;border-radius:6px;font-size:17px;min-height:54px;
+  }
+  body.theme-simple .drawer .profil-actions .btn:not(.btn-primary){
+    background:#ffffff;border:2px solid #ffffff;color:#000000;border-radius:6px;font-size:16px;min-height:54px;
+  }
+  body.theme-simple .drawer .profil-actions .btn-primary{
+    background:#b00020;border:2px solid #b00020;color:#ffffff;border-radius:6px;font-size:16px;min-height:54px;
+  }
+  body.theme-simple .drawer .profil-actions .btn-danger-ghost{color:#000000}
+
+  /* ---------- Prywatność w stopce kreatora ---------- */
+  .privacy-box{margin-top:14px;border-top:1px solid var(--border);padding-top:4px}
+  .privacy-box summary{
+    cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;
+    display:flex;align-items:center;padding:6px 2px;
+  }
+  .privacy-box p{margin:0 0 8px}
+  body.theme-simple .privacy-box summary{font-size:17px;color:#1a1a1a}
+
   /* ---------- Druk: tylko dokument ---------- */
   @media print{
     @page{size:A4;margin:18mm 20mm}
     body{background:#fff;padding:0;height:auto!important;overflow:visible!important}
-    .topbar,.toolbar,.styles-panel,.form-col,.preview-head,.page-note,.osp-credits,.mobile-export,.toast,.modal-backdrop,.drawer,.drawer-scrim,.mobile-view-switch,.intro-note,.intro-toggle{display:none!important}
+    .topbar,.toolbar,.styles-panel,.form-col,.preview-head,.page-note,.osp-credits,.mobile-export,.toast,.modal-backdrop,.drawer,.drawer-scrim,.mobile-view-switch,.intro-note,.intro-toggle,.intro-more{display:none!important}
     .app-shell,.app-main{display:block;height:auto!important}
     .wrap{max-width:none;padding:0;height:auto!important;display:block}
     .layout{display:block;height:auto!important}
@@ -1280,15 +1391,91 @@
     .doc-table tr{break-inside:avoid}
     .doc-pagebreak{height:0;margin:0;border:0;background:transparent}
   }
+
+  /* Domyślna jasna kolorystyka: lekka szuflada i nagłówek, czerwień tylko jako akcent. */
+  body[data-palette="jasna"] .drawer{border-right:1px solid var(--border);box-shadow:8px 0 28px rgba(16,20,24,.08)}
+  body[data-palette="jasna"] .drawer-item[aria-current],
+  body[data-palette="jasna"] .drawer-link.is-active,
+  body[data-palette="jasna"] .drawer-link[aria-current="page"]{background:var(--accent-soft);color:var(--red-dark)}
+  body[data-palette="jasna"] .drawer .theme-switch button[aria-pressed="true"]{background:var(--red);color:#fff}
+  body[data-palette="jasna"] .radius-row button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
+  body[data-palette="jasna"] .btn-navy{background:var(--panel);color:var(--ink);border-color:var(--border-strong)}
+  body[data-palette="jasna"] .mode-row button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  /* Eyebrow jak na stronie głównej: czerwone wersaliki z dużym światłem liter. */
+  .eyebrow,.topbar p.eyebrow,.card p.eyebrow,.styles-panel p.eyebrow{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);line-height:1.4}
+  body.theme-simple .eyebrow,body.theme-simple .topbar p.eyebrow,body.theme-simple .card p.eyebrow,body.theme-simple .styles-panel p.eyebrow{font-size:15px;color:#b00020}
+  body.theme-simple:not([data-palette="jasna"]) .topbar p.eyebrow{color:#ffb3c0}
+
+  /* Styl strony głównej w palecie Jasna: spokojny nagłówek, okrągła jasnoczerwona ikona, mocno zaokrąglone karty. */
+  body[data-palette="jasna"]:not(.theme-simple) .topbar{border-bottom:1px solid var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar h1,body[data-palette="jasna"]:not(.theme-simple) .card h2{color:#101418}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-head .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-brand .drawer-shield{border-radius:50%;background:var(--shield-bg)}
+  body[data-palette="jasna"]:not(.theme-simple) .card,body[data-palette="jasna"]:not(.theme-simple) .styles-panel,body[data-palette="jasna"]:not(.theme-simple) .tabs{border-radius:24px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item,body[data-palette="jasna"]:not(.theme-simple) .drawer-link{border-radius:14px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer .tab-group,body[data-palette="jasna"]:not(.theme-simple) .drawer .theme-switch{background:var(--panel);border-color:var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link svg{color:var(--red)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item[aria-current] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link[aria-current="page"] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link.is-active svg{color:var(--red-dark)}
+
+  /* Duże litery w domyślnej palecie: wysoki kontrast na jasnym tle, bez czarnego panelu. */
+  body.theme-simple[data-palette="jasna"]{--navy:#ffffff;--navy-ink:#000000;--topbar-ink:#000000;--topbar-ink-soft:#000000;--shield-bg:#fbe7ea}
+  body.theme-simple[data-palette="jasna"] .topbar,
+  body.theme-simple[data-palette="jasna"] .drawer{background:#ffffff;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer{border-right:3px solid #b00020}
+  body.theme-simple[data-palette="jasna"] .topbar p,
+  body.theme-simple[data-palette="jasna"] .topbar .back-link,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test strong,
+  body.theme-simple[data-palette="jasna"] .current-doc,
+  body.theme-simple[data-palette="jasna"] .current-doc strong,
+  body.theme-simple[data-palette="jasna"] .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-section-title,
+  body.theme-simple[data-palette="jasna"] .drawer-group-label,
+  body.theme-simple[data-palette="jasna"] .drawer-h,
+  body.theme-simple[data-palette="jasna"] .drawer-foot,
+  body.theme-simple[data-palette="jasna"] .drawer-foot a,
+  body.theme-simple[data-palette="jasna"] .drawer-item,
+  body.theme-simple[data-palette="jasna"] .drawer-link{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item:hover,
+  body.theme-simple[data-palette="jasna"] .drawer-link:hover{background:#e7eaee;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item[aria-current],
+  body.theme-simple[data-palette="jasna"] .drawer-link.is-active,
+  body.theme-simple[data-palette="jasna"] .drawer-link[aria-current="page"]{background:#b00020;color:#ffffff;box-shadow:inset 6px 0 0 #ffffff}
+  body.theme-simple[data-palette="jasna"] .drawer-close,
+  body.theme-simple[data-palette="jasna"] .drawer-toggle,
+  body.theme-simple[data-palette="jasna"] .drawer-head-btn,
+  body.theme-simple[data-palette="jasna"] .hamburger-btn,
+  body.theme-simple[data-palette="jasna"] .topbar .hamburger{background:#ffffff;color:#000000;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group{background:#ffffff;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"],
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel h2,
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel .hint,
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn .sname{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head:hover,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"]:hover{background:#e7eaee;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-count{background:#ffffff;border-color:#000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-chev{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn{background:#ffffff;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn-navy,
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn:not(.btn-primary){background:#ffffff;border:2px solid #000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn{background:#ffffff;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn.has-active{background:#b00020;border-color:#b00020;color:#ffffff}
 </style>
 </head>
-<body data-palette="strazacka" data-mobile-view="form">
+<body data-palette="jasna" data-mobile-view="form">
 <script>
 /* Wspólny wybór kolorów i dużych liter dla stron OSP Białogrady (ta sama domena) */
 (function(){
   try{
     var p = localStorage.getItem("osp-kolory") || localStorage.getItem("generator-osp-kolory");
-    if (["strazacka","granatowa","jasna"].indexOf(p) >= 0) document.body.setAttribute("data-palette", p);
+    var explicit = localStorage.getItem("osp-kolory-wybor-v2") === "1";
+    /* Stara „strazacka” bez znacznika mogła zostać zapisana automatycznie jako domyślna,
+       dlatego migruje na jasną; granatowa/jasna były wyborem ręcznym. */
+    if ((explicit && ["strazacka","granatowa","jasna"].indexOf(p) >= 0) || p === "granatowa" || p === "jasna") document.body.setAttribute("data-palette", p);
+    else document.body.setAttribute("data-palette", "jasna");
     var dl = localStorage.getItem("osp-duze-litery");
     if (dl === "1" || (dl === null && localStorage.getItem("generator-osp-motyw") === "simple"))
       document.body.classList.add("theme-simple");
@@ -1305,6 +1492,7 @@
     </div>
     <div>
       <a class="back-link" href="https://ospbialogrady.github.io/">← Strona OSP Białogrady</a>
+      <p class="eyebrow">OSP Białogrady · Dokumenty</p>
       <h1>Generator dokumentów OSP</h1>
       <p class="current-doc">Bieżący dokument: <strong id="current-doc-name">Uchwała</strong></p>
     </div>
@@ -1329,10 +1517,48 @@
       </div>
       <nav class="drawer-nav" aria-label="Nawigacja OSP Białogrady">
         <p class="drawer-h">Strony OSP</p>
+        <a class="drawer-item" href="narzedzia_dla_OSP" title="Narzędzia dla OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span class="drawer-label">Narzędzia dla OSP</span></a>
         <a class="drawer-item" href="generator_dokumentow_OSP" aria-current="page" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="drawer-label">Generator dokumentów</span></a>
         <a class="drawer-item" href="narzedzia_OSP" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1.4a4 4 0 0 1-5 4.4L8 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span class="drawer-label">Narzędzia OSP</span></a>
         <a class="drawer-item" href="testy_OSP" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 14 2 2 3.5-4"/></svg><span class="drawer-label">Testy OSP</span></a>
       </nav>
+      <section class="drawer-section" aria-label="Profil jednostki">
+        <div class="tab-group profil-group collapsed" data-group="profil">
+          <button type="button" class="tab-group-head" data-group-toggle="profil" aria-expanded="false" aria-controls="tab-group-profil">
+            <span class="tg-name">Moja jednostka</span><span class="tg-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="tab-group-body" id="tab-group-profil">
+            <div class="tg-inner">
+            <p class="profil-note"><strong>Dane zostają tylko w tej przeglądarce — nie są nigdzie wysyłane.</strong> Po zapisaniu profilu kreator podstawi te dane tylko do pustych pól dokumentów; wpisanych ręcznie wartości nie nadpisze.</p>
+            <div class="profil-field"><label for="profil-nazwa">Nazwa OSP</label><input type="text" id="profil-nazwa" data-profil="nazwa" placeholder="np. Ochotnicza Straż Pożarna w …" autocomplete="organization" /></div>
+            <div class="profil-field"><label for="profil-gmina">Gmina</label><input type="text" id="profil-gmina" data-profil="gmina" placeholder="np. …" /></div>
+            <div class="profil-field"><label for="profil-powiat">Powiat</label><input type="text" id="profil-powiat" data-profil="powiat" placeholder="np. …" /></div>
+            <div class="profil-field"><label for="profil-wojewodztwo">Województwo</label><input type="text" id="profil-wojewodztwo" data-profil="wojewodztwo" placeholder="np. …" /></div>
+            <div class="profil-field"><label for="profil-adres">Adres siedziby</label><input type="text" id="profil-adres" data-profil="adres" placeholder="ul. …, kod pocztowy, miejscowość" autocomplete="street-address" /></div>
+            <div class="profil-field"><label for="profil-krs">KRS</label><input type="text" id="profil-krs" data-profil="krs" placeholder="np. 0000123456" inputmode="numeric" /></div>
+            <div class="profil-field"><label for="profil-regon">REGON</label><input type="text" id="profil-regon" data-profil="regon" placeholder="np. 123456789" inputmode="numeric" /></div>
+            <div class="profil-field"><label for="profil-nip">NIP</label><input type="text" id="profil-nip" data-profil="nip" placeholder="np. 1234567890" inputmode="numeric" /></div>
+            <div class="profil-field"><label for="profil-opp">Status OPP (organizacja pożytku publicznego)</label><select id="profil-opp" data-profil="opp"><option value="">— nie określono</option><option value="tak">Tak</option><option value="nie">Nie</option></select></div>
+            <div class="profil-field"><label for="profil-ksrg">Przynależność do KSRG</label><select id="profil-ksrg" data-profil="ksrg"><option value="">— nie określono</option><option value="tak">Tak</option><option value="nie">Nie</option></select></div>
+            <div class="profil-field"><label for="profil-email">E-mail jednostki</label><input type="email" id="profil-email" data-profil="email" placeholder="np. osp@przyklad.pl" autocomplete="email" inputmode="email" /></div>
+            <div class="profil-field"><label for="profil-telefon">Telefon jednostki</label><input type="tel" id="profil-telefon" data-profil="telefon" placeholder="np. 600 000 000" autocomplete="tel" inputmode="tel" /></div>
+            <div class="profil-field"><label for="profil-prezes">Prezes</label><input type="text" id="profil-prezes" data-profil="prezes" placeholder="Imię i nazwisko" autocomplete="name" /></div>
+            <div class="profil-field"><label for="profil-naczelnik">Naczelnik</label><input type="text" id="profil-naczelnik" data-profil="naczelnik" placeholder="Imię i nazwisko" autocomplete="name" /></div>
+            <div class="profil-field"><label for="profil-skarbnik">Skarbnik</label><input type="text" id="profil-skarbnik" data-profil="skarbnik" placeholder="Imię i nazwisko" autocomplete="name" /></div>
+            <div class="profil-field"><label for="profil-sekretarz">Sekretarz</label><input type="text" id="profil-sekretarz" data-profil="sekretarz" placeholder="Imię i nazwisko" autocomplete="name" /></div>
+            <div class="profil-actions">
+              <button type="button" class="btn btn-primary" id="profil-zapisz">Zapisz profil</button>
+              <button type="button" class="btn" id="profil-uzupelnij">Uzupełnij puste pola bieżącego dokumentu</button>
+              <button type="button" class="btn" id="profil-eksport">Eksportuj profil (plik JSON)</button>
+              <button type="button" class="btn" id="profil-import">Importuj profil (plik JSON)</button>
+              <button type="button" class="btn btn-danger-ghost" id="profil-wyczysc">Wyczyść profil</button>
+            </div>
+            <input type="file" class="profil-file" id="profil-plik" accept=".json,application/json" tabindex="-1" aria-hidden="true" />
+            <p class="profil-status" id="profil-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="drawer-section" aria-label="Wybór dokumentu">
         <h3 class="drawer-h">Dokument</h3>
 
@@ -1407,17 +1633,18 @@
     </div>
     <div class="theme-switch palette-switch" role="group" aria-label="Kolory panelu">
       <span>Kolory:</span>
-      <button type="button" data-palette="strazacka" aria-pressed="true"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
+      <button type="button" data-palette="jasna" aria-pressed="true"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
+      <button type="button" data-palette="strazacka" aria-pressed="false"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
       <button type="button" data-palette="granatowa" aria-pressed="false"><span class="swatch sw-granatowa" aria-hidden="true"></span>Granatowa</button>
-      <button type="button" data-palette="jasna" aria-pressed="false"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
     </div>
   <section class="styles-panel" aria-label="Styl dokumentu">
+    <p class="eyebrow">Wygląd</p>
     <h2>Styl dokumentu</h2>
-    <p class="hint" id="styles-hint">10 stylów dla uchwały — kliknij, aby od razu zobaczyć efekt w podglądzie.</p>
+    <p class="hint" id="styles-hint">10 stylów — kliknij i zobacz efekt w podglądzie.</p>
     <div class="styles-grid" id="styles-grid"></div>
     <div class="druk-toggle" id="druk-toggle" style="display:none">
       <label><input type="checkbox" id="dodatki-toggle"> Pokaż dodatki kreatora</label>
-      <p class="hint">W stylu 1 dokumenty walnego zebrania odwzorowują druk ZOSP RP. Dodatki spoza druku (dodatkowe pola, kolumny i obliczenia pomocnicze) są wtedy ukryte — zaznacz, aby je pokazać.</p>
+      <p class="hint">W stylu 1 dokumenty walnego zebrania wyglądają jak druk ZOSP RP, a dodatki kreatora są ukryte. Zaznacz, aby je pokazać.</p>
     </div>
   </section>
       </section>
@@ -1495,8 +1722,17 @@
 
   <div class="layout">
     <div class="form-col" id="form-col" tabindex="0" role="region" aria-label="Formularz dokumentu (przewijany niezależnie od podglądu)">
-      <p class="intro-note" id="intro-note">Uniwersalny kreator dokumentów OSP: uchwała, protokół, wniosek, zaświadczenie, deklaracja członkowska, kwestionariusz osobowy członka OSP (osobna kartka z danymi do ewidencji), deklaracja wstąpienia do DDP/MDP, zgoda rodzica na wyjazdy, zawody i obozy, klauzula informacyjna RODO (osobny dokument), lista obecności, protokół przyjęcia na stan sprzętu i wyposażenia pożarniczego oraz pakiet walnego zebrania: protokół z walnego zebrania, sprawozdanie z działalności, sprawozdanie finansowe i plan finansowy, plan działalności, sprawozdanie Komisji Rewizyjnej, uchwała nr 1 organizacyjno-programowa, protokoły komisji zebrania i zawiadomienie o zebraniu (pola 1:1 z druków ZOSP RP). Wpisujesz dane w formularzu, a podgląd na żywo pokazuje dokument na kartce A4 — na komputerze obok formularza, na telefonie po przełączeniu widoku przyciskiem „Podgląd”. Formularz i podgląd przewijają się niezależnie. Wybierz jeden z 10 stylów i pobierz PDF lub Word. Wszystkie dane zostają w Twojej przeglądarce. Pakiet walnego zebrania obejmuje też uchwałę nr 2 w sprawie wyborów, uchwałę o zmianie statutu z wykazem zmian, karty do głosowania tajnego, karty ewidencyjne delegatów i przedstawicieli, uchwały finansowe, ukonstytuowanie władz, pełnomocnictwo i uchwałę o zwołaniu zebrania, a poza pakietem — inwentaryzację, dowody kasowe, umowę użyczenia/darowizny i wniosek o dofinansowanie.</p>
-      <button type="button" class="intro-toggle" id="intro-toggle" aria-expanded="false" aria-controls="intro-note">Pokaż opis kreatora</button>
+      <p class="intro-note" id="intro-note">Zrób dokument OSP w kilka minut: wybierz dokument, wpisz dane i pobierz PDF albo Word. Za darmo, bez konta — dane zostają w Twojej przeglądarce.</p>
+      <button type="button" class="intro-toggle" id="intro-toggle" aria-expanded="false" aria-controls="intro-more">Jak to działa?</button>
+      <div class="intro-more" id="intro-more">
+        <ul>
+          <li><strong>Wybierz dokument</strong> z listy po lewej (na telefonie: przycisk menu u góry) i wpisz dane — podgląd kartki A4 aktualizuje się na bieżąco.</li>
+          <li><strong>Styl dokumentu</strong> (10 do wyboru) zmienisz w ustawieniach panelu; treść zostaje ta sama.</li>
+          <li><strong>Walne zebranie:</strong> w stylu 1 dokumenty odwzorowują druki ZOSP RP (tryb druku), a w grupie „Walne zebranie” znajdziesz komplet druków na zebranie.</li>
+          <li><strong>Szkic zapisuje się sam</strong> w przeglądarce, więc po odświeżeniu wrócisz do pracy. Na wspólnym komputerze wyczyść go po zakończeniu.</li>
+          <li><strong>Gotowe?</strong> Pobierz PDF albo Word, albo wydrukuj dokument prosto ze strony.</li>
+        </ul>
+      </div>
       <div id="form-fields"></div>
       <p class="page-note">Układy dokumentów oparto na prawdziwych polskich wzorach: ZOSP RP (wzorcowy statut OSP, wzorcowe regulaminy MDP i DDP), oddziałów ZOSP, BIP gmin i powiatów, gov.pl/PSP oraz jednostek OSP, a treść zweryfikowano z ustawą z 17.12.2021 r. o ochotniczych strażach pożarnych (Dz.U. z 2025 r. poz. 244 ze zm.), Standardami Ochrony Małoletnich i RODO. Generator składa dokument wyłącznie z wpisanych przez Ciebie danych — przed podpisaniem sprawdź zgodność treści ze statutem swojej jednostki; za zgodność z przepisami odpowiada zarząd jednostki. Wersja próbna z 21 grudnia 2026 r.</p>
       <div class="osp-credits" id="stopka">
@@ -1508,6 +1744,11 @@
         produktem ZOSP RP. O treści dokumentów rozstrzygają statut jednostki oraz obowiązujące przepisy prawa —
         przed podpisaniem dokumentu sprawdź jego zgodność ze statutem i aktualność wzoru.
         Dane wpisywane w generatorze są przetwarzane wyłącznie w Twojej przeglądarce i nie są wysyłane na serwer.</p>
+        <details class="privacy-box">
+          <summary>Prywatność</summary>
+          <p>Ta strona nie używa cookies śledzących ani analityki. Szkice dokumentów, ustawienia (kolory, duże litery, układ panelu) i profil jednostki („Moja jednostka”) zapisują się wyłącznie w pamięci przeglądarki użytkownika (localStorage) i nie są wysyłane na żaden serwer. Usuniesz je, czyszcząc dane witryny w ustawieniach przeglądarki; profil możesz też wyczyścić przyciskiem „Wyczyść profil” w panelu „Moja jednostka”.</p>
+          <p>Strona jest hostowana na GitHub Pages — hosting może rejestrować adres IP odwiedzającego zgodnie z <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">polityką prywatności GitHuba</a>. Czcionki i biblioteki do eksportu PDF/Word wczytują się z zewnętrznych CDN, które również mogą widzieć adres IP.</p>
+        </details>
       </div>
     </div>
     <div class="preview-col">
@@ -2555,7 +2796,7 @@ sigRenderer.cols = "cols";
 
 function startCard(){
   return '<div class="card"><h2>Szybki start</h2>'
-    + '<p class="hint">Formularz startuje pusty — wpisz własne dane w polach poniżej. Przykładowe dane pokażą układ dokumentu, podpunkty i działanie stylów; możesz je potem dowolnie zmienić albo wyczyścić.</p>'
+    + '<p class="hint">Wpisz własne dane poniżej albo zacznij od przykładowych — potem możesz je zmienić lub wyczyścić.</p>'
     + '<div class="start-actions">'
     + '<button type="button" class="btn btn-navy btn-sm" data-demo>Wypełnij przykładowymi danymi</button>'
     + '<button type="button" class="btn btn-danger-ghost btn-sm" data-clear-form>Wyczyść formularz</button>'
@@ -2563,7 +2804,7 @@ function startCard(){
 }
 function customStatementsSection(d){
   return listSection("Własne oświadczenia",
-    "Dodaj własne oświadczenia — każde jako osobne zdanie. W gotowym dokumencie pojawią się po standardowych oświadczeniach, jako kolejne zdania (bez kwadracików). Puste pozycje zostaną pominięte.",
+    "Każde oświadczenie jako osobne zdanie — pojawią się po standardowych. Puste zostaną pominięte.",
     "wlasneOswiadczenia", d.wlasneOswiadczenia || [],
     function(item, i){ return itemTextarea("wlasneOswiadczenia", i, item, 2, "np. Oświadczam, że… / Zobowiązuję się do…"); },
     "Dodaj własne oświadczenie");
@@ -2628,7 +2869,7 @@ function rodoIodContactText(o){
 function adminContactFields(d, opts){
   opts = opts || {};
   var none = !d.kontaktEmail && !d.kontaktTelefon && !d.kontaktListownie && !d.kontaktOsobiscie && !d.kontaktWWW;
-  var h = '<p class="hint">Wybierz sposoby kontaktu z administratorem. W gotowym dokumencie pojawią się tylko zaznaczone sposoby; kontakt nie musi być wyłącznie listowny.</p>'
+  var h = '<p class="hint">W dokumencie pojawią się tylko zaznaczone sposoby kontaktu.</p>'
     + CHK("kontaktEmail", d.kontaktEmail, "E-mail", true)
     + (d.kontaktEmail && !opts.existingEmail
         ? field("Adres e-mail administratora (OSP)", textInput("emailOSP", d.emailOSP, "np. osp@przyklad.pl")) : "")
@@ -2667,7 +2908,7 @@ function adminContactFields(d, opts){
 }
 function klauzulaNoteCard(){
   return card("Klauzula informacyjna RODO (osobny dokument)",
-    "Klauzula informacyjna RODO jest osobnym dokumentem wręczanym członkowi albo rodzicowi/opiekunowi — nie wchodzi w treść tego dokumentu i nie da się jej do niego dołączyć. W dokumencie zostaje tylko oświadczenie o zapoznaniu się z odrębną klauzulą. Samą klauzulę utworzysz w zakładce „Klauzula RODO”.", "");
+    "Klauzula RODO to osobny dokument — tu zostaje tylko oświadczenie o zapoznaniu się z nią. Utworzysz ją w zakładce „Klauzula RODO”.", "");
 }
 function customPairs(d){
   return (d.wlasneOswiadczenia || []).map(function(t){ return [!!trim(t), t]; });
@@ -2684,7 +2925,7 @@ function customSentencesHtml(d, heading){
 }
 function footerCard(){
   return '<div class="card"><div class="form-footer">'
-    + '<p class="note">Szkic zapisuje się automatycznie w tej przeglądarce (localStorage), więc po odświeżeniu strony wrócisz do swojej pracy. Na wspólnym komputerze po zakończeniu pracy wyczyść formularz — szkic zawiera wpisane dane, w tym dane osobowe.</p>'
+    + '<p class="note">Szkic zapisuje się sam w tej przeglądarce. Na wspólnym komputerze wyczyść formularz po zakończeniu — szkic zawiera wpisane dane.</p>'
     + '</div></div>';
 }
 function subMarker(styl, i){
@@ -2692,7 +2933,7 @@ function subMarker(styl, i){
 }
 function paragrafySection(u){
   var h = '<div class="card"><h2>Paragrafy i podpunkty</h2>'
-    + '<p class="hint">Każdy paragraf numeruje się automatycznie (§ 1, § 2\u2026). Wpisz treść paragrafu, a pod nim dodawaj podpunkty \u2014 każdy podpunkt to osobne pole, oznaczane literami a) b) c) albo myślnikami.</p>';
+    + '<p class="hint">Paragrafy numerują się same (§ 1, § 2\u2026). Podpunkty dodawaj pod paragrafem — literami a) b) c) albo myślnikami.</p>';
   u.paragrafy.forEach(function(para, i){
     h += '<div class="para-item">'
       + '<div class="para-head"><span class="idx">§ '+(i+1)+'</span>'
@@ -2727,7 +2968,7 @@ function paragrafySection(u){
 
 function uchwalaForm(u){
   var h = startCard();
-  h += '<div class="card"><h2>Dane uchwały</h2><p class="hint">Nagłówek i podstawowe informacje o dokumencie. Pamiętaj o kompetencjach organów: przyjęcie i skreślenie członków należy do zarządu, a m.in. wysokość składki, absolutorium, członkostwo honorowe i zmiana statutu — do walnego zebrania (wzorcowy statut OSP § 18–20, § 25; sprawdź statut swojej jednostki).</p>'
+  h += '<div class="card"><h2>Dane uchwały</h2><p class="hint">Pamiętaj: przyjęcie i skreślenie członków to sprawa zarządu, a składka, absolutorium i zmiana statutu — walnego zebrania (sprawdź statut jednostki).</p>'
     + '<div class="grid2">'
     + field("Numer uchwały", textInput("numer", u.numer, "np. 8"))
     + field("Rok", textInput("rok", u.rok, "np. 2026", "number"))
@@ -2739,9 +2980,9 @@ function uchwalaForm(u){
     + '</div>'
     + field("Data podjęcia", textInput("data", u.data, "", "date"))
     + field("W sprawie… (tytuł uchwały)", '<textarea data-bind="tytul" rows="2" placeholder="np. przyjęcia nowych członków OSP">'+esc(u.tytul)+'</textarea>',
-        "W dokumencie temat pojawi się po słowach „w sprawie”, więc wpisz samą treść, np. „przyjęcia nowych członków OSP”.")
+        "Wpisz samą treść — w dokumencie pojawi się po słowach „w sprawie”.")
     + field("Podstawa prawna (opcjonalnie)", '<textarea data-bind="podstawa" rows="2" placeholder="np. Na podstawie § 20 Statutu OSP…">'+esc(u.podstawa)+'</textarea>',
-        "Wskaż paragraf statutu, np. „Na podstawie § 20 Statutu OSP w …”. Podpisy pod uchwałą zarządu: zwykle przewodniczący obrad i sekretarz/protokolant — sprawdź statut i wpis w KRS swojej jednostki.")
+        "Np. „Na podstawie § 20 Statutu OSP w …”. Podpisują zwykle przewodniczący obrad i sekretarz — sprawdź statut i KRS.")
     + '</div>';
 
   h += paragrafySection(u);
@@ -2777,7 +3018,7 @@ function uchwalaForm(u){
 
 function protokolForm(p){
   var h = startCard();
-  h += '<div class="card"><h2>Dane zebrania</h2><p class="hint">Nagłówek protokołu i informacje organizacyjne. W protokole warto odnotować stwierdzenie quorum (prawomocności zebrania); protokół walnego zebrania wpisuje się do księgi protokołów (wzorcowy statut OSP § 23).</p>'
+  h += '<div class="card"><h2>Dane zebrania</h2><p class="hint">Warto odnotować stwierdzenie quorum. Protokół walnego zebrania wpisuje się do księgi protokołów (§ 23 statutu wzorcowego).</p>'
     + field("Nazwa OSP", textInput("nazwaOSP", p.nazwaOSP, "np. OSP Przykładowa"))
     + field("Rodzaj zebrania", selectInput("rodzaj", p.rodzaj, [["zarzad","Zebranie Zarządu"],["walne","Walne Zebranie Członków"]]))
     + '<div class="grid2">'
@@ -2823,7 +3064,7 @@ function protokolForm(p){
     "uchwaly", p.uchwaly, uchRenderer, "Dodaj uchwałę");
 
   h += '<div class="card"><h2>Komisje zebrania (opcjonalnie)</h2>'
-    + '<p class="hint">Składy komisji powoływanych na walnym zebraniu — wpisz imiona i nazwiska; puste pola nie pokażą się w protokole.</p>'
+    + '<p class="hint">Wpisz imiona i nazwiska; puste pola nie pokażą się w protokole.</p>'
     + field(opt("Komisja mandatowa"), textInput("komisjaMandatowa", p.komisjaMandatowa, "Imiona i nazwiska"))
     + field(opt("Komisja uchwał i wniosków"), textInput("komisjaUchwal", p.komisjaUchwal, "Imiona i nazwiska"))
     + field(opt("Komisja skrutacyjna"), textInput("komisjaSkrutacyjna", p.komisjaSkrutacyjna, "Imiona i nazwiska"))
@@ -2841,7 +3082,7 @@ function protokolForm(p){
     + '</div>';
 
   h += customStatementsSection(p);
-  h += listSection("Podpisy", "Protokół podpisują przewodniczący zebrania i protokolant (nie automatycznie prezes). Puste pola zostawią linię do podpisu odręcznego.",
+  h += listSection("Podpisy", "Podpisują przewodniczący zebrania i protokolant. Puste pola zostawią linię do podpisu.",
     "podpisy", p.podpisy, sigRenderer, "Dodaj podpis");
   h += footerCard();
   return h;
@@ -2914,7 +3155,7 @@ function wniosekForm(d){
       + mini("Uwagi", itemText("pozycje", i, "uwagi", item.uwagi, "np. rozmiar L"));
   };
   pozRenderer.cols = "cols2";
-  h += listSection("Kosztorys pozycji wniosku", "Tabela pozycji z cenami jednostkowymi i wartościami — suma policzy się sama. Pusta lista nie pokaże się w dokumencie.",
+  h += listSection("Kosztorys pozycji wniosku", "Suma policzy się sama. Pusta lista nie pokaże się w dokumencie.",
     "pozycje", d.pozycje, pozRenderer, "Dodaj pozycję");
   h += card("Uzasadnienie", "",
     field("Uzasadnienie", TA("uzasadnienie", d.uzasadnienie, 4, "Dlaczego wniosek jest potrzebny…"))
@@ -2949,14 +3190,14 @@ function wniosekForm(d){
     zrRenderer.cols = "cols2";
     h += listSection("Źródła finansowania", "", "zrodla", d.zrodla, zrRenderer, "Dodaj źródło");
   }
-  h += card("Oświadczenia", "Zaznaczone oświadczenia pojawią się w gotowym dokumencie jako kolejne zdania; niezaznaczone nie pojawią się wcale.",
+  h += card("Oświadczenia", "Zaznaczone pojawią się w dokumencie jako zdania; niezaznaczone — wcale.",
     CHK("osw1", d.osw1, OSW_WNIOSEK[0]) + CHK("osw2", d.osw2, OSW_WNIOSEK[1]) + CHK("osw3", d.osw3, OSW_WNIOSEK[2]));
   h += customStatementsSection(d);
   h += listSection("Załączniki", "Numerowana lista załączników do wniosku.",
     "zalaczniki", d.zalaczniki,
     function(item, i){ return itemText("zalaczniki", i, "", item, "np. Oferty cenowe sprzętu"); },
     "Dodaj załącznik");
-  h += listSection("Podpisy", "Dokumenty finansowe podpisuje prezes jednoosobowo albo wiceprezes i skarbnik (wzorcowy statut OSP § 28 — sprawdź statut swojej jednostki). W dokumencie będzie też miejsce na pieczęć OSP.",
+  h += listSection("Podpisy", "Podpisuje prezes albo wiceprezes i skarbnik (§ 28 statutu wzorcowego — sprawdź swój). Będzie też miejsce na pieczęć.",
     "podpisy", d.podpisy, sigRenderer, "Dodaj podpis");
   h += card("Opinia i decyzja", "",
     CHK("opiniaDecyzja", d.opiniaDecyzja, "Dodaj sekcję opinii (oddział ZOSP RP / Komendant PSP) i decyzji adresata", true));
@@ -3020,7 +3261,7 @@ function zaswiadczenieForm(d){
   } else if (d.typ==="sluzba"){
     tresc = field("Na dzień", textInput("sluzbaData", d.sluzbaData, "", "date"),
         "Puste pole = data wystawienia zaświadczenia.")
-      + '<p class="hint">Status strażaka ratownika OSP wymaga łącznego spełnienia wszystkich wymagań art. 8 ustawy o OSP oraz wpisu do wykazu strażaków ratowników OSP prowadzonego przez zarząd (art. 9 ust. 3). Zaznacz tylko wymagania rzeczywiście spełnione — w dokumencie pojawią się jako zdania.</p>'
+      + '<p class="hint">Status wymaga spełnienia wszystkich warunków z art. 8 ustawy o OSP i wpisu do wykazu zarządu (art. 9 ust. 3). Zaznacz tylko spełnione.</p>'
       + WYMAGANIA_SLuzBY.map(function(w, i){
           return CHK("wym"+(i+1), d["wym"+(i+1)], "Osoba " + w + ".");
         }).join("")
@@ -3043,14 +3284,14 @@ function zaswiadczenieForm(d){
           ["zarzad","Zarząd OSP (na podstawie ewidencji jednostki)"],
           ["komendant","Komendant Powiatowy PSP (na podstawie SWD PSP)"]
         ]),
-        "Zaświadczenie o udziale w działaniach na podstawie SWD PSP wystawia komendant PSP — wtedy wystawcą w dokumencie będzie komenda, a nie OSP.")
+        "Zaświadczenie na podstawie SWD PSP wystawia komendant PSP, nie OSP.")
       + (d.podpisujacy==="komendant"
           ? field("Nazwa komendy PSP", textInput("nazwaKomendy", d.nazwaKomendy, "np. Komenda Powiatowa PSP w Przykładowie"))
           : "")
       + field(opt("Źródło danych"), textInput("zrodloDanych", d.zrodloDanych,
           "np. ewidencja wyjazdów jednostki za lata 2023–2026 / SWD PSP"));
   } else if (d.typ==="szkolenie"){
-    tresc = '<p class="hint">Zaświadczenie o ukończeniu szkolenia organizowanego przez PSP wystawia organizator szkolenia — OSP potwierdza tylko szkolenia, które sama organizowała albo których ukończenie wynika z jej dokumentów.</p>'
+    tresc = '<p class="hint">Zaświadczenie ze szkolenia PSP wystawia organizator — OSP potwierdza tylko własne szkolenia i te z jej dokumentów.</p>'
       + field("Nazwa szkolenia", textInput("szkNazwa", d.szkNazwa, "np. szkolenie podstawowe strażaków ratowników OSP"))
       + field("Miejsce przeprowadzenia", textInput("szkMiejsce", d.szkMiejsce, "np. remiza OSP w Przykładowie"))
       + '<div class="grid2">'
@@ -3096,14 +3337,14 @@ var ZGODA_WIZERUNEK_DOROSLY = "Wyrażam zgodę na nieodpłatne używanie i rozpo
 function deklaracjaForm(d){
   var h = startCard();
   var wspierajacy = d.rodzaj==="wspierających";
-  h += card("Deklaracja wstąpienia", "Układ według deklaracji członkowskiej OSP Białogrady: nazwisko i imię u góry, prośba o przyjęcie, „Prośbę popieramy”, uchwała zarządu, ślubowanie i oświadczenia jako zdania. Rodzaje członkostwa według wzorcowego statutu OSP: zwyczajni i wspierający (honorowych nadaje walne zebranie).",
+  h += card("Deklaracja wstąpienia", "Wzór OSP Białogrady. Członkostwo: zwyczajne i wspierające (honorowe nadaje walne zebranie).",
     '<div class="grid2">'
     + field("Miejscowość", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
     + field("Data", textInput("data", d.data, "", "date"))
     + '</div>'
     + field("Nazwa OSP", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field("Miejscowość siedziby OSP (po słowie „w”)", textInput("siedzibaOSP", d.siedzibaOSP, "np. Przykładowie"),
-        "Deklaracja to sama deklaracja — dane do ewidencji (adres, PESEL, telefon, kwalifikacje) wpisuje się na osobnej kartce w zakładce „Kwestionariusz osobowy”, a klauzula RODO jest osobnym dokumentem (zakładka „Klauzula RODO”).")
+        "Dane do ewidencji wpiszesz w zakładce „Kwestionariusz osobowy”, a klauzula RODO to osobny dokument.")
     + field("Forma gramatyczna w dokumencie", selectInput("forma", d.forma, [
         ["m","męska (świadom, przyjęty, zapoznałem)"],
         ["k","żeńska (świadoma, przyjęta, zapoznałam)"]]))
@@ -3115,13 +3356,13 @@ function deklaracjaForm(d){
     + field("Rodzaj członkostwa", SELR("rodzaj", d.rodzaj, [
         ["zwyczajnych","członek zwyczajny"],
         ["wspierających","członek wspierający"]]),
-        "„Czynny” nie jest odrębną kategorią członkostwa — to status operacyjny strażaka ratownika (JOT), zaznaczany osobno poniżej.")
+        "„Czynny” to status operacyjny (JOT), nie kategoria członkostwa — zaznaczysz go poniżej.")
     + (wspierajacy
         ? field("Deklarowana składka / wsparcie (zł rocznie)", textInput("skladka", d.skladka, "np. 200"))
         : CHK("jot", d.jot, "Zgłaszam chęć pełnienia służby w Jednostce Operacyjno-Technicznej (JOT) jako kandydat na strażaka ratownika OSP.")
           + field(opt("Sekcja / inna forma aktywności"), textInput("sekcja", d.sekcja, "np. orkiestra, drużyna sportowa"))));
   h += card("Prośbę popieramy (moduł opcjonalny)",
-    "Wymóg poparcia kandydatury wynika ze statutu lub regulaminu jednostki, nie z ustawy. We wzorze OSP Białogrady popierają dwie osoby.",
+    "Poparcie wynika ze statutu jednostki (u nas: dwie osoby), nie z ustawy.",
     CHK("poparcieModul", d.poparcieModul !== false, "Dodaj sekcję „Prośbę popieramy”", true));
   if (d.poparcieModul !== false){
     var popRenderer = function(item, i){
@@ -3142,7 +3383,7 @@ function deklaracjaForm(d){
     + CHK("oswZgodnosc", d.oswZgodnosc, OSW_DEKLARACJA[1]));
   h += customStatementsSection(d);
   h += klauzulaNoteCard();
-  h += card("Uchwała Zarządu", "Wypełnia zarząd po rozpatrzeniu deklaracji (przyjęcie członków należy do zarządu). Adnotacja na deklaracji nie zastępuje protokołu posiedzenia zarządu ani samej uchwały. Daty muszą zachować kolejność: deklaracja, potem uchwała o przyjęciu, potem ślubowanie.",
+  h += card("Uchwała Zarządu", "Wypełnia zarząd. Adnotacja nie zastępuje uchwały o przyjęciu. Kolejność dat: deklaracja → uchwała → ślubowanie.",
     '<div class="grid2">'
     + field("Data przyjęcia (uchwała Zarządu)", textInput("zarzadData", d.zarzadData, "", "date"))
     + field("Uchwała nr", textInput("zarzadNrUchwaly", d.zarzadNrUchwaly, "np. 2/2026"))
@@ -3192,13 +3433,13 @@ var KW_ZGODA_ZDROWIE = "Wyrażam wyraźną zgodę na przetwarzanie danych o stan
 
 function kwestionariuszForm(d){
   var h = startCard();
-  h += card("Nagłówek OSP", "Osobna kartka z danymi do ewidencji członków — według wzoru OSP Białogrady. Deklaracja członkowska zawiera samą deklarację, a klauzula RODO jest osobnym dokumentem. Pola nagłówka są opcjonalne.",
+  h += card("Nagłówek OSP", "Osobna kartka do ewidencji (wzór OSP Białogrady). Pola nagłówka są opcjonalne.",
     field(opt("Nazwa OSP"), textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field(opt("Adres OSP"), textInput("adresOSP", d.adresOSP, "np. ul. Strażacka 1, 00-000 Przykładów"))
     + '<div class="grid2">'
     + field(opt("Telefony OSP"), textInput("telefonOSP", d.telefonOSP, "np. 600 000 000 / 601 000 000"))
     + field(opt("E-mail OSP"), textInput("emailOSP", d.emailOSP, "np. osp@przyklad.pl"))
-    + field(opt("Logo jednostki (nagłówek)"), '<input type="file" data-logo="1" accept="image/*" />', "Wybierz plik graficzny logo — zapisze się w szkicu i pokaże w nagłówku (jak we wzorze OSP Białogrady). Możesz też wkleić adres URL albo dane base64 poniżej.")
+    + field(opt("Logo jednostki (nagłówek)"), '<input type="file" data-logo="1" accept="image/*" />', "Logo zapisze się w szkicu i pokaże w nagłówku. Możesz też wkleić adres URL poniżej.")
     + field(opt("Logo — URL lub base64"), textInput("logoUrl", d.logoUrl, "https://… albo data:image/…"))
     + '</div>');
   h += card("Dane osobowe", "",
@@ -3210,7 +3451,7 @@ function kwestionariuszForm(d){
     + field("Miejsce urodzenia", textInput("miejsceUrodzenia", d.miejsceUrodzenia, "np. Przykładów"))
     + '</div>'
     + field(opt("Numer PESEL"), textInput("pesel", d.pesel, "00000000000"),
-        "W dokumencie pojawi się w kratkach, po jednej cyfrze. Potrzebny do ewidencji członków i ubezpieczenia — wpisz tylko, jeśli jednostka go wymaga.")
+        "Wydrukuje się w kratkach. Wpisz tylko, jeśli jednostka go wymaga.")
     + '<div class="grid2">'
     + field(opt("Imiona rodziców"), textInput("rodzice", d.rodzice, "np. Jan i Maria"),
         "Do ewidencji członków i ubezpieczenia.")
@@ -3244,7 +3485,7 @@ function kwestionariuszForm(d){
         ? field("Formacja, stopień, jednostka", textInput("sluzbySzczegoly", d.sluzbySzczegoly, "np. PSP, st. ogn., KP PSP w Przykładowie"))
         : ""));
   h += listSection("Szkolenie — kursy przydatne w OSP",
-    "Ukończone kursy przydatne w służbie w ochotniczej straży pożarnej (np. szkolenie podstawowe, KPP, operator łodzi). Podaj nazwę kursu, organizatora i datę ukończenia.",
+    "Np. szkolenie podstawowe, KPP. Podaj nazwę, organizatora i datę.",
     "kwKursy", d.kwKursy,
     function(item, i){ return itemText("kwKursy", i, "", item, "np. Szkolenie podstawowe strażaków ratowników OSP — 2021 r."); },
     "Dodaj kurs");
@@ -3280,10 +3521,10 @@ function kwestionariuszForm(d){
     + field(opt("Numer butów"), textInput("numerButow", d.numerButow, "np. 39"))
     + '</div>'
     + field(opt("Inne dane (np. grupa krwi)"), textInput("inneDane", d.inneDane, "np. Grupa krwi: A Rh+"),
-        "Minimalizacja danych: wpisz tylko informacje niezbędne dla bezpieczeństwa podczas działań i szkoleń (np. grupa krwi, alergia na jad owadów). Dane o zdrowiu to szczególna kategoria danych (art. 9 RODO) — nie wpisuj diagnoz ani historii leczenia.")
+        "Wpisz tylko to, co potrzebne dla bezpieczeństwa (np. grupa krwi, alergie). Bez diagnoz i historii leczenia (art. 9 RODO).")
     + CHK("zgodaZdrowieKw", d.zgodaZdrowieKw, KW_ZGODA_ZDROWIE)
-    + '<p class="hint">Zdanie zgody pojawi się w dokumencie tylko, gdy wypełnisz rubrykę „Inne dane”. Klauzula informacyjna RODO pozostaje osobnym dokumentem.</p>');
-  h += card("Podpis", "Na dole dokumentu pojawi się potwierdzenie prawdziwości danych oraz oświadczenie o zapoznaniu się z odrębną Klauzulą Informacyjną RODO.",
+    + '<p class="hint">Zdanie zgody pojawi się tylko po wypełnieniu rubryki „Inne dane”.</p>');
+  h += card("Podpis", "Na dole będzie potwierdzenie danych i oświadczenie o klauzuli RODO.",
     field("Forma gramatyczna w dokumencie", selectInput("forma", d.forma, [
       ["m","męska (zapoznałem)"],["k","żeńska (zapoznałam)"]]))
     + '<div class="grid2">'
@@ -3298,13 +3539,13 @@ function kwestionariuszForm(d){
 
 function deklaracjaDDPForm(d){
   var h = startCard();
-  h += card("Jednostka i drużyna", "Deklaracja członkowska wstąpienia do Dziecięcej / Młodzieżowej Drużyny Pożarniczej według wzoru OSP Białogrady. Do DDP/MDP mogą należeć osoby w wieku do 18 lat za zgodą jednego z rodziców, opiekunów prawnych albo opiekunów faktycznych (art. 4 ust. 2 ustawy o OSP) — zgoda jednego rodzica/opiekuna wystarcza, drugi podpis jest opcjonalny. Dolną granicę wieku określa statut lub regulamin jednostki (wzorcowy regulamin DDP: dzieci do 10 lat; wzorcowy statut OSP: MDP 13–18 lat).",
+  h += card("Jednostka i drużyna", "Wzór OSP Białogrady. Do DDP/MDP: do 18 lat, wystarczy zgoda jednego rodzica/opiekuna (art. 4 ust. 2 ustawy o OSP). Dolną granicę wieku określa statut lub regulamin jednostki.",
     field("Nazwa OSP", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field(opt("Adres jednostki"), textInput("adresOSP", d.adresOSP, "np. ul. Strażacka 1, 00-000 Przykładów"))
     + '<div class="grid2">'
     + field(opt("Telefony OSP"), textInput("telefonOSP", d.telefonOSP, "np. 600 000 000 / 601 000 000"))
     + field(opt("E-mail OSP"), textInput("emailOSP", d.emailOSP, "np. osp@przyklad.pl"))
-    + field(opt("Logo jednostki (nagłówek)"), '<input type="file" data-logo="1" accept="image/*" />', "Wybierz plik graficzny logo — zapisze się w szkicu i pokaże w nagłówku (jak we wzorze OSP Białogrady). Możesz też wkleić adres URL albo dane base64 poniżej.")
+    + field(opt("Logo jednostki (nagłówek)"), '<input type="file" data-logo="1" accept="image/*" />', "Logo zapisze się w szkicu i pokaże w nagłówku. Możesz też wkleić adres URL poniżej.")
     + field(opt("Logo — URL lub base64"), textInput("logoUrl", d.logoUrl, "https://… albo data:image/…"))
     + '</div>'
     + field("Drużyna", SELR("druzyna", d.druzyna, [
@@ -3325,7 +3566,7 @@ function deklaracjaDDPForm(d){
         SELR("zdrowieStatus", d.zdrowieStatus, [
           ["brak","Nie — brak takich informacji"],
           ["tak","Tak — szczegóły poniżej"]]),
-        "Podaj tylko informacje niezbędne dla bezpieczeństwa dziecka. Dane o zdrowiu to szczególna kategoria danych (art. 9 RODO) — ich przetwarzanie wymaga wyraźnej zgody: zdanie zgody wybierzesz poniżej, w sekcji „3. Oświadczenie i zgoda rodzica”. Klauzula informacyjna RODO pozostaje osobnym dokumentem.")
+        "Tylko informacje niezbędne dla bezpieczeństwa dziecka. Zdanie zgody na dane o zdrowiu wybierzesz w sekcji 3 poniżej (art. 9 RODO).")
     + (d.zdrowieStatus==="tak"
         ? field("Szczegóły (alergie, choroby, leki)", TA("zdrowieSzczegoly", d.zdrowieSzczegoly, 3,
             "np. alergia na pyłki traw; lek przeciwhistaminowy w plecaku dziecka"))
@@ -3335,7 +3576,7 @@ function deklaracjaDDPForm(d){
     + field("Imię i nazwisko rodzica / opiekuna", textInput("rodzic", d.rodzic, "np. Anna Nowak"))
     + field("Rola", selectInput("rola", d.rola, [
         ["rodzic","rodzic"],["opiekun prawny","opiekun prawny"],["opiekun faktyczny","opiekun faktyczny"]]),
-        "Uwaga: zgody dotyczące zdrowia, wizerunku i pomocy medycznej powinien wyrazić przedstawiciel ustawowy dziecka (rodzic lub opiekun prawny), nie opiekun faktyczny.")
+        "Uwaga: zgody na zdrowie, wizerunek i pomoc medyczną wyraża rodzic/opiekun prawny, nie faktyczny.")
     + '</div>'
     + field("Forma gramatyczna w dokumencie", selectInput("forma", d.forma, [
         ["m","męska (zapoznałem, otrzymałem)"],
@@ -3357,9 +3598,9 @@ function deklaracjaDDPForm(d){
     + CHK("oswZgodaUczestnictwo", d.oswZgodaUczestnictwo, DDP_OSW[4])
     + (d.zdrowieStatus==="tak"
         ? CHK("zgodaZdrowieDDP", d.zgodaZdrowieDDP, DDP_ZGODY[0])
-          + '<p class="hint">Zdanie wyraźnej zgody na dane o zdrowiu dziecka pojawi się w deklaracji jako kolejne zdanie. Bez tej zgody OSP nie może przetwarzać informacji zdrowotnych podanych powyżej.</p>'
+          + '<p class="hint">Zdanie zgody pojawi się w deklaracji. Bez niej OSP nie może przetwarzać danych o zdrowiu dziecka.</p>'
         : ""));
-  h += card("Upoważnienie i informacje organizacyjne", "Upoważnienie medyczne pojawi się w dokumencie jako zdanie. Zgody dobrowolne RODO na wizerunek i kontakt informacyjny znajdują się wyłącznie w osobnej klauzuli informacyjnej RODO — utworzysz ją w zakładce „Klauzula RODO”.",
+  h += card("Upoważnienie i informacje organizacyjne", "Upoważnienie medyczne pojawi się jako zdanie. Zgody na wizerunek i kontakt są w osobnej klauzuli RODO (zakładka „Klauzula RODO”).",
     CHK("upowaznienieMedyczne", d.upowaznienieMedyczne, DDP_ZGODY[2])
     + (d.druzyna==="DDP"
         ? field(opt("Osoby upoważnione do odbioru dziecka po zajęciach"),
@@ -3383,7 +3624,7 @@ function deklaracjaDDPForm(d){
   h += customStatementsSection(d);
   h += klauzulaNoteCard();
   h += card("4. Adnotacje Zarządu OSP (wypełnia OSP)",
-    "Pamiętaj o weryfikacji opiekunów drużyny przed dopuszczeniem do pracy z dziećmi: sprawdzenie w Rejestrze Sprawców Przestępstw na Tle Seksualnym oraz informacja z Krajowego Rejestru Karnego (art. 21 ustawy z 13.05.2016 r. o przeciwdziałaniu zagrożeniom przestępczością na tle seksualnym i ochronie małoletnich). Komunikacja z dziećmi wyłącznie oficjalnymi kanałami OSP, za wiedzą rodziców.",
+    "Pamiętaj o weryfikacji opiekunów przed pracą z dziećmi (rejestr sprawców + KRK, art. 21 ustawy o ochronie małoletnich). Kontakt z dziećmi tylko oficjalnymi kanałami OSP, za wiedzą rodziców.",
     '<div class="grid2">'
     + field("Posiedzenie Zarządu dnia", textInput("zarzadData", d.zarzadData, "", "date"))
     + field("Uchwała nr", textInput("zarzadNr", d.zarzadNr, "np. 3/2026"))
@@ -3425,7 +3666,7 @@ var OSW_WYJAZD = [
 ];
 function zgodaForm(d){
   var h = startCard();
-  h += card("Jednostka", "Zgoda rodzica / opiekuna na konkretny wyjazd, zawody, biwak albo obóz DDP/MDP. Wstąpienie do drużyny załatwia osobna „Deklaracja DDP/MDP” — ta zgoda jej nie zastępuje. Uwaga: obóz, kolonia lub biwak będący zorganizowanym wypoczynkiem dzieci i młodzieży wymaga karty kwalifikacyjnej uczestnika wypoczynku według rozporządzenia MEN z 30.03.2016 r. — sama zgoda jej nie zastępuje.",
+  h += card("Jednostka", "Zgoda na konkretny wyjazd/zawody/obóz — nie zastępuje „Deklaracji DDP/MDP”. Zorganizowany wypoczynek wymaga też karty kwalifikacyjnej (rozporządzenie MEN) — sama zgoda jej nie zastępuje.",
     field("Nazwa OSP", textInput("nazwaOSP", d.nazwaOSP, "np. OSP w Przykładowie"))
     + field(opt("Adres jednostki"), textInput("adresOSP", d.adresOSP, "ul. Strażacka 1, 00-000 Przykładów"))
     + '<div class="grid2">'
@@ -3480,22 +3721,22 @@ function zgodaForm(d){
     + '</div>'
     + field(opt("Osoby upoważnione do odbioru dziecka"), TA("odbior", d.odbior, 2,
         "np. Anna Nowak, Piotr Nowak, babcia Maria Nowak")));
-  h += card("Informacje zdrowotne istotne na wyjazd", "Podaj tylko informacje niezbędne dla bezpieczeństwa dziecka. Wypełnione pola pokażą się w dokumencie; puste zostaną pominięte.",
+  h += card("Informacje zdrowotne istotne na wyjazd", "Tylko informacje niezbędne dla bezpieczeństwa dziecka. Puste pola zostaną pominięte.",
     field(opt("Alergie / uczulenia"), TA("alergie", d.alergie, 2, "np. pyłki traw"))
     + field(opt("Reakcja alergiczna i postępowanie"), TA("alergieReakcja", d.alergieReakcja, 2, "np. wysypka; lek przeciwhistaminowy w plecaku dziecka"))
     + field(opt("Choroby przewlekłe"), TA("choroby", d.choroby, 2, ""))
     + field(opt("Leki przyjmowane na stałe"), TA("leki", d.leki, 2, ""))
     + field(opt("Instrukcja podawania leków (nazwa, dawka, godziny, sposób)"),
         TA("lekiInstrukcja", d.lekiInstrukcja, 2, "np. lek X, 1 tabletka rano po śniadaniu"),
-        "Opiekun odnotuje każde podanie leku; podawane mogą być wyłącznie leki przepisane i przekazane przez rodzica/opiekuna.")
+        "Tylko leki przepisane i przekazane przez rodzica; opiekun odnotuje każde podanie.")
     + field("Choroba lokomocyjna", selectInput("lokomocyjna", d.lokomocyjna, [["nie","Nie"],["tak","Tak"]]))
     + field(opt("Inne ważne informacje"), TA("inneZdrowie", d.inneZdrowie, 2, "")));
   h += card("Zgody i upoważnienie",
-    "Zgoda na udział i upoważnienie medyczne pojawią się w dokumencie jako zdania. Zgody dobrowolne dotyczące tego wydarzenia (powiadomienia, wizerunek oraz dane o stanie zdrowia dziecka podane w tej zgodzie) znajdują się poniżej, w sekcji „Zgody (dobrowolne)” — do zaznaczenia długopisem. Zgody dotyczące członkostwa w drużynie znajdują się w osobnej klauzuli informacyjnej RODO — utworzysz ją w zakładce „Klauzula RODO”.",
+    "Zgoda na udział i upoważnienie medyczne pojawią się jako zdania. Zgody dobrowolne na to wydarzenie są poniżej (do zaznaczenia długopisem), a zgody drużynowe — w osobnej klauzuli RODO.",
     CHK("zgodaUdzial", d.zgodaUdzial, ZGODA_WYJAZD[0])
     + CHK("upowaznienieMedyczne", d.upowaznienieMedyczne, ZGODA_WYJAZD[2]));
   h += card("Zgody (dobrowolne) — zakres na wydruku",
-    "Zgody dotyczące tego wydarzenia drukują się puste, do zaznaczenia długopisem (☐ TAK / ☐ NIE) przez rodzica/opiekuna — w kreatorze nie zaznaczasz odpowiedzi. Poniższe przełączniki decydują tylko, które zgody pojawią się na wydruku.",
+    "Zgody drukują się puste — rodzic zaznacza długopisem ☐ TAK / ☐ NIE. Przełączniki wybierają tylko, które zgody się wydrukują.",
     CHK("drukInformowanie", d.drukInformowanie, "Na wydruku: zgoda na informowanie", true)
     + CHK("drukWizerunek", d.drukWizerunek, "Na wydruku: zgoda na wizerunek dziecka", true)
     + CHK("zgodaZdrowieWyjazd", d.zgodaZdrowieWyjazd, "Na wydruku: wyraźna zgoda na przetwarzanie danych o stanie zdrowia dziecka", true));
@@ -3518,7 +3759,7 @@ function zgodaForm(d){
 function klauzulaForm(d){
   var h = startCard();
   var ddp = d.wariant==="ddp";
-  h += card("Wariant klauzuli", "Klauzula informacyjna RODO jest osobnym dokumentem wręczanym członkowi OSP albo rodzicowi/opiekunowi dziecka z DDP/MDP. Treść według wzorów OSP Białogrady (art. 13 RODO). Deklaracje i zgoda rodzica zawierają tylko oświadczenie o zapoznaniu się z odrębną klauzulą — klauzula istnieje wyłącznie jako ten osobny dokument.",
+  h += card("Wariant klauzuli", "Osobny dokument wręczany członkowi albo rodzicowi (art. 13 RODO, wzory OSP Białogrady). Deklaracje zawierają tylko oświadczenie o zapoznaniu się z klauzulą.",
     field("Wariant", SELR("wariant", d.wariant, [
       ["dorosly","Członek OSP (dorosły)"],
       ["ddp","DDP/MDP (rodzic/opiekun)"]]))
@@ -3535,7 +3776,7 @@ function klauzulaForm(d){
       + field("Miejscowość", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
       + field("Data", textInput("data", d.data, "", "date"))
       + '</div>');
-    h += card("Zgody (dobrowolne) — zakres na wydruku", "Zgody drukują się puste, do zaznaczenia długopisem (☐ TAK / ☐ NIE) przez osobę podpisującą — w kreatorze nie zaznaczasz odpowiedzi. Poniższe przełączniki decydują tylko, które zgody pojawią się na wydruku.",
+    h += card("Zgody (dobrowolne) — zakres na wydruku", "Zgody drukują się puste — osoba podpisująca zaznacza długopisem ☐ TAK / ☐ NIE. Przełączniki wybierają tylko, które zgody się wydrukują.",
       CHK("drukInformowanie", d.drukInformowanie, "Na wydruku: zgoda na informowanie")
       + CHK("drukWizerunek", d.drukWizerunek, "Na wydruku: zgoda na wizerunek"));
   } else {
@@ -3639,7 +3880,7 @@ function listaForm(d){
       + mini("Reprezentowana instytucja", itemText("goscie", i, "instytucja", item.instytucja, "np. KP PSP"));
   };
   gosRenderer.cols = "cols2";
-  h += listSection("Goście", "Opcjonalna tabela gości z podpisami. Goście oraz członkowie wspierający i honorowi (głos doradczy) nie liczą się do quorum walnego zebrania.", "goscie", d.goscie, gosRenderer, "Dodaj gościa");
+  h += listSection("Goście", "Goście i członkowie z głosem doradczym nie liczą się do quorum.", "goscie", d.goscie, gosRenderer, "Dodaj gościa");
   h += card("Podsumowanie i kworum", "",
     CHK("podsumowanie", d.podsumowanie, "Dodaj podsumowanie frekwencji i stwierdzenie prawomocności", true)
     + CHK("kolumnyRozszerzone", d.kolumnyRozszerzone, "Lista walna: dodatkowe kolumny Funkcja/Kategoria/Głos (pomoc dla komisji mandatowej)", true)
@@ -3652,7 +3893,7 @@ function listaForm(d){
               : "Liczba uprawnionych / zaproszonych", textInput("uprawnieni", d.uprawnieni, "np. 24", "number"))
           + field(opt("Frekwencja (%) — awaryjnie"), textInput("frekwencja", d.frekwencja, "np. 83"))
           + '</div>'
-          + '<p class="hint">Liczba obecnych i gości policzy się sama z wierszy powyżej, a frekwencja sama z liczby obecnych i uprawnionych. Przy walnym zebraniu kworum liczy się od członków zwyczajnych (głos stanowiący). Ręczny procent wpisz tylko awaryjnie, gdy nie podajesz liczby uprawnionych.</p>'
+          + '<p class="hint">Liczby i frekwencja policzą się same. Kworum walnego zebrania liczy się od członków zwyczajnych. Ręczny procent wpisz tylko awaryjnie.</p>'
           + CHK("prawomocnosc", d.prawomocnosc, "Dodaj stwierdzenie prawomocności zebrania", true)
           + (d.prawomocnosc ? field("Treść stwierdzenia", TA("prawomocnoscTekst", d.prawomocnoscTekst, 2, "")) : "")
         : ""));
@@ -3680,7 +3921,7 @@ var OSW_PRZYJECIE = [
 function zdawczyForm(d){
   var h = startCard();
   h += card("Przyjęcie sprzętu na stan",
-    "OSP przyjmuje sprzęt (np. od PSP, gminy, darczyńcy albo z zakupu własnego) i wpisuje go na stan oraz do ewidencji. Dokument przekazania wystawia druga strona — ten protokół potwierdza przyjęcie na stan w OSP na podstawie wskazanego dokumentu.",
+    "Ten protokół potwierdza przyjęcie sprzętu na stan OSP. Dokument przekazania wystawia druga strona.",
     field("Nazwa OSP", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field(opt("Adres OSP"), textInput("adresOSP", d.adresOSP, "np. ul. Strażacka 1, 00-000 Przykładów"))
     + '<div class="grid2">'
@@ -3710,7 +3951,7 @@ function zdawczyForm(d){
   };
   sprRenderer.cols = "cols2";
   h += listSection("Wykaz sprzętu przyjętego na stan",
-    "Wartość razem i łączna wartość policzą się same z ilości i wartości jednostkowej. Numer inwentarzowy możesz nadać każdej pozycji albo zostawić pusty — wtedy uzupełni go auto-numeracja poniżej.",
+    "Wartości policzą się same. Pusty numer inwentarzowy uzupełni auto-numeracja poniżej.",
     "sprzet", d.sprzet, sprRenderer, "Dodaj pozycję sprzętu");
   h += card("Wpis do ewidencji", "OSP prowadzi ewidencję majątku niezbędnego do działań ratowniczych (art. 35 ustawy o OSP).",
     field(opt("Łączna wartość słownie"), textInput("slownie", d.slownie, "np. dwa tysiące dziewięćset złotych"))
@@ -3756,7 +3997,7 @@ function zdawczyForm(d){
     "zalaczniki", d.zalaczniki,
     function(item, i){ return itemText("zalaczniki", i, "", item, "np. Kopia protokołu przekazania KP PSP"); },
     "Dodaj załącznik");
-  h += card("Podpisy", "Przyjmujący podpisuje protokół w imieniu OSP. Komisja przyjmująca i przekazujący są opcjonalni — przekazujący tylko, gdy jest obecny przy przyjęciu.",
+  h += card("Podpisy", "Komisja i przekazujący są opcjonalni (przekazujący tylko, gdy jest obecny).",
     '<div class="grid2">'
     + field("Przyjmujący — imię i nazwisko", textInput("przyjmujacy", d.przyjmujacy, "np. Marek Zieliński"))
     + field("Funkcja przyjmującego", textInput("przyjmujacyFunkcja", d.przyjmujacyFunkcja, "np. Prezes OSP / gospodarz"))
@@ -3862,7 +4103,7 @@ function renderStyles(){
   var grid = document.getElementById("styles-grid");
   var current = state.style[state.tab];
   document.getElementById("styles-hint").textContent =
-    "10 stylów dla " + DOCS[state.tab].gen + " — kliknij, aby od razu zobaczyć efekt w podglądzie."
+    "10 stylów dla " + DOCS[state.tab].gen + " — kliknij i zobacz efekt w podglądzie."
     + ((typeof WALNE_TABS !== "undefined" && WALNE_TABS.indexOf(state.tab) >= 0)
       ? " Styl 1 „Klasyczny urzędowy” przy wyłączonych dodatkach kreatora odwzorowuje druk ZOSP RP 1:1 — taki dokument trafia do protokołu i akt KRS."
       : "");
@@ -5375,7 +5616,7 @@ function demoWzProtokol(){
 function wzProtokolForm(d){
   var wyborcze = d.rodzaj==="wyborcze";
   var h = startCard();
-  h += card("Dane jednostki i zebrania", "Protokół z walnego zebrania wg druku ZOSP RP (2027 nr 1 / 2026 nr 1). Blok wyborczy pokazuje się tylko dla zebrania sprawozdawczo-wyborczego.",
+  h += card("Dane jednostki i zebrania", "Wg druku ZOSP RP. Blok wyborczy pokazuje się tylko na zebraniu wyborczym.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Gmina", textInput("gmina", d.gmina, "np. Przykładów"))
@@ -5415,7 +5656,7 @@ function wzProtokolForm(d){
     + (wyborcze ? '<p class="hint">Komisja wyborcza:</p>' + skladFields("komWyb", d) : "")
     + CHK("komStatutowa", d.komStatutowa, "Powołano komisję statutową (przy zmianach statutu)", true)
     + (d.komStatutowa ? skladFields("komStat", d) : ""));
-  h += card("Uczestnicy zebrania — stan organizacyjny", "Liczby jak w tabeli druku ZOSP: stan wg ewidencji i obecni na zebraniu. Kworum liczy się od członków zwyczajnych.",
+  h += card("Uczestnicy zebrania — stan organizacyjny", "Jak w druku ZOSP. Kworum liczy się od członków zwyczajnych.",
     '<div class="grid3">'
     + field("Członkowie zwyczajni — wg ewidencji", textInput("stanZw", d.stanZw, "np. 24", "number"))
     + field("w tym kobiety", textInput("stanZwK", d.stanZwK, "np. 6", "number"))
@@ -5942,7 +6183,7 @@ function demoWzSprawozdanie(){
 }
 function wzSprawozdanieForm(d){
   var h = startCard();
-  h += card("Dane sprawozdania", "Sprawozdanie z działalności OSP wg druku ZOSP RP 2027 (załącznik nr 2 do protokołu walnego zebrania).",
+  h += card("Dane sprawozdania", "Wg druku ZOSP RP (załącznik nr 2 do protokołu).",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid2">'
     + field("Rok sprawozdawczy", textInput("rok", d.rok, "np. 2026", "number"))
@@ -6407,7 +6648,7 @@ function finFields(prefix, d, pozycje){
 }
 function wzFinanseForm(d){
   var h = startCard();
-  h += card("Dane dokumentu", "Jeden dokument dwuczęściowy jak druk ZOSP RP: sprawozdanie za rok ubiegły i plan na rok bieżący. Sumy i wynik liczą się same.",
+  h += card("Dane dokumentu", "Sprawozdanie i plan w jednym dokumencie, jak druk ZOSP. Sumy liczą się same.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Rok sprawozdawczy", textInput("rokSpr", d.rokSpr, "np. 2026", "number"))
@@ -6577,7 +6818,7 @@ function demoWzPlan(){
 }
 function wzPlanForm(d){
   var h = startCard();
-  h += card("Dane planu", "Plan działalności OSP wg druku ZOSP RP (załącznik nr 4 do protokołu walnego zebrania), sekcje I–VIII.",
+  h += card("Dane planu", "Wg druku ZOSP RP (załącznik nr 4 do protokołu), sekcje I–VIII.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid2">'
     + field("Rok planu", textInput("rok", d.rok, "np. 2027", "number"))
@@ -6934,7 +7175,7 @@ function demoWzKR(){
 }
 function wzKRForm(d){
   var h = startCard();
-  h += card("Dane sprawozdania", "Sprawozdanie Komisji Rewizyjnej wg druku ZOSP RP — kontrola co najmniej raz w roku, zakończona wnioskiem o absolutorium (§ 35 statutu wzorcowego).",
+  h += card("Dane sprawozdania", "Wg druku ZOSP RP. Kontrola co najmniej raz w roku, z wnioskiem o absolutorium (§ 35).",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Rodzaj walnego zebrania", selectInput("rodzajZebrania", d.rodzajZebrania, [["sprawozdawcze","sprawozdawcze"],["sprawozdawczo-wyborcze","sprawozdawczo-wyborcze"]]))
@@ -7104,7 +7345,7 @@ function demoWzUchwala1(){
 }
 function wzUchwala1Form(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała nr 1 walnego zebrania w sprawie działalności organizacyjno-programowej (załącznik nr 5 do protokołu) — punkty 1–7 jak we wzorach ZOSP.",
+  h += card("Dane uchwały", "Uchwała organizacyjno-programowa (załącznik nr 5), punkty 1–7 jak we wzorach ZOSP.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 1"))
@@ -7117,7 +7358,7 @@ function wzUchwala1Form(d){
     + field("Podstawa — paragraf statutu OSP", textInput("paragrafStatutu", d.paragrafStatutu, "np. § 20"))
     + '</div>'
     + field("Rok sprawozdawczy (sprawozdania)", textInput("rokSpr", d.rokSpr, "np. 2026", "number")));
-  h += card("Postanowienia uchwały", "Odznacz punkty, które nie dotyczą zebrania — w dokumencie zostaną tylko zaznaczone, z automatyczną numeracją.",
+  h += card("Postanowienia uchwały", "Odznacz zbędne punkty — zostaną tylko zaznaczone, z automatyczną numeracją.",
     CHK("p1", d.p1, "1) Przyjąć sprawozdanie z działalności za rok sprawozdawczy", true)
     + CHK("p2", d.p2, "2) Przyjąć sprawozdanie finansowe za rok sprawozdawczy", true)
     + CHK("p3", d.p3, "3) Przyjąć sprawozdanie Komisji Rewizyjnej", true)
@@ -7471,7 +7712,7 @@ function demoWzKomisje(){
 }
 function wzKomisjeForm(d){
   var h = startCard();
-  h += card("Dane protokołu komisji", "Protokoły komisji walnego zebrania wg druków ZOSP RP. Wybierz komisję — formularz pokaże jej pola.",
+  h += card("Dane protokołu komisji", "Wg druków ZOSP RP. Wybierz komisję, a formularz pokaże jej pola.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field("Komisja", SELR("komisja", d.komisja, WZ_KOMISJE))
     + '<div class="grid2">'
@@ -7484,7 +7725,7 @@ function wzKomisjeForm(d){
     + field("Członek komisji", textInput("czlonek", d.czlonek, "Imię i nazwisko"))
     + '</div>');
   if (d.komisja==="mandatowa"){
-    h += card("Stwierdzenie prawomocności zebrania", "Komisja mandatowa stwierdza kworum na podstawie listy obecności. Oryginał listy obecności jest załącznikiem do protokołu z zebrania.",
+    h += card("Stwierdzenie prawomocności zebrania", "Kworum na podstawie listy obecności (oryginał to załącznik do protokołu).",
       '<div class="grid3">'
       + field("Ogólna liczba członków OSP i MDP", textInput("uprawnieni", d.uprawnieni, "np. 24", "number"))
       + field("Obecni uprawnieni", textInput("obecni", d.obecni, "np. 19", "number"))
@@ -7495,7 +7736,7 @@ function wzKomisjeForm(d){
           ["prawomocne","zebranie jest prawomocne do podejmowania uchwał"],
           ["nieprawomocne","zebranie nie jest prawomocne do podejmowania uchwał"]
         ]))
-      + '<p class="hint">Uchwały walnego zebrania zapadają zwykłą większością głosów przy obecności co najmniej połowy członków zwyczajnych (§ 22 statutu wzorcowego) — próg możesz zmienić wg statutu swojej jednostki.</p>');
+      + '<p class="hint">Zwykła większość przy obecności co najmniej połowy członków zwyczajnych (§ 22) — próg zmienisz wg statutu jednostki.</p>');
   } else if (d.komisja==="uchwal"){
     var prRenderer = function(item, i){
       return itemText("projekty", i, "nazwa", item.nazwa, "np. Uchwała nr 1 w sprawie działalności organizacyjno-programowej");
@@ -7704,7 +7945,7 @@ function demoWzZawiadomienie(){
 }
 function wzZawiadomienieForm(d){
   var h = startCard();
-  h += card("Dane zawiadomienia", "Zarząd zawiadamia członków o terminie, miejscu i porządku obrad co najmniej na 7 dni przed zebraniem (§ 22 statutu wzorcowego).",
+  h += card("Dane zawiadomienia", "Zawiadomienie co najmniej 7 dni przed zebraniem (§ 22 statutu wzorcowego).",
     field("Wariant dokumentu", SELR("wariant", d.wariant, [
       ["czlonkowie","Zawiadomienie członków OSP"],
       ["gosc","Zaproszenie gościa (imienne)"]
@@ -7892,7 +8133,7 @@ function demoWzUchwala2Wybory(){
 }
 function wzUchwala2WyboryForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała nr 2 walnego zebrania sprawozdawczo-wyborczego w sprawie wyborów (druk ZOSP RP 2026 nr 13) — załącznik do protokołu z zebrania wyborczego.",
+  h += card("Dane uchwały", "Uchwała wyborcza (druk ZOSP RP nr 13) — załącznik do protokołu.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 2"))
@@ -7905,7 +8146,7 @@ function wzUchwala2WyboryForm(d){
     + field("Oddział Gminny ZOSP RP w", textInput("oddzialGmina", d.oddzialGmina, "np. Przykładów"))
     + '</div>');
   h += importBtn("uchwala2wybory-z-protokolu", "Pobierz składy z protokołu walnego zebrania");
-  h += nameListSection("1. Zarząd OSP — skład wybrany", "Walne zebranie wybiera skład zarządu (5–9 osób); funkcje zarząd ustala na pierwszym posiedzeniu.", "zarzad", d.zarzad, "Dodaj osobę");
+  h += nameListSection("1. Zarząd OSP — skład wybrany", "Zebranie wybiera skład (5–9 osób); funkcje ustala zarząd na pierwszym posiedzeniu.", "zarzad", d.zarzad, "Dodaj osobę");
   h += nameListSection("2. Komisja Rewizyjna OSP — skład wybrany", "Komisja Rewizyjna liczy 3 osoby.", "komisjaRew", d.komisjaRew, "Dodaj osobę");
   h += nameListSection("3. Delegaci na Zjazd Oddziału Gminnego ZOSP RP", "", "delegaci", d.delegaci, "Dodaj delegata");
   h += nameListSection("4. Przedstawiciele do Zarządu Oddziału Gminnego ZOSP RP", "", "przedstawiciele", d.przedstawiciele, "Dodaj przedstawiciela");
@@ -7996,7 +8237,7 @@ function wzZmianaPrzyjeta(z, d){
 }
 function wzUchwala2StatutForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała walnego zebrania w sprawie zmiany Statutu OSP wraz z wykazem zmian (druki uzupełniające ZOSP RP uzup. 2 i uzup. 3). Numer uchwały: nr 3 na zebraniu sprawozdawczo-wyborczym, nr 2 na sprawozdawczym — puste pole = numer automatyczny. Zmiana statutu wymaga większości 2/3 głosów przy obecności co najmniej połowy członków zwyczajnych (§ 39 statutu wzorcowego); wyniki głosowań dokumentuje protokół komisji skrutacyjnej, a zmianę zgłasza się do KRS.",
+  h += card("Dane uchwały", "Zmiana statutu z wykazem zmian (druki ZOSP uzup. 2 i 3). Puste pole numeru = automatyczny (nr 3 na wyborczym, nr 2 na sprawozdawczym). Wymagana większość 2/3 przy obecności połowy członków zwyczajnych (§ 39); zmianę zgłasza się do KRS.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały (puste = automatyczny)", textInput("nrUchwaly", d.nrUchwaly, "np. 3"))
@@ -8020,7 +8261,7 @@ function wzUchwala2StatutForm(d){
       + itemText("zmiany", i, "wstrz", item.wstrz, "Wstrzymujący się (dodatek kreatora)");
   };
   zmRenderer.cols = "cols2";
-  h += listSection("Wykaz zmian w Statucie (załącznik nr 1)", "Wpisuj kolejno dokonywane zmiany w poszczególnych paragrafach. Każdą zmianę głosuje się oddzielnie; kreator sprawdzi większość 2/3 i kworum połowy członków (tabela głosowań jest dodatkiem kreatora — w trybie „Druk ZOSP” nie drukuje się).", "zmiany", d.zmiany, zmRenderer, "Dodaj zmianę");
+  h += listSection("Wykaz zmian w Statucie (załącznik nr 1)", "Każdą zmianę głosuje się osobno; kreator sprawdzi większość 2/3 i kworum. Tabela głosowań nie drukuje się w trybie druku ZOSP.", "zmiany", d.zmiany, zmRenderer, "Dodaj zmianę");
   h += card("Podpisy", "Uchwałę podpisują sekretarz i przewodniczący zebrania (jak w druku).",
     '<div class="grid2">'
     + field("Sekretarz zebrania", textInput("sekretarz", d.sekretarz, "Imię i nazwisko"))
@@ -8152,7 +8393,7 @@ function demoWzKarty(){
 }
 function wzKartyForm(d){
   var h = startCard();
-  h += card("Dane kart do głosowania", "Karty do głosowania tajnego na walnym zebraniu sprawozdawczo-wyborczym — osobna karta na każde głosowanie. Karty przygotowuje komisja skrutacyjna; karta nie zawiera podpisu głosującego. Wydrukuj karty, wytnij wzdłuż linii przerywanych i opieczętuj pieczęcią OSP.",
+  h += card("Dane kart do głosowania", "Osobna karta na każde głosowanie, bez podpisu głosującego. Wydrukuj, wytnij i opieczętuj pieczęcią OSP.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
@@ -8164,7 +8405,7 @@ function wzKartyForm(d){
     + field("Puste wiersze na kandydatów zgłoszonych na sali", textInput("pusteWiersze", d.pusteWiersze, "np. 0", "number"))
     + '</div>'
     + importBtn("karty-z-komisji-wyborczej", "Pobierz kandydatów z protokołu komisji wyborczej"));
-  h += card("Głosowania", "Wybierz głosowania, dla których drukujesz karty, i liczbę miejsc do obsadzenia (instrukcja na karcie poda ją głosującym).",
+  h += card("Głosowania", "Wybierz głosowania i liczbę miejsc do obsadzenia.",
     CHK("kartyZarzad", d.kartyZarzad, "Karta na członków Zarządu OSP", true)
     + (d.kartyZarzad ? field("Miejsc w Zarządzie", textInput("miejscaZarzad", d.miejscaZarzad, "np. 7", "number")) : "")
     + CHK("kartyKR", d.kartyKR, "Karta na członków Komisji Rewizyjnej OSP", true)
@@ -8238,7 +8479,7 @@ function demoWzKartyEwid(){
 }
 function wzKartyEwidForm(d){
   var h = startCard();
-  h += card("Dane kart ewidencyjnych", "Karty ewidencyjne delegatów na Zjazd Oddziału Gminnego ZOSP RP i przedstawicieli do Zarządu Oddziału Gminnego (druki ZOSP RP 2026 poz. 14–15) — oryginały przekazuje się z protokołem walnego zebrania do zarządu oddziału gminnego w terminie 7 dni. Każda karta ma 3 strony jak druk. Dane osobowe (data urodzenia, adres, telefon, e-mail) trafiają do Związku OSP RP — karta nie zawiera pola PESEL.",
+  h += card("Dane kart ewidencyjnych", "Karty delegatów i przedstawicieli (druki ZOSP poz. 14–15), każda 3 strony. Oryginały przekaż z protokołem do zarządu oddziału gminnego w 7 dni. Karta nie ma pola PESEL.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Województwo", textInput("wojewodztwo", d.wojewodztwo, "np. podlaskie"))
@@ -8391,7 +8632,7 @@ function demoWzUchwalaFin(){
 }
 function wzUchwalaFinForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała walnego zebrania o zatwierdzeniu rocznego sprawozdania finansowego sporządzonego wg ustawy o rachunkowości (druk uzupełniający ZOSP RP uzup. 5). Numer w druku jest pusty — wpisz kolejny numer po uchwałach nr 1–3. Uchwała dotyczy OSP prowadzącej pełną księgowość; skan uchwały dołącza się do e-sprawozdania składanego do Szefa Krajowej Administracji Skarbowej. Druk nie zawiera postanowień o wyniku finansowym — rozstrzygnięcie o nadwyżce/strata zapisz w uniwersalnej uchwale kreatora.",
+  h += card("Dane uchwały", "Zatwierdzenie sprawozdania finansowego (druk ZOSP uzup. 5) — dla OSP z pełną księgowością. Wpisz kolejny numer po uchwałach nr 1–3. Skan dołącz do e-sprawozdania do Szefa KAS; o wyniku finansowym rozstrzygnij w uniwersalnej uchwale.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 3"))
@@ -8474,7 +8715,7 @@ function demoWzUchwalaEwid(){
 }
 function wzUchwalaEwidForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała walnego zebrania o prowadzeniu uproszczonej ewidencji przychodów i kosztów zamiast ksiąg rachunkowych (art. 10a ustawy o działalności pożytku publicznego i o wolontariacie; druk uzupełniający ZOSP RP uzup. 4). Numer w druku jest pusty — wpisz kolejny numer po uchwałach nr 1–3. Warunki art. 10a ust. 1: OSP nie prowadzi działalności gospodarczej, nie ma statusu OPP, a jej przychody w roku poprzedzającym nie przekroczyły 1 000 000 zł. Po uchwale Zarząd zawiadamia naczelnika urzędu skarbowego do końca 3. miesiąca roku podatkowego — dlatego zebranie powinno odbyć się najpóźniej do końca marca. Rok podatkowy poniżej jest tylko informacyjny i nie drukuje się w uchwale (jak w druku).",
+  h += card("Dane uchwały", "Uproszczona ewidencja zamiast ksiąg (art. 10a ustawy o pożytku publicznym; druk ZOSP uzup. 4). Wpisz kolejny numer po uchwałach nr 1–3. Warunki: brak działalności gospodarczej i statusu OPP, przychody do 1 mln zł. Po uchwale zawiadom naczelnika US do końca 3. miesiąca roku — zebranie najlepiej do końca marca.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 4"))
@@ -8577,7 +8818,7 @@ function demoWzUkonstytuowanie(){
 function wzUkonstytuowanieForm(d){
   var zarzad = d.organ!=="kr";
   var h = startCard();
-  h += card("Dane ukonstytuowania", "Walne zebranie wybiera skład władz, a funkcje zarząd i komisja rewizyjna ustalają ze swego grona na pierwszym posiedzeniu (zwykle w przerwie zebrania wyborczego). Pakiet ZOSP RP nie ma osobnego druku — dokument oparto na wzorach uchwał ukonstytuowania.",
+  h += card("Dane ukonstytuowania", "Zebranie wybiera skład władz, a funkcje ustalają organy na pierwszym posiedzeniu. Brak osobnego druku ZOSP — wzór z uchwał ukonstytuowania.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid2">'
     + field("Organ", SELR("organ", d.organ, [["zarzad","Zarząd OSP"],["kr","Komisja Rewizyjna OSP"]]))
@@ -8608,7 +8849,7 @@ function wzUkonstytuowanieForm(d){
   };
   skRenderer.cols = "cols";
   h += listSection("Skład po ukonstytuowaniu", zarzad
-      ? "Funkcje obligatoryjne: prezes, wiceprezes-naczelnik, sekretarz i skarbnik; opcjonalnie gospodarz, kronikarz i zastępca naczelnika. Podpis pod dokumentem oznacza zgodę na objęcie funkcji (potrzebną do KRS)."
+      ? "Obowiązkowo: prezes, wiceprezes-naczelnik, sekretarz, skarbnik. Podpis = zgoda na funkcję (do KRS)."
       : "Komisja wybiera przewodniczącego, a opcjonalnie wiceprzewodniczącego i sekretarza. Funkcji w zarządzie i komisji rewizyjnej nie można łączyć.",
     "sklad", d.sklad, skRenderer, "Dodaj osobę");
   h += card("Głosowanie i postanowienia dodatkowe", "",
@@ -8757,7 +8998,7 @@ function demoWzPelnomocnictwo(){
 }
 function wzPelnomocnictwoForm(d){
   var h = startCard();
-  h += card("Dane pełnomocnictwa", "UWAGA: użyj tylko, jeśli statut Twojej OSP dopuszcza udział i głosowanie przez pełnomocnika albo co najmniej go nie zabrania. Wzorcowy statut OSP takiego zapisu nie zawiera — przy milczeniu statutu głos pełnomocnika może zostać zakwestionowany, zwłaszcza przy wyborach władz i zmianie statutu. Bezpieczniej najpierw dopisać zasady pełnomocnictwa do statutu lub regulaminu obrad.",
+  h += card("Dane pełnomocnictwa", "Uwaga: użyj tylko, jeśli statut dopuszcza głosowanie przez pełnomocnika. Wzorcowy statut tego nie przewiduje — głos może zostać zakwestionowany, zwłaszcza przy wyborach i zmianie statutu.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid2">'
     + field("Miejscowość udzielenia", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
@@ -8867,7 +9108,7 @@ function demoWzZwolanie(){
 }
 function wzZwolanieForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Uchwała zarządu o zwołaniu walnego zebrania (pierwszy krok przygotowań; pakiet ZOSP RP nie zawiera jej jako osobnego druku — wzór praktyczny). Z tej uchwały wygenerujesz też zawiadomienie członków w dokumencie „Zawiadomienie o walnym zebraniu”.",
+  h += card("Dane uchwały", "Pierwszy krok przygotowań do zebrania. Zawiadomienie członków zrobisz w dokumencie „Zawiadomienie o zebraniu”.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 5"))
@@ -9021,7 +9262,7 @@ function demoInwentaryzacja(){
 }
 function inwentaryzacjaForm(d){
   var h = startCard();
-  h += card("Dane inwentaryzacji", "Inwentaryzacja majątku OSP (art. 26 ustawy o rachunkowości, ewidencja majątku z art. 35 ustawy o OSP) — arkusz spisu z natury, protokół komisji inwentaryzacyjnej i protokół inwentaryzacji kasy w jednym dokumencie.",
+  h += card("Dane inwentaryzacji", "Arkusz spisu z natury, protokół komisji i protokół kasy w jednym dokumencie (art. 26 ustawy o rachunkowości, art. 35 ustawy o OSP).",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field("Adres jednostki", textInput("adresOSP", d.adresOSP, "ul. …, kod, miejscowość"))
     + '<div class="grid3">'
@@ -9193,7 +9434,7 @@ function demoDowodyKasowe(){
 }
 function dowodyKasoweForm(d){
   var h = startCard();
-  h += card("Rodzaj dokumentu kasowego", "Dowody kasowe OSP: KP (kasa przyjmie), KW (kasa wyda), raport kasowy oraz protokół przekazania gotówki w kasie przy zmianie skarbnika.",
+  h += card("Rodzaj dokumentu kasowego", "KP, KW, raport kasowy i protokół przekazania gotówki przy zmianie skarbnika.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field("Dokument", SELR("rodzaj", d.rodzaj, [
         ["kp","KP — kasa przyjmie (dowód wpłaty)"],
@@ -9372,7 +9613,7 @@ function demoUmowa(){
 function umowaForm(d){
   var uz = d.rodzaj!=="darowizna";
   var h = startCard();
-  h += card("Rodzaj umowy i strony", "Umowa użyczenia (art. 710–719 Kodeksu cywilnego — bezpłatne używanie, własność zostaje u użyczającego) albo darowizny (art. 888–902 KC — nieodpłatne przeniesienie własności). Typowa sytuacja: gmina przekazuje OSP pojazd, sprzęt albo budynek remizy (art. 32 ustawy o OSP).",
+  h += card("Rodzaj umowy i strony", "Użyczenie = bezpłatne używanie (własność zostaje u użyczającego), darowizna = przekazanie własności. Np. gmina przekazuje OSP pojazd lub remizę (art. 32 ustawy o OSP).",
     field("Rodzaj umowy", SELR("rodzaj", d.rodzaj, [["uzyczenie","Umowa użyczenia"],["darowizna","Umowa darowizny"]]))
     + '<div class="grid3">'
     + field("Numer umowy", textInput("nrUmowy", d.nrUmowy, "np. 1/2026"))
@@ -9532,7 +9773,7 @@ function demoWniosekDofin(){
 }
 function wniosekDofinForm(d){
   var h = startCard();
-  h += card("Wnioskodawca i adresat", "Uniwersalny wniosek o dofinansowanie z budżetu gminy (art. 32 ustawy o OSP — gmina zapewnia OSP m.in. sprzęt i środki ochrony indywidualnej). Programy dotacyjne (KSRG, WFOŚiGW, urzędy marszałkowskie) mają własne formularze — ten wniosek służy do wójta/burmistrza.",
+  h += card("Wnioskodawca i adresat", "Wniosek do wójta/burmistrza (art. 32 ustawy o OSP). Programy dotacyjne (KSRG, WFOŚiGW) mają własne formularze.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + field("Adres OSP", textInput("adresOSP", d.adresOSP, "ul. …, kod, miejscowość, gmina, powiat"))
     + '<div class="grid3">'
@@ -10222,6 +10463,323 @@ function initPreviewTools(){
   });
 }
 
+
+/* ---------------- Profil jednostki („Moja jednostka”) ----------------
+   Dane profilu zapisują się wyłącznie w localStorage tej przeglądarki
+   (osobny klucz) i nie są nigdzie wysyłane. Podstawianie do dokumentów:
+   tylko do pustych pól — ręcznych zmian użytkownika nigdy nie nadpisujemy.
+   Jedyny wyjątek od „tylko puste”: pole, które nadal zawiera poprzednią
+   wartość z profilu, aktualizuje się po zmianie profilu (użytkownik go
+   nie edytował), a status OPP/KSRG „nie” (wartość domyślna formularza)
+   zmienia się na „tak” z profilu, dopóki użytkownik sam go nie ustawił
+   (ręczne ustawienie zapamiętujemy w osobnym kluczu). */
+var PROFIL_KEY = "generator-osp-profil-v1";
+var PROFIL_TOUCHED_KEY = "generator-osp-profil-dotkniete-v1";
+var PROFIL_FIELDS = ["nazwa","gmina","powiat","wojewodztwo","adres","krs","regon","nip",
+                     "opp","ksrg","email","telefon","prezes","naczelnik","skarbnik","sekretarz"];
+/* Mapowanie: pole profilu -> pola dokumentów (tylko gdy dokument je ma
+   i są tekstowe — np. kontaktEmail w klauzuli RODO jest przełącznikiem
+   logicznym, więc nigdy go nie ruszamy).
+   E-mail/telefon podstawiamy wyłącznie do pól jednostki (emailOSP/
+   telefonOSP), nie do pól osoby (członek, rodzic) — wyjątek: wniosek
+   o dofinansowanie, gdzie telefon/email to kontakt OSP.
+   Sekretarza podstawiamy tylko tam, gdzie chodzi o sekretarza zarządu
+   (deklaracja, plan działalności), nie sekretarza komisji/zebrania. */
+var PROFIL_MAP = {
+  nazwa:["nazwaOSP"], gmina:["gmina","oddzialGmina"], powiat:["powiat"],
+  wojewodztwo:["wojewodztwo"], adres:["adresOSP"], krs:["krs","krsOSP"],
+  regon:["regon"], nip:["nip","nipOSP"], opp:["opp"], ksrg:["ksrg"],
+  email:["emailOSP"], telefon:["telefonOSP"],
+  prezes:["prezes"], naczelnik:["naczelnik"], skarbnik:["skarbnik"]
+};
+var PROFIL_MAP_DOC = {
+  deklaracja:{sekretarz:["sekretarz"]},
+  wzplan:{sekretarz:["sekretarz"]},
+  wniosekdofin:{email:["email"], telefon:["telefon"]}
+};
+function blankProfil(){
+  var o = {}; PROFIL_FIELDS.forEach(function(k){ o[k] = ""; }); return o;
+}
+/* Walidacja/normalizacja profilu (z localStorage i z importu JSON).
+   Zwraca obiekt z samymi znanymi polami albo null, gdy struktura jest zła. */
+function normalizeProfil(obj){
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+  var out = blankProfil(), known = 0;
+  for (var i = 0; i < PROFIL_FIELDS.length; i++){
+    var k = PROFIL_FIELDS[i];
+    if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+    var v = obj[k];
+    if (k === "opp" || k === "ksrg"){
+      if (v === true) v = "tak"; else if (v === false) v = "nie";
+      if (typeof v !== "string") return null;
+      v = trim(v).toLowerCase();
+      if (v !== "" && v !== "tak" && v !== "nie") return null;
+    } else {
+      if (typeof v === "number" && isFinite(v)) v = String(v);
+      if (typeof v !== "string") return null;
+      v = trim(v).slice(0, 500);
+    }
+    out[k] = v; known++;
+  }
+  return known ? out : null;
+}
+function profilHasData(p){
+  return !!p && PROFIL_FIELDS.some(function(k){ return !!trim(p[k]); });
+}
+function loadProfil(){
+  try{
+    var raw = localStorage.getItem(PROFIL_KEY);
+    if (!raw) return blankProfil();
+    return normalizeProfil(JSON.parse(raw)) || blankProfil();
+  }catch(e){ return blankProfil(); }
+}
+var profilJednostki = loadProfil();
+function storeProfil(p){
+  try{ localStorage.setItem(PROFIL_KEY, JSON.stringify(p)); return true; }
+  catch(e){ return false; }
+}
+/* Ręczne ustawienia statusów OPP/KSRG w dokumentach (ochrona przed
+   automatyczną zmianą domyślnego „nie” na „tak” z profilu). */
+function loadProfilTouched(){
+  try{
+    var o = JSON.parse(localStorage.getItem(PROFIL_TOUCHED_KEY) || "null");
+    return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+  }catch(e){ return {}; }
+}
+var profilTouched = loadProfilTouched();
+function saveProfilTouched(){
+  try{ localStorage.setItem(PROFIL_TOUCHED_KEY, JSON.stringify(profilTouched)); }catch(e){}
+}
+function profilMarkTouched(docId, field){
+  if (field !== "opp" && field !== "ksrg") return;
+  if (!profilTouched[docId]) profilTouched[docId] = {};
+  if (!profilTouched[docId][field]){ profilTouched[docId][field] = true; saveProfilTouched(); }
+}
+function profilMarkAllTouched(docId){
+  profilMarkTouched(docId, "opp"); profilMarkTouched(docId, "ksrg");
+}
+function profilResetTouched(docId){
+  if (profilTouched[docId]){ delete profilTouched[docId]; saveProfilTouched(); }
+}
+function profilIsTouched(docId, field){
+  return !!(profilTouched[docId] && profilTouched[docId][field]);
+}
+/* Rola funkcyjna z etykiety podpisu (bez wiceprezesa i zastępcy). */
+function profilRoleOf(funkcja){
+  var f = trim(funkcja).toLowerCase();
+  if (!f || /wice|zastępca|zastepca/.test(f)) return "";
+  if (/prezes/.test(f)) return "prezes";
+  if (/naczelnik/.test(f)) return "naczelnik";
+  if (/skarbnik/.test(f)) return "skarbnik";
+  if (/sekretarz/.test(f)) return "sekretarz";
+  return "";
+}
+function profilNipRegon(p){
+  var parts = [];
+  if (trim(p && p.nip)) parts.push("NIP " + trim(p.nip));
+  if (trim(p && p.regon)) parts.push("REGON " + trim(p.regon));
+  return parts.join(", ");
+}
+/* Plan uzupełnienia dokumentu z profilu (bez mutacji): lista zmian
+   {key, value} dla pól oraz {list, idx, value} dla wierszy podpisów. */
+function planProfilFill(docId, profil, oldProfil){
+  var doc = state[docId], plan = [];
+  if (!doc || !profilHasData(profil)) return plan;
+  var map = {};
+  Object.keys(PROFIL_MAP).forEach(function(k){ map[k] = PROFIL_MAP[k].slice(); });
+  var extra = PROFIL_MAP_DOC[docId] || {};
+  Object.keys(extra).forEach(function(k){ map[k] = (map[k] || []).concat(extra[k]); });
+  Object.keys(map).forEach(function(pKey){
+    var value = trim(profil[pKey]);
+    if (!value) return;
+    var oldValue = oldProfil ? trim(oldProfil[pKey]) : "";
+    map[pKey].forEach(function(docKey){
+      if (!Object.prototype.hasOwnProperty.call(doc, docKey)) return;
+      var cur = doc[docKey];
+      if (typeof cur !== "string") return;
+      if (!trim(cur)) plan.push({key:docKey, value:value});
+      else if (oldValue && trim(cur) === oldValue && trim(cur) !== value)
+        plan.push({key:docKey, value:value});
+      else if ((docKey === "opp" || docKey === "ksrg") && cur === "nie" && value === "tak"
+               && !profilIsTouched(docId, docKey))
+        plan.push({key:docKey, value:value});
+    });
+  });
+  /* Zawiadomienie o zebraniu: łączne pole „NIP / REGON”. */
+  var composite = profilNipRegon(profil), oldComposite = profilNipRegon(oldProfil);
+  if (composite && typeof doc.nipRegon === "string"
+      && (!trim(doc.nipRegon) || (oldComposite && trim(doc.nipRegon) === oldComposite
+                                  && trim(doc.nipRegon) !== composite)))
+    plan.push({key:"nipRegon", value:composite});
+  /* Przyjęcie sprzętu na stan: przyjmujący, gdy jego funkcja to prezes. */
+  if (docId === "zdawczy" && typeof doc.przyjmujacy === "string" && !trim(doc.przyjmujacy)
+      && profilRoleOf(doc.przyjmujacyFunkcja) === "prezes" && trim(profil.prezes))
+    plan.push({key:"przyjmujacy", value:trim(profil.prezes)});
+  /* Wiersze podpisów z funkcją prezesa/naczelnika/skarbnika/sekretarza. */
+  ["podpisy","podpisyZarzadu"].forEach(function(listKey){
+    var rows = doc[listKey];
+    if (!Array.isArray(rows)) return;
+    rows.forEach(function(row, idx){
+      if (!row || typeof row !== "object") return;
+      var role = profilRoleOf(row.funkcja);
+      if (!role || !trim(profil[role])) return;
+      var cur = typeof row.nazwa === "string" ? row.nazwa : "";
+      var oldValue = oldProfil ? trim(oldProfil[role]) : "";
+      if (!trim(cur) || (oldValue && trim(cur) === oldValue && trim(cur) !== trim(profil[role])))
+        plan.push({list:listKey, idx:idx, value:trim(profil[role])});
+    });
+  });
+  return plan;
+}
+function applyProfilPlan(docId, plan){
+  var doc = state[docId], n = 0;
+  (plan || []).forEach(function(ch){
+    if (ch.list){
+      if (doc[ch.list] && doc[ch.list][ch.idx]){ doc[ch.list][ch.idx].nazwa = ch.value; n++; }
+    } else { doc[ch.key] = ch.value; n++; }
+  });
+  return n;
+}
+/* Podstawienie przy otwarciu dokumentu (tylko puste pola). */
+function applyProfilToDoc(docId){
+  return applyProfilPlan(docId, planProfilFill(docId, profilJednostki, profilJednostki));
+}
+function profilStatus(msg){
+  var el = document.getElementById("profil-status");
+  if (el) el.textContent = msg || "";
+}
+function renderProfilForm(){
+  document.querySelectorAll("[data-profil]").forEach(function(el){
+    el.value = profilJednostki[el.getAttribute("data-profil")] || "";
+  });
+  profilStatus(profilHasData(profilJednostki)
+    ? "Profil zapisany w tej przeglądarce."
+    : "Profil jest pusty — wpisz dane jednostki i kliknij „Zapisz profil”.");
+}
+function readProfilForm(){
+  var o = blankProfil();
+  document.querySelectorAll("[data-profil]").forEach(function(el){
+    o[el.getAttribute("data-profil")] = el.value;
+  });
+  return normalizeProfil(o) || blankProfil();
+}
+function profilFormDirty(){
+  return JSON.stringify(readProfilForm()) !== JSON.stringify(profilJednostki);
+}
+/* Po zapisie/importu profilu proponujemy uzupełnienie pustych pól
+   bieżącego dokumentu (przycisk w komunikacie), nic nie dzieje się samo. */
+function proposeProfilFill(oldProfil, komunikat){
+  var plan = planProfilFill(state.tab, profilJednostki, oldProfil);
+  if (!plan.length){ toast(komunikat); return; }
+  var tab = state.tab;
+  toast(komunikat + " W bieżącym dokumencie można uzupełnić z profilu " + plan.length
+        + (plan.length === 1 ? " puste pole." : " pustych pól."),
+    "Uzupełnij puste pola", function(){
+      var n = applyProfilPlan(tab, planProfilFill(tab, profilJednostki, oldProfil));
+      renderForm(); renderPreview(); saveState();
+      toast(n ? "Uzupełniono " + n + (n === 1 ? " pole" : " pól") + " z profilu jednostki."
+              : "Nie ma już pustych pól do uzupełnienia z profilu.");
+    });
+}
+function initProfil(){
+  renderProfilForm();
+  var group = document.querySelector(".profil-group");
+  if (group) group.addEventListener("input", function(){
+    profilStatus("Masz niezapisane zmiany profilu — kliknij „Zapisz profil”.");
+  });
+  document.getElementById("profil-zapisz").addEventListener("click", function(){
+    var next = readProfilForm(), old = profilJednostki;
+    if (!storeProfil(next)){
+      toast("Nie udało się zapisać profilu w przeglądarce (brak miejsca albo tryb prywatny).");
+      return;
+    }
+    profilJednostki = next;
+    renderProfilForm();
+    proposeProfilFill(old, "Profil jednostki zapisany.");
+  });
+  document.getElementById("profil-uzupelnij").addEventListener("click", function(){
+    if (profilFormDirty()){
+      toast("Najpierw zapisz profil przyciskiem „Zapisz profil” — uzupełniam tylko z zapisanego profilu.");
+      return;
+    }
+    if (!profilHasData(profilJednostki)){
+      toast("Profil jednostki jest pusty — wpisz dane i zapisz profil.");
+      return;
+    }
+    var n = applyProfilToDoc(state.tab);
+    if (n){ renderForm(); renderPreview(); saveState(); }
+    toast(n ? "Uzupełniono " + n + (n === 1 ? " puste pole" : " pustych pól")
+              + " bieżącego dokumentu z profilu jednostki."
+            : "Bieżący dokument nie ma pustych pól, które można uzupełnić z profilu.");
+  });
+  document.getElementById("profil-wyczysc").addEventListener("click", function(){
+    if (!profilHasData(profilJednostki) && !profilHasData(readProfilForm())){
+      toast("Profil jednostki jest już pusty.");
+      return;
+    }
+    if (!window.confirm("Wyczyścić profil jednostki zapisany w tej przeglądarce?\n"
+        + "Dokumenty i szkice zostaną bez zmian — zniknie tylko profil do podstawiania danych."))
+      return;
+    try{ localStorage.removeItem(PROFIL_KEY); }catch(e){}
+    profilJednostki = blankProfil();
+    renderProfilForm();
+    toast("Profil jednostki wyczyszczony.");
+  });
+  document.getElementById("profil-eksport").addEventListener("click", function(){
+    if (profilFormDirty()){
+      toast("Najpierw zapisz profil przyciskiem „Zapisz profil” — eksportuję zapisany profil.");
+      return;
+    }
+    if (!profilHasData(profilJednostki)){
+      toast("Profil jednostki jest pusty — nie ma czego eksportować.");
+      return;
+    }
+    var payload = {typ:"profil-jednostki-osp", wersja:1, profil:profilJednostki};
+    var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    downloadBlob(blob, "profil-" + safeName(trim(profilJednostki.nazwa) || "osp") + ".json");
+    toast("Pobrano plik z profilem jednostki (JSON).");
+  });
+  var fileInput = document.getElementById("profil-plik");
+  document.getElementById("profil-import").addEventListener("click", function(){
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (!f) return;
+    if (f.size > 262144){
+      toast("Plik jest za duży jak na profil jednostki — wybierz plik JSON wyeksportowany z kreatora.");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function(){ toast("Nie udało się odczytać pliku z profilem."); };
+    reader.onload = function(){
+      var parsed = null;
+      try{ parsed = JSON.parse(String(reader.result || "")); }catch(e){}
+      var candidate = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        && parsed.profil && typeof parsed.profil === "object" ? parsed.profil : parsed;
+      var next = normalizeProfil(candidate);
+      if (!next || !profilHasData(next)){
+        toast("To nie jest prawidłowy plik profilu jednostki (JSON z kreatora) — profil pozostał bez zmian.");
+        return;
+      }
+      if (profilHasData(profilJednostki)
+          && !window.confirm("Zaimportować profil z pliku i nadpisać profil zapisany w tej przeglądarce?\n"
+              + "Dokumenty i szkice zostaną bez zmian."))
+        return;
+      var old = profilJednostki;
+      if (!storeProfil(next)){
+        toast("Nie udało się zapisać zaimportowanego profilu w przeglądarce (brak miejsca albo tryb prywatny).");
+        return;
+      }
+      profilJednostki = next;
+      renderProfilForm();
+      proposeProfilFill(old, "Profil jednostki zaimportowany.");
+    };
+    reader.readAsText(f);
+  });
+}
+
 /* ---------------- Przełączanie i zdarzenia ---------------- */
 function groupOfTab(tab){
   var b = document.querySelector('[data-tab="' + tab + '"]');
@@ -10289,6 +10847,7 @@ document.querySelectorAll("[data-tab]").forEach(function(btn){
     var tab = btn.getAttribute("data-tab");
     if (state.tab!==tab){
       state.tab=tab;
+      applyProfilToDoc(tab); /* profil jednostki: tylko puste pola */
       /* Nowy dokument: formularz i podgląd celowo wracają na górę. */
       formScrollReset = true; previewScrollReset = true; pendingFollowEl = null;
       renderAll();
@@ -10399,6 +10958,7 @@ formCol.addEventListener("input", function(e){
     renderPreview(); saveState();
   } else if (el.hasAttribute("data-bind")){
     doc[el.getAttribute("data-bind")] = el.value;
+    profilMarkTouched(state.tab, el.getAttribute("data-bind"));
     if ((state.tab==="wzprotokol" && el.getAttribute("data-bind")==="rodzaj") || (state.tab==="wzzawiadomienie" && el.getAttribute("data-bind")==="rodzajZebrania")){
       var isWyb = el.value==="wyborcze" || el.value==="sprawozdawczo-wyborcze";
       var cur = (doc.porzadek||[]).join("\n");
@@ -10454,6 +11014,7 @@ formCol.addEventListener("click", function(e){
     var snapshotDemo = JSON.parse(JSON.stringify(doc));
     var tabDemo = state.tab;
     state[tabDemo] = DOCS[tabDemo].demo();
+    profilMarkAllTouched(tabDemo); /* dane przykładowe nie są nadpisywane z profilu */
     renderForm(); renderPreview(); saveState();
     toast("Wypełniono przykładowymi danymi. Zmień je na dane swojej jednostki albo wyczyść formularz.", "Cofnij", function(){
       state[tabDemo] = snapshotDemo; renderForm(); renderPreview(); saveState();
@@ -10598,6 +11159,8 @@ document.getElementById("modal-confirm").addEventListener("click", function(){
   var tab = state.tab;
   var snapshot = JSON.parse(JSON.stringify(state[tab]));
   state[tab] = DOCS[tab].blank();
+  profilResetTouched(tab);
+  applyProfilToDoc(tab); /* czysty formularz dostaje dane z profilu */
   formScrollReset = true; previewScrollReset = true; pendingFollowEl = null;
   renderForm(); renderPreview(); saveState();
   toast("Formularz wyczyszczony.", "Cofnij", function(){
@@ -11985,25 +12548,28 @@ try{
 
 /* ---------------- Kolory panelu (paleta) ---------------- */
 var PALETTE_KEY = "generator-osp-kolory";
-var PALETTE_META = {strazacka:"#262b33", granatowa:"#173a6b", jasna:"#fafafa"};
-function applyPalette(palette){
-  if (["strazacka","granatowa","jasna"].indexOf(palette)<0) palette = "strazacka";
+var PALETTE_META = {strazacka:"#262b33", granatowa:"#173a6b", jasna:"#eef0f3"};
+function applyPalette(palette, saveChoice){
+  if (["strazacka","granatowa","jasna"].indexOf(palette)<0) palette = "jasna";
   document.body.setAttribute("data-palette", palette);
-  document.querySelectorAll("[data-palette]").forEach(function(btn){
+  document.querySelectorAll("button[data-palette]").forEach(function(btn){
     btn.setAttribute("aria-pressed", btn.getAttribute("data-palette")===palette ? "true" : "false");
   });
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", PALETTE_META[palette]);
-  try{
-    localStorage.setItem(PALETTE_KEY, palette);
-    localStorage.setItem("osp-kolory", palette);
-  }catch(e){}
+  if (saveChoice) {
+    try{
+      localStorage.setItem(PALETTE_KEY, palette);
+      localStorage.setItem("osp-kolory", palette);
+      localStorage.setItem("osp-kolory-wybor-v2", "1");
+    }catch(e){}
+  }
   requestAnimationFrame(scalePreview);
 }
-document.querySelectorAll("[data-palette]").forEach(function(btn){
-  btn.addEventListener("click", function(){ applyPalette(btn.getAttribute("data-palette")); });
+document.querySelectorAll("button[data-palette]").forEach(function(btn){
+  btn.addEventListener("click", function(){ applyPalette(btn.getAttribute("data-palette"), true); });
 });
-try{ applyPalette(localStorage.getItem("osp-kolory") || localStorage.getItem(PALETTE_KEY) || "strazacka"); }catch(e){ applyPalette("strazacka"); }
+try{ applyPalette(document.body.getAttribute("data-palette") || "jasna", false); }catch(e){ applyPalette("jasna", false); }
 
 
 /* ---------------- Szuflada: panel z lewej strony ----------------
@@ -12093,6 +12659,7 @@ function drawerFocusables(){
     if (el.closest(".rail-bar") && !rail) return false;
     if (el.closest(".drawer-inner") && rail) return false;
     if (el.hasAttribute("data-tab") && el.closest(".tab-group.collapsed")) return false;
+    if (el.closest(".profil-group.collapsed") && !el.hasAttribute("data-group-toggle")) return false;
     if (isMobileDrawer() && el.id==="drawer-rail-btn") return false;
     if (!isMobileDrawer() && el.id==="drawer-close") return false;
     if (hasLayout && el.offsetParent===null && el.getClientRects().length===0) return false;
@@ -12168,7 +12735,7 @@ function initDrawer(){
     var fc = document.getElementById("form-col");
     var open = fc ? fc.classList.toggle("intro-open") : false;
     introToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    introToggle.textContent = open ? "Zwiń opis kreatora" : "Pokaż opis kreatora";
+    introToggle.textContent = open ? "Zwiń wyjaśnienie" : "Jak to działa?";
   });
   document.addEventListener("keydown", function(e){
     if (e.key!=="Tab" || !isMobileDrawer() || !drawerMobileOpen) return;
@@ -12190,6 +12757,8 @@ function initDrawer(){
 
 /* ---------------- Start ---------------- */
 initGroups();
+initProfil();
+applyProfilToDoc(state.tab); /* otwarcie bieżącego dokumentu: puste pola z profilu */
 initDrawer();
 initPreviewTools();
 renderAll();
