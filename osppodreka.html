@@ -58,6 +58,8 @@
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;font-size:16px}
+  /* Duże litery: skalujemy rem całej strony (samo body nie ruszało elementów w rem) */
+  html.big-letters{font-size:19px}
   body.theme-simple{font-size:19px}
   body{
     margin:0;background:var(--bg);color:var(--ink);
@@ -246,7 +248,13 @@
        dlatego migruje na jasną; granatowa/jasna były wyborem ręcznym. */
     if ((explicit && ["strazacka","granatowa","jasna"].indexOf(p) >= 0) || p === "granatowa" || p === "jasna") document.body.setAttribute("data-palette", p);
     else document.body.setAttribute("data-palette", "jasna");
-    if (localStorage.getItem("osp-duze-litery") === "1") document.body.classList.add("theme-simple");
+    var themeColors = {jasna:"#f2f3f5", strazacka:"#17181c", granatowa:"#0d1b2e"};
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", themeColors[document.body.getAttribute("data-palette")] || themeColors.jasna);
+    if (localStorage.getItem("osp-duze-litery") === "1") {
+      document.body.classList.add("theme-simple");
+      document.documentElement.classList.add("big-letters");
+    }
   }catch(e){}
 })();
 </script>
@@ -343,18 +351,18 @@
             <span class="action"><span class="action-inner">Wesprzyj na Siepomaga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
           </a>
         </div>
-        <div class="konto-box" id="konto-box" hidden>
+        <div class="konto-box" id="konto-box">
           <h3>Przelew na konto jednostki</h3>
           <p>Ochotnicza Straż Pożarna w Białogrądach</p>
           <div class="copy-grid">
             <button type="button" class="copy-row" id="copy-konto" aria-label="Kopiuj numer konta bankowego">
               <span class="copy-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Numer konta bankowego <span class="copy-hint">· kliknij aby skopiować</span></span>
-              <span class="copy-value" id="konto-nr"></span>
+              <span class="copy-value" id="konto-nr">56 8768 1013 1303 3268 2000 0010</span>
               <span class="copy-state" aria-live="polite"></span>
             </button>
             <button type="button" class="copy-row" id="copy-tytul" aria-label="Kopiuj wymagany tytuł przelewu">
               <span class="copy-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Wymagany tytuł przelewu <span class="copy-hint">· kliknij aby skopiować</span></span>
-              <span class="copy-value" id="konto-tytul"></span>
+              <span class="copy-value" id="konto-tytul">Darowizna na cele statutowe dla OSP Białogrady</span>
               <span class="copy-state" aria-live="polite"></span>
             </button>
           </div>
@@ -471,11 +479,14 @@ const SUPPORT_LINKS = {
 /* ===== Kolorystyka i duże litery (wspólne ustawienia stron OSP) ===== */
 (function(){
   var paletteBtns = Array.prototype.slice.call(document.querySelectorAll("[data-palette-btn]"));
+  var themeColors = {jasna:"#f2f3f5", strazacka:"#17181c", granatowa:"#0d1b2e"};
   function syncPalette(){
     var current = document.body.getAttribute("data-palette") || "jasna";
     paletteBtns.forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.getAttribute("data-palette-btn") === current ? "true" : "false");
     });
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", themeColors[current] || themeColors.jasna);
   }
   paletteBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -493,10 +504,13 @@ const SUPPORT_LINKS = {
 
   var bigBtn = document.getElementById("big-letters-btn");
   function syncBig(){
-    bigBtn.setAttribute("aria-pressed", document.body.classList.contains("theme-simple") ? "true" : "false");
+    var on = document.body.classList.contains("theme-simple");
+    document.documentElement.classList.toggle("big-letters", on);
+    bigBtn.setAttribute("aria-pressed", on ? "true" : "false");
   }
   bigBtn.addEventListener("click", function(){
     var on = document.body.classList.toggle("theme-simple");
+    document.documentElement.classList.toggle("big-letters", on);
     try{ localStorage.setItem("osp-duze-litery", on ? "1" : "0"); }catch(e){}
     syncBig();
   });
