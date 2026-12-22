@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#262b33" />
+<meta name="theme-color" content="#eef0f3" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262b33'/%3E%3Cpath d='M32 10c5 7 11 11.5 11 19a11 11 0 1 1-22 0c0-7.5 6-12 11-19z' fill='%23c8102e'/%3E%3Cpath d='M32 30c2.4 3.2 5 5.2 5 8.4a5 5 0 1 1-10 0c0-3.2 2.6-5.2 5-8.4z' fill='%23ffffff'/%3E%3C/svg%3E" />
 <title>Narzędzia OSP — mapa hydrantów i kalkulatory | OSP Białogrady</title>
 <meta name="description" content="Darmowe narzędzia dla jednostek OSP działające w przeglądarce: mapa hydrantów z OpenStreetMap, kalkulator strat ciśnienia i kalkulator ekwiwalentu. Bez kont, dane zostają w przeglądarce użytkownika." />
@@ -23,29 +23,34 @@
 <style>
   :root{
     color-scheme: light dark;
-    /* Paleta domyślna „Strażacka” — wspólna dla generatora, narzędzi i testów OSP */
+    /* Paleta bazowa „Strażacka” (domyślna jest „Jasna”) — wspólna dla generatora, narzędzi i testów OSP */
     --bg:#faf7f2; --panel:#ffffff; --panel-2:#f6f1e8; --ink:#1d2126; --muted:#5f646b;
-    --border:#e3ddd0; --border-strong:#c9c0ab; --navy:#262b33; --navy-ink:#ffffff;
+    --border:#eae4d7; --border-strong:#d6ccb8; --navy:#262b33; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.1);
     --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --ok:#157347; --warn:#9a6700; --warn-bg:#fff6e0;
     --link:#a30d26; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --bad-ink:#a30d26;
-    --shadow:0 1px 2px rgba(38,34,24,.06),0 8px 28px rgba(38,34,24,.08);
-    --radius:14px;
+    --shadow:0 1px 2px rgba(38,34,24,.04),0 10px 30px rgba(38,34,24,.06);
+    --radius:16px;
   }
   body[data-palette="granatowa"]{
     --bg:#edf0f4; --panel:#ffffff; --panel-2:#f2f5f9; --ink:#17202b; --muted:#5b6b7c;
-    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#173a6b; --navy-ink:#ffffff;
+    --border:#e0e7ef; --border-strong:#c3d0de; --navy:#173a6b; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
     --red:#2563eb; --red-dark:#1d4ed8; --accent-soft:#e8effc; --link:#173a6b; --bad-ink:#1d4ed8;
-    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    --shadow:0 1px 2px rgba(20,35,55,.04),0 10px 30px rgba(20,35,55,.06);
   }
   body[data-palette="jasna"]{
     color-scheme: light;
-    --bg:#fafafa; --panel:#ffffff; --panel-2:#f5f5f4; --ink:#1c1c1e; --muted:#5f6368;
-    --border:#e4e4e2; --border-strong:#c9c9c6; --navy:#f1f1ef; --navy-ink:#1c1c1e;
-    --topbar-ink:#1c1c1e; --topbar-ink-soft:#4b4f55; --shield-bg:rgba(28,28,30,.06);
-    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26; --bad-ink:#a30d26;
-    --shadow:0 1px 2px rgba(28,28,30,.05),0 8px 28px rgba(28,28,30,.07);
+    /* Domyślna paleta „Jasna” — styl strony głównej OSP Białogrady: chłodne jasnoszare tło,
+       białe karty, prawie czarne nagłówki, czerwień tylko jako akcent. */
+    --bg:#eef0f3; --panel:#ffffff; --panel-2:#e7eaee; --ink:#101418; --muted:#525b66;
+    --border:#d9dee5; --border-strong:#bcc5d1; --navy:#e9edf1; --navy-ink:#101418;
+    --topbar-ink:#101418; --topbar-ink-soft:#525b66; --shield-bg:#f9dde1;
+    --red:#c8102e; --red-dark:#9e0c24; --accent-soft:#fbe7ea; --link:#9e0c24; --bad-ink:#9e0c24;
+    --danger:#c8102e; --danger-soft:#fbe7ea; --danger-ink:#9e0c24;
+    --ok:#157347; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --warn:#8a5a00; --warn-bg:#fff6e0;
+    --shadow:0 1px 2px rgba(16,20,24,.04),0 10px 30px rgba(16,20,24,.06);
+    --radius:24px;
   }
   @media (prefers-color-scheme: dark){
     body[data-palette="strazacka"]{
@@ -75,7 +80,7 @@
   button{cursor:pointer}
   :focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px;border-radius:6px}
 
-  .topbar{background:var(--navy);color:var(--topbar-ink);border-bottom:4px solid var(--red)}
+  .topbar{background:var(--navy);color:var(--topbar-ink);border-bottom:3px solid var(--red)}
   .topbar-inner{max-width:1200px;margin:0 auto;padding:24px 24px 20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
   .topbar h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
   .topbar p{margin:8px 0 0;max-width:760px;color:var(--topbar-ink-soft);font-size:15px}
@@ -95,40 +100,41 @@
   .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-strong);margin-right:7px;vertical-align:-2px}
   .sw-strazacka{background:linear-gradient(135deg,#262b33 50%,#c8102e 50%)}
   .sw-granatowa{background:linear-gradient(135deg,#173a6b 50%,#2563eb 50%)}
-  .sw-jasna{background:linear-gradient(135deg,#fafafa 50%,#c8102e 50%)}
+  .sw-jasna{background:linear-gradient(135deg,#e7eaee 55%,#c8102e 55%)}
   @media (max-width:860px){.header-controls{align-items:flex-start;margin-left:0;width:100%}.header-switch{border-radius:18px}
     .topbar-inner{padding:16px 16px 18px;gap:12px}.topbar nav{gap:4px 16px}.topbar .shield{width:40px;height:40px}}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 56px}
+  .wrap{max-width:1200px;margin:0 auto;padding:26px 24px 60px}
   .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
   .tabs{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow);flex-wrap:wrap}
   .tabs button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted);min-height:44px;transition:background .15s,color .15s}
   .tabs button[aria-selected="true"]{background:var(--red);color:#fff}
   .toolbar .spacer{flex:1}
 
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
-  .card h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
-  .card .lead{margin:0 0 18px;color:var(--muted);max-width:820px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .card h2{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+  .card .lead{margin:0 0 20px;color:var(--muted);max-width:760px;font-size:15.5px;line-height:1.55}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
   @media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:16px 14px 48px}.card{padding:16px}}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
   .field .fhint{font-size:13px;color:var(--muted);margin-top:4px}
-  .field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);min-height:46px}
+  .field input,.field select{width:100%;padding:11px 13px;border:1px solid var(--border-strong);border-radius:12px;background:var(--panel);min-height:46px}
+  .field input:focus,.field select:focus,table.ekw input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:520px){.field-row{grid-template-columns:1fr}}
-  .check-field{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--panel-2);margin-bottom:14px;cursor:pointer}
+  .check-field{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:13px 14px;background:var(--panel-2);margin-bottom:16px;cursor:pointer}
   .check-field input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
   .check-field span{font-size:14px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--ink);font-weight:700;padding:11px 18px;min-height:46px;box-shadow:var(--shadow);text-decoration:none}
-  .btn:hover{border-color:var(--muted)}
-  .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-weight:600;padding:11px 18px;min-height:46px;text-decoration:none;transition:border-color .15s,background .15s}
+  .btn:hover{border-color:var(--border-strong);background:var(--panel-2)}
+  .btn-primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;box-shadow:0 4px 14px color-mix(in srgb,var(--red) 28%,transparent)}
   .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
-  .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+  .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink);font-weight:700}
   body[data-palette="jasna"] .btn-navy{border-color:var(--border-strong)}
   .btn[disabled]{opacity:.55;cursor:wait}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
   .result h3{margin:0 0 12px;font-size:16px;font-weight:800}
   .result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
   .result dt{color:var(--muted);font-size:14px}
@@ -138,7 +144,7 @@
   .verdict.ok{background:var(--ok-bg);color:var(--ok-ink)}
   .verdict.bad{background:var(--accent-soft);color:var(--bad-ink)}
   .verdict.warn{background:var(--warn-bg);color:var(--warn)}
-  .note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
+  .note{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.55;margin:16px 0}
   .sources{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
   .sources h3{font-size:14px;color:var(--ink);margin:0 0 8px}
   .sources ul{margin:0;padding-left:18px}
@@ -165,7 +171,7 @@
   .search-results li:last-child button{border-bottom:0}
   .search-results li button:hover{background:var(--panel-2)}
   .radius-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
-  .radius-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+  .radius-row button{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px}
   .radius-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
   .status{font-size:14px;color:var(--muted);margin:10px 0}
   .status.error{color:var(--bad-ink);font-weight:700}
@@ -186,7 +192,7 @@
   /* Ekwiwalent */
   .table-scroll{overflow-x:auto}
   table.ekw{width:100%;border-collapse:collapse;font-size:14.5px}
-  table.ekw th,table.ekw td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:middle}
+  table.ekw th,table.ekw td{border-bottom:1px solid var(--border);padding:10px 6px;text-align:left;vertical-align:middle}
   table.ekw th{font-size:13px;color:var(--muted)}
   table.ekw input{width:100%;padding:9px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--panel);min-height:44px}
   table.ekw input.num{width:84px;text-align:right}
@@ -203,6 +209,21 @@
     table.ekw td.sum{text-align:left;align-self:center}
     table.ekw tfoot tr{display:flex;justify-content:space-between}
   }
+  /* Zwijane wyjaśnienia: metodyka, podstawa prawna, źródła */
+  .how{margin-top:22px;border-top:1px solid var(--border);padding-top:6px}
+  .how>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 2px;cursor:pointer;
+    font-weight:700;font-size:14.5px;color:var(--muted);list-style:none}
+  .how>summary::-webkit-details-marker{display:none}
+  .how>summary::after{content:"";width:9px;height:9px;margin-left:auto;flex:0 0 auto;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+  .how[open]>summary::after{transform:rotate(225deg)}
+  .how>summary:hover{color:var(--ink)}
+  .how .sources,.how .osp-credits{border-top:0;margin-top:4px;padding-top:6px}
+  .attribution-line{margin:18px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+  .attribution-line a{color:var(--link);font-weight:600}
+  body.theme-simple .how>summary{font-size:18px;color:#000;min-height:56px}
+  body.theme-simple .attribution-line{font-size:16px;color:#1a1a1a}
+  body.theme-simple .attribution-line a{color:#000}
   .print-only{display:none}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   footer{max-width:1200px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13.5px}
@@ -255,6 +276,9 @@
     .print-only{display:block}
     table.ekw input{border:0;padding:2px;min-height:0}
     .row-del{display:none}
+    .how{border-top:1px solid #999}
+    .how>summary{display:none}
+    details.how::details-content{content-visibility:visible;display:block}
   }
 
   /* ============ Wysuwany panel z lewej (szuflada) — wzorzec wspólny stron OSP ============ */
@@ -282,7 +306,7 @@
   .drawer-section:first-child{margin-top:4px}
   .drawer-section-title{margin:0 4px 6px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--topbar-ink-soft)}
   .drawer-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:10px;
-    background:transparent;color:var(--topbar-ink-soft);font-weight:700;font-size:15px;text-decoration:none;min-height:46px}
+    background:transparent;color:var(--topbar-ink-soft);font-weight:600;font-size:15px;text-decoration:none;min-height:46px}
   .drawer-item:hover{background:var(--shield-bg);color:var(--topbar-ink)}
   .drawer-item svg{width:22px;height:22px;flex:0 0 auto}
   .drawer-item[aria-current]{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--topbar-ink);box-shadow:inset 4px 0 0 var(--red)}
@@ -395,7 +419,8 @@
     #map-layout{order:5}
     #panel-mapa>.lead{order:6;margin-top:14px}
     #panel-mapa>.note{order:7}
-    #panel-mapa>.osp-credits{order:8}
+    #panel-mapa>.how{order:8}
+    #panel-mapa>.attribution-line{order:8}
     .search-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .search-row .grow{grid-column:1/-1;min-width:0}
     .search-row .btn{min-height:52px;font-size:16px}
@@ -493,15 +518,95 @@
     .leaflet-bottom{bottom:0 !important}
     #map .leaflet-top.leaflet-left{top:0 !important;bottom:auto !important}
   }
+
+  .osp-privacy{margin:10px 0}
+  .osp-privacy summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center}
+  .osp-privacy p{margin:6px 0 0}
+
+  /* Domyślna jasna kolorystyka: lekka szuflada i nagłówek, czerwień tylko jako akcent. */
+  body[data-palette="jasna"] .drawer{border-right:1px solid var(--border);box-shadow:8px 0 28px rgba(16,20,24,.08)}
+  body[data-palette="jasna"] .drawer-item[aria-current],
+  body[data-palette="jasna"] .drawer-link.is-active,
+  body[data-palette="jasna"] .drawer-link[aria-current="page"]{background:var(--accent-soft);color:var(--red-dark)}
+  body[data-palette="jasna"] .drawer .theme-switch button[aria-pressed="true"]{background:var(--red);color:#fff}
+  body[data-palette="jasna"] .radius-row button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
+  body[data-palette="jasna"] .btn-navy{background:var(--panel);color:var(--ink);border-color:var(--border-strong)}
+  body[data-palette="jasna"] .mode-row button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  /* Eyebrow jak na stronie głównej: czerwone wersaliki z dużym światłem liter. */
+  .eyebrow,.topbar p.eyebrow,.card p.eyebrow,.styles-panel p.eyebrow{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);line-height:1.4}
+  body.theme-simple .eyebrow,body.theme-simple .topbar p.eyebrow,body.theme-simple .card p.eyebrow,body.theme-simple .styles-panel p.eyebrow{font-size:15px;color:#b00020}
+  body.theme-simple:not([data-palette="jasna"]) .topbar p.eyebrow{color:#ffb3c0}
+
+  /* Styl strony głównej w palecie Jasna: spokojny nagłówek, okrągła jasnoczerwona ikona, mocno zaokrąglone karty. */
+  body[data-palette="jasna"]:not(.theme-simple) .topbar{border-bottom:1px solid var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar h1,body[data-palette="jasna"]:not(.theme-simple) .card h2{color:#101418}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-head .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-brand .drawer-shield{border-radius:50%;background:var(--shield-bg)}
+  body[data-palette="jasna"]:not(.theme-simple) .card,body[data-palette="jasna"]:not(.theme-simple) .result{border-radius:24px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item,body[data-palette="jasna"]:not(.theme-simple) .drawer-link{border-radius:14px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer .tab-group,body[data-palette="jasna"]:not(.theme-simple) .drawer .theme-switch{background:var(--panel);border-color:var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link svg{color:var(--red)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item[aria-current] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link[aria-current="page"] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link.is-active svg{color:var(--red-dark)}
+
+  /* Duże litery w domyślnej palecie: wysoki kontrast na jasnym tle, bez czarnego panelu. */
+  body.theme-simple[data-palette="jasna"]{--navy:#ffffff;--navy-ink:#000000;--topbar-ink:#000000;--topbar-ink-soft:#000000;--shield-bg:#fbe7ea}
+  body.theme-simple[data-palette="jasna"] .topbar,
+  body.theme-simple[data-palette="jasna"] .drawer{background:#ffffff;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer{border-right:3px solid #b00020}
+  body.theme-simple[data-palette="jasna"] .topbar p,
+  body.theme-simple[data-palette="jasna"] .topbar .back-link,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test strong,
+  body.theme-simple[data-palette="jasna"] .current-doc,
+  body.theme-simple[data-palette="jasna"] .current-doc strong,
+  body.theme-simple[data-palette="jasna"] .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-section-title,
+  body.theme-simple[data-palette="jasna"] .drawer-group-label,
+  body.theme-simple[data-palette="jasna"] .drawer-h,
+  body.theme-simple[data-palette="jasna"] .drawer-foot,
+  body.theme-simple[data-palette="jasna"] .drawer-foot a,
+  body.theme-simple[data-palette="jasna"] .drawer-item,
+  body.theme-simple[data-palette="jasna"] .drawer-link{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item:hover,
+  body.theme-simple[data-palette="jasna"] .drawer-link:hover{background:#e7eaee;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item[aria-current],
+  body.theme-simple[data-palette="jasna"] .drawer-link.is-active,
+  body.theme-simple[data-palette="jasna"] .drawer-link[aria-current="page"]{background:#b00020;color:#ffffff;box-shadow:inset 6px 0 0 #ffffff}
+  body.theme-simple[data-palette="jasna"] .drawer-close,
+  body.theme-simple[data-palette="jasna"] .drawer-toggle,
+  body.theme-simple[data-palette="jasna"] .drawer-head-btn,
+  body.theme-simple[data-palette="jasna"] .hamburger-btn,
+  body.theme-simple[data-palette="jasna"] .topbar .hamburger{background:#ffffff;color:#000000;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group{background:#ffffff;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"],
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel h2,
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel .hint,
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn .sname{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head:hover,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"]:hover{background:#e7eaee;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-count{background:#ffffff;border-color:#000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-chev{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn{background:#ffffff;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn-navy,
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn:not(.btn-primary){background:#ffffff;border:2px solid #000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn{background:#ffffff;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn.has-active{background:#b00020;border-color:#b00020;color:#ffffff}
 </style>
 </head>
-<body data-palette="strazacka">
+<body data-palette="jasna">
 <script>
 /* Wspólny wybór kolorów i dużych liter dla stron OSP Białogrady (ta sama domena) */
 (function(){
   try{
     var p = localStorage.getItem("osp-kolory") || localStorage.getItem("generator-osp-kolory");
-    if (["strazacka","granatowa","jasna"].indexOf(p) >= 0) document.body.setAttribute("data-palette", p);
+    var explicit = localStorage.getItem("osp-kolory-wybor-v2") === "1";
+    /* Stara „strazacka” bez znacznika mogła zostać zapisana automatycznie jako domyślna,
+       dlatego migruje na jasną; granatowa/jasna były wyborem ręcznym. */
+    if ((explicit && ["strazacka","granatowa","jasna"].indexOf(p) >= 0) || p === "granatowa" || p === "jasna") document.body.setAttribute("data-palette", p);
+    else document.body.setAttribute("data-palette", "jasna");
     if (localStorage.getItem("osp-duze-litery") === "1") document.body.classList.add("theme-simple");
   }catch(e){}
 })();
@@ -518,6 +623,7 @@
   <nav aria-label="Nawigacja Narzędzi OSP">
     <div class="drawer-section">
       <p class="drawer-section-title" id="drawer-pages-title">Strony OSP</p>
+      <a class="drawer-item" href="narzedzia_dla_OSP" title="Narzędzia dla OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">Narzędzia dla OSP</span></a>
       <a class="drawer-item" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="drawer-label">Generator dokumentów</span></a>
       <a class="drawer-item" href="narzedzia_OSP" aria-current="page" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1.4a4 4 0 0 1-5 4.4L8 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span class="drawer-label">Narzędzia OSP</span></a>
       <a class="drawer-item" href="testy_OSP" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 14 2 2 3.5-4"/></svg><span class="drawer-label">Testy OSP</span></a>
@@ -536,9 +642,9 @@
       <div class="drawer-group" role="group" aria-label="Kolory panelu">
         <p class="drawer-group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-.9 1.7-1.8 0-.8-.6-1.3-.6-2.2 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/></svg>Kolory</p>
         <div class="drawer-choice-row">
-          <button type="button" class="drawer-choice" data-palette-btn="strazacka" aria-pressed="true"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
+          <button type="button" class="drawer-choice" data-palette-btn="jasna" aria-pressed="true"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
+          <button type="button" class="drawer-choice" data-palette-btn="strazacka" aria-pressed="false"><span class="swatch sw-strazacka" aria-hidden="true"></span>Strażacka</button>
           <button type="button" class="drawer-choice" data-palette-btn="granatowa" aria-pressed="false"><span class="swatch sw-granatowa" aria-hidden="true"></span>Granatowa</button>
-          <button type="button" class="drawer-choice" data-palette-btn="jasna" aria-pressed="false"><span class="swatch sw-jasna" aria-hidden="true"></span>Jasna</button>
         </div>
       </div>
       <div class="drawer-group" role="group" aria-label="Wygląd panelu">
@@ -562,9 +668,10 @@
     <button type="button" class="drawer-toggle" id="drawer-toggle" aria-expanded="true" aria-controls="osp-drawer" aria-label="Zwiń menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="shield" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg></div>
     <div class="header-main">
+      <p class="eyebrow">OSP Białogrady · Narzędzia</p>
       <h1>Narzędzia OSP</h1>
       <span class="active-tool" id="active-tool-label">Mapa hydrantów</span>
-      <p>Darmowe narzędzia dla jednostek OSP do pracy w remizie i przy planowaniu: mapa hydrantów, kalkulator strat ciśnienia i kalkulator ekwiwalentu. Bez kont i bez zapisywania danych przez tę stronę — narzędzia działają w całości w przeglądarce, a mapa wysyła zapytanie o wybrany punkt do OpenStreetMap, żeby pobrać hydranty.</p>
+      <p>Mapa hydrantów, straty ciśnienia i ekwiwalent — za darmo, bez konta, prosto w przeglądarce. Dane zostają u Ciebie; tylko mapa pyta OpenStreetMap o hydranty w wybranym miejscu.</p>
     </div>
   </div>
 </header>
@@ -572,8 +679,9 @@
 <main class="wrap">
   <!-- ============ MAPA HYDRANTÓW ============ -->
   <section class="card" id="panel-mapa" role="region" aria-labelledby="heading-mapa">
+    <p class="eyebrow">01 · Mapa</p>
     <h2 id="heading-mapa" tabindex="-1">Mapa hydrantów i punktów czerpania wody</h2>
-    <p class="lead">Wyszukaj miejscowość lub adres, użyj swojej lokalizacji albo kliknij punkt na mapie. Narzędzie pobierze z OpenStreetMap hydranty, punkty ssawne, zbiorniki ppoż. i stawy przeciwpożarowe w wybranym promieniu i ułoży je od najbliższego.</p>
+    <p class="lead">Wpisz miejscowość, użyj lokalizacji albo kliknij punkt na mapie — pokażemy hydranty i punkty czerpania wody z OpenStreetMap, od najbliższego.</p>
 
     <div class="field no-print" id="map-search-field">
       <label for="map-search">Miejscowość lub adres</label>
@@ -583,7 +691,7 @@
         <button class="btn btn-navy" id="map-geo-btn" type="button">Moja lokalizacja</button>
       </div>
       <ul class="search-results" id="map-search-results" hidden></ul>
-      <div class="fhint">Możesz też kliknąć dowolne miejsce na mapie — stanie się środkiem poszukiwań.</div>
+      <div class="fhint">Możesz też kliknąć miejsce na mapie.</div>
     </div>
 
     <div class="field no-print" id="map-radius-field">
@@ -596,7 +704,7 @@
       </div>
       <label class="check-field" for="map-potential">
         <input type="checkbox" id="map-potential" checked />
-        <span>Pokaż też <strong>potencjalne źródła wody</strong> — zbiorniki wodne i wieże ciśnień z mapy, które <em>nie</em> są oznaczone jako przeciwpożarowe (niebieskie znaczniki). Mogą się przydać, ale wymagają sprawdzenia dojazdu i możliwości poboru.</span>
+        <span>Pokaż też <strong>potencjalne źródła wody</strong> (niebieskie znaczniki) — zbiorniki i wieże ciśnień, które nie są oznaczone jako ppoż. Dojazd sprawdź w terenie.</span>
       </label>
     </div>
 
@@ -625,8 +733,11 @@
       </div>
     </div>
 
-    <div class="note"><strong>Uwaga:</strong> dane OpenStreetMap tworzą wolontariusze i mogą być niekompletne lub nieaktualne. Brak hydranta na tej mapie <strong>nie oznacza</strong>, że nie ma go w terenie. Mapa jest narzędziem pomocniczym — nie zastępuje ewidencji sieci wodociągowej, rozpoznania ani weryfikacji w terenie przed akcją.</div>
+    <div class="note"><strong>Uwaga:</strong> dane z OpenStreetMap tworzą wolontariusze — mogą być niekompletne. Brak hydranta na mapie nie znaczy, że nie ma go w terenie. To pomoc przy planowaniu, nie zamiennik rozpoznania.</div>
 
+    <p class="attribution-line">Dane: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>) · Mapa: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause).</p>
+    <details class="how">
+      <summary>Jak to działa? Źródła i licencje</summary>
     <div class="osp-credits">
       <p><strong>Źródła danych i oprogramowania:</strong>
       Dane mapy i hydrantów: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
@@ -644,12 +755,14 @@
       <p>Znaczniki wg wiki OSM: <span class="formula">emergency=fire_hydrant / suction_point / water_tank / fire_water_pond</span>, a warstwa potencjalnych źródeł: <span class="formula">natural=water</span> i <span class="formula">man_made=water_tower</span>.
       Znasz hydrant, którego tu nie ma? <a href="https://www.openstreetmap.org/edit?editor=id" target="_blank" rel="noopener">Dopisz go w edytorze OpenStreetMap (iD)</a> — pojawi się na tej mapie dla wszystkich jednostek.</p>
     </div>
+    </details>
   </section>
 
   <!-- ============ STRATY CIŚNIENIA ============ -->
   <section class="card" id="panel-cisnienie" role="region" aria-labelledby="heading-cisnienie" hidden>
+    <p class="eyebrow">02 · Kalkulator</p>
     <h2 id="heading-cisnienie" tabindex="-1">Kalkulator strat ciśnienia w linii wężowej</h2>
-    <p class="lead">Sprawdź, czy linia „dociągnie”: ile ciśnienia zje tarcie w wężach i różnica wysokości oraz jakie ciśnienie zostanie na prądownicy albo jakie trzeba ustawić na pompie. Do tego czas pracy na zapasie wody i ilość środka pianotwórczego.</p>
+    <p class="lead">Czy linia „dociągnie”? Policz straty na tarcie i wysokość, ciśnienie na prądownicy, czas na zbiorniku i ilość środka pianotwórczego.</p>
 
     <div class="grid">
       <form id="pressure-form" autocomplete="off">
@@ -657,7 +770,7 @@
           <div class="field">
             <label for="p-q">Wydajność Q [l/min]</label>
             <input id="p-q" type="number" inputmode="decimal" min="10" max="4000" step="10" value="400" />
-            <div class="fhint">Np. prądownica 52: ok. 200–400 l/min, działko: 800 l/min i więcej.</div>
+            <div class="fhint">Prądownica 52: ok. 200–400 l/min, działko: 800+ l/min.</div>
           </div>
           <div class="field">
             <label for="p-hose">Typ węża</label>
@@ -684,12 +797,12 @@
           <div class="field">
             <label for="p-height">Różnica wysokości [m]</label>
             <input id="p-height" type="number" inputmode="decimal" min="-200" max="500" step="1" value="0" />
-            <div class="fhint">Dodatnia = prądownica wyżej niż pompa (pod górę), ujemna = w dół.</div>
+            <div class="fhint">Plus = pod górę, minus = w dół.</div>
           </div>
           <div class="field">
             <label for="p-extra">Inne straty armatury [bar]</label>
             <input id="p-extra" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0" />
-            <div class="fhint">Rozdzielacz to ok. 0,1 bar. Dolicz przełączniki i zwężki wg własnej oceny.</div>
+            <div class="fhint">Rozdzielacz to ok. 0,1 bar.</div>
           </div>
         </div>
         <div class="field-row">
@@ -700,12 +813,12 @@
           <div class="field">
             <label for="p-nozzle">Wymagane na prądownicy [bar]</label>
             <input id="p-nozzle" type="number" inputmode="decimal" min="0" max="16" step="0.5" value="5" />
-            <div class="fhint">Prądownice nominalnie pracują przy 4,5–5,5 bar (współcześnie parametry podaje się często dla 6 bar).</div>
+            <div class="fhint">Nominalnie 4,5–5,5 bar (często podawane dla 6 bar).</div>
           </div>
         </div>
         <label class="check-field" for="p-inductor">
           <input type="checkbox" id="p-inductor" />
-          <span>Zasysacz liniowy na końcu linii (piana) — strata ok. <strong>30% ciśnienia wejściowego</strong> zasysacza.</span>
+          <span>Zasysacz liniowy (piana) — strata ok. <strong>30% ciśnienia wejściowego</strong>.</span>
         </label>
         <h3 style="margin:20px 0 10px;font-size:16px">Zapas wody i piana</h3>
         <div class="field-row">
@@ -754,6 +867,9 @@
       </div>
     </div>
 
+    <p class="attribution-line">Wynik orientacyjny — zależy od stanu węży i ułożenia linii. Źródła: KW PSP Toruń, SGSP, ZPE (CC BY-SA 3.0).</p>
+    <details class="how">
+      <summary>Jak to działa? Wzory i źródła</summary>
     <div class="sources">
       <h3>Wzory i źródła</h3>
       <ul>
@@ -778,12 +894,14 @@
       węży i armatury oraz ułożenia linii. Kalkulator jest narzędziem szkoleniowym OSP Białogrady
       i nie jest oficjalnym narzędziem Państwowej Straży Pożarnej; decyzje taktyczne podejmuje kierujący działaniem ratowniczym.</p>
     </div>
+    </details>
   </section>
 
   <!-- ============ EKWIWALENT ============ -->
   <section class="card" id="panel-ekwiwalent" role="region" aria-labelledby="heading-ekwiwalent" hidden>
+    <p class="eyebrow">03 · Kalkulator</p>
     <h2 id="heading-ekwiwalent" tabindex="-1">Kalkulator ekwiwalentu pieniężnego</h2>
-    <p class="lead">Wpisz stawkę z uchwały rady gminy i listę druhów z godzinami działań oraz szkoleń. Ekwiwalent przysługuje też kandydatowi na strażaka ratownika (za szkolenie) oraz za zabezpieczenie obszaru chronionego — stosownie do środków gminy. Kalkulator policzy kwoty na osobę i razem, a gotową listę do wypłaty pobierzesz jako CSV albo wydrukujesz z miejscem na podpisy. Dane zostają tylko w tej karcie przeglądarki.</p>
+    <p class="lead">Wpisz stawkę z uchwały gminy i godziny druhów — policzymy kwoty i przygotujemy listę do wypłaty (CSV lub druk z podpisami). Dane zostają tylko w tej karcie.</p>
 
     <div class="grid">
       <div>
@@ -803,7 +921,7 @@
         <div class="field">
           <label for="e-gus">Przeciętne wynagrodzenie miesięczne brutto wg GUS [zł]</label>
           <input id="e-gus" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="9317.01" />
-          <div class="fhint">Domyślnie komunikat Prezesa GUS z 9.11.2026 (III kw. 2026, M.P. 2026 poz. 1122). Limit stawki = kwota ÷ 175. Limit dotyczy uchwał podejmowanych po ogłoszeniu komunikatu — starsze uchwały zachowują swoje stawki do czasu nowej uchwały. Przykładowe stawki gminne z 2026 r. (działania/szkolenia): 30/12, 40/6, 52/26 zł/h.</div>
+          <div class="fhint">Domyślnie komunikat GUS z 9.11.2026 (III kw. 2026). Limit stawki = kwota ÷ 175 — szczegóły w „Jak to działa?” poniżej.</div>
         </div>
         <p class="status" id="e-limit" role="status"></p>
       </div>
@@ -846,7 +964,7 @@
         </tfoot>
       </table>
     </div>
-    <p class="status">Godziny wpisuj jako <strong>rozpoczęte godziny</strong> (liczby całkowite, zaokrąglane w górę) — tak nalicza się ekwiwalent: za każdą rozpoczętą godzinę od zgłoszenia wyjazdu jednostki.</p>
+    <p class="status">Godziny wpisuj jako <strong>rozpoczęte</strong> (całkowite, w górę) — tak nalicza się ekwiwalent.</p>
 
     <div class="sticky-bar" id="sticky-ekwiwalent" aria-hidden="true"><span>Razem</span><strong id="sticky-ekw-total">0,00 zł</strong><span class="sticky-sep" aria-hidden="true">·</span><span>limit</span><strong id="sticky-ekw-limit">53,24 zł/h</strong></div>
     <div class="btn-row">
@@ -857,8 +975,12 @@
     </div>
     </div>
 
+    <p class="attribution-line">Stawkę ustala rada gminy w uchwale; limit z GUS to ustawowy sufit, nie stawka Twojej gminy.</p>
+    <details class="how">
+      <summary>Jak to działa? Podstawa prawna i źródła</summary>
     <div class="sources">
       <h3>Podstawa prawna</h3>
+      <p>Ekwiwalent przysługuje też kandydatowi na strażaka ratownika (za szkolenie) oraz za zabezpieczenie obszaru chronionego — stosownie do środków gminy. Limit z komunikatu GUS dotyczy uchwał podejmowanych po jego ogłoszeniu; starsze uchwały zachowują swoje stawki do czasu nowej uchwały. Przykładowe stawki gminne z 2026 r. (działania/szkolenia): 30/12, 40/6, 52/26 zł/h.</p>
       <ul>
         <li>Art. 15 ust. 1–2 ustawy z 17.12.2021 r. o ochotniczych strażach pożarnych (t.j. Dz.U. 2025 poz. 244 ze zm.): strażak ratownik OSP uczestniczący w działaniu ratowniczym, akcji ratowniczej, szkoleniu lub ćwiczeniu otrzymuje ekwiwalent pieniężny niezależnie od wynagrodzenia. Wysokość ustala rada gminy w drodze uchwały, nie rzadziej niż raz na 2 lata; nie może przekraczać <strong>1/175 przeciętnego wynagrodzenia miesięcznego brutto</strong> ogłoszonego przez Prezesa GUS w Monitorze Polskim przed dniem ustalenia. Ekwiwalent nalicza się za każdą rozpoczętą godzinę od zgłoszenia wyjazdu jednostki i wypłaca z budżetu gminy. Zestawienie: <a href="https://www.gov.pl/web/mswia/ekwiwalent-pieniezny-za-udzial-w-akcji-ratowniczej-szkoleniu-cwiczeniu-mswia" target="_blank" rel="noopener">MSWiA — ekwiwalent pieniężny</a>.</li>
         <li>Aktualny limit: komunikat Prezesa GUS z 9.11.2026 r. — przeciętne wynagrodzenie w III kwartale 2026 r. wyniosło 9 317,01 zł (M.P. 2026 poz. 1122, ogłoszony 10.11.2026), więc dla uchwał podejmowanych od 10.11.2026 r. stawka nie może przekroczyć <strong>53,24 zł/h</strong> (9 317,01 ÷ 175), do ogłoszenia komunikatu za kolejny kwartał.</li>
@@ -878,6 +1000,7 @@
       ustawowy sufit stawki dla uchwał podejmowanych od 10.11.2026 r. do ogłoszenia kolejnego komunikatu GUS,
       a nie stawkę obowiązującą w konkretnej gminie. Informacje podatkowe mają charakter ogólny i nie są poradą podatkową.</p>
     </div>
+    </details>
   </section>
 
 </main>
@@ -893,6 +1016,10 @@
   Wyniki obliczeń i testów mają charakter orientacyjny i szkoleniowy.</p>
   <p>Zgłoszenia dotyczące treści i praw autorskich: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>
   · Ostatnia aktualizacja źródeł: 21.12.2026 r.</p>
+  <details class="osp-privacy">
+    <summary>Prywatność</summary>
+    <p>Ta strona nie używa plików cookies śledzących ani analityki. Ustawienia i dane zapisują się wyłącznie w pamięci przeglądarki użytkownika (localStorage) i nie są wysyłane na żaden serwer. Hosting GitHub Pages może rejestrować adres IP zgodnie z polityką prywatności GitHuba.</p>
+  </details>
 </footer>
 </div><!-- /.page -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1268,9 +1395,9 @@ $("theme-modern").addEventListener("click", function () { setTheme(false, true);
 setTheme(document.body.classList.contains("theme-simple"), false);
 
 /* Palety kolorów — wspólne dla generatora, narzędzi i testów OSP */
-var PALETTE_META = { strazacka: "#262b33", granatowa: "#173a6b", jasna: "#fafafa" };
+var PALETTE_META = { strazacka: "#262b33", granatowa: "#173a6b", jasna:"#eef0f3" };
 function applyPalette(palette, save) {
-  if (["strazacka", "granatowa", "jasna"].indexOf(palette) < 0) palette = "strazacka";
+  if (["strazacka", "granatowa", "jasna"].indexOf(palette) < 0) palette = "jasna";
   document.body.setAttribute("data-palette", palette);
   document.querySelectorAll("[data-palette-btn]").forEach(function (btn) {
     btn.setAttribute("aria-pressed", btn.getAttribute("data-palette-btn") === palette ? "true" : "false");
@@ -1281,13 +1408,14 @@ function applyPalette(palette, save) {
     try {
       localStorage.setItem("osp-kolory", palette);
       localStorage.setItem("generator-osp-kolory", palette);
+      localStorage.setItem("osp-kolory-wybor-v2", "1");
     } catch (e) {}
   }
 }
 document.querySelectorAll("[data-palette-btn]").forEach(function (btn) {
   btn.addEventListener("click", function () { applyPalette(btn.getAttribute("data-palette-btn"), true); });
 });
-applyPalette(document.body.getAttribute("data-palette") || "strazacka", false);
+applyPalette(document.body.getAttribute("data-palette") || "jasna", false);
 
 function downloadCsv(filename, text) {
   var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
