@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#262b33" />
+<meta name="theme-color" content="#eef0f3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -22,31 +22,36 @@
 <style>
   :root{
     color-scheme: light dark;
-    /* Paleta domyślna „Strażacka”: grafit + strażacka czerwień + ciepłe jasne tła
+    /* Paleta bazowa „Strażacka” (domyślna jest „Jasna”): grafit + strażacka czerwień + ciepłe jasne tła
        (te same tokeny co w generatorze dokumentów i narzędziach OSP) */
     --bg:#faf7f2; --panel:#ffffff; --panel-2:#f5efe5; --ink:#1d2126; --muted:#5f646c;
-    --border:#e0d9cc; --border-strong:#c2b8a3; --navy:#262b33; --navy-ink:#ffffff;
+    --border:#e9e2d4; --border-strong:#cdc2ab; --navy:#262b33; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
     --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26;
     --danger:#c8102e; --danger-soft:#fdeef0; --danger-ink:#a30d26;
     --ok:#157347; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --warn:#9a6700; --warn-bg:#fff6e0;
-    --shadow:0 1px 2px rgba(38,34,24,.06),0 8px 28px rgba(38,34,24,.09);
-    --radius:14px;
+    --shadow:0 1px 2px rgba(38,34,24,.04),0 6px 20px rgba(38,34,24,.06);
+    --radius:18px;
   }
   body[data-palette="granatowa"]{
     --bg:#edf0f4; --panel:#ffffff; --panel-2:#f2f5f9; --ink:#17202b; --muted:#5b6b7c;
-    --border:#d7dee7; --border-strong:#b9c5d3; --navy:#173a6b; --navy-ink:#ffffff;
+    --border:#e0e7ef; --border-strong:#c3d0de; --navy:#173a6b; --navy-ink:#ffffff;
     --topbar-ink:#ffffff; --topbar-ink-soft:rgba(255,255,255,.86); --shield-bg:rgba(255,255,255,.12);
     --red:#2563eb; --red-dark:#1d4ed8; --accent-soft:#e8effc; --link:#173a6b;
-    --shadow:0 1px 2px rgba(20,35,55,.06),0 8px 28px rgba(20,35,55,.08);
+    --shadow:0 1px 2px rgba(20,35,55,.04),0 6px 20px rgba(20,35,55,.06);
   }
   body[data-palette="jasna"]{
     color-scheme: light;
-    --bg:#fafafa; --panel:#ffffff; --panel-2:#f5f5f4; --ink:#1c1c1e; --muted:#5f6368;
-    --border:#e4e4e2; --border-strong:#c9c9c6; --navy:#f1f1ef; --navy-ink:#1c1c1e;
-    --topbar-ink:#1c1c1e; --topbar-ink-soft:#4b4f55; --shield-bg:rgba(28,28,30,.06);
-    --red:#c8102e; --red-dark:#a30d26; --accent-soft:#fdeef0; --link:#a30d26;
-    --shadow:0 1px 2px rgba(28,28,30,.05),0 8px 28px rgba(28,28,30,.07);
+    /* Domyślna paleta „Jasna” — styl strony głównej OSP Białogrady: chłodne jasnoszare tło,
+       białe karty, prawie czarne nagłówki, czerwień tylko jako akcent. */
+    --bg:#eef0f3; --panel:#ffffff; --panel-2:#e7eaee; --ink:#101418; --muted:#525b66;
+    --border:#d9dee5; --border-strong:#bcc5d1; --navy:#e9edf1; --navy-ink:#101418;
+    --topbar-ink:#101418; --topbar-ink-soft:#525b66; --shield-bg:#f9dde1;
+    --red:#c8102e; --red-dark:#9e0c24; --accent-soft:#fbe7ea; --link:#9e0c24; --bad-ink:#9e0c24;
+    --danger:#c8102e; --danger-soft:#fbe7ea; --danger-ink:#9e0c24;
+    --ok:#157347; --ok-bg:#e6f4ec; --ok-ink:#0d5c36; --warn:#8a5a00; --warn-bg:#fff6e0;
+    --shadow:0 1px 2px rgba(16,20,24,.04),0 10px 30px rgba(16,20,24,.06);
+    --radius:24px;
   }
   @media (prefers-color-scheme: dark){
     body[data-palette="strazacka"]{
@@ -76,19 +81,20 @@
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
   :focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px;border-radius:6px}
-  .topbar{background:var(--navy);color:var(--topbar-ink);border-bottom:4px solid var(--red)}
-  .topbar-inner{max-width:1200px;margin:0 auto;padding:24px 24px 20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
-  .topbar h1{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-  .topbar p{margin:8px 0 0;max-width:760px;color:var(--topbar-ink-soft);font-size:15px}
-  .topbar .shield{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:var(--shield-bg);color:var(--topbar-ink);display:grid;place-items:center;margin-top:2px}
-  .topbar .shield svg{width:30px;height:30px}
-  .topbar .hamburger{flex:0 0 auto;width:50px;height:50px;border-radius:12px;border:1px solid color-mix(in srgb,var(--topbar-ink) 35%,transparent);background:transparent;color:var(--topbar-ink);display:grid;place-items:center;margin-top:2px}
-  .topbar .hamburger:hover{border-color:var(--topbar-ink-soft)}
-  .topbar .hamburger svg{width:25px;height:25px}
-  .topbar .active-test{margin:10px 0 0;font-size:14px;color:var(--topbar-ink-soft)}
-  .topbar .active-test strong{color:var(--topbar-ink)}
+  .topbar{background:var(--panel);color:var(--ink);border-bottom:3px solid var(--red)}
+  .topbar-inner{max-width:1080px;margin:0 auto;padding:20px 24px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar-text{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+  .topbar h1{margin:0;font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .topbar p{margin:5px 0 0;max-width:760px;color:var(--muted);font-size:15.5px;line-height:1.5}
+  .topbar .shield{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center}
+  .topbar .shield svg{width:28px;height:28px}
+  .topbar .hamburger{flex:0 0 auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel);color:var(--ink);display:grid;place-items:center}
+  .topbar .hamburger:hover{border-color:var(--muted)}
+  .topbar .hamburger svg{width:24px;height:24px}
+  .topbar .active-test{order:3;margin:7px 0 0;font-size:13.5px;color:var(--muted)}
+  .topbar .active-test strong{color:var(--ink)}
   .topbar .active-test .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:0}
-  .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 56px}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
   .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
   /* ---------- szuflada (lewy panel nawigacji, wspólny wzorzec stron OSP) ---------- */
   :root{--drawer-w:280px;--rail-w:72px}
@@ -161,36 +167,36 @@
   .swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-strong);margin-right:7px;vertical-align:-2px}
   .sw-strazacka{background:linear-gradient(135deg,#262b33 55%,#c8102e 55%)}
   .sw-granatowa{background:linear-gradient(135deg,#173a6b 55%,#3b82f6 55%)}
-  .sw-jasna{background:linear-gradient(135deg,#ffffff 55%,#c8102e 55%)}
+  .sw-jasna{background:linear-gradient(135deg,#e7eaee 55%,#c8102e 55%)}
   @media (max-width:920px){
     .theme-switch{width:100%;border-radius:16px;padding:8px 10px}
     .theme-switch>.switch-label{width:100%}
     .theme-switch button{flex:1 1 40%;padding:9px 8px}
     .palette-switch button{flex:1 1 29%}
   }
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
-  .card h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
-  .card .lead{margin:0 0 18px;color:var(--muted);max-width:820px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .card h2{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .card .lead{margin:0 0 22px;color:var(--muted);max-width:760px;font-size:15.5px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
   @media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:16px 14px 48px}.card{padding:16px}}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
-  .field .fhint{font-size:13px;color:var(--muted);margin-top:4px}
-  .field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);min-height:46px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+  .field .fhint{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--border-strong);border-radius:12px;background:var(--panel);min-height:48px}
   .field input:focus,.field select:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:520px){.field-row{grid-template-columns:1fr}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--ink);font-weight:700;padding:11px 18px;min-height:46px;box-shadow:var(--shadow);text-decoration:none}
-  .btn:hover{border-color:var(--muted)}
-  .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-weight:700;padding:12px 20px;min-height:48px;text-decoration:none}
+  .btn:hover{border-color:var(--border-strong)}
+  .btn-primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--red) 28%,transparent)}
   .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
   .btn-navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
   body[data-palette="jasna"] .btn-navy{border-color:var(--border-strong)}
   .btn[disabled]{opacity:.55;cursor:not-allowed}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .result{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .result{background:var(--panel-2);border:1px solid var(--border);border-radius:16px;padding:22px}
   .result h3{margin:0 0 12px;font-size:16px;font-weight:800}
-  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:14.5px}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.5}
   .verdict.ok{background:var(--ok-bg);color:var(--ok-ink)}
   .verdict.bad{background:var(--danger-soft);color:var(--danger-ink)}
   .verdict.warn{background:var(--warn-bg);color:var(--warn)}
@@ -200,7 +206,7 @@
   .sources ul{margin:0;padding-left:18px}
   .sources li{margin-bottom:5px}
   .sources a{color:var(--link);font-weight:600}
-  .osp-credits{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;color:var(--muted)}
+  .osp-credits{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;font-size:14px;line-height:1.6;color:var(--muted)}
   .osp-credits a{color:var(--link);font-weight:600}
   .osp-note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 16px}
   .osp-note p{margin:0}
@@ -208,18 +214,18 @@
   .osp-credits .osp-note{margin:12px 0 0}
   .status{font-size:14px;color:var(--muted);margin:10px 0}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  footer.osp-credits{max-width:1200px;margin:0 auto;padding:0 24px 40px;border-top:0}
-  .quiz-progress{height:10px;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:14px 0}
+  footer.osp-credits{max-width:1080px;margin:0 auto;padding:22px 24px 44px;border-top:1px solid var(--border)}
+  .quiz-progress{height:8px;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:12px 0}
   .quiz-progress i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
   .quiz-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
-  .quiz-meta .tag{border:1px solid var(--border-strong);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;color:var(--ink);background:var(--panel-2)}
+  .quiz-meta .tag{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;color:var(--muted);background:var(--panel-2)}
   .quiz-meta .tag.timer-low{border-color:var(--danger);color:var(--danger-ink);background:var(--danger-soft)}
-  .quiz-q{font-size:19px;font-weight:800;line-height:1.35;margin:6px 0 16px}
+  .quiz-q{font-size:20px;font-weight:800;line-height:1.4;margin:8px 0 18px}
   .quiz-img{max-width:300px;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:0 0 14px;background:#fff}
-  .quiz-answers{display:grid;gap:10px}
-  .quiz-answers button{text-align:left;border:1px solid var(--border-strong);background:var(--panel);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15.5px;min-height:52px;display:flex;gap:12px;align-items:flex-start}
-  .quiz-answers button .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--panel-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-weight:800;font-size:14px}
-  .quiz-answers button:hover{border-color:var(--muted)}
+  .quiz-answers{display:grid;gap:12px}
+  .quiz-answers button{text-align:left;border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:15px 16px;font-weight:600;font-size:15.5px;line-height:1.45;min-height:54px;display:flex;gap:12px;align-items:flex-start}
+  .quiz-answers button .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);border:1px solid transparent;color:var(--link);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .quiz-answers button:hover{border-color:var(--border-strong);background:var(--panel-2)}
   .quiz-answers button.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink)}
   .quiz-answers button.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
   .quiz-answers button.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger-ink)}
@@ -227,7 +233,7 @@
   .quiz-answers button.selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .quiz-answers button.selected .letter{background:var(--ink);color:var(--panel);border-color:var(--ink)}
   .quiz-answers button[disabled]{cursor:default;opacity:.92}
-  .quiz-explain{margin-top:14px;border:1px solid var(--border);background:var(--panel-2);border-radius:12px;padding:14px 16px;font-size:15px}
+  .quiz-explain{margin-top:16px;border:1px solid var(--border);background:var(--panel-2);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55}
   .quiz-explain b{display:block;margin-bottom:4px}
   .quiz-explain .qsource{margin:10px 0 0;font-size:13px;color:var(--muted)}
   .quiz-explain .qsource a{color:var(--link);font-weight:600}
@@ -235,9 +241,10 @@
   .quiz-errors{margin:14px 0 0;padding-left:20px}
   .quiz-errors li{margin-bottom:10px}
   .quiz-errors .right{color:var(--ok-ink);font-weight:700}
-  .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
-  .mode-row button{border:1px solid var(--border-strong);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+  .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+  .mode-row button{border:1px solid var(--border);background:var(--panel-2);border-radius:999px;padding:10px 17px;font-weight:700;min-height:46px;color:var(--muted)}
   .mode-row button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+  .mode-row button:hover{border-color:var(--border-strong)}
   body.theme-simple{
     --bg:#ffffff; --panel:#ffffff; --panel-2:#ffffff; --ink:#000000; --muted:#1a1a1a;
     --border:#000000; --border-strong:#000000; --navy:#000000; --navy-ink:#ffffff;
@@ -248,11 +255,11 @@
     --shadow:none; --radius:6px;
     font-size:18px;background:#ffffff;color:#000;
   }
-  body.theme-simple .topbar{background:#000;border-bottom:6px solid #b00020}
+  body.theme-simple .topbar{background:#000;color:#fff;border-bottom:6px solid #b00020}
   body.theme-simple .topbar p{color:#fff;font-size:18px}
   body.theme-simple .topbar .shield{display:none}
   body.theme-simple .card,body.theme-simple .result{border:2px solid #000;box-shadow:none;background:#fff}
-  body.theme-simple .topbar .hamburger{border:2px solid #fff;color:#fff;width:56px;height:56px}
+  body.theme-simple .topbar .hamburger{border:2px solid #fff;background:#000;color:#fff;width:56px;height:56px}
   body.theme-simple .topbar .active-test{color:#fff;font-size:17px}
   body.theme-simple .topbar .active-test strong{color:#fff}
   body.theme-simple .drawer{background:#000;color:#fff;box-shadow:none}
@@ -293,39 +300,69 @@
   body.theme-simple .mode-row button{font-size:18px;min-height:56px;border:2px solid #000;background:#fff;color:#000}
   body.theme-simple .mode-row button[aria-pressed="true"]{background:#000;color:#fff}
   body.theme-simple .note{background:#fff;border:2px solid #000;color:#000}
+  body.theme-simple .test-card{border:2px solid #000;background:#fff;box-shadow:none;border-radius:6px;min-height:120px}
+  body.theme-simple .test-card .tc-title{font-size:24px}
+  body.theme-simple .test-card .tc-desc{font-size:18px;color:#1a1a1a}
+  body.theme-simple .test-card .tc-modes{font-size:18px;color:#000}
+  body.theme-simple .test-card[aria-pressed="true"]{border-color:#b00020;box-shadow:inset 0 0 0 2px #b00020;background:#fff}
+  body.theme-simple .howto{border:2px solid #000;background:#fff;box-shadow:none;border-radius:6px}
+  body.theme-simple .howto>summary{font-size:19px;min-height:62px;color:#000}
+  body.theme-simple .howto-body{font-size:17px;color:#1a1a1a}
+  body.theme-simple .howto .osp-note{font-size:17px;color:#000}
   [hidden]{display:none !important}
 
+  /* ---------- zwijane wyjaśnienia („Jak to działa?”) ---------- */
+  .howto{margin:0 0 20px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+  .card .howto{margin:24px 0 0;background:var(--panel-2);box-shadow:none}
+  .howto>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;font-weight:700;font-size:15.5px;color:var(--ink);border-radius:16px}
+  .howto>summary::-webkit-details-marker{display:none}
+  .howto>summary::after{content:"\25BE";color:var(--muted);font-size:18px;line-height:1;flex:0 0 auto}
+  .howto[open]>summary::after{content:"\25B4"}
+  .howto>summary:hover{color:var(--link)}
+  .howto-body{padding:2px 18px 18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .howto-body p{margin:0 0 10px}
+  .howto .osp-note{background:transparent;border:0;padding:0;margin:0;font-size:14.5px;color:var(--muted)}
+  .howto .osp-note strong{color:var(--ink)}
+  .howto .osp-credits{margin-top:14px}
+  /* ---------- wybór testu: karty OTWP/KPP na górze (desktop i telefon) ---------- */
+  .test-chooser{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+  body.test-in-progress .test-chooser{display:none}
+  .test-card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px 22px;min-height:118px;box-shadow:var(--shadow)}
+  .test-card:hover{border-color:var(--border-strong)}
+  .test-card span{display:block}
+  .test-card .tc-title{font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .test-card .tc-desc{font-size:15px;color:var(--muted);line-height:1.5;margin-top:5px}
+  .test-card .tc-modes{font-size:14.5px;font-weight:700;margin-top:10px;color:var(--link)}
+  .test-card[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red),var(--shadow);background:color-mix(in srgb,var(--accent-soft) 55%,var(--panel))}
+  .test-card:active{transform:scale(.995)}
   /* ---------- elementy tylko mobilne (desktop ich nie pokazuje) ---------- */
-  .test-chooser{display:none}
   .filter-chips{display:none}
   .quiz-prev{display:none}
   .result-print{display:none}
   /* ---------- telefon: gruntowna poprawa doświadczenia (tylko <=920px) ---------- */
   @media (max-width:920px){
     body{font-size:16px}
-    .topbar-inner{padding:16px 16px 14px;gap:12px}
+    .topbar-inner{padding:16px 16px 14px;gap:12px;align-items:flex-start}
     .topbar .shield{display:none}
     .topbar .hamburger{width:52px;height:52px}
     .topbar h1{font-size:25px}
     .topbar p{font-size:14.5px}
     .topbar .active-test{font-size:14.5px}
-    .wrap{padding:14px 12px 44px}
-    .card{padding:18px 16px}
+    .wrap{padding:18px 12px 40px}
+    .card{padding:20px 16px}
     .card .lead{font-size:16px}
     .osp-note{font-size:14.5px}
     .status{font-size:15px}
     .osp-credits{font-size:14.5px;overflow-wrap:anywhere}
     /* wybór testu: duże karty OTWP/KPP (na telefonie przed notką prawną) */
     main.wrap{display:flex;flex-direction:column}
-    .test-chooser{display:grid;gap:12px;margin:0 0 16px;order:-1}
-    body.test-in-progress .test-chooser{display:none}
-    .test-card{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--border-strong);border-radius:16px;padding:16px;min-height:104px;box-shadow:var(--shadow)}
-    .test-card span{display:block}
-    .test-card .tc-title{font-size:20px;font-weight:800;letter-spacing:-.01em}
-    .test-card .tc-desc{font-size:15px;color:var(--muted);line-height:1.45;margin-top:4px}
-    .test-card .tc-modes{font-size:14.5px;font-weight:700;margin-top:9px;color:var(--link)}
-    .test-card[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--accent-soft)}
-    .test-card:active{transform:scale(.995)}
+    .test-chooser{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px;order:-1}
+    .test-card{padding:18px;min-height:104px}
+    .test-card .tc-title{font-size:20px}
+    .howto{margin-bottom:16px}
+    .howto>summary{min-height:56px;padding:14px 16px;font-size:16px}
+    .howto-body{padding:2px 16px 16px;font-size:15px}
+    .card .howto{margin-top:20px}
     /* ustawienia testu */
     .field label{font-size:16px}
     .field .fhint{font-size:14.5px;line-height:1.5}
@@ -334,7 +371,7 @@
     .mode-row button{flex:1 1 100%;min-height:54px;font-size:16.5px;padding:12px 16px;border-radius:14px;text-align:left}
     select.has-chips{display:none}
     .filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-    .filter-chips button{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--panel);font-weight:700;font-size:15.5px;line-height:1.25}
+    .filter-chips button{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);font-weight:700;font-size:15.5px;line-height:1.25}
     .filter-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
     .filter-chips button[disabled]{opacity:.5;cursor:not-allowed}
     .no-print .btn-row .btn{flex:1 1 auto;min-height:56px;font-size:16.5px}
@@ -401,7 +438,7 @@
     .test-card:active{transform:none}
   }
   @media print{
-    .topbar,.toolbar,footer,.btn-row,.no-print,.drawer,.drawer-backdrop,.hamburger,.test-chooser,.filter-chips{display:none !important}
+    .topbar,.toolbar,footer,.btn-row,.no-print,.drawer,.drawer-backdrop,.hamburger,.test-chooser,.filter-chips,.howto{display:none !important}
     .quiz-head{position:static;box-shadow:none;border-bottom:0}
     #otwp-play,#kpp-play{padding-bottom:0}
     body{background:#fff;color:#000;font-size:13px;padding-bottom:0;padding-left:0 !important;transition:none !important}
@@ -409,9 +446,85 @@
     .card{border:0;box-shadow:none;padding:0}
     .result{border:1px solid #999;background:#fff}
   }
+
+  .osp-privacy{margin:10px 0}
+  .osp-privacy summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center}
+  .osp-privacy p{margin:6px 0 0}
+
+  /* Domyślna jasna kolorystyka: lekka szuflada i nagłówek, czerwień tylko jako akcent. */
+  body[data-palette="jasna"] .drawer{border-right:1px solid var(--border);box-shadow:8px 0 28px rgba(16,20,24,.08)}
+  body[data-palette="jasna"] .drawer-item[aria-current],
+  body[data-palette="jasna"] .drawer-link.is-active,
+  body[data-palette="jasna"] .drawer-link[aria-current="page"]{background:var(--accent-soft);color:var(--red-dark)}
+  body[data-palette="jasna"] .drawer .theme-switch button[aria-pressed="true"]{background:var(--red);color:#fff}
+  body[data-palette="jasna"] .radius-row button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--red);color:var(--red-dark)}
+  body[data-palette="jasna"] .btn-navy{background:var(--panel);color:var(--ink);border-color:var(--border-strong)}
+  body[data-palette="jasna"] .mode-row button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  /* Eyebrow jak na stronie głównej: czerwone wersaliki z dużym światłem liter. */
+  .eyebrow,.topbar p.eyebrow,.card p.eyebrow,.styles-panel p.eyebrow{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);line-height:1.4}
+  body.theme-simple .eyebrow,body.theme-simple .topbar p.eyebrow,body.theme-simple .card p.eyebrow,body.theme-simple .styles-panel p.eyebrow{font-size:15px;color:#b00020}
+  body.theme-simple:not([data-palette="jasna"]) .topbar p.eyebrow{color:#ffb3c0}
+
+  /* Styl strony głównej w palecie Jasna: spokojny nagłówek, okrągła jasnoczerwona ikona, mocno zaokrąglone karty. */
+  body[data-palette="jasna"]:not(.theme-simple) .topbar{border-bottom:1px solid var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar h1,body[data-palette="jasna"]:not(.theme-simple) .card h2{color:#101418}
+  body[data-palette="jasna"]:not(.theme-simple) .topbar .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-head .shield,body[data-palette="jasna"]:not(.theme-simple) .drawer-brand .drawer-shield{border-radius:50%;background:var(--shield-bg)}
+  body[data-palette="jasna"]:not(.theme-simple) .card,body[data-palette="jasna"]:not(.theme-simple) .test-card,body[data-palette="jasna"]:not(.theme-simple) .howto{border-radius:24px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item,body[data-palette="jasna"]:not(.theme-simple) .drawer-link{border-radius:14px}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer .tab-group,body[data-palette="jasna"]:not(.theme-simple) .drawer .theme-switch{background:var(--panel);border-color:var(--border)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link svg{color:var(--red)}
+  body[data-palette="jasna"]:not(.theme-simple) .drawer-item[aria-current] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link[aria-current="page"] svg,body[data-palette="jasna"]:not(.theme-simple) .drawer-link.is-active svg{color:var(--red-dark)}
+
+  /* Duże litery w domyślnej palecie: wysoki kontrast na jasnym tle, bez czarnego panelu. */
+  body.theme-simple[data-palette="jasna"]{--navy:#ffffff;--navy-ink:#000000;--topbar-ink:#000000;--topbar-ink-soft:#000000;--shield-bg:#fbe7ea}
+  body.theme-simple[data-palette="jasna"] .topbar,
+  body.theme-simple[data-palette="jasna"] .drawer{background:#ffffff;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer{border-right:3px solid #b00020}
+  body.theme-simple[data-palette="jasna"] .topbar p,
+  body.theme-simple[data-palette="jasna"] .topbar .back-link,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test,
+  body.theme-simple[data-palette="jasna"] .topbar .active-test strong,
+  body.theme-simple[data-palette="jasna"] .current-doc,
+  body.theme-simple[data-palette="jasna"] .current-doc strong,
+  body.theme-simple[data-palette="jasna"] .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-title,
+  body.theme-simple[data-palette="jasna"] .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-brand .drawer-subtitle,
+  body.theme-simple[data-palette="jasna"] .drawer-section-title,
+  body.theme-simple[data-palette="jasna"] .drawer-group-label,
+  body.theme-simple[data-palette="jasna"] .drawer-h,
+  body.theme-simple[data-palette="jasna"] .drawer-foot,
+  body.theme-simple[data-palette="jasna"] .drawer-foot a,
+  body.theme-simple[data-palette="jasna"] .drawer-item,
+  body.theme-simple[data-palette="jasna"] .drawer-link{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item:hover,
+  body.theme-simple[data-palette="jasna"] .drawer-link:hover{background:#e7eaee;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer-item[aria-current],
+  body.theme-simple[data-palette="jasna"] .drawer-link.is-active,
+  body.theme-simple[data-palette="jasna"] .drawer-link[aria-current="page"]{background:#b00020;color:#ffffff;box-shadow:inset 6px 0 0 #ffffff}
+  body.theme-simple[data-palette="jasna"] .drawer-close,
+  body.theme-simple[data-palette="jasna"] .drawer-toggle,
+  body.theme-simple[data-palette="jasna"] .drawer-head-btn,
+  body.theme-simple[data-palette="jasna"] .hamburger-btn,
+  body.theme-simple[data-palette="jasna"] .topbar .hamburger{background:#ffffff;color:#000000;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group{background:#ffffff;border:2px solid #000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"],
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel h2,
+  body.theme-simple[data-palette="jasna"] .drawer .styles-panel .hint,
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn .sname{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tab-group-head:hover,
+  body.theme-simple[data-palette="jasna"] .drawer .tabs button[role="tab"]:hover{background:#e7eaee;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-count{background:#ffffff;border-color:#000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .tg-chev{color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .style-btn{background:#ffffff;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn-navy,
+  body.theme-simple[data-palette="jasna"] .drawer .export .btn:not(.btn-primary){background:#ffffff;border:2px solid #000000;color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn{background:#ffffff;color:#000000;border-color:#000000}
+  body.theme-simple[data-palette="jasna"] .rail-btn.has-active{background:#b00020;border-color:#b00020;color:#ffffff}
 </style>
 </head>
-<body data-palette="strazacka">
+<body data-palette="jasna">
 <script>
 /* Wspólne ustawienia wyglądu trzech stron OSP (generator / narzędzia / testy):
    paleta w localStorage „osp-kolory”, duże litery w „osp-duze-litery”. */
@@ -419,7 +532,12 @@
   try{
     var pal=(localStorage.getItem("osp-kolory")||localStorage.getItem("generator-osp-kolory")||"")
       .toLowerCase().replace(/ż/g,"z").replace(/ł/g,"l");
-    if(pal==="granatowa"||pal==="jasna"||pal==="strazacka")document.body.setAttribute("data-palette",pal);
+    var explicit=localStorage.getItem("osp-kolory-wybor-v2")==="1";
+    /* Stara zapisana „strazacka” mogła być tylko domyślna (generator zapisywał ją sam),
+       więc bez znacznika świadomego wyboru przechodzimy na jasną. Granatowa/jasna
+       musiały zostać wybrane ręcznie i są zachowywane. */
+    if((explicit&&(pal==="granatowa"||pal==="jasna"||pal==="strazacka"))||pal==="granatowa"||pal==="jasna")document.body.setAttribute("data-palette",pal);
+    else document.body.setAttribute("data-palette","jasna");
     var dl=localStorage.getItem("osp-duze-litery");
     var simple=dl!==null?/^(1|true|tak|duze|simple|on|yes)$/i.test(dl)
                          :localStorage.getItem("testy-osp-theme")==="simple";
@@ -444,6 +562,7 @@
     <div class="drawer-section">
       <h2 class="drawer-section-title">Strony OSP</h2>
       <ul class="drawer-list">
+        <li><a class="drawer-link drawer-page-link" href="narzedzia_dla_OSP" title="Narzędzia dla OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="drawer-label">Narzędzia dla OSP</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="generator_dokumentow_OSP" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="drawer-label">Generator dokumentów</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="narzedzia_OSP" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span class="drawer-label">Narzędzia OSP</span></a></li>
         <li><a class="drawer-link drawer-page-link" href="testy_OSP" aria-current="page" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 13l2 2 4-4"/></svg><span class="drawer-label">Testy OSP</span></a></li>
@@ -460,9 +579,9 @@
       <h2 class="drawer-section-title">Ustawienia</h2>
       <div class="theme-switch palette-switch" role="group" aria-label="Kolory panelu">
         <span class="switch-label">Kolory:</span>
-        <button type="button" data-palette="strazacka" aria-pressed="true" title="Kolory: Strażacka"><span class="swatch sw-strazacka" aria-hidden="true"></span><span class="drawer-label">Strażacka</span></button>
+        <button type="button" data-palette="jasna" aria-pressed="true" title="Kolory: Jasna"><span class="swatch sw-jasna" aria-hidden="true"></span><span class="drawer-label">Jasna</span></button>
+        <button type="button" data-palette="strazacka" aria-pressed="false" title="Kolory: Strażacka"><span class="swatch sw-strazacka" aria-hidden="true"></span><span class="drawer-label">Strażacka</span></button>
         <button type="button" data-palette="granatowa" aria-pressed="false" title="Kolory: Granatowa"><span class="swatch sw-granatowa" aria-hidden="true"></span><span class="drawer-label">Granatowa</span></button>
-        <button type="button" data-palette="jasna" aria-pressed="false" title="Kolory: Jasna"><span class="swatch sw-jasna" aria-hidden="true"></span><span class="drawer-label">Jasna</span></button>
       </div>
       <div class="theme-switch" role="group" aria-label="Duże litery">
         <span class="switch-label">Duże litery:</span>
@@ -483,42 +602,49 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c6 8.4 13 13.8 13 22.6A13 13 0 1 1 19 28.6C19 19.8 26 14.4 32 6z" fill="#c8102e"/><path d="M32 28c2.8 3.8 5.8 6.2 5.8 10a5.8 5.8 0 1 1-11.6 0c0-3.8 3-6.2 5.8-10z" fill="#fff"/></svg>
     </div>
     <div class="topbar-text">
+      <p class="eyebrow">OSP Białogrady · Testy</p>
       <h1>Testy OSP</h1>
       <p class="active-test"><span class="dot" aria-hidden="true"></span>Aktywny test: <strong id="active-test-label">Test OTWP</strong></p>
-      <p>Nieoficjalne testy edukacyjne OSP Białogrady do nauki w remizie i na zbiórkach: test wiedzy pożarniczej OTWP „Młodzież zapobiega pożarom” oraz test kwalifikowanej pierwszej pomocy (KPP) oparty na bazie pytań Centrum Egzaminów Medycznych. Bez kont i bez zapisywania danych — testy działają w całości w przeglądarce.</p>
+      <p>Nieoficjalne, darmowe testy OSP Białogrady: OTWP i KPP. Bez konta — wszystko działa w przeglądarce.</p>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="osp-note" role="note">
-    <p><strong>Informacja:</strong> Testy na tej stronie są nieoficjalnym, bezpłatnym narzędziem edukacyjnym
-    OSP Białogrady służącym przygotowaniu młodzieży i druhów do turnieju OTWP oraz egzaminu z kwalifikowanej
-    pierwszej pomocy. Nie są egzaminem państwowym ani jego częścią, nie zastępują kursu KPP, recertyfikacji
-    ani szkolenia podstawowego strażaków ratowników OSP. W razie rozbieżności rozstrzygają materiały oficjalne:
-    regulamin i zestawy organizatorów OTWP (ZOSP RP/PSP) oraz aktualna baza pytań Centrum Egzaminów Medycznych.
-    Pytania publikujemy wyłącznie z zestawów już publicznie udostępnionych przez organizatorów, w celach
-    niekomercyjnych. Jeśli jesteś uprawnionym do któregoś materiału i uważasz, że jego publikacja narusza Twoje prawa,
-    skontaktuj się z nami — materiał usuniemy lub poprawimy. Kontakt: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>.</p>
-  </div>
-
   <div class="test-chooser" role="group" aria-label="Wybór testu">
     <button class="test-card" type="button" data-test="otwp" aria-pressed="true">
       <span class="tc-title">Test OTWP</span>
-      <span class="tc-desc">„Młodzież zapobiega pożarom” — 102 pytania z oficjalnych zestawów gov.pl (CC BY-SA 4.0).</span>
+      <span class="tc-desc">Wiedza pożarnicza dla młodzieży — 102 pytania z gov.pl (CC&nbsp;BY‑SA&nbsp;4.0).</span>
       <span class="tc-modes">Nauka z wyjaśnieniami · Test 20 pytań · Na czas 10 min</span>
     </button>
     <button class="test-card" type="button" data-test="kpp" aria-pressed="false">
       <span class="tc-title">Test KPP</span>
-      <span class="tc-desc">Kwalifikowana pierwsza pomoc — 276 pytań z bazy Centrum Egzaminów Medycznych (wydanie 2026).</span>
+      <span class="tc-desc">Kwalifikowana pierwsza pomoc — 276 pytań z bazy CEM.</span>
       <span class="tc-modes">Nauka z wyjaśnieniami · Egzamin 30 pytań, zaliczenie od 27/30</span>
     </button>
   </div>
 
+  <details class="howto howto-main">
+    <summary>Jak to działa? (ważne informacje)</summary>
+    <div class="howto-body">
+        <div class="osp-note" role="note">
+          <p><strong>Informacja:</strong> Testy na tej stronie są nieoficjalnym, bezpłatnym narzędziem edukacyjnym
+          OSP Białogrady służącym przygotowaniu młodzieży i druhów do turnieju OTWP oraz egzaminu z kwalifikowanej
+          pierwszej pomocy. Nie są egzaminem państwowym ani jego częścią, nie zastępują kursu KPP, recertyfikacji
+          ani szkolenia podstawowego strażaków ratowników OSP. W razie rozbieżności rozstrzygają materiały oficjalne:
+          regulamin i zestawy organizatorów OTWP (ZOSP RP/PSP) oraz aktualna baza pytań Centrum Egzaminów Medycznych.
+          Pytania publikujemy wyłącznie z zestawów już publicznie udostępnionych przez organizatorów, w celach
+          niekomercyjnych. Jeśli jesteś uprawnionym do któregoś materiału i uważasz, że jego publikacja narusza Twoje prawa,
+          skontaktuj się z nami — materiał usuniemy lub poprawimy. Kontakt: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>.</p>
+        </div>
+    </div>
+  </details>
+
   <!-- ============ TEST OTWP ============ -->
   <section class="card" id="panel-otwp" role="region" aria-labelledby="panel-otwp-title">
+    <p class="eyebrow">01 · OTWP</p>
     <h2 id="panel-otwp-title">Test OTWP „Młodzież zapobiega pożarom”</h2>
-    <p class="lead">Pytania z Ogólnopolskiego Turnieju Wiedzy Pożarniczej — do nauki przed eliminacjami i na zbiórki MDP. Tryb nauki pokazuje wyjaśnienie po każdej odpowiedzi, tryb testu losuje 20 pytań i ocenia wynik, a tryb na czas dodaje limit 10 minut. Pula liczy 102 pytania wyłącznie z oficjalnych zestawów gov.pl na licencji CC BY-SA 4.0 (źródła pod testem).</p>
+    <p class="lead">Do nauki przed eliminacjami i na zbiórki MDP. Wybierz tryb i startuj — w nauce od razu widzisz wyjaśnienie.</p>
 
     <div class="grid">
       <div class="no-print">
@@ -532,14 +658,14 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="otwp-level">Poziom (kategoria wiekowa OTWP)</label>
+            <label for="otwp-level">Poziom</label>
             <select id="otwp-level">
               <option value="wszystkie">Wszystkie poziomy</option>
               <option value="I">I — szkoły podstawowe, klasy I–IV</option>
               <option value="II">II — szkoły podstawowe, klasy V–VIII</option>
               <option value="III">III — szkoły ponadpodstawowe</option>
             </select>
-            <div class="fhint">Pula nie ma oznaczeń grup przy każdym pytaniu, dlatego poziom odpowiada trudności pytań: I — łatwe, II — łatwe i średnie, III — wszystkie (także trudne).</div>
+            <div class="fhint">I — łatwe, II — łatwe i średnie, III — wszystkie.</div>
           </div>
           <div class="field">
             <label for="otwp-cat">Temat</label>
@@ -593,39 +719,47 @@
             <button class="btn result-print" id="otwp-result-print" type="button">Drukuj wynik</button>
           </div>
         </div>
-        <p class="status" id="otwp-idle">Wybierz tryb i rozpocznij test. W trybie nauki przejdziesz wszystkie pytania z wybranego poziomu i tematu, z wyjaśnieniem po każdej odpowiedzi.</p>
+        <p class="status" id="otwp-idle">Tu pojawi się pytanie. Wybierz tryb i kliknij „Rozpocznij”.</p>
       </div>
     </div>
 
-    <div class="osp-credits">
-      <p><strong>Źródła pytań OTWP:</strong> Ogólnopolski Turniej Wiedzy Pożarniczej „Młodzież Zapobiega Pożarom” —
-      zestawy eliminacji powiatowych XLVII OTWP 2025 (grupy I–III) oraz baza pytań OTWP 2026, opublikowane przez Państwową Straż Pożarną
-      w serwisie <a href="https://www.gov.pl" target="_blank" rel="noopener">gov.pl</a>:
-      <a href="https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420" target="_blank" rel="noopener">grupa I</a>,
-      <a href="https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0" target="_blank" rel="noopener">grupa II</a>,
-      <a href="https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c" target="_blank" rel="noopener">grupa III</a>
-      oraz baza pytań OTWP 2026 Komendy Miejskiej PSP w Jeleniej Górze (Powiat Karkonoski):
-      <a href="https://www.gov.pl/attachment/41769c48-4040-4be2-b691-91fc9ef0faa8" target="_blank" rel="noopener">I grupa</a>,
-      <a href="https://www.gov.pl/attachment/176c806c-26c8-4f7f-8418-03dfed9a22ec" target="_blank" rel="noopener">II grupa</a>,
-      <a href="https://www.gov.pl/attachment/4517b589-5011-4593-b0ac-d893921d03be" target="_blank" rel="noopener">III grupa</a>
-      (strona źródłowa: <a href="https://www.gov.pl/web/kmpsp-jeleniagora/turniej-wiedzy-pozarniczej-mlodziez-zapobiega-pozarom2026" target="_blank" rel="noopener">KM PSP w Jeleniej Górze</a>).
-      Organizator turnieju: Związek Ochotniczych Straży Pożarnych RP przy współpracy Państwowej Straży Pożarnej.
-      Regulamin turnieju: <a href="https://zosp.ostrow-wlkp.pl/wp-content/uploads/2026/08/Regulamin-OTWP_2022.pdf" target="_blank" rel="noopener">Regulamin OTWP (uchwała Prezydium ZG ZOSP RP nr 241/58/2022)</a> — grupy wiekowe: I (klasy I–IV), II (klasy V–VIII), III (szkoły ponadpodstawowe).</p>
-      <p>Treści tekstowe z serwisu gov.pl są udostępniane na licencji
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 (CC BY-SA 4.0)</a>;
-      pula pytań w tym quizie jest udostępniana na tej samej licencji.
-      <strong>Zmiany względem oryginałów:</strong> do pytań OTWP dodano czwartą, fałszywą odpowiedź (oryginały mają trzy odpowiedzi);
-      treść pytań i poprawne odpowiedzi są zgodne z kluczami organizatorów. Wyjaśnienia odpowiedzi opracowała OSP Białogrady. Zgłoszenia dotyczące praw do materiałów: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>. — na żądanie uprawnionego materiał usuniemy.</p>
-      <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test OTWP na tej stronie służy wyłącznie nauce i przygotowaniu do turnieju.
-      Nie zastępuje regulaminu ani zestawów organizatorów eliminacji, a pytania odpowiadają stanowi na dzień publikacji zestawów źródłowych (2025 r.).
-      Na eliminacjach obowiązują pytania przygotowane przez właściwy komitet organizacyjny.</p>
-    </div>
+    <details class="howto">
+      <summary>Jak to działa? Skąd pytania?</summary>
+      <div class="howto-body">
+      <p>Pytania z Ogólnopolskiego Turnieju Wiedzy Pożarniczej — do nauki przed eliminacjami i na zbiórki MDP. Tryb nauki pokazuje wyjaśnienie po każdej odpowiedzi, tryb testu losuje 20 pytań i ocenia wynik, a tryb na czas dodaje limit 10 minut. Pula liczy 102 pytania wyłącznie z oficjalnych zestawów gov.pl na licencji CC BY-SA 4.0 (źródła pod testem).</p>
+      <p>Pula nie ma oznaczeń grup przy każdym pytaniu, dlatego poziom odpowiada trudności pytań: I — łatwe, II — łatwe i średnie, III — wszystkie (także trudne).</p>
+      <div class="osp-credits">
+        <p><strong>Źródła pytań OTWP:</strong> Ogólnopolski Turniej Wiedzy Pożarniczej „Młodzież Zapobiega Pożarom” —
+        zestawy eliminacji powiatowych XLVII OTWP 2025 (grupy I–III) oraz baza pytań OTWP 2026, opublikowane przez Państwową Straż Pożarną
+        w serwisie <a href="https://www.gov.pl" target="_blank" rel="noopener">gov.pl</a>:
+        <a href="https://www.gov.pl/attachment/eb4993fb-c696-4f64-9845-18beaf920420" target="_blank" rel="noopener">grupa I</a>,
+        <a href="https://www.gov.pl/attachment/f99e5200-4e38-4762-b6b0-7f1beebd03e0" target="_blank" rel="noopener">grupa II</a>,
+        <a href="https://www.gov.pl/attachment/6d0dc0cc-2287-4ff0-b54e-749322a9765c" target="_blank" rel="noopener">grupa III</a>
+        oraz baza pytań OTWP 2026 Komendy Miejskiej PSP w Jeleniej Górze (Powiat Karkonoski):
+        <a href="https://www.gov.pl/attachment/41769c48-4040-4be2-b691-91fc9ef0faa8" target="_blank" rel="noopener">I grupa</a>,
+        <a href="https://www.gov.pl/attachment/176c806c-26c8-4f7f-8418-03dfed9a22ec" target="_blank" rel="noopener">II grupa</a>,
+        <a href="https://www.gov.pl/attachment/4517b589-5011-4593-b0ac-d893921d03be" target="_blank" rel="noopener">III grupa</a>
+        (strona źródłowa: <a href="https://www.gov.pl/web/kmpsp-jeleniagora/turniej-wiedzy-pozarniczej-mlodziez-zapobiega-pozarom2026" target="_blank" rel="noopener">KM PSP w Jeleniej Górze</a>).
+        Organizator turnieju: Związek Ochotniczych Straży Pożarnych RP przy współpracy Państwowej Straży Pożarnej.
+        Regulamin turnieju: <a href="https://zosp.ostrow-wlkp.pl/wp-content/uploads/2026/08/Regulamin-OTWP_2022.pdf" target="_blank" rel="noopener">Regulamin OTWP (uchwała Prezydium ZG ZOSP RP nr 241/58/2022)</a> — grupy wiekowe: I (klasy I–IV), II (klasy V–VIII), III (szkoły ponadpodstawowe).</p>
+        <p>Treści tekstowe z serwisu gov.pl są udostępniane na licencji
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" target="_blank" rel="noopener">Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 (CC BY-SA 4.0)</a>;
+        pula pytań w tym quizie jest udostępniana na tej samej licencji.
+        <strong>Zmiany względem oryginałów:</strong> do pytań OTWP dodano czwartą, fałszywą odpowiedź (oryginały mają trzy odpowiedzi);
+        treść pytań i poprawne odpowiedzi są zgodne z kluczami organizatorów. Wyjaśnienia odpowiedzi opracowała OSP Białogrady. Zgłoszenia dotyczące praw do materiałów: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>. — na żądanie uprawnionego materiał usuniemy.</p>
+        <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test OTWP na tej stronie służy wyłącznie nauce i przygotowaniu do turnieju.
+        Nie zastępuje regulaminu ani zestawów organizatorów eliminacji, a pytania odpowiadają stanowi na dzień publikacji zestawów źródłowych (2025 r.).
+        Na eliminacjach obowiązują pytania przygotowane przez właściwy komitet organizacyjny.</p>
+      </div>
+      </div>
+    </details>
   </section>
 
   <!-- ============ TEST KPP ============ -->
   <section class="card" id="panel-kpp" role="region" aria-labelledby="panel-kpp-title" hidden>
+    <p class="eyebrow">02 · KPP</p>
     <h2 id="panel-kpp-title">Test KPP — kwalifikowana pierwsza pomoc</h2>
-    <p class="lead">Pytania z bazy Centrum Egzaminów Medycznych (wydanie 2026) — tej samej puli, z której komisje egzaminacyjne wybierają pytania na egzamin po kursie KPP. Tryb nauki pokazuje poprawną odpowiedź z krótkim wyjaśnieniem, a tryb egzaminu losuje 30 pytań i zalicza od 90% (27 poprawnych), tak jak prawdziwy egzamin teoretyczny. Pula testu liczy 276 pytań (dwa pytania z bazy wyłączono jako wadliwe — szczegóły w źródłach).</p>
+    <p class="lead">Do powtórek przed egzaminem po kursie KPP. Egzamin próbny: 30 pytań, zaliczenie od 27/30.</p>
 
     <div class="grid">
       <div class="no-print">
@@ -635,14 +769,14 @@
             <button type="button" data-mode="nauka" aria-pressed="true">Nauka</button>
             <button type="button" data-mode="egzamin" aria-pressed="false">Egzamin (30 pytań)</button>
           </div>
-          <div class="fhint">Egzamin: 30 losowych pytań, jedna poprawna odpowiedź spośród A–E, zaliczenie od 27 poprawnych (90%). Przepisy nie określają limitu czasu części teoretycznej, dlatego egzamin próbny też go nie ma.</div>
+          <div class="fhint">30 pytań, zaliczenie od 27/30. Bez limitu czasu.</div>
         </div>
         <div class="field">
-          <label for="kpp-cat">Dział (tylko tryb nauki)</label>
+          <label for="kpp-cat">Dział</label>
           <select id="kpp-cat">
             <option value="wszystkie">Wszystkie działy</option>
           </select>
-          <div class="fhint">W trybie egzaminu pytania losowane są z całej puli, jak na prawdziwym egzaminie.</div>
+          <div class="fhint">Tylko w trybie nauki. Egzamin losuje z całej puli.</div>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="kpp-start" type="button">Rozpocznij test KPP</button>
@@ -684,31 +818,38 @@
             <button class="btn result-print" id="kpp-result-print" type="button">Drukuj wynik</button>
           </div>
         </div>
-        <p class="status" id="kpp-idle">Wybierz tryb i rozpocznij test. W trybie nauki po każdej odpowiedzi zobaczysz poprawną odpowiedź i krótkie wyjaśnienie z odniesieniem do wytycznych KPP.</p>
+        <p class="status" id="kpp-idle">Tu pojawi się pytanie. Wybierz tryb i kliknij „Rozpocznij”.</p>
       </div>
     </div>
 
-    <div class="osp-credits">
-      <!-- AKTUALIZUJ przy każdej nowej edycji bazy CEM: rok wydania i liczba pytań -->
-      <p><strong>Źródło pytań KPP:</strong> baza pytań testowych z zakresu kwalifikowanej pierwszej pomocy
-      opublikowana przez <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>
-      (wydanie 2026, 278 pytań; plik bazy:
-      <a href="https://www.cem.edu.pl/pliki/KPP2026.pdf" target="_blank" rel="noopener">KPP2026.pdf</a>).
-      Jest to nieoficjalne narzędzie edukacyjne OSP Białogrady — Centrum Egzaminów Medycznych nie jest jego współautorem ani nie firmuje tego testu.
-      CEM publikuje pytania bez klucza odpowiedzi; poprawne odpowiedzi i wyjaśnienia w tym teście opracowała OSP Białogrady
-      na podstawie aktualnych wytycznych ratowniczych (wytyczne ERC, procedury KPP w KSRG, ustawa o Państwowym Ratownictwie Medycznym).
-      Z puli wyłączono 2 pytania bazy jako wadliwe: nr 235 (kilka poprawnych odpowiedzi bez wariantu łączącego) i nr 259 (brak fałszywego stwierdzenia — por. pyt. 74);
-      pytania nr 13 i 218 nie występują w numeracji wydania 2026.</p>
-      <p><strong>Format egzaminu KPP:</strong> część teoretyczna to test z 30 pytań wybranych przez komisję egzaminacyjną spośród pytań
-      opracowanych przez Centrum Egzaminów Medycznych; zaliczenie wymaga co najmniej 90% prawidłowych odpowiedzi (27 z 30) i jest warunkiem dopuszczenia
-      do części praktycznej (dwa zadania praktyczne oraz RKO na fantomie). Podstawa: rozporządzenie Ministra Zdrowia w sprawie kursu w zakresie kwalifikowanej
-      pierwszej pomocy oraz <a href="https://www.gov.pl/attachment/5de04233-f1f3-44cd-8eff-41909d783f2d" target="_blank" rel="noopener">Program szkolenia KPP MSWiA dla PSP (2025)</a>.
-      Kurs KPP trwa co najmniej 66 godzin (min. 25 godz. teorii i 41 godz. praktyki) i prowadzi go podmiot, którego program zatwierdził wojewoda.</p>
-      <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test KPP na tej stronie służy wyłącznie nauce i powtórkom. Nie zastępuje kursu KPP,
-      zajęć praktycznych ani egzaminu przed komisją, a pozytywny wynik testu próbnego nie daje tytułu ratownika. Pytania odpowiadają bazie CEM
-      w wydaniu 2026; przed egzaminem sprawdź aktualność bazy na stronie <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>.
-      W razie rozbieżności między wyjaśnieniem a aktualnymi wytycznymi rozstrzygają wytyczne i materiały ośrodka szkolącego.</p>
-    </div>
+    <details class="howto">
+      <summary>Jak to działa? Skąd pytania?</summary>
+      <div class="howto-body">
+      <p>Pytania z bazy Centrum Egzaminów Medycznych (wydanie 2026) — tej samej puli, z której komisje egzaminacyjne wybierają pytania na egzamin po kursie KPP. Tryb nauki pokazuje poprawną odpowiedź z krótkim wyjaśnieniem, a tryb egzaminu losuje 30 pytań i zalicza od 90% (27 poprawnych), tak jak prawdziwy egzamin teoretyczny. Pula testu liczy 276 pytań (dwa pytania z bazy wyłączono jako wadliwe — szczegóły w źródłach).</p>
+      <p>Egzamin: 30 losowych pytań, jedna poprawna odpowiedź spośród A–E, zaliczenie od 27 poprawnych (90%). Przepisy nie określają limitu czasu części teoretycznej, dlatego egzamin próbny też go nie ma. W trybie egzaminu pytania losowane są z całej puli, jak na prawdziwym egzaminie.</p>
+      <div class="osp-credits">
+        <!-- AKTUALIZUJ przy każdej nowej edycji bazy CEM: rok wydania i liczba pytań -->
+        <p><strong>Źródło pytań KPP:</strong> baza pytań testowych z zakresu kwalifikowanej pierwszej pomocy
+        opublikowana przez <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>
+        (wydanie 2026, 278 pytań; plik bazy:
+        <a href="https://www.cem.edu.pl/pliki/KPP2026.pdf" target="_blank" rel="noopener">KPP2026.pdf</a>).
+        Jest to nieoficjalne narzędzie edukacyjne OSP Białogrady — Centrum Egzaminów Medycznych nie jest jego współautorem ani nie firmuje tego testu.
+        CEM publikuje pytania bez klucza odpowiedzi; poprawne odpowiedzi i wyjaśnienia w tym teście opracowała OSP Białogrady
+        na podstawie aktualnych wytycznych ratowniczych (wytyczne ERC, procedury KPP w KSRG, ustawa o Państwowym Ratownictwie Medycznym).
+        Z puli wyłączono 2 pytania bazy jako wadliwe: nr 235 (kilka poprawnych odpowiedzi bez wariantu łączącego) i nr 259 (brak fałszywego stwierdzenia — por. pyt. 74);
+        pytania nr 13 i 218 nie występują w numeracji wydania 2026.</p>
+        <p><strong>Format egzaminu KPP:</strong> część teoretyczna to test z 30 pytań wybranych przez komisję egzaminacyjną spośród pytań
+        opracowanych przez Centrum Egzaminów Medycznych; zaliczenie wymaga co najmniej 90% prawidłowych odpowiedzi (27 z 30) i jest warunkiem dopuszczenia
+        do części praktycznej (dwa zadania praktyczne oraz RKO na fantomie). Podstawa: rozporządzenie Ministra Zdrowia w sprawie kursu w zakresie kwalifikowanej
+        pierwszej pomocy oraz <a href="https://www.gov.pl/attachment/5de04233-f1f3-44cd-8eff-41909d783f2d" target="_blank" rel="noopener">Program szkolenia KPP MSWiA dla PSP (2025)</a>.
+        Kurs KPP trwa co najmniej 66 godzin (min. 25 godz. teorii i 41 godz. praktyki) i prowadzi go podmiot, którego program zatwierdził wojewoda.</p>
+        <p class="osp-note"><strong>Zastrzeżenie edukacyjne:</strong> test KPP na tej stronie służy wyłącznie nauce i powtórkom. Nie zastępuje kursu KPP,
+        zajęć praktycznych ani egzaminu przed komisją, a pozytywny wynik testu próbnego nie daje tytułu ratownika. Pytania odpowiadają bazie CEM
+        w wydaniu 2026; przed egzaminem sprawdź aktualność bazy na stronie <a href="https://cem.edu.pl/ppomoc.php" target="_blank" rel="noopener">Centrum Egzaminów Medycznych</a>.
+        W razie rozbieżności między wyjaśnieniem a aktualnymi wytycznymi rozstrzygają wytyczne i materiały ośrodka szkolącego.</p>
+      </div>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -721,6 +862,10 @@
   Wyniki testów mają charakter orientacyjny i szkoleniowy.</p>
   <p>Zgłoszenia dotyczące treści i praw autorskich: <a href="mailto:osp.bialogrady@gmail.com">osp.bialogrady@gmail.com</a>
   · Ostatnia aktualizacja źródeł: 21.12.2026 r.</p>
+  <details class="osp-privacy">
+    <summary>Prywatność</summary>
+    <p>Ta strona nie używa plików cookies śledzących ani analityki. Ustawienia i dane zapisują się wyłącznie w pamięci przeglądarki użytkownika (localStorage) i nie są wysyłane na żaden serwer. Hosting GitHub Pages może rejestrować adres IP zgodnie z polityką prywatności GitHuba.</p>
+  </details>
 </footer>
 
 <script>
@@ -737,11 +882,11 @@ function pyt(n){return n===1?"pytanie":(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14
   /* Kolory: wybór zapisywany pod wspólnym kluczem „osp-kolory”, żeby przenosił się
      między generatorem dokumentów, narzędziami i testami na tej samej domenie. */
   const PALETTES=["strazacka","granatowa","jasna"];
-  const PALETTE_META={strazacka:"#262b33",granatowa:"#173a6b",jasna:"#f1f1ef"};
+  const PALETTE_META={strazacka:"#262b33",granatowa:"#173a6b",jasna:"#eef0f3"};
   const palBtns=[...document.querySelectorAll(".palette-switch button[data-palette]")];
   function normPalette(v){
     v=String(v||"").toLowerCase().replace(/ż/g,"z").replace(/ł/g,"l");
-    return PALETTES.includes(v)?v:"strazacka";
+    return PALETTES.includes(v)?v:"jasna";
   }
   function applyPalette(palette,save){
     palette=normPalette(palette);
@@ -749,15 +894,18 @@ function pyt(n){return n===1?"pytanie":(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14
     palBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.palette===palette)));
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute("content",PALETTE_META[palette]);
-    if(save){try{localStorage.setItem("osp-kolory",palette);}catch(e){}}
+    if(save){try{localStorage.setItem("osp-kolory",palette);localStorage.setItem("generator-osp-kolory",palette);localStorage.setItem("osp-kolory-wybor-v2","1");}catch(e){}}
   }
   palBtns.forEach(b=>b.addEventListener("click",()=>applyPalette(b.dataset.palette,true)));
   let storedPalette=null,migratePalette=false;
   try{
     storedPalette=localStorage.getItem("osp-kolory");
-    if(storedPalette===null){storedPalette=localStorage.getItem("generator-osp-kolory");migratePalette=storedPalette!==null;}
-  }catch(e){}
-  applyPalette(storedPalette||document.body.getAttribute("data-palette"),migratePalette);
+    if(storedPalette===null)storedPalette=localStorage.getItem("generator-osp-kolory");
+    const explicitPalette=localStorage.getItem("osp-kolory-wybor-v2")==="1";
+    if(!explicitPalette&&storedPalette!=="granatowa"&&storedPalette!=="jasna")storedPalette="jasna";
+    migratePalette=explicitPalette||storedPalette==="granatowa"||storedPalette==="jasna";
+  }catch(e){storedPalette="jasna";}
+  applyPalette(storedPalette||document.body.getAttribute("data-palette")||"jasna",migratePalette);
 
   /* Tryb „Prosty, duże litery”: wysoki kontrast; stan współdzielony przez
      „osp-duze-litery” (starszy klucz tej strony nadal jest odczytywany). */
