@@ -1629,7 +1629,7 @@
       </div>
       <nav class="drawer-nav" aria-label="Nawigacja OSP Białogrady">
         <p class="drawer-h">Strony OSP</p>
-        <a class="drawer-item" href="OSPodReka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span class="drawer-label">OSPodRęką</span></a>
+        <a class="drawer-item" href="osppodreka" title="OSPodRęką"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span class="drawer-label">OSPodRęką</span></a>
         <a class="drawer-item" href="generator_dokumentow_OSP" aria-current="page" title="Generator dokumentów"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="drawer-label">Generator dokumentów</span></a>
         <a class="drawer-item" href="narzedzia_OSP" title="Narzędzia OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1.4a4 4 0 0 1-5 4.4L8 20a2.1 2.1 0 0 1-3-3l8.5-8.5z"/></svg><span class="drawer-label">Narzędzia OSP</span></a>
         <a class="drawer-item" href="testy_OSP" title="Testy OSP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 14 2 2 3.5-4"/></svg><span class="drawer-label">Testy OSP</span></a>
@@ -2787,22 +2787,33 @@ function loadState(){
 var state = loadState();
 var saveTimer = null;
 var saveErrorShown = false;
+function writeState(){
+  saveTimer = null;
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    /* Brak miejsca albo tryb prywatny: ostrzegamy raz, żeby użytkownik
+       nie stracił pracy po odświeżeniu strony. */
+    if (!saveErrorShown){
+      saveErrorShown = true;
+      toast("Nie udało się zapisać szkicu w przeglądarce (brak miejsca albo tryb prywatny) — szkic może zniknąć po odświeżeniu strony. Pobierz dokument jako PDF lub Word, aby go zachować.",
+        "Rozumiem", function(){});
+    }
+  }
+}
 function saveState(){
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(function(){
-    try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }catch(e){
-      /* Brak miejsca albo tryb prywatny: ostrzegamy raz, żeby użytkownik
-         nie stracił pracy po odświeżeniu strony. */
-      if (!saveErrorShown){
-        saveErrorShown = true;
-        toast("Nie udało się zapisać szkicu w przeglądarce (brak miejsca albo tryb prywatny) — szkic może zniknąć po odświeżeniu strony. Pobierz dokument jako PDF lub Word, aby go zachować.",
-          "Rozumiem", function(){});
-      }
-    }
-  }, 250);
+  saveTimer = setTimeout(writeState, 250);
 }
+/* Szybkie zamknięcie karty/odświeżenie w ciągu 250 ms od ostatniej zmiany
+   nie może gubić szkicu: zapisujemy od razu przy ukryciu/zamknięciu strony. */
+function flushState(){
+  if (saveTimer){ clearTimeout(saveTimer); writeState(); }
+}
+window.addEventListener("pagehide", flushState);
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "hidden") flushState();
+});
 
 /* ---------------- Pomocnicze ---------------- */
 function esc(s){
@@ -4641,7 +4652,12 @@ function fieldsBlock(rows){
 }
 function pushB(arr, block){ if (block) arr.push(block); }
 function parseNum(v){
-  var n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", "."));
+  var s = String(v == null ? "" : v).replace(/\s/g, "");
+  /* Polski zapis z kropką tysięcy: „1.234,56” to 1234,56, a nie 1,234.
+     Sama jedna kropka bez przecinka zostaje separatorem dziesiętnym. */
+  if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, "");
+  var n = parseFloat(s);
   return isNaN(n) ? null : n;
 }
 function fmtMoney(n){
@@ -11294,22 +11310,24 @@ formCol.addEventListener("click", function(e){
   if (e.target.closest("[data-clear-form]")){ openClearModal(); }
 });
 document.getElementById("modal-cancel").addEventListener("click", function(){
-  document.getElementById("modal-backdrop").classList.remove("open");
+  closeClearModal(true);
 });
 document.getElementById("modal-backdrop").addEventListener("click", function(e){
-  if (e.target===this) this.classList.remove("open");
+  if (e.target===this) closeClearModal(true);
 });
 document.addEventListener("keydown", function(e){
   if (e.key==="Escape"){
-    var modalOpen = document.getElementById("modal-backdrop").classList.contains("open")
-      || document.getElementById("valid-backdrop").classList.contains("open");
-    document.getElementById("modal-backdrop").classList.remove("open");
-    document.getElementById("valid-backdrop").classList.remove("open");
-    if (!modalOpen && isMobileDrawer() && drawerMobileOpen) closeMobileDrawer(true);
+    var validOpen = document.getElementById("valid-backdrop").classList.contains("open");
+    var modalOpen = document.getElementById("modal-backdrop").classList.contains("open");
+    /* Zamykamy przez closeValid/closeClearModal, żeby fokus wrócił na
+       przycisk, który otworzył modal, a pendingExport nie zostawał wiszący. */
+    if (validOpen) closeValid(true);
+    else if (modalOpen) closeClearModal(true);
+    else if (isMobileDrawer() && drawerMobileOpen) closeMobileDrawer(true);
   }
 });
 document.getElementById("modal-confirm").addEventListener("click", function(){
-  document.getElementById("modal-backdrop").classList.remove("open");
+  closeClearModal(false);
   var tab = state.tab;
   var snapshot = JSON.parse(JSON.stringify(state[tab]));
   state[tab] = DOCS[tab].blank();
@@ -12778,13 +12796,22 @@ function closeMobileDrawer(returnFocus){
     if (toggle) toggle.focus();
   }
 }
+var clearModalOpener = null;
 function openClearModal(){
+  clearModalOpener = document.activeElement;
   document.getElementById("modal-text").textContent =
     "Bieżący dokument (" + DOCS[state.tab].label +
     ") zostanie wyczyszczony do pustego formularza. Pozostałe dokumenty i wybrane style zostaną bez zmian.";
   document.getElementById("modal-backdrop").classList.add("open");
   var cancel = document.getElementById("modal-cancel");
   if (cancel) cancel.focus();
+}
+function closeClearModal(refocus){
+  document.getElementById("modal-backdrop").classList.remove("open");
+  if (refocus && clearModalOpener && document.contains(clearModalOpener)
+      && typeof clearModalOpener.focus === "function")
+    clearModalOpener.focus();
+  clearModalOpener = null;
 }
 function setMobileView(view){
   document.body.setAttribute("data-mobile-view", view);
