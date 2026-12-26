@@ -311,7 +311,39 @@ body{background:var(--trust-paper)!important;color:var(--trust-ink)!important}
         </div>
     </div>
 
-    <!-- KATEGORIE -->
+    <section id="zgloszenie" style="max-width:760px;margin:48px auto;padding:0 20px">
+<div style="background:#fff;border:1px solid #e3e7ec;border-radius:22px;box-shadow:0 18px 45px rgba(15,23,42,.10);padding:28px">
+<h2 style="margin:0 0 10px">Zgłoś elektrośmieci do odbioru</h2>
+<p style="color:#5b6572;line-height:1.65">Masz pralkę, lodówkę, telewizor albo inny zużyty sprzęt? Wypełnij formularz, a zgłoszenie wyślemy mailem do OSP Białogrądy. Oddzwonimy i ustalimy termin odbioru.</p>
+<form id="zgloszenie-form">
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="imie">Imię i nazwisko</label>
+<input style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit" id="imie" name="imie" required autocomplete="name">
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="telefon">Telefon</label>
+<input style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit" id="telefon" name="telefon" type="tel" required autocomplete="tel">
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="adres">Adres odbioru</label>
+<input style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit" id="adres" name="adres" required placeholder="Miejscowość, ulica, numer domu">
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="sprzet">Co masz do oddania?</label>
+<textarea style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit;min-height:110px" id="sprzet" name="sprzet" required placeholder="np. pralka, lodówka, telewizor 42 cale"></textarea>
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="termin">Kiedy możemy odebrać?</label>
+<select style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit" id="termin" name="termin"><option>Do ustalenia telefonicznie</option><option>W tygodniu po 16:00</option><option>W sobotę</option><option>Jak najszybciej</option></select>
+<label style="display:block;font-weight:800;margin:18px 0 8px" for="uwagi">Uwagi</label>
+<textarea style="width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #d8dee6;border-radius:12px;font:inherit;min-height:80px" id="uwagi" name="uwagi" placeholder="np. sprzęt stoi w garażu, potrzebna pomoc przy wyniesieniu"></textarea>
+<p style="color:#5b6572;line-height:1.65">Nie przyjmujemy źródeł światła: żarówek, świetlówek i lamp.</p>
+<button class="btn" type="submit">Wyślij zgłoszenie mailem</button>
+</form></div></section>
+<script>
+document.getElementById('zgloszenie-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var d = new FormData(e.target);
+  var body = ['Imię i nazwisko: ' + d.get('imie'), 'Telefon: ' + d.get('telefon'),
+    'Adres odbioru: ' + d.get('adres'), 'Sprzęt: ' + d.get('sprzet'),
+    'Termin: ' + d.get('termin'), 'Uwagi: ' + (d.get('uwagi') || '-')].join('\n');
+  location.href = 'mailto:osp.bialogrady@gmail.com?subject=' +
+    encodeURIComponent('Zgłoszenie elektrośmieci – ' + d.get('imie')) +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+<!-- KATEGORIE -->
     <h2 class="section-title" id="kategorie">Co przyjmujemy?</h2>
     <div class="bouncy-grid">
         <div class="bouncy-card slide-up">
@@ -434,5 +466,5 @@ body{background:var(--trust-paper)!important;color:var(--trust-ink)!important}
     });
 </script>
 <script src="assets/js/site-nav.js"></script>
-</body>
+<a href="#zgloszenie" style="position:fixed;right:18px;bottom:18px;z-index:999;background:#df2630;color:#fff;font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);text-decoration:none">Zgłoś odbiór</a></body>
 </html>
