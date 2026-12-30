@@ -614,8 +614,8 @@
   .list-item .check-field{align-self:center}
 
   /* ---------- Dokument: tabele, pola, zgody, pieczęć ---------- */
-  .doc-table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:.9em;line-height:1.32}
-  .doc-table th,.doc-table td{border:1px solid #b6bfc9;padding:4px 6px;text-align:left;vertical-align:top}
+  .doc-table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 12px;font-size:.9em;line-height:1.32}
+  .doc-table th,.doc-table td{border:1px solid #b6bfc9;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
   .doc-table th{background:var(--doc-th-bg,#eef1f5);color:var(--doc-accent);font-weight:700}
   .doc-table tr.tall td{padding-top:9px;padding-bottom:9px}
   .a4.style-2{--doc-th-bg:#e3ebfd}
@@ -4856,7 +4856,7 @@ function wniosekBlocks(d){
       widths:[7, 34, 10, 17, 15, 17], rows:rows, rowClasses:rc
     }));
   }
-  if (trim(d.terminRealizacji)) b.push(bk("p", {text:"Termin realizacji zadania: " + trim(d.terminRealizacji) + "."}));
+  if (trim(d.terminRealizacji)) b.push(bk("p", {text:"Termin realizacji zadania: " + trim(d.terminRealizacji).replace(/\.$/, "") + "."}));
   if (trim(d.uzasadnienie)){ b.push(bk("h", {text:"Uzasadnienie"})); b.push(bk("rich", {text:d.uzasadnienie})); }
   if (trim(d.charakterystyka)){ b.push(bk("h", {text:"Charakterystyka jednostki"})); b.push(bk("rich", {text:d.charakterystyka})); }
   if (trim(d.podstawaPrawna)){ b.push(bk("h", {text:"Podstawa prawna"})); b.push(bk("rich", {text:d.podstawaPrawna})); }
@@ -6918,7 +6918,7 @@ function wzFinanseBlocks(d){
   var wydSpr = finSuma(d, "spr", FIN_WYDATKI, d.wydWlasne, "kwotaSpr");
   if (dochSpr != null && wydSpr != null){
     var wynik = dochSpr - wydSpr;
-    b.push(bk("p", {text:"Wynik finansowy za rok sprawozdawczy (dochody − wydatki): " + fmtMoney(wynik) + (wynik >= 0 ? " (nadwyżka)." : " (niedobór).") + " (element kreatora — druk ZOSP go nie zawiera)", bold:true}));
+    b.push(bk("p", {text:"Wynik finansowy za rok sprawozdawczy (dochody − wydatki): " + fmtMoney(wynik) + (wynik >= 0 ? " (nadwyżka)." : " (niedobór)."), bold:true}));
   }
   b.push(bk("p", {text:"3. Stan środków w kasie i na rachunku bankowym:", bold:true}));
   var stanRazem = sumaListy([d.kasa, d.konto]);
@@ -6933,7 +6933,7 @@ function wzFinanseBlocks(d){
   var dochPlan = finSuma(d, "plan", FIN_DOCHODY, d.dochWlasne, "kwotaPlan");
   var wydPlan = finSuma(d, "plan", FIN_WYDATKI, d.wydWlasne, "kwotaPlan");
   if (dochPlan != null && wydPlan != null)
-    b.push(bk("p", {text:"Planowany wynik (dochody − wydatki): " + fmtMoney(dochPlan - wydPlan) + ". (element kreatora)", bold:true}));
+    b.push(bk("p", {text:"Planowany wynik (dochody − wydatki): " + fmtMoney(dochPlan - wydPlan) + ".", bold:true}));
   b.push(bk("small", {text:"Niniejsze zestawienie sporządzono dla członków OSP na walne zebranie. Nie zastępuje ono sprawozdania finansowego sporządzanego zgodnie z ustawą o rachunkowości (bilans, rachunek zysków i strat, informacja dodatkowa) ani uproszczonej ewidencji przychodów i kosztów, jeżeli jednostka ją prowadzi."}));
   pushB(b, sentencesBlock("", customPairs(d)));
   b.push(bk("sigs", {heading:"", items:[
@@ -7447,7 +7447,7 @@ function wzKRBlocks(d){
   if (trim(d.zagadnienia)) b.push(bk("p", {text:"Zagadnienia objęte kontrolą: " + trim(d.zagadnienia)}));
   b.push(bk("h", {text:"Wyniki kontroli na zakończenie roku"}));
   var stanRazem = sumaListy([d.kasa, d.bank]);
-  b.push(bk("p", {text:"Kontrolę kasy i dokumentacji finansowej przeprowadzono w dniu " + dataOr(d.dataKontroliKasy) + ". Dokumentację finansową prowadzi Skarbnik " + valOr(d.skarbnik) + ". Książka kasowa zamknięta jest na pozycji nr " + numOr(d.ksiazkaPozycja) + ". Stan środków w dniu kontroli: w kasie " + (parseNum(d.kasa) != null ? moneyPlain(parseNum(d.kasa)) : "……") + " zł, w banku " + (parseNum(d.bank) != null ? moneyPlain(parseNum(d.bank)) : "……") + " zł, razem " + (stanRazem != null ? moneyPlain(stanRazem) : "……") + " zł."}));
+  b.push(bk("p", {text:"Kontrolę kasy i dokumentacji finansowej przeprowadzono w dniu " + dataOr(d.dataKontroliKasy) + " Dokumentację finansową prowadzi Skarbnik " + valOr(d.skarbnik) + ". Książka kasowa zamknięta jest na pozycji nr " + numOr(d.ksiazkaPozycja) + ". Stan środków w dniu kontroli: w kasie " + (parseNum(d.kasa) != null ? moneyPlain(parseNum(d.kasa)) : "……") + " zł, w banku " + (parseNum(d.bank) != null ? moneyPlain(parseNum(d.bank)) : "……") + " zł, razem " + (stanRazem != null ? moneyPlain(stanRazem) : "……") + " zł."}));
   pushB(b, sentencesBlock("Ustalenia kontroli", [
     [true, d.oswiadczenieSkarbnika==="zlozyl"
       ? "Skarbnik złożył oświadczenie o odpowiedzialności materialnej za powierzone środki i mienie."
@@ -7807,7 +7807,7 @@ function wzUchwala1Blocks(d){
   }
   b.push(bk("ol", {items:punkty.length ? punkty : ["…………………"]}));
   if (d.glosowanie)
-    b.push(bk("p", {text:"Wynik głosowania nad absolutorium: za " + numOr(d.absZa) + ", przeciw " + numOr(d.absPrzeciw) + ", wstrzymujących się " + numOr(d.absWstrz) + ". (dopisano na życzenie — druk nr 6 wyniku głosowania nie zawiera; głosowania dokumentuje protokół komisji skrutacyjnej)"}));
+    b.push(bk("p", {text:"Wynik głosowania nad absolutorium: za " + numOr(d.absZa) + ", przeciw " + numOr(d.absPrzeciw) + ", wstrzymujących się " + numOr(d.absWstrz) + "."}));
   pushB(b, sentencesBlock("", customPairs(d)));
   b.push(bk("signatures", {cols:2, items:[
     {label:"Komisja Uchwał i Wniosków", name:trim(d.komPrzew), caption:"(Imię i nazwisko) – (Podpis)"},
@@ -8011,7 +8011,7 @@ function wzKomisjeBlocks(d){
     b.push(bk("ol", {items:prItems}));
     if (d.wnioskiOpcjonalne){
       var wn = (d.wnioski || []).filter(function(x){ return trim(x.tresc); });
-      b.push(bk("p", {text:"Wnioski zgłoszone w dyskusji i na piśmie (załącznik kreatora):"}));
+      b.push(bk("p", {text:"Wnioski zgłoszone w dyskusji i na piśmie:"}));
       if (wn.length) b.push(bk("ol", {items:wn.map(function(x){
         return trim(x.tresc) + (trim(x.wnioskodawca) ? " (wnioskodawca: " + trim(x.wnioskodawca) + ")" : "")
           + (trim(x.adresat) ? " — adresat: " + trim(x.adresat) : "") + (trim(x.wynik) ? " — wynik głosowania: " + trim(x.wynik) : "");
@@ -8172,7 +8172,7 @@ function wzZawiadomienieBlocks(d){
     + (d.uchwalaData ? " z dnia " + fmtDate(d.uchwalaData) + " r." : "")
     + " oraz " + (trim(d.paragrafStatutu) || "§ 22") + " statutu OSP";
   var miejsceTxt = trim(d.miejsce) ? " w " + trim(d.miejsce).replace(/^remiza\b/i, "remizie") : "";
-  var terminTxt = " w dniu " + dataOr(d.dataZebrania) + (trim(d.godzina1) ? " o godz. " + trim(d.godzina1) : "") + miejsceTxt + ".";
+  var terminTxt = " w dniu " + dataOr(d.dataZebrania) + (trim(d.godzina1) ? " o godz. " + trim(d.godzina1) : "") + miejsceTxt + ((trim(d.godzina1) || miejsceTxt) ? "." : "");
   if (gosc){
     b.push(bk("p", {text:podstawa + " Zarząd " + ospGen(nazwa) + " ma zaszczyt zaprosić Pana/Panią na walne zebranie " + rodzajAcc + " członków OSP, które odbędzie się" + terminTxt}));
   } else {
@@ -8515,10 +8515,10 @@ function wzUchwala2StatutBlocks(d){
   });
   if (!pozycje.length){ for (var i=0;i<10;i++) pozycje.push([pX("§")]); }
   b.push(bk("pnum", {items:pozycje}));
-  b.push(bk("p", {text:"Uwaga!  wpisywać kolejno dokonywane zmiany w poszczególnych paragrafach", bold:true, italic:true}));
+  b.push(bk("p", {text:"Uwaga! Wpisywać kolejno dokonywane zmiany w poszczególnych paragrafach", bold:true, italic:true}));
   if (!drukOn()){
     var upr = parseNum(d.uprawnieni), ob = parseNum(d.obecni);
-    b.push(bk("h", {text:"Głosowanie nad zmianami (dodatek kreatora)"}));
+    b.push(bk("h", {text:"Głosowanie nad zmianami"}));
     b.push(bk("p", {text:"W głosowaniu uczestniczyło " + (ob != null ? ob : "……") + " członków zwyczajnych spośród "
       + (upr != null ? upr : "……") + " uprawnionych do głosowania"
       + (upr != null && ob != null ? " (co stanowi " + (pctTxt(d.obecni, d.uprawnieni) || "……%") + ")" : "")
@@ -8535,7 +8535,7 @@ function wzUchwala2StatutBlocks(d){
     var odrzucone = zmiany.filter(function(z){ return wzZmianaPrzyjeta(z, d) === false; });
     if (odrzucone.length)
       b.push(bk("p", {text:"Zmiany oznaczone jako nieprzyjęte nie wchodzą w życie i nie podlegają zgłoszeniu do Krajowego Rejestru Sądowego."}));
-    b.push(bk("small", {text:"Załącznik nr 2 do uchwały (jednolity tekst Statutu OSP po zmianach) przygotowuje Zarząd OSP — kreator go nie generuje. Zmianę statutu zgłasza się do KRS; skutek zmiany następuje z chwilą wpisu do rejestru."}));
+    b.push(bk("small", {text:"Załącznik nr 2 do uchwały (jednolity tekst Statutu OSP po zmianach) przygotowuje Zarząd OSP. Zmianę statutu zgłasza się do KRS; skutek zmiany następuje z chwilą wpisu do rejestru."}));
   }
   return b;
 }
@@ -8563,7 +8563,7 @@ function demoWzKarty(){
 }
 function wzKartyForm(d){
   var h = startCard();
-  h += card("Dane kart do głosowania", "Osobna karta na każde głosowanie, bez podpisu głosującego. Wydrukuj, wytnij i opieczętuj pieczęcią OSP.",
+  h += card("Dane kart do głosowania", "Osobna karta na każde głosowanie, bez podpisu głosującego. Wydrukuj, wytnij wzdłuż linii przerywanych i opieczętuj pieczęcią OSP. Komisja skrutacyjna liczy karty wydane, karty w urnie oraz głosy ważne i nieważne; wyniki wpisuje do protokołu komisji skrutacyjnej i uchwały nr 2 w sprawie wyborów.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Data walnego zebrania", textInput("data", d.data, "", "date"))
@@ -8623,9 +8623,7 @@ function wzKartyBlocks(d){
         metoda:d.metoda
       });
   });
-  b.push(bk("small", {text:"Karty do głosowania tajnego — wydrukuj, wytnij wzdłuż linii przerywanych i opieczętuj pieczęcią OSP. Komisja skrutacyjna liczy karty wydane, karty w urnie oraz głosy ważne i nieważne; wyniki wpisuje do protokołu komisji skrutacyjnej i uchwały nr 2 w sprawie wyborów."}));
   if (cards.length) b.push(bk("karty", {cards:cards, perPage:parseNum(d.kartNaStronie) || 4}));
-  else b.push(bk("p", {text:"Wybierz co najmniej jedno głosowanie i wpisz kandydatów."}));
   return b;
 }
 
@@ -8802,7 +8800,7 @@ function demoWzUchwalaFin(){
 }
 function wzUchwalaFinForm(d){
   var h = startCard();
-  h += card("Dane uchwały", "Zatwierdzenie sprawozdania finansowego (druk ZOSP uzup. 5) — dla OSP z pełną księgowością. Wpisz kolejny numer po uchwałach nr 1–3. Skan dołącz do e-sprawozdania do Szefa KAS; o wyniku finansowym rozstrzygnij w uniwersalnej uchwale.",
+  h += card("Dane uchwały", "Zatwierdzenie sprawozdania finansowego (druk ZOSP uzup. 5) — dla OSP z pełną księgowością. Wpisz kolejny numer po uchwałach nr 1–3. Skan dołącz do e-sprawozdania do Szefa KAS (złożenie w terminie 15 dni od zatwierdzenia, art. 69 ustawy o rachunkowości; samo zatwierdzenie w terminie 6 miesięcy od dnia bilansowego, zwykle do 30 czerwca); o wyniku finansowym rozstrzygnij w uniwersalnej uchwale.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid3">'
     + field("Numer uchwały", textInput("nrUchwaly", d.nrUchwaly, "np. 3"))
@@ -8860,9 +8858,7 @@ function wzUchwalaFinBlocks(d){
     {label:"", name:"", caption:""},
     {label:"Przewodniczący zebrania", name:trim(d.przewodniczacy), caption:"(podpis)"}
   ]}));
-  b.push(bk("p", {text:"Uwaga!: Wyłącznie do zastosowania w OSP, która nie korzysta z uproszczonej formy prowadzenia rachunkowości", bold:true, italic:true}));
-  if (!drukOn())
-    b.push(bk("small", {text:"Sprawozdanie finansowe zatwierdza się w terminie 6 miesięcy od dnia bilansowego (zwykle do 30 czerwca). Złożenie e-sprawozdania wraz ze skanem uchwały do Szefa KAS następuje w terminie 15 dni od zatwierdzenia (art. 69 ustawy o rachunkowości)."}));
+  b.push(bk("p", {text:"Uwaga! Wyłącznie do zastosowania w OSP, która nie korzysta z uproszczonej formy prowadzenia rachunkowości", bold:true, italic:true}));
   return b;
 }
 
@@ -8947,12 +8943,6 @@ function wzUchwalaEwidBlocks(d){
     {label:"", name:"", caption:""},
     {label:"Przewodniczący zebrania", name:trim(d.przewodniczacy), caption:"(podpis)"}
   ]}));
-  if (!drukOn()){
-    b.push(bk("h", {text:"Informacja dla Zarządu (nie jest częścią uchwały)"}));
-    b.push(bk("p", {text:"Zarząd OSP zawiadamia naczelnika urzędu skarbowego właściwego ze względu na siedzibę OSP o wyborze prowadzenia uproszczonej ewidencji przychodów i kosztów w terminie do końca 3. miesiąca roku podatkowego"
-      + (trim(d.rokPodatkowy) ? " " + trim(d.rokPodatkowy) : "") + " (art. 10a ust. 3 ustawy o działalności pożytku publicznego i o wolontariacie)."}));
-    b.push(bk("p", {text:"Warunki prowadzenia uproszczonej ewidencji (art. 10a ust. 1): OSP nie prowadzi działalności gospodarczej w rozumieniu Prawa przedsiębiorców, nie posiada statusu organizacji pożytku publicznego, a jej przychody w roku poprzedzającym rok wyboru nie przekroczyły 1 000 000 zł (bez darowizn rzeczowych na działalność statutową). Jednostka na uproszczonej ewidencji nie sporządza sprawozdania finansowego."}));
-  }
   return b;
 }
 
@@ -9168,7 +9158,7 @@ function demoWzPelnomocnictwo(){
 }
 function wzPelnomocnictwoForm(d){
   var h = startCard();
-  h += card("Dane pełnomocnictwa", "Uwaga: użyj tylko, jeśli statut dopuszcza głosowanie przez pełnomocnika. Wzorcowy statut tego nie przewiduje — głos może zostać zakwestionowany, zwłaszcza przy wyborach i zmianie statutu.",
+  h += card("Dane pełnomocnictwa", "Uwaga: użyj tylko, jeśli statut dopuszcza głosowanie przez pełnomocnika. Wzorcowy statut tego nie przewiduje — głos może zostać zakwestionowany, zwłaszcza przy wyborach i zmianie statutu. Oryginał pełnomocnictwa składa się komisji mandatowej lub przewodniczącemu zebrania przed rozpoczęciem obrad; pełnomocnictwo dołącza się do dokumentów walnego zebrania, a pełnomocnik podpisuje listę obecności w imieniu reprezentowanego członka. Głos członka reprezentowanego przez pełnomocnika liczy się do kworum tylko, jeśli statut lub regulamin obrad tak stanowi. Pełnomocnictwo nie daje głosu stanowiącego członkom wspierającym i honorowym, którzy mają wyłącznie głos doradczy.",
     field("Nazwa jednostki (OSP)", textInput("nazwaOSP", d.nazwaOSP, "np. Ochotnicza Straż Pożarna w Przykładowie"))
     + '<div class="grid2">'
     + field("Miejscowość udzielenia", textInput("miejscowosc", d.miejscowosc, "np. Przykładów"))
@@ -9245,7 +9235,6 @@ function wzPelnomocnictwoBlocks(d){
     {label:"Mocodawca", name:trim(d.mocodawca), caption:"(czytelny podpis)"},
     {label:"Pełnomocnik (przyjmuję pełnomocnictwo)", name:trim(d.pelnomocnik), caption:"(podpis)"}
   ]}));
-  b.push(bk("small", {text:"Uwagi praktyczne: oryginał pełnomocnictwa składa się komisji mandatowej lub przewodniczącemu zebrania przed rozpoczęciem obrad; pełnomocnictwo dołącza się do dokumentów walnego zebrania, a pełnomocnik podpisuje listę obecności w imieniu reprezentowanego członka. Głos członka reprezentowanego przez pełnomocnika liczy się do kworum tylko, jeśli statut lub regulamin obrad tak stanowi. Pełnomocnictwo nie daje głosu stanowiącego członkom wspierającym i honorowym, którzy mają wyłącznie głos doradczy."}));
   return b;
 }
 
@@ -9526,7 +9515,7 @@ function inwentaryzacjaBlocks(d){
   });
   b.push(bk("table", {
     head:["Lp.", "Nazwa przedmiotu spisywanego", "Nr inwentarzowy", "J.m.", "Ilość wg ewidencji", "Ilość stwierdzona", "Różnica", "Cena", "Wartość", "Uwagi"],
-    widths:[4, 24, 11, 5, 9, 9, 7, 9, 10, 12],
+    widths:[4, 21, 10, 5, 8, 8, 7, 8, 9, 20],
     rows:rows.length ? rows : [["1.", "", "", "", "", "", "", "", "", ""]]
   }));
   b.push(bk("p", {text:"Spis zakończono na pozycji " + (pozycje.length || "……") + "."
@@ -10048,7 +10037,7 @@ function wniosekDofinBlocks(d){
     rows:zRows.length ? zRows : [["1.", "", ""]]
   }));
   if (maZrodla) b.push(bk("p", {text:"Razem źródła finansowania: " + fmtMoney(sumaZrodel) + ".", bold:true}));
-  if (trim(d.terminRealizacji)) b.push(bk("p", {text:"Planowany termin zakończenia zadania: " + trim(d.terminRealizacji) + "."}));
+  if (trim(d.terminRealizacji)) b.push(bk("p", {text:"Planowany termin zakończenia zadania: " + trim(d.terminRealizacji).replace(/\.$/, "") + "."}));
   if (trim(d.osobaOdpowiedzialna))
     b.push(bk("p", {text:"Osoba odpowiedzialna za realizację zadania: " + trim(d.osobaOdpowiedzialna)
       + (trim(d.osobaTelefon) ? ", tel. " + trim(d.osobaTelefon) : "")
@@ -12084,12 +12073,16 @@ function exportDocxLoaded(btn){
         return cellOut;
       })}));
     });
-    return new D.Table({
+    var tblOpts = {
       width:{size:100, type:D.WidthType.PERCENTAGE},
       borders:{top:border, bottom:border, left:border, right:border,
                insideHorizontal:border, insideVertical:border},
       rows:rows
-    });
+    };
+    if (D.TableLayoutType) tblOpts.layout = D.TableLayoutType.FIXED;
+    if (bl.widths && bl.widths.length)
+      tblOpts.columnWidths = bl.widths.map(function(w){ return Math.round(w * 96.38); });
+    return new D.Table(tblOpts);
   }
   var docxRunheadLines = null;
   function partsRuns(parts, o){
